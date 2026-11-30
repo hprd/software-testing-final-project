@@ -1,0 +1,77 @@
+{
+  "api": "java.lang.Class.getDeclaredMethods()",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "review": "Coding-assistant-authored source-based reconstruction reference; not independently human validated. Checks evidence coverage, not semantic entailment.",
+  "requirements": [
+    {
+      "name": "contents",
+      "promise": "Include all declared methods with all access levels, excluding inherited methods.",
+      "evidence": [
+        "including public, protected, default (package) access, and private methods, but excluding inherited methods"
+      ]
+    },
+    {
+      "name": "different_return_types",
+      "promise": "Represent every declared method with the same name and parameters but different return types.",
+      "evidence": [
+        "same name and parameter types, but different return types, then the returned array has a Method object for each such method"
+      ]
+    },
+    {
+      "name": "exclude_class_initializer",
+      "promise": "Exclude the class initialization method.",
+      "evidence": [
+        "class initialization method <clinit>, then the returned array does not have a corresponding Method object"
+      ]
+    },
+    {
+      "name": "no_declared_methods",
+      "promise": "Return an empty array for a class or interface with no declared methods.",
+      "evidence": [
+        "class or interface with no declared methods, then the returned array has length 0"
+      ]
+    },
+    {
+      "name": "array_primitive_void",
+      "promise": "Return an empty array for array types, primitive types and void.",
+      "evidence": [
+        "array type, a primitive type, or void, then the returned array has length 0"
+      ]
+    },
+    {
+      "name": "ordering",
+      "promise": "No particular result order is guaranteed.",
+      "evidence": [
+        "The elements in the returned array are not sorted and are not in any particular order."
+      ],
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ]
+    },
+    {
+      "name": "security_manager_condition",
+      "promise": "Preserve the documented SecurityException behavior when a security manager is present and one of the stated access-denial branches holds.",
+      "evidence": [
+        "If a security manager, s, is present and any of the following conditions is met:"
+      ],
+      "required_identifiers": [
+        "SecurityException"
+      ]
+    },
+    {
+      "name": "declared_member_access_denied",
+      "promise": "Preserve the distinct caller-loader and accessDeclaredMembers permission-denial branch.",
+      "evidence": [
+        "the caller's class loader is not the same as the class loader of this class and invocation of s.checkPermission method with RuntimePermission(\"accessDeclaredMembers\") denies access to the declared methods within this class"
+      ]
+    },
+    {
+      "name": "package_access_denied",
+      "promise": "Preserve the caller-loader same-or-ancestor qualification and package-access-denial branch.",
+      "evidence": [
+        "the caller's class loader is not the same as or an ancestor of the class loader for the current class and invocation of s.checkPackageAccess() denies access to the package of this class"
+      ]
+    }
+  ]
+}

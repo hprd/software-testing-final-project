@@ -1,0 +1,216 @@
+{
+  "tool": "spoon",
+  "runtime": "11.0.33+10",
+  "diagnostics": [],
+  "results": [
+    {
+      "api_id": "ed6d9af1c7049338cab2",
+      "owner": "org.apache.commons.lang3.stream.Streams",
+      "signature": "<E>of(java.util.Enumeration<E>)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.apache.commons.lang3.stream.Streams.of(java.util.Enumeration)",
+          "source": {
+            "file": "org/apache/commons/lang3/stream/Streams.java",
+            "start_line": 679,
+            "end_line": 689,
+            "text": "/**\n     * Streams the elements of the given enumeration in order.\n     *\n     * @param <E> The enumeration element type.\n     * @param enumeration The enumeration to stream.\n     * @return A new stream.\n     * @since 3.13.0\n     */\n    public static <E> Stream<E> of(final Enumeration<E> enumeration) {\n        return StreamSupport.stream(new EnumerationSpliterator<>(Long.MAX_VALUE, Spliterator.ORDERED, enumeration), false);\n    }"
+          },
+          "javadoc": [
+            {
+              "file": "org/apache/commons/lang3/stream/Streams.java",
+              "start_line": 679,
+              "end_line": 686,
+              "text": "/**\n     * Streams the elements of the given enumeration in order.\n     *\n     * @param <E> The enumeration element type.\n     * @param enumeration The enumeration to stream.\n     * @return A new stream.\n     * @since 3.13.0\n     */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/apache/commons/lang3/stream/Streams.java",
+              "start_line": 47,
+              "end_line": 76,
+              "text": "/**\n * Provides utility functions, and classes for working with the {@link java.util.stream} package, or more generally, with Java 8 lambdas. More specifically, it\n * attempts to address the fact that lambdas are supposed not to throw Exceptions, at least not checked Exceptions, AKA instances of {@link Exception}. This\n * enforces the use of constructs like:\n *\n * <pre>{@code\n * Consumer<java.lang.reflect.Method> consumer = m -> {\n *     try {\n *         m.invoke(o, args);\n *     } catch (Throwable t) {\n *         throw Failable.rethrow(t);\n *     }\n * };\n * stream.forEach(consumer);\n * }</pre>\n * <p>\n * Using a {@link FailableStream}, this can be rewritten as follows:\n * </p>\n *\n * <pre>{@code\n * Streams.failable(stream).forEach(m -> m.invoke(o, args));\n * }</pre>\n * <p>\n * Obviously, the second version is much more concise and the spirit of Lambda expressions is met better than in the first version.\n * </p>\n *\n * @see Stream\n * @see Failable\n * @since 3.11\n */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "api_id": "115629874c6ae53f3397",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(int,int)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.junit.jupiter.api.Assertions.assertEquals(int,int)",
+          "source": {
+            "file": "org/junit/jupiter/api/Assertions.java",
+            "start_line": 527,
+            "end_line": 532,
+            "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t */\n\tpublic static void assertEquals(int expected, int actual) {\n\t\tAssertEquals.assertEquals(expected, actual);\n\t}"
+          },
+          "javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 527,
+              "end_line": 529,
+              "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 30,
+              "end_line": 93,
+              "text": "/**\n * {@code Assertions} is a collection of utility methods that support asserting\n * conditions in tests.\n *\n * <p>Unless otherwise noted, a <em>failed</em> assertion will throw an\n * {@link org.opentest4j.AssertionFailedError} or a subclass thereof.\n *\n * <h2>Object Equality</h2>\n *\n * <p>Assertion methods comparing two objects for <em>equality</em>, such as the\n * {@code assertEquals(expected, actual)} and {@code assertNotEquals(unexpected, actual)}\n * variants, are <em>only</em> intended to test equality for an (un-)expected value\n * and an actual value. They are not designed for testing whether a class correctly\n * implements {@link Object#equals(Object)}. For example, {@code assertEquals()}\n * might immediately return {@code true} when provided the same object for the\n * expected and actual values, without calling {@code equals(Object)} at all.\n * Tests that aim to verify the {@code equals(Object)} implementation should instead\n * be written to explicitly verify the {@link Object#equals(Object)} contract by\n * using {@link #assertTrue(boolean) assertTrue()} or {@link #assertFalse(boolean)\n * assertFalse()} &mdash; for example, {@code assertTrue(expected.equals(actual))},\n * {@code assertTrue(actual.equals(expected))}, {@code assertFalse(expected.equals(null))},\n * etc.\n *\n * <h2>Kotlin Support</h2>\n *\n * <p>Additional <a href=\"https://kotlinlang.org/\">Kotlin</a> assertions can be\n * found as <em>top-level functions</em> in the {@link org.junit.jupiter.api}\n * package.\n *\n * <h2>Preemptive Timeouts</h2>\n *\n * <p>The various {@code assertTimeoutPreemptively()} methods in this class\n * execute the provided callback ({@code executable} or {@code supplier}) in a\n * different thread than that of the calling code. If the timeout is exceeded,\n * an attempt will be made to preemptively abort execution of the callback by\n * {@linkplain Thread#interrupt() interrupting} the callback's thread. If the\n * callback's thread does not return when interrupted, the thread will continue\n * to run in the background after the {@code assertTimeoutPreemptively()} method\n * has returned.\n *\n * <p>Furthermore, the behavior of {@code assertTimeoutPreemptively()} methods\n * can lead to undesirable side effects if the code that is executed within the\n * callback relies on {@link ThreadLocal} storage. One common example of this is\n * the transactional testing support in the Spring Framework. Specifically, Spring's\n * testing support binds transaction state to the current thread (via a\n * {@code ThreadLocal}) before a test method is invoked. Consequently, if a\n * callback provided to {@code assertTimeoutPreemptively()} invokes Spring-managed\n * components that participate in transactions, any actions taken by those\n * components will not be rolled back with the test-managed transaction. On the\n * contrary, such actions will be committed to the persistent store (e.g.,\n * relational database) even though the test-managed transaction is rolled back.\n * Similar side effects may be encountered with other frameworks that rely on\n * {@code ThreadLocal} storage.\n *\n * <h2>Extensibility</h2>\n *\n * <p>Although it is technically possible to extend this class, extension is\n * strongly discouraged. The JUnit Team highly recommends that the methods\n * defined in this class be used via <em>static imports</em>.\n *\n * @since 5.0\n * @see org.opentest4j.AssertionFailedError\n * @see Assumptions\n */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "api_id": "0426577ffe58a4285aa7",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(java.lang.Object,java.lang.Object)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.junit.jupiter.api.Assertions.assertEquals(java.lang.Object,java.lang.Object)",
+          "source": {
+            "file": "org/junit/jupiter/api/Assertions.java",
+            "start_line": 1138,
+            "end_line": 1146,
+            "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t * <p>If both are {@code null}, they are considered equal.\n\t *\n\t * @see Object#equals(Object)\n\t */\n\tpublic static void assertEquals(Object expected, Object actual) {\n\t\tAssertEquals.assertEquals(expected, actual);\n\t}"
+          },
+          "javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 1138,
+              "end_line": 1143,
+              "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t * <p>If both are {@code null}, they are considered equal.\n\t *\n\t * @see Object#equals(Object)\n\t */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 30,
+              "end_line": 93,
+              "text": "/**\n * {@code Assertions} is a collection of utility methods that support asserting\n * conditions in tests.\n *\n * <p>Unless otherwise noted, a <em>failed</em> assertion will throw an\n * {@link org.opentest4j.AssertionFailedError} or a subclass thereof.\n *\n * <h2>Object Equality</h2>\n *\n * <p>Assertion methods comparing two objects for <em>equality</em>, such as the\n * {@code assertEquals(expected, actual)} and {@code assertNotEquals(unexpected, actual)}\n * variants, are <em>only</em> intended to test equality for an (un-)expected value\n * and an actual value. They are not designed for testing whether a class correctly\n * implements {@link Object#equals(Object)}. For example, {@code assertEquals()}\n * might immediately return {@code true} when provided the same object for the\n * expected and actual values, without calling {@code equals(Object)} at all.\n * Tests that aim to verify the {@code equals(Object)} implementation should instead\n * be written to explicitly verify the {@link Object#equals(Object)} contract by\n * using {@link #assertTrue(boolean) assertTrue()} or {@link #assertFalse(boolean)\n * assertFalse()} &mdash; for example, {@code assertTrue(expected.equals(actual))},\n * {@code assertTrue(actual.equals(expected))}, {@code assertFalse(expected.equals(null))},\n * etc.\n *\n * <h2>Kotlin Support</h2>\n *\n * <p>Additional <a href=\"https://kotlinlang.org/\">Kotlin</a> assertions can be\n * found as <em>top-level functions</em> in the {@link org.junit.jupiter.api}\n * package.\n *\n * <h2>Preemptive Timeouts</h2>\n *\n * <p>The various {@code assertTimeoutPreemptively()} methods in this class\n * execute the provided callback ({@code executable} or {@code supplier}) in a\n * different thread than that of the calling code. If the timeout is exceeded,\n * an attempt will be made to preemptively abort execution of the callback by\n * {@linkplain Thread#interrupt() interrupting} the callback's thread. If the\n * callback's thread does not return when interrupted, the thread will continue\n * to run in the background after the {@code assertTimeoutPreemptively()} method\n * has returned.\n *\n * <p>Furthermore, the behavior of {@code assertTimeoutPreemptively()} methods\n * can lead to undesirable side effects if the code that is executed within the\n * callback relies on {@link ThreadLocal} storage. One common example of this is\n * the transactional testing support in the Spring Framework. Specifically, Spring's\n * testing support binds transaction state to the current thread (via a\n * {@code ThreadLocal}) before a test method is invoked. Consequently, if a\n * callback provided to {@code assertTimeoutPreemptively()} invokes Spring-managed\n * components that participate in transactions, any actions taken by those\n * components will not be rolled back with the test-managed transaction. On the\n * contrary, such actions will be committed to the persistent store (e.g.,\n * relational database) even though the test-managed transaction is rolled back.\n * Similar side effects may be encountered with other frameworks that rely on\n * {@code ThreadLocal} storage.\n *\n * <h2>Extensibility</h2>\n *\n * <p>Although it is technically possible to extend this class, extension is\n * strongly discouraged. The JUnit Team highly recommends that the methods\n * defined in this class be used via <em>static imports</em>.\n *\n * @since 5.0\n * @see org.opentest4j.AssertionFailedError\n * @see Assumptions\n */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "api_id": "25dbbaa3916dd1d7fc52",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(long,long)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.junit.jupiter.api.Assertions.assertEquals(long,long)",
+          "source": {
+            "file": "org/junit/jupiter/api/Assertions.java",
+            "start_line": 628,
+            "end_line": 633,
+            "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t */\n\tpublic static void assertEquals(long expected, long actual) {\n\t\tAssertEquals.assertEquals(expected, actual);\n\t}"
+          },
+          "javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 628,
+              "end_line": 630,
+              "text": "/**\n\t * <em>Assert</em> that {@code expected} and {@code actual} are equal.\n\t */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 30,
+              "end_line": 93,
+              "text": "/**\n * {@code Assertions} is a collection of utility methods that support asserting\n * conditions in tests.\n *\n * <p>Unless otherwise noted, a <em>failed</em> assertion will throw an\n * {@link org.opentest4j.AssertionFailedError} or a subclass thereof.\n *\n * <h2>Object Equality</h2>\n *\n * <p>Assertion methods comparing two objects for <em>equality</em>, such as the\n * {@code assertEquals(expected, actual)} and {@code assertNotEquals(unexpected, actual)}\n * variants, are <em>only</em> intended to test equality for an (un-)expected value\n * and an actual value. They are not designed for testing whether a class correctly\n * implements {@link Object#equals(Object)}. For example, {@code assertEquals()}\n * might immediately return {@code true} when provided the same object for the\n * expected and actual values, without calling {@code equals(Object)} at all.\n * Tests that aim to verify the {@code equals(Object)} implementation should instead\n * be written to explicitly verify the {@link Object#equals(Object)} contract by\n * using {@link #assertTrue(boolean) assertTrue()} or {@link #assertFalse(boolean)\n * assertFalse()} &mdash; for example, {@code assertTrue(expected.equals(actual))},\n * {@code assertTrue(actual.equals(expected))}, {@code assertFalse(expected.equals(null))},\n * etc.\n *\n * <h2>Kotlin Support</h2>\n *\n * <p>Additional <a href=\"https://kotlinlang.org/\">Kotlin</a> assertions can be\n * found as <em>top-level functions</em> in the {@link org.junit.jupiter.api}\n * package.\n *\n * <h2>Preemptive Timeouts</h2>\n *\n * <p>The various {@code assertTimeoutPreemptively()} methods in this class\n * execute the provided callback ({@code executable} or {@code supplier}) in a\n * different thread than that of the calling code. If the timeout is exceeded,\n * an attempt will be made to preemptively abort execution of the callback by\n * {@linkplain Thread#interrupt() interrupting} the callback's thread. If the\n * callback's thread does not return when interrupted, the thread will continue\n * to run in the background after the {@code assertTimeoutPreemptively()} method\n * has returned.\n *\n * <p>Furthermore, the behavior of {@code assertTimeoutPreemptively()} methods\n * can lead to undesirable side effects if the code that is executed within the\n * callback relies on {@link ThreadLocal} storage. One common example of this is\n * the transactional testing support in the Spring Framework. Specifically, Spring's\n * testing support binds transaction state to the current thread (via a\n * {@code ThreadLocal}) before a test method is invoked. Consequently, if a\n * callback provided to {@code assertTimeoutPreemptively()} invokes Spring-managed\n * components that participate in transactions, any actions taken by those\n * components will not be rolled back with the test-managed transaction. On the\n * contrary, such actions will be committed to the persistent store (e.g.,\n * relational database) even though the test-managed transaction is rolled back.\n * Similar side effects may be encountered with other frameworks that rely on\n * {@code ThreadLocal} storage.\n *\n * <h2>Extensibility</h2>\n *\n * <p>Although it is technically possible to extend this class, extension is\n * strongly discouraged. The JUnit Team highly recommends that the methods\n * defined in this class be used via <em>static imports</em>.\n *\n * @since 5.0\n * @see org.opentest4j.AssertionFailedError\n * @see Assumptions\n */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "api_id": "6e62b0a59bcd613aec60",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertFalse(boolean)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.junit.jupiter.api.Assertions.assertFalse(boolean)",
+          "source": {
+            "file": "org/junit/jupiter/api/Assertions.java",
+            "start_line": 225,
+            "end_line": 232,
+            "text": "// --- assertFalse ---------------------------------------------------------\n\n\t/**\n\t * <em>Assert</em> that the supplied {@code condition} is {@code false}.\n\t */\n\tpublic static void assertFalse(boolean condition) {\n\t\tAssertFalse.assertFalse(condition);\n\t}"
+          },
+          "javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 227,
+              "end_line": 229,
+              "text": "/**\n\t * <em>Assert</em> that the supplied {@code condition} is {@code false}.\n\t */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 30,
+              "end_line": 93,
+              "text": "/**\n * {@code Assertions} is a collection of utility methods that support asserting\n * conditions in tests.\n *\n * <p>Unless otherwise noted, a <em>failed</em> assertion will throw an\n * {@link org.opentest4j.AssertionFailedError} or a subclass thereof.\n *\n * <h2>Object Equality</h2>\n *\n * <p>Assertion methods comparing two objects for <em>equality</em>, such as the\n * {@code assertEquals(expected, actual)} and {@code assertNotEquals(unexpected, actual)}\n * variants, are <em>only</em> intended to test equality for an (un-)expected value\n * and an actual value. They are not designed for testing whether a class correctly\n * implements {@link Object#equals(Object)}. For example, {@code assertEquals()}\n * might immediately return {@code true} when provided the same object for the\n * expected and actual values, without calling {@code equals(Object)} at all.\n * Tests that aim to verify the {@code equals(Object)} implementation should instead\n * be written to explicitly verify the {@link Object#equals(Object)} contract by\n * using {@link #assertTrue(boolean) assertTrue()} or {@link #assertFalse(boolean)\n * assertFalse()} &mdash; for example, {@code assertTrue(expected.equals(actual))},\n * {@code assertTrue(actual.equals(expected))}, {@code assertFalse(expected.equals(null))},\n * etc.\n *\n * <h2>Kotlin Support</h2>\n *\n * <p>Additional <a href=\"https://kotlinlang.org/\">Kotlin</a> assertions can be\n * found as <em>top-level functions</em> in the {@link org.junit.jupiter.api}\n * package.\n *\n * <h2>Preemptive Timeouts</h2>\n *\n * <p>The various {@code assertTimeoutPreemptively()} methods in this class\n * execute the provided callback ({@code executable} or {@code supplier}) in a\n * different thread than that of the calling code. If the timeout is exceeded,\n * an attempt will be made to preemptively abort execution of the callback by\n * {@linkplain Thread#interrupt() interrupting} the callback's thread. If the\n * callback's thread does not return when interrupted, the thread will continue\n * to run in the background after the {@code assertTimeoutPreemptively()} method\n * has returned.\n *\n * <p>Furthermore, the behavior of {@code assertTimeoutPreemptively()} methods\n * can lead to undesirable side effects if the code that is executed within the\n * callback relies on {@link ThreadLocal} storage. One common example of this is\n * the transactional testing support in the Spring Framework. Specifically, Spring's\n * testing support binds transaction state to the current thread (via a\n * {@code ThreadLocal}) before a test method is invoked. Consequently, if a\n * callback provided to {@code assertTimeoutPreemptively()} invokes Spring-managed\n * components that participate in transactions, any actions taken by those\n * components will not be rolled back with the test-managed transaction. On the\n * contrary, such actions will be committed to the persistent store (e.g.,\n * relational database) even though the test-managed transaction is rolled back.\n * Similar side effects may be encountered with other frameworks that rely on\n * {@code ThreadLocal} storage.\n *\n * <h2>Extensibility</h2>\n *\n * <p>Although it is technically possible to extend this class, extension is\n * strongly discouraged. The JUnit Team highly recommends that the methods\n * defined in this class be used via <em>static imports</em>.\n *\n * @since 5.0\n * @see org.opentest4j.AssertionFailedError\n * @see Assumptions\n */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "api_id": "d8bbb75c14cfda6c72c6",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertTrue(boolean)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.junit.jupiter.api.Assertions.assertTrue(boolean)",
+          "source": {
+            "file": "org/junit/jupiter/api/Assertions.java",
+            "start_line": 177,
+            "end_line": 184,
+            "text": "// --- assertTrue ----------------------------------------------------------\n\n\t/**\n\t * <em>Assert</em> that the supplied {@code condition} is {@code true}.\n\t */\n\tpublic static void assertTrue(boolean condition) {\n\t\tAssertTrue.assertTrue(condition);\n\t}"
+          },
+          "javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 179,
+              "end_line": 181,
+              "text": "/**\n\t * <em>Assert</em> that the supplied {@code condition} is {@code true}.\n\t */"
+            }
+          ],
+          "class_javadoc": [
+            {
+              "file": "org/junit/jupiter/api/Assertions.java",
+              "start_line": 30,
+              "end_line": 93,
+              "text": "/**\n * {@code Assertions} is a collection of utility methods that support asserting\n * conditions in tests.\n *\n * <p>Unless otherwise noted, a <em>failed</em> assertion will throw an\n * {@link org.opentest4j.AssertionFailedError} or a subclass thereof.\n *\n * <h2>Object Equality</h2>\n *\n * <p>Assertion methods comparing two objects for <em>equality</em>, such as the\n * {@code assertEquals(expected, actual)} and {@code assertNotEquals(unexpected, actual)}\n * variants, are <em>only</em> intended to test equality for an (un-)expected value\n * and an actual value. They are not designed for testing whether a class correctly\n * implements {@link Object#equals(Object)}. For example, {@code assertEquals()}\n * might immediately return {@code true} when provided the same object for the\n * expected and actual values, without calling {@code equals(Object)} at all.\n * Tests that aim to verify the {@code equals(Object)} implementation should instead\n * be written to explicitly verify the {@link Object#equals(Object)} contract by\n * using {@link #assertTrue(boolean) assertTrue()} or {@link #assertFalse(boolean)\n * assertFalse()} &mdash; for example, {@code assertTrue(expected.equals(actual))},\n * {@code assertTrue(actual.equals(expected))}, {@code assertFalse(expected.equals(null))},\n * etc.\n *\n * <h2>Kotlin Support</h2>\n *\n * <p>Additional <a href=\"https://kotlinlang.org/\">Kotlin</a> assertions can be\n * found as <em>top-level functions</em> in the {@link org.junit.jupiter.api}\n * package.\n *\n * <h2>Preemptive Timeouts</h2>\n *\n * <p>The various {@code assertTimeoutPreemptively()} methods in this class\n * execute the provided callback ({@code executable} or {@code supplier}) in a\n * different thread than that of the calling code. If the timeout is exceeded,\n * an attempt will be made to preemptively abort execution of the callback by\n * {@linkplain Thread#interrupt() interrupting} the callback's thread. If the\n * callback's thread does not return when interrupted, the thread will continue\n * to run in the background after the {@code assertTimeoutPreemptively()} method\n * has returned.\n *\n * <p>Furthermore, the behavior of {@code assertTimeoutPreemptively()} methods\n * can lead to undesirable side effects if the code that is executed within the\n * callback relies on {@link ThreadLocal} storage. One common example of this is\n * the transactional testing support in the Spring Framework. Specifically, Spring's\n * testing support binds transaction state to the current thread (via a\n * {@code ThreadLocal}) before a test method is invoked. Consequently, if a\n * callback provided to {@code assertTimeoutPreemptively()} invokes Spring-managed\n * components that participate in transactions, any actions taken by those\n * components will not be rolled back with the test-managed transaction. On the\n * contrary, such actions will be committed to the persistent store (e.g.,\n * relational database) even though the test-managed transaction is rolled back.\n * Similar side effects may be encountered with other frameworks that rely on\n * {@code ThreadLocal} storage.\n *\n * <h2>Extensibility</h2>\n *\n * <p>Although it is technically possible to extend this class, extension is\n * strongly discouraged. The JUnit Team highly recommends that the methods\n * defined in this class be used via <em>static imports</em>.\n *\n * @since 5.0\n * @see org.opentest4j.AssertionFailedError\n * @see Assumptions\n */"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Versioned source files supplied explicitly; no automatic source discovery",
+    "Direct method/class Javadoc only; linked/inherited closure and helper context not established",
+    "Generic type arguments erased for matching these six targets; no claim of general overload resolution"
+  ]
+}

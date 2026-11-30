@@ -1,0 +1,499 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "13903898c2b80555d538",
+    "owner": "java.util.stream.Stream",
+    "signature": "findFirst()",
+    "kind": "method_invocation",
+    "method_name": "findFirst",
+    "parameter_types": []
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "da1942a3d66ad9aad4c8fb92",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream.findFirst()",
+      "reason": "Exact selected API contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/stream-definition-1/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 1096,
+      "end_line": 1107,
+      "sha256": "5d8bc45190b1e2dd4312927ba0c59944c2d18d38f5d04473d5b7632f03e54131",
+      "text": "    /**\n     * Returns an {@link Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty.  If the stream has\n     * no encounter order, then any element may be returned.\n     *\n     * <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting\n     * terminal operation</a>.\n     *\n     * @return an {@code Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty\n     * @throws NullPointerException if the element selected is null\n     */",
+      "contract_role": "method"
+    },
+    {
+      "id": "318654b2d7c0b2a980971b31",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/stream-definition-1/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 50,
+      "end_line": 166,
+      "sha256": "141baed0d2b452001d844fefcd276dccf974c98ca0a736c86deec6a921261a42",
+      "text": "/**\n * A sequence of elements supporting sequential and parallel aggregate\n * operations.  The following example illustrates an aggregate operation using\n * {@link Stream} and {@link IntStream}:\n *\n * <pre>{@code\n *     int sum = widgets.stream()\n *                      .filter(w -> w.getColor() == RED)\n *                      .mapToInt(w -> w.getWeight())\n *                      .sum();\n * }</pre>\n *\n * In this example, {@code widgets} is a {@code Collection<Widget>}.  We create\n * a stream of {@code Widget} objects via {@link Collection#stream Collection.stream()},\n * filter it to produce a stream containing only the red widgets, and then\n * transform it into a stream of {@code int} values representing the weight of\n * each red widget. Then this stream is summed to produce a total weight.\n *\n * <p>In addition to {@code Stream}, which is a stream of object references,\n * there are primitive specializations for {@link IntStream}, {@link LongStream},\n * and {@link DoubleStream}, all of which are referred to as \"streams\" and\n * conform to the characteristics and restrictions described here.\n *\n * <p>To perform a computation, stream\n * <a href=\"package-summary.html#StreamOps\">operations</a> are composed into a\n * <em>stream pipeline</em>.  A stream pipeline consists of a source (which\n * might be an array, a collection, a generator function, an I/O channel,\n * etc), zero or more <em>intermediate operations</em> (which transform a\n * stream into another stream, such as {@link Stream#filter(Predicate)}), and a\n * <em>terminal operation</em> (which produces a result or side-effect, such\n * as {@link Stream#count()} or {@link Stream#forEach(Consumer)}).\n * Streams are lazy; computation on the source data is only performed when the\n * terminal operation is initiated, and source elements are consumed only\n * as needed.\n *\n * <p>A stream implementation is permitted significant latitude in optimizing\n * the computation of the result.  For example, a stream implementation is free\n * to elide operations (or entire stages) from a stream pipeline -- and\n * therefore elide invocation of behavioral parameters -- if it can prove that\n * it would not affect the result of the computation.  This means that\n * side-effects of behavioral parameters may not always be executed and should\n * not be relied upon, unless otherwise specified (such as by the terminal\n * operations {@code forEach} and {@code forEachOrdered}). (For a specific\n * example of such an optimization, see the API note documented on the\n * {@link #count} operation.  For more detail, see the\n * <a href=\"package-summary.html#SideEffects\">side-effects</a> section of the\n * stream package documentation.)\n *\n * <p>Collections and streams, while bearing some superficial similarities,\n * have different goals.  Collections are primarily concerned with the efficient\n * management of, and access to, their elements.  By contrast, streams do not\n * provide a means to directly access or manipulate their elements, and are\n * instead concerned with declaratively describing their source and the\n * computational operations which will be performed in aggregate on that source.\n * However, if the provided stream operations do not offer the desired\n * functionality, the {@link #iterator()} and {@link #spliterator()} operations\n * can be used to perform a controlled traversal.\n *\n * <p>A stream pipeline, like the \"widgets\" example above, can be viewed as\n * a <em>query</em> on the stream source.  Unless the source was explicitly\n * designed for concurrent modification (such as a {@link ConcurrentHashMap}),\n * unpredictable or erroneous behavior may result from modifying the stream\n * source while it is being queried.\n *\n * <p>Most stream operations accept parameters that describe user-specified\n * behavior, such as the lambda expression {@code w -> w.getWeight()} passed to\n * {@code mapToInt} in the example above.  To preserve correct behavior,\n * these <em>behavioral parameters</em>:\n * <ul>\n * <li>must be <a href=\"package-summary.html#NonInterference\">non-interfering</a>\n * (they do not modify the stream source); and</li>\n * <li>in most cases must be <a href=\"package-summary.html#Statelessness\">stateless</a>\n * (their result should not depend on any state that might change during execution\n * of the stream pipeline).</li>\n * </ul>\n *\n * <p>Such parameters are always instances of a\n * <a href=\"../function/package-summary.html\">functional interface</a> such\n * as {@link java.util.function.Function}, and are often lambda expressions or\n * method references.  Unless otherwise specified these parameters must be\n * <em>non-null</em>.\n *\n * <p>A stream should be operated on (invoking an intermediate or terminal stream\n * operation) only once.  This rules out, for example, \"forked\" streams, where\n * the same source feeds two or more pipelines, or multiple traversals of the\n * same stream.  A stream implementation may throw {@link IllegalStateException}\n * if it detects that the stream is being reused. However, since some stream\n * operations may return their receiver rather than a new stream object, it may\n * not be possible to detect reuse in all cases.\n *\n * <p>Streams have a {@link #close()} method and implement {@link AutoCloseable}.\n * Operating on a stream after it has been closed will throw {@link IllegalStateException}.\n * Most stream instances do not actually need to be closed after use, as they\n * are backed by collections, arrays, or generating functions, which require no\n * special resource management. Generally, only streams whose source is an IO channel,\n * such as those returned by {@link Files#lines(Path)}, will require closing. If a\n * stream does require closing, it must be opened as a resource within a try-with-resources\n * statement or similar control structure to ensure that it is closed promptly after its\n * operations have completed.\n *\n * <p>Stream pipelines may execute either sequentially or in\n * <a href=\"package-summary.html#Parallelism\">parallel</a>.  This\n * execution mode is a property of the stream.  Streams are created\n * with an initial choice of sequential or parallel execution.  (For example,\n * {@link Collection#stream() Collection.stream()} creates a sequential stream,\n * and {@link Collection#parallelStream() Collection.parallelStream()} creates\n * a parallel one.)  This choice of execution mode may be modified by the\n * {@link #sequential()} or {@link #parallel()} methods, and may be queried with\n * the {@link #isParallel()} method.\n *\n * @param <T> the type of the stream elements\n * @since 1.8\n * @see IntStream\n * @see LongStream\n * @see DoubleStream\n * @see <a href=\"package-summary.html\">java.util.stream</a>\n */",
+      "contract_role": "declaring_type"
+    },
+    {
+      "id": "14b816a591313b036dccca1d",
+      "kind": "javadoc",
+      "symbol": "java.util.stream#Ordering",
+      "reason": "Explicit stream terminology rule: encounter order",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/stream-definition-1/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/package-info.java",
+      "start_line": 352,
+      "end_line": 390,
+      "sha256": "83fc8aa7b056f1bf61d07b1cecf26d84cd41fb2a740a0a3d3d32eea788dd79b1",
+      "text": " * <h3><a id=\"Ordering\">Ordering</a></h3>\n *\n * <p>Streams may or may not have a defined <em>encounter order</em>.  Whether\n * or not a stream has an encounter order depends on the source and the\n * intermediate operations.  Certain stream sources (such as {@code List} or\n * arrays) are intrinsically ordered, whereas others (such as {@code HashSet})\n * are not.  Some intermediate operations, such as {@code sorted()}, may impose\n * an encounter order on an otherwise unordered stream, and others may render an\n * ordered stream unordered, such as {@link java.util.stream.BaseStream#unordered()}.\n * Further, some terminal operations may ignore encounter order, such as\n * {@code forEach()}.\n *\n * <p>If a stream is ordered, most operations are constrained to operate on the\n * elements in their encounter order; if the source of a stream is a {@code List}\n * containing {@code [1, 2, 3]}, then the result of executing {@code map(x -> x*2)}\n * must be {@code [2, 4, 6]}.  However, if the source has no defined encounter\n * order, then any permutation of the values {@code [2, 4, 6]} would be a valid\n * result.\n *\n * <p>For sequential streams, the presence or absence of an encounter order does\n * not affect performance, only determinism.  If a stream is ordered, repeated\n * execution of identical stream pipelines on an identical source will produce\n * an identical result; if it is not ordered, repeated execution might produce\n * different results.\n *\n * <p>For parallel streams, relaxing the ordering constraint can sometimes enable\n * more efficient execution.  Certain aggregate operations,\n * such as filtering duplicates ({@code distinct()}) or grouped reductions\n * ({@code Collectors.groupingBy()}) can be implemented more efficiently if ordering of elements\n * is not relevant.  Similarly, operations that are intrinsically tied to encounter order,\n * such as {@code limit()}, may require\n * buffering to ensure proper ordering, undermining the benefit of parallelism.\n * In cases where the stream has an encounter order, but the user does not\n * particularly <em>care</em> about that encounter order, explicitly de-ordering\n * the stream with {@link java.util.stream.BaseStream#unordered() unordered()} may\n * improve parallel performance for some stateful or terminal operations.\n * However, most stream pipelines, such as the \"sum of weight of blocks\" example\n * above, still parallelize efficiently even under ordering constraints.\n *",
+      "contract_role": "definition"
+    },
+    {
+      "id": "4f048a1a0c4c4dead74a1ebe",
+      "kind": "javadoc",
+      "symbol": "java.util.Optional",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/stream-definition-1/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Optional.java",
+      "start_line": 33,
+      "end_line": 59,
+      "sha256": "5f8456c32596c47d4bb09ad4ccff141f9f77835e7f89af17b5ad17d1444e012e",
+      "text": "/**\n * A container object which may or may not contain a non-{@code null} value.\n * If a value is present, {@code isPresent()} returns {@code true}. If no\n * value is present, the object is considered <i>empty</i> and\n * {@code isPresent()} returns {@code false}.\n *\n * <p>Additional methods that depend on the presence or absence of a contained\n * value are provided, such as {@link #orElse(Object) orElse()}\n * (returns a default value if no value is present) and\n * {@link #ifPresent(Consumer) ifPresent()} (performs an\n * action if a value is present).\n *\n * <p>This is a <a href=\"../lang/doc-files/ValueBased.html\">value-based</a>\n * class; use of identity-sensitive operations (including reference equality\n * ({@code ==}), identity hash code, or synchronization) on instances of\n * {@code Optional} may have unpredictable results and should be avoided.\n *\n * @apiNote\n * {@code Optional} is primarily intended for use as a method return type where\n * there is a clear need to represent \"no result,\" and where using {@code null}\n * is likely to cause errors. A variable whose type is {@code Optional} should\n * never itself be {@code null}; it should always point to an {@code Optional}\n * instance.\n *\n * @param <T> the type of value\n * @since 1.8\n */",
+      "contract_role": "linked_type"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.util.stream.Stream.findFirst()",
+      "reference": "package-summary.html#Ordering",
+      "kind": "term_definition",
+      "resolution": "resolved",
+      "selection": "selected",
+      "excerpt_id": "14b816a591313b036dccca1d"
+    },
+    {
+      "from": "java.util.stream.Stream.findFirst()",
+      "reference": "Optional",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Stream.findFirst()",
+      "reference": "package-summary.html#StreamOps",
+      "kind": "html_anchor",
+      "resolution": "resolved",
+      "selection": "budget_excluded",
+      "excerpt_id": null
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#stream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "LongStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "DoubleStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#filter(Predicate)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#count()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#forEach(Consumer)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#count",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#iterator()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#spliterator()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "ConcurrentHashMap",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "java.util.function.Function",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IllegalStateException",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#close()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "AutoCloseable",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IllegalStateException",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Files#lines(Path)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#stream()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#parallelStream()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#sequential()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#parallel()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#isParallel()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "LongStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "DoubleStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "<a",
+      "kind": "see_also",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#StreamOps",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#SideEffects",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#NonInterference",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#Statelessness",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "../function/package-summary.html",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#Parallelism",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.Optional",
+      "reference": "#orElse(Object)",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Optional",
+      "reference": "#ifPresent(Consumer)",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Optional",
+      "reference": "../lang/doc-files/ValueBased.html",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.util.stream.Stream.findFirst()",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "da1942a3d66ad9aad4c8fb92",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.stream.Stream",
+      "contract_role": "declaring_type",
+      "selection": "selected",
+      "excerpt_id": "318654b2d7c0b2a980971b31",
+      "reason": "Declaring type requirements"
+    },
+    {
+      "symbol": "java.util.Optional",
+      "contract_role": "linked_type",
+      "selection": "selected",
+      "excerpt_id": "4f048a1a0c4c4dead74a1ebe",
+      "reason": "Direct method-contract link"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream#StreamOps",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.util.stream.Stream.findFirst()",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 5,
+    "included_chars": 10970
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 12,
+    "misses": 15
+  },
+  "cache": {
+    "status": "miss"
+  },
+  "provenance": {
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/docs-fixture/docsfixture/StreamInput.java",
+        "sha256": "11048a6ecd0d84aa1f243a6d4ab5baba006147b20f51fbf2f33e3c6d764c6a62"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "319427b0f9fcea0ade72740394c9df80a6e0dc1d02a5a67c32e75baa401d3718"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "preparation_complete",
+  "llm_requests": 0,
+  "wrapper_sha256": "c1f2badca15fd7b217cdc559fce7e44841afb2bd8f10d9dcb1fa559046bef962",
+  "scanner_sha256": "26c21160bcfa4cb99cdeaea8ee11c28b5ece5849f2d6f8e584fadeea913cf940",
+  "settings": {
+    "stage": "documentation",
+    "check_existing_support": false,
+    "select": [
+      "java.lang.Class.getDeclaredMethods()"
+    ],
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000
+  },
+  "sources": [
+    {
+      "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+      "sha256": "f8d5054692fa4a2b2f1b2c3195321fe99aeab9ea1bda478e47030443d830afa9"
+    }
+  ],
+  "source_archives": [
+    {
+      "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+      "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+    }
+  ],
+  "classpath": [],
+  "limitations": [
+    "Static inventory and bounded source context are not complete runtime coverage.",
+    "No automatic dependency source downloads or validated implementation cache.",
+    "Linked/inherited contract and dispatch closure remain unverified.",
+    "No semantic acceptance or LLM-ready token-budget claim."
+  ],
+  "commands": [
+    {
+      "stage": "java-version",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "compile-input",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "-proc:none",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/baseline-classes",
+        "-classpath",
+        "",
+        "-sourcepath",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "baseline",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/baseline-classes",
+        "DeclaredMethodsFixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "compile-scanner",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/scanner-classes",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/src/Inventory.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "inventory",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/scanner-classes",
+        "Inventory",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/input-files.txt",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/baseline-classes",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "build-backend",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-B",
+        "-ntp",
+        "-o",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-f",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/context-extractor/pom.xml",
+        "compile",
+        "org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath",
+        "-Dmdep.outputFile=target/classpath.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "context-4e63fb7351743955ccbc",
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xmx2g",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/context-extractor/target/classes:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-symbol-solver-core/3.28.2/javaparser-symbol-solver-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/javassist/javassist/3.31.0-GA/javassist-3.31.0-GA.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+        "ApiContext",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/4e63fb7351743955ccbc.request.json",
+        "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/bundles/4e63fb7351743955ccbc.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "java_version": "yp_bind_client_create_v3: RPC: Unknown host\nyp_bind_client_create_v3: RPC: Unknown host\nopenjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+  "baseline": "passed",
+  "backend_jars": [
+    {
+      "name": "javaparser-symbol-solver-core-3.28.2.jar",
+      "sha256": "4cb097c0834427939c01f4169dd0bab20068673913341c5b6db27be1a7445098"
+    },
+    {
+      "name": "javaparser-core-3.28.2.jar",
+      "sha256": "b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd"
+    },
+    {
+      "name": "javassist-3.31.0-GA.jar",
+      "sha256": "44b6b900ca352f4a0048e9428efab16582a014e10f8f65b4e58f5136c704624e"
+    },
+    {
+      "name": "guava-33.6.0-jre.jar",
+      "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+    },
+    {
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+    },
+    {
+      "name": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+    },
+    {
+      "name": "jspecify-1.0.0.jar",
+      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+    },
+    {
+      "name": "error_prone_annotations-2.47.0.jar",
+      "sha256": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d"
+    },
+    {
+      "name": "j2objc-annotations-3.1.jar",
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+    },
+    {
+      "name": "checker-qual-3.55.1.jar",
+      "sha256": "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288"
+    },
+    {
+      "name": "gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+    }
+  ],
+  "backend_sources": {
+    "ApiContext.java": "7d769b1457638f3d6b87ae45dfb7e1eedd5bd0a69e7813d584663a9e08c9499d",
+    "ApiDocumentation.java": "82d7f0c66b629463134e938b86e0ff6d7405daf1b44b92f63f41bc4db99df12b"
+  },
+  "backend_source_sha256": "2b5071f664c23958b01ee9e34e80c8e8c6ac142786933cde908ebd616e5fb186",
+  "calls": 5,
+  "groups": 3,
+  "bundles": [
+    {
+      "api": "java.lang.Class.getDeclaredMethods()",
+      "bundle": "bundles/4e63fb7351743955ccbc.json",
+      "status": "documentation_collected_with_gaps",
+      "stage": "documentation",
+      "cache": "miss",
+      "documentation_excerpts": 5,
+      "implementation_excerpts": 0,
+      "gaps": 3
+    }
+  ],
+  "group_statuses": {
+    "bypassed_for_reconstruction": 3
+  },
+  "artifacts": {
+    "java-version.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "java-version.stderr.log": "305bf2b9deb2756844ef9b159f69b2f849b7d332d7edaa3e5870a5eb7c76ab44",
+    "compile-input.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-input.stderr.log": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2",
+    "baseline.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline.stderr.log": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2",
+    "compile-scanner.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-scanner.stderr.log": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2",
+    "inventory.stdout.log": "2f83ae4c2953e61854c8bdd65cfb3a5b7301eb58fdfac380a35151b92cbdf53e",
+    "inventory.stderr.log": "679675d43744163889977ebd5635a003adda87bf09833f5becfa853e1649e2e2",
+    "calls.jsonl": "78a87acc185e3841a7a5939cfd58579a4d9c3108629b5b00cb72327da00e653c",
+    "groups.json": "007f69192014234602dd5e05f85a65a6ced732e350ee437c7412b7ebd907f25b",
+    "build-backend.stdout.log": "e637b8a95cc9beeea588c5f640a39be14c865535b010003f3f398bc7e3bb9b75",
+    "build-backend.stderr.log": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2",
+    "4e63fb7351743955ccbc.request.json": "4880ef3431843ff6ad5c2c31898864da03e3c4f072fff59cd4890006bf6d7768",
+    "context-4e63fb7351743955ccbc.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "context-4e63fb7351743955ccbc.stderr.log": "e001977aefae896a64f4822325be176fd1294208033d87295caa6cd5a73a9a48",
+    "bundles/4e63fb7351743955ccbc.json": "85f8a934898c78c394e20666d5d25a34216f45f221a64c212ea9e6d01868fecd"
+  }
+}

@@ -24,9 +24,12 @@ public class Inventory {
      TreePath p=getCurrentPath(); Element e=trees.getElement(p); ExecutableElement method=e instanceof ExecutableElement?(ExecutableElement)e:null;
      boolean resolved=method!=null && method.getEnclosingElement() instanceof TypeElement && method.asType().getKind()!=javax.lang.model.type.TypeKind.ERROR;
      String owner=resolved?((TypeElement)method.getEnclosingElement()).getQualifiedName().toString():null;
+     List<String> parameterTypes=new ArrayList<>();
+     if(resolved) for(VariableElement parameter:method.getParameters()) parameterTypes.add(task.getTypes().erasure(parameter.asType()).toString());
      long start=trees.getSourcePositions().getStartPosition(unit,tree); long line=start<0?-1:unit.getLineMap().getLineNumber(start);
      String context=null; TreePath t=p; while(t!=null) {if(t.getLeaf() instanceof StatementTree){context=t.getLeaf().toString();break;}t=t.getParentPath();}
-     System.out.println("{\"file\":"+q(Path.of(unit.getSourceFile().toUri()).toString())+",\"line\":"+line+",\"kind\":"+q(kind)+",\"expression\":"+q(tree.toString())+",\"owner\":"+q(owner)+",\"signature\":"+q(resolved?method.toString():null)+",\"resolved\":"+resolved+",\"statement\":"+q(context)+"}");
+     StringJoiner parameters=new StringJoiner(",","[","]");for(String parameter:parameterTypes)parameters.add(q(parameter));
+     System.out.println("{\"file\":"+q(Path.of(unit.getSourceFile().toUri()).toString())+",\"line\":"+line+",\"kind\":"+q(kind)+",\"expression\":"+q(tree.toString())+",\"owner\":"+q(owner)+",\"signature\":"+q(resolved?method.toString():null)+",\"method_name\":"+q(resolved?method.getSimpleName():null)+",\"parameter_types\":"+(resolved?parameters.toString():"null")+",\"resolved\":"+resolved+",\"statement\":"+q(context)+"}");
     }
     public Void visitMethodInvocation(MethodInvocationTree n,Void v){record(n,"method_invocation");return super.visitMethodInvocation(n,v);}
     public Void visitNewClass(NewClassTree n,Void v){record(n,"constructor");return super.visitNewClass(n,v);}

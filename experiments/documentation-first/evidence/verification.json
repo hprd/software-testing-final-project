@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-30T08:32:30.783722+00:00",
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "maven": "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+  "maven_repository": "/misc/scratch/hkp423/testing-tools/maven-repository",
+  "passed": [
+    "python3.11 Agent/tests/test_prepare_context.py",
+    "python3.11 Agent/tests/test_documentation.py",
+    "python3.11 Agent/tests/test_analyze_api.py",
+    "python3.11 Agent/tests/test_pipeline.py",
+    "git diff --check",
+    "Python compilation checks"
+  ],
+  "limitations": [
+    "Real parser/compiler tests; deterministic fake responses for LLM interface tests.",
+    "Test-supplied candidate used for implementation expansion; not a successful live classification.",
+    "Current source hashes differ from historical live-request snapshots; historical receipts retain those snapshots."
+  ],
+  "source_sha256": {
+    "Agent/prepare_context.py": "d289e254710745f1b4d66284d942b28f8a1432e1679ef16a04a94a24f58f4517",
+    "Agent/analyze_api.py": "dfe463366b9c229eaed5b04611d0e8d88352a1b913e4d5b92e691335afd75104",
+    "Agent/expand_implementation.py": "bccbf741734afff072cb2fa4993d35d52636bcf7e00bb71e345810cfd510a8e1",
+    "Agent/context-extractor/src/main/java/ApiContext.java": "5c9e7ad37b191669ed1ca9bcae0fd6dbf3b91502f21c4a5594ebb2592442c830",
+    "Agent/context-extractor/src/main/java/ApiDocumentation.java": "4b31ebc2fcfd9c7eee53d209225d3be6272102834526e6033676288c945a2b54",
+    "Agent/tests/test_prepare_context.py": "211627caf13a7c70516f80651ba8c9c3f16a2524b4c55acab2e917896a90fb78",
+    "Agent/tests/test_documentation.py": "7f4d161a111a08a16663a29e51d64b146d802ffbc5210eba0e5db2c61db9a393",
+    "Agent/tests/test_analyze_api.py": "d6dbaf7c285b02959e9fc2cb9d80f33bc8ab990e45982c89b1c027ce030b8ca8"
+  }
+}

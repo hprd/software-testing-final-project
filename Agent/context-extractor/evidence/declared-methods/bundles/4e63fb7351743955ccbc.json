@@ -1,0 +1,913 @@
+{
+  "schema_version": 1,
+  "api": {
+    "id": "4e63fb7351743955ccbc",
+    "owner": "java.lang.Class",
+    "signature": "getDeclaredMethods()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaredMethods",
+    "parameter_types": []
+  },
+  "status": "extracted_with_gaps",
+  "documentation": [
+    {
+      "id": "f70f5e7f4eadfb73689200c2",
+      "kind": "javadoc",
+      "symbol": "public Method[] getDeclaredMethods() throws SecurityException",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2252,
+      "end_line": 2302,
+      "sha256": "2edc3d5476801f1576f4c1a5405f3e53e161a69932a2ff3d4e8a0e3b82147be3",
+      "text": "    /**\n     * Returns an array containing {@code Method} objects reflecting all the\n     * declared methods of the class or interface represented by this {@code\n     * Class} object, including public, protected, default (package)\n     * access, and private methods, but excluding inherited methods.\n     *\n     * <p> If this {@code Class} object represents a type that has multiple\n     * declared methods with the same name and parameter types, but different\n     * return types, then the returned array has a {@code Method} object for\n     * each such method.\n     *\n     * <p> If this {@code Class} object represents a type that has a class\n     * initialization method {@code <clinit>}, then the returned array does\n     * <em>not</em> have a corresponding {@code Method} object.\n     *\n     * <p> If this {@code Class} object represents a class or interface with no\n     * declared methods, then the returned array has length 0.\n     *\n     * <p> If this {@code Class} object represents an array type, a primitive\n     * type, or void, then the returned array has length 0.\n     *\n     * <p> The elements in the returned array are not sorted and are not in any\n     * particular order.\n     *\n     * @return  the array of {@code Method} objects representing all the\n     *          declared methods of this class\n     * @throws  SecurityException\n     *          If a security manager, <i>s</i>, is present and any of the\n     *          following conditions is met:\n     *\n     *          <ul>\n     *\n     *          <li> the caller's class loader is not the same as the\n     *          class loader of this class and invocation of\n     *          {@link SecurityManager#checkPermission\n     *          s.checkPermission} method with\n     *          {@code RuntimePermission(\"accessDeclaredMembers\")}\n     *          denies access to the declared methods within this class\n     *\n     *          <li> the caller's class loader is not the same as or an\n     *          ancestor of the class loader for the current class and\n     *          invocation of {@link SecurityManager#checkPackageAccess\n     *          s.checkPackageAccess()} denies access to the package\n     *          of this class\n     *\n     *          </ul>\n     *\n     * @jls 8.2 Class Members\n     * @jls 8.4 Method Declarations\n     * @since 1.1\n     */"
+    },
+    {
+      "id": "6708c0bf1ed6fc1b7421c850",
+      "kind": "javadoc",
+      "symbol": "java.lang.Class",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 84,
+      "end_line": 152,
+      "sha256": "6992652cf45f5e7efedc4f62b3a0e3e2c3c7dceca94e9dd97e3a1b8958eff075",
+      "text": "/**\n * Instances of the class {@code Class} represent classes and interfaces\n * in a running Java application. An enum type is a kind of class and an\n * annotation type is a kind of interface. Every array also\n * belongs to a class that is reflected as a {@code Class} object\n * that is shared by all arrays with the same element type and number\n * of dimensions.  The primitive Java types ({@code boolean},\n * {@code byte}, {@code char}, {@code short},\n * {@code int}, {@code long}, {@code float}, and\n * {@code double}), and the keyword {@code void} are also\n * represented as {@code Class} objects.\n *\n * <p> {@code Class} has no public constructor. Instead a {@code Class}\n * object is constructed automatically by the Java Virtual Machine\n * when a class loader invokes one of the\n * {@link ClassLoader#defineClass(String,byte[], int,int) defineClass} methods\n * and passes the bytes of a {@code class} file.\n *\n * <p> The methods of class {@code Class} expose many characteristics of a\n * class or interface. Most characteristics are derived from the {@code class}\n * file that the class loader passed to the Java Virtual Machine. A few\n * characteristics are determined by the class loading environment at run time,\n * such as the module returned by {@link #getModule() getModule()}.\n *\n * <p> Some methods of class {@code Class} expose whether the declaration of\n * a class or interface in Java source code was <em>enclosed</em> within\n * another declaration. Other methods describe how a class or interface\n * is situated in a <em>nest</em>. A <a id=\"nest\">nest</a> is a set of\n * classes and interfaces, in the same run-time package, that\n * allow mutual access to their {@code private} members.\n * The classes and interfaces are known as <em>nestmates</em>.\n * One nestmate acts as the\n * <em>nest host</em>, and enumerates the other nestmates which\n * belong to the nest; each of them in turn records it as the nest host.\n * The classes and interfaces which belong to a nest, including its host, are\n * determined when\n * {@code class} files are generated, for example, a Java compiler\n * will typically record a top-level class as the host of a nest where the\n * other members are the classes and interfaces whose declarations are\n * enclosed within the top-level class declaration.\n *\n * <p> The following example uses a {@code Class} object to print the\n * class name of an object:\n *\n * <blockquote><pre>\n *     void printClassName(Object obj) {\n *         System.out.println(\"The class of \" + obj +\n *                            \" is \" + obj.getClass().getName());\n *     }\n * </pre></blockquote>\n *\n * <p> It is also possible to get the {@code Class} object for a named\n * type (or for void) using a class literal.  See Section 15.8.2 of\n * <cite>The Java&trade; Language Specification</cite>.\n * For example:\n *\n * <blockquote>\n *     {@code System.out.println(\"The name of class Foo is: \"+Foo.class.getName());}\n * </blockquote>\n *\n * @param <T> the type of the class modeled by this {@code Class}\n * object.  For example, the type of {@code String.class} is {@code\n * Class<String>}.  Use {@code Class<?>} if the class being modeled is\n * unknown.\n *\n * @author  unascribed\n * @see     java.lang.ClassLoader#defineClass(byte[], int, int)\n * @since   1.0\n */"
+    },
+    {
+      "id": "fe48508ad95ed6bdf458b2b5",
+      "kind": "javadoc",
+      "symbol": "public static SecurityManager getSecurityManager()",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/System.java",
+      "start_line": 367,
+      "end_line": 374,
+      "sha256": "3f7d9d8d84ed9ed72ccf63aeb4dcfb461fc3d67dc69967c41bb430788cc80252",
+      "text": "    /**\n     * Gets the system security interface.\n     *\n     * @return  if a security manager has already been established for the\n     *          current application, then that security manager is returned;\n     *          otherwise, {@code null} is returned.\n     * @see     #setSecurityManager\n     */"
+    },
+    {
+      "id": "7a1ee85b0e714b29418f17e5",
+      "kind": "javadoc",
+      "symbol": "java.lang.System",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/System.java",
+      "start_line": 81,
+      "end_line": 92,
+      "sha256": "7aad705564ca121d9670b92cf6a00ed568cf625cba9ab6bbcd2170d15c247a57",
+      "text": "/**\n * The {@code System} class contains several useful class fields\n * and methods. It cannot be instantiated.\n *\n * Among the facilities provided by the {@code System} class\n * are standard input, standard output, and error output streams;\n * access to externally defined properties and environment\n * variables; a means of loading files and libraries; and a utility\n * method for quickly copying a portion of an array.\n *\n * @since   1.0\n */"
+    },
+    {
+      "id": "03238f655c75e236a0e1147c",
+      "kind": "javadoc",
+      "symbol": "public static native Class<?> getCallerClass()",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "jdk/internal/reflect/Reflection.java",
+      "start_line": 60,
+      "end_line": 62,
+      "sha256": "a538d81d1de8b84925e4a071e36c9ee2210cef73826bef3efbdaca0ae655f728",
+      "text": "    /** Returns the class of the caller of the method calling this method,\n        ignoring frames associated with java.lang.reflect.Method.invoke()\n        and its implementation. */"
+    },
+    {
+      "id": "480b07fc62d9491b57ba0b7a",
+      "kind": "javadoc",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/reflect/Member.java:(line 53,col 5)",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/reflect/Member.java",
+      "start_line": 49,
+      "end_line": 52,
+      "sha256": "ebbfb5d6828e9e89676feccc4b33ddf7825dc862bdda2e4a2ae90fa826b65aca",
+      "text": "    /**\n     * Identifies the set of declared members of a class or interface.\n     * Inherited members are not included.\n     */"
+    },
+    {
+      "id": "4b381d4f5d29abbb22bc8b87",
+      "kind": "javadoc",
+      "symbol": "java.lang.reflect.Member",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/reflect/Member.java",
+      "start_line": 28,
+      "end_line": 39,
+      "sha256": "86aa389172cd471122f97fa18782242738b21586d4d8a1cf4e7af36dd6e2fd22",
+      "text": "/**\n * Member is an interface that reflects identifying information about\n * a single member (a field or a method) or a constructor.\n *\n * @see java.lang.Class\n * @see Field\n * @see Method\n * @see Constructor\n *\n * @author Nakul Saraiya\n * @since 1.1\n */"
+    },
+    {
+      "id": "1fceeb1926ca0d3d8cb075a8",
+      "kind": "javadoc",
+      "symbol": "java.lang.ClassLoader",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/ClassLoader.java",
+      "start_line": 75,
+      "end_line": 232,
+      "sha256": "3960a0f6b1ea93ba6070bfe1d2c6592370bd9328a636940858e8f975c8f358dd",
+      "text": "/**\n * A class loader is an object that is responsible for loading classes. The\n * class {@code ClassLoader} is an abstract class.  Given the <a\n * href=\"#binary-name\">binary name</a> of a class, a class loader should attempt to\n * locate or generate data that constitutes a definition for the class.  A\n * typical strategy is to transform the name into a file name and then read a\n * \"class file\" of that name from a file system.\n *\n * <p> Every {@link java.lang.Class Class} object contains a {@link\n * Class#getClassLoader() reference} to the {@code ClassLoader} that defined\n * it.\n *\n * <p> {@code Class} objects for array classes are not created by class\n * loaders, but are created automatically as required by the Java runtime.\n * The class loader for an array class, as returned by {@link\n * Class#getClassLoader()} is the same as the class loader for its element\n * type; if the element type is a primitive type, then the array class has no\n * class loader.\n *\n * <p> Applications implement subclasses of {@code ClassLoader} in order to\n * extend the manner in which the Java virtual machine dynamically loads\n * classes.\n *\n * <p> Class loaders may typically be used by security managers to indicate\n * security domains.\n *\n * <p> In addition to loading classes, a class loader is also responsible for\n * locating resources. A resource is some data (a \"{@code .class}\" file,\n * configuration data, or an image for example) that is identified with an\n * abstract '/'-separated path name. Resources are typically packaged with an\n * application or library so that they can be located by code in the\n * application or library. In some cases, the resources are included so that\n * they can be located by other libraries.\n *\n * <p> The {@code ClassLoader} class uses a delegation model to search for\n * classes and resources.  Each instance of {@code ClassLoader} has an\n * associated parent class loader. When requested to find a class or\n * resource, a {@code ClassLoader} instance will usually delegate the search\n * for the class or resource to its parent class loader before attempting to\n * find the class or resource itself.\n *\n * <p> Class loaders that support concurrent loading of classes are known as\n * <em>{@linkplain #isRegisteredAsParallelCapable() parallel capable}</em> class\n * loaders and are required to register themselves at their class initialization\n * time by invoking the {@link\n * #registerAsParallelCapable ClassLoader.registerAsParallelCapable}\n * method. Note that the {@code ClassLoader} class is registered as parallel\n * capable by default. However, its subclasses still need to register themselves\n * if they are parallel capable.\n * In environments in which the delegation model is not strictly\n * hierarchical, class loaders need to be parallel capable, otherwise class\n * loading can lead to deadlocks because the loader lock is held for the\n * duration of the class loading process (see {@link #loadClass\n * loadClass} methods).\n *\n * <h3> <a id=\"builtinLoaders\">Run-time Built-in Class Loaders</a></h3>\n *\n * The Java run-time has the following built-in class loaders:\n *\n * <ul>\n * <li><p>Bootstrap class loader.\n *     It is the virtual machine's built-in class loader, typically represented\n *     as {@code null}, and does not have a parent.</li>\n * <li><p>{@linkplain #getPlatformClassLoader() Platform class loader}.\n *     All <em>platform classes</em> are visible to the platform class loader\n *     that can be used as the parent of a {@code ClassLoader} instance.\n *     Platform classes include Java SE platform APIs, their implementation\n *     classes and JDK-specific run-time classes that are defined by the\n *     platform class loader or its ancestors.\n *     <p> To allow for upgrading/overriding of modules defined to the platform\n *     class loader, and where upgraded modules read modules defined to class\n *     loaders other than the platform class loader and its ancestors, then\n *     the platform class loader may have to delegate to other class loaders,\n *     the application class loader for example.\n *     In other words, classes in named modules defined to class loaders\n *     other than the platform class loader and its ancestors may be visible\n *     to the platform class loader. </li>\n * <li><p>{@linkplain #getSystemClassLoader() System class loader}.\n *     It is also known as <em>application class loader</em> and is distinct\n *     from the platform class loader.\n *     The system class loader is typically used to define classes on the\n *     application class path, module path, and JDK-specific tools.\n *     The platform class loader is a parent or an ancestor of the system class\n *     loader that all platform classes are visible to it.</li>\n * </ul>\n *\n * <p> Normally, the Java virtual machine loads classes from the local file\n * system in a platform-dependent manner.\n * However, some classes may not originate from a file; they may originate\n * from other sources, such as the network, or they could be constructed by an\n * application.  The method {@link #defineClass(String, byte[], int, int)\n * defineClass} converts an array of bytes into an instance of class\n * {@code Class}. Instances of this newly defined class can be created using\n * {@link Class#newInstance Class.newInstance}.\n *\n * <p> The methods and constructors of objects created by a class loader may\n * reference other classes.  To determine the class(es) referred to, the Java\n * virtual machine invokes the {@link #loadClass loadClass} method of\n * the class loader that originally created the class.\n *\n * <p> For example, an application could create a network class loader to\n * download class files from a server.  Sample code might look like:\n *\n * <blockquote><pre>\n *   ClassLoader loader&nbsp;= new NetworkClassLoader(host,&nbsp;port);\n *   Object main&nbsp;= loader.loadClass(\"Main\", true).newInstance();\n *       &nbsp;.&nbsp;.&nbsp;.\n * </pre></blockquote>\n *\n * <p> The network class loader subclass must define the methods {@link\n * #findClass findClass} and {@code loadClassData} to load a class\n * from the network.  Once it has downloaded the bytes that make up the class,\n * it should use the method {@link #defineClass defineClass} to\n * create a class instance.  A sample implementation is:\n *\n * <blockquote><pre>\n *     class NetworkClassLoader extends ClassLoader {\n *         String host;\n *         int port;\n *\n *         public Class findClass(String name) {\n *             byte[] b = loadClassData(name);\n *             return defineClass(name, b, 0, b.length);\n *         }\n *\n *         private byte[] loadClassData(String name) {\n *             // load the class data from the connection\n *             &nbsp;.&nbsp;.&nbsp;.\n *         }\n *     }\n * </pre></blockquote>\n *\n * <h3> <a id=\"binary-name\">Binary names</a> </h3>\n *\n * <p> Any class name provided as a {@code String} parameter to methods in\n * {@code ClassLoader} must be a binary name as defined by\n * <cite>The Java&trade; Language Specification</cite>.\n *\n * <p> Examples of valid class names include:\n * <blockquote><pre>\n *   \"java.lang.String\"\n *   \"javax.swing.JSpinner$DefaultEditor\"\n *   \"java.security.KeyStore$Builder$FileBuilder$1\"\n *   \"java.net.URLClassLoader$3$1\"\n * </pre></blockquote>\n *\n * <p> Any package name provided as a {@code String} parameter to methods in\n * {@code ClassLoader} must be either the empty string (denoting an unnamed package)\n * or a fully qualified name as defined by\n * <cite>The Java&trade; Language Specification</cite>.\n *\n * @jls 6.7  Fully Qualified Names\n * @jls 13.1 The Form of a Binary\n * @see      #resolveClass(Class)\n * @since 1.0\n * @revised 9\n * @spec JPMS\n */"
+    },
+    {
+      "id": "44c52783daab4a0d3c8b73b5",
+      "kind": "javadoc",
+      "symbol": "public void checkPermission(Permission perm)",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 306,
+      "end_line": 320,
+      "sha256": "cb33e032e1636579b5fed7f6bf85399197d7ede0f296aad58099aff9bee0beec",
+      "text": "    /**\n     * Throws a <code>SecurityException</code> if the requested\n     * access, specified by the given permission, is not permitted based\n     * on the security policy currently in effect.\n     * <p>\n     * This method calls <code>AccessController.checkPermission</code>\n     * with the given permission.\n     *\n     * @param     perm   the requested permission.\n     * @exception SecurityException if access is not permitted based on\n     *            the current security policy.\n     * @exception NullPointerException if the permission argument is\n     *            <code>null</code>.\n     * @since     1.2\n     */"
+    },
+    {
+      "id": "e485afa00e9362859c12e208",
+      "kind": "javadoc",
+      "symbol": "java.lang.SecurityManager",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 57,
+      "end_line": 230,
+      "sha256": "7ce6070dde518e599ccc1f5ea63eb20f7aed30802c6aa787f0b6206ec5b6f3db",
+      "text": "/**\n * The security manager is a class that allows\n * applications to implement a security policy. It allows an\n * application to determine, before performing a possibly unsafe or\n * sensitive operation, what the operation is and whether\n * it is being attempted in a security context that allows the\n * operation to be performed. The\n * application can allow or disallow the operation.\n * <p>\n * The <code>SecurityManager</code> class contains many methods with\n * names that begin with the word <code>check</code>. These methods\n * are called by various methods in the Java libraries before those\n * methods perform certain potentially sensitive operations. The\n * invocation of such a <code>check</code> method typically looks like this:\n * <blockquote><pre>\n *     SecurityManager security = System.getSecurityManager();\n *     if (security != null) {\n *         security.check<i>XXX</i>(argument, &nbsp;.&nbsp;.&nbsp;.&nbsp;);\n *     }\n * </pre></blockquote>\n * <p>\n * The security manager is thereby given an opportunity to prevent\n * completion of the operation by throwing an exception. A security\n * manager routine simply returns if the operation is permitted, but\n * throws a <code>SecurityException</code> if the operation is not\n * permitted.\n * <p>\n * The current security manager is set by the\n * <code>setSecurityManager</code> method in class\n * <code>System</code>. The current security manager is obtained\n * by the <code>getSecurityManager</code> method.\n * <p>\n * The special method\n * {@link SecurityManager#checkPermission(java.security.Permission)}\n * determines whether an access request indicated by a specified\n * permission should be granted or denied. The\n * default implementation calls\n *\n * <pre>\n *   AccessController.checkPermission(perm);\n * </pre>\n *\n * <p>\n * If a requested access is allowed,\n * <code>checkPermission</code> returns quietly. If denied, a\n * <code>SecurityException</code> is thrown.\n * <p>\n * The default implementation of each of the other\n * <code>check</code> methods in <code>SecurityManager</code> is to\n * call the <code>SecurityManager checkPermission</code> method\n * to determine if the calling thread has permission to perform the requested\n * operation.\n * <p>\n * Note that the <code>checkPermission</code> method with\n * just a single permission argument always performs security checks\n * within the context of the currently executing thread.\n * Sometimes a security check that should be made within a given context\n * will actually need to be done from within a\n * <i>different</i> context (for example, from within a worker thread).\n * The {@link SecurityManager#getSecurityContext getSecurityContext} method\n * and the {@link SecurityManager#checkPermission(java.security.Permission,\n * java.lang.Object) checkPermission}\n * method that includes a context argument are provided\n * for this situation. The\n * <code>getSecurityContext</code> method returns a \"snapshot\"\n * of the current calling context. (The default implementation\n * returns an AccessControlContext object.) A sample call is\n * the following:\n *\n * <pre>\n *   Object context = null;\n *   SecurityManager sm = System.getSecurityManager();\n *   if (sm != null) context = sm.getSecurityContext();\n * </pre>\n *\n * <p>\n * The <code>checkPermission</code> method\n * that takes a context object in addition to a permission\n * makes access decisions based on that context,\n * rather than on that of the current execution thread.\n * Code within a different context can thus call that method,\n * passing the permission and the\n * previously-saved context object. A sample call, using the\n * SecurityManager <code>sm</code> obtained as in the previous example,\n * is the following:\n *\n * <pre>\n *   if (sm != null) sm.checkPermission(permission, context);\n * </pre>\n *\n * <p>Permissions fall into these categories: File, Socket, Net,\n * Security, Runtime, Property, AWT, Reflect, and Serializable.\n * The classes managing these various\n * permission categories are <code>java.io.FilePermission</code>,\n * <code>java.net.SocketPermission</code>,\n * <code>java.net.NetPermission</code>,\n * <code>java.security.SecurityPermission</code>,\n * <code>java.lang.RuntimePermission</code>,\n * <code>java.util.PropertyPermission</code>,\n * <code>java.awt.AWTPermission</code>,\n * <code>java.lang.reflect.ReflectPermission</code>, and\n * <code>java.io.SerializablePermission</code>.\n *\n * <p>All but the first two (FilePermission and SocketPermission) are\n * subclasses of <code>java.security.BasicPermission</code>, which itself\n * is an abstract subclass of the\n * top-level class for permissions, which is\n * <code>java.security.Permission</code>. BasicPermission defines the\n * functionality needed for all permissions that contain a name\n * that follows the hierarchical property naming convention\n * (for example, \"exitVM\", \"setFactory\", \"queuePrintJob\", etc).\n * An asterisk\n * may appear at the end of the name, following a \".\", or by itself, to\n * signify a wildcard match. For example: \"a.*\" or \"*\" is valid,\n * \"*a\" or \"a*b\" is not valid.\n *\n * <p>FilePermission and SocketPermission are subclasses of the\n * top-level class for permissions\n * (<code>java.security.Permission</code>). Classes like these\n * that have a more complicated name syntax than that used by\n * BasicPermission subclass directly from Permission rather than from\n * BasicPermission. For example,\n * for a <code>java.io.FilePermission</code> object, the permission name is\n * the path name of a file (or directory).\n *\n * <p>Some of the permission classes have an \"actions\" list that tells\n * the actions that are permitted for the object.  For example,\n * for a <code>java.io.FilePermission</code> object, the actions list\n * (such as \"read, write\") specifies which actions are granted for the\n * specified file (or for files in the specified directory).\n *\n * <p>Other permission classes are for \"named\" permissions -\n * ones that contain a name but no actions list; you either have the\n * named permission or you don't.\n *\n * <p>Note: There is also a <code>java.security.AllPermission</code>\n * permission that implies all permissions. It exists to simplify the work\n * of system administrators who might need to perform multiple\n * tasks that require all (or numerous) permissions.\n * <p>\n * See {@extLink security_guide_permissions\n * Permissions in the Java Development Kit (JDK)}\n * for permission-related information.\n * This document includes a table listing the various SecurityManager\n * <code>check</code> methods and the permission(s) the default\n * implementation of each such method requires.\n * It also contains a table of the methods\n * that require permissions, and for each such method tells\n * which permission it requires.\n *\n * @author  Arthur van Hoff\n * @author  Roland Schemers\n *\n * @see     java.lang.ClassLoader\n * @see     java.lang.SecurityException\n * @see     java.lang.System#getSecurityManager() getSecurityManager\n * @see     java.lang.System#setSecurityManager(java.lang.SecurityManager)\n *  setSecurityManager\n * @see     java.security.AccessController AccessController\n * @see     java.security.AccessControlContext AccessControlContext\n * @see     java.security.AccessControlException AccessControlException\n * @see     java.security.Permission\n * @see     java.security.BasicPermission\n * @see     java.io.FilePermission\n * @see     java.net.SocketPermission\n * @see     java.util.PropertyPermission\n * @see     java.lang.RuntimePermission\n * @see     java.awt.AWTPermission\n * @see     java.security.Policy Policy\n * @see     java.security.SecurityPermission SecurityPermission\n * @see     java.security.ProtectionDomain\n *\n * @since   1.0\n */"
+    },
+    {
+      "id": "c2398af43d7537e75dbc3cf0",
+      "kind": "javadoc",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/reflect/Member.java:(line 47,col 5)",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/reflect/Member.java",
+      "start_line": 43,
+      "end_line": 46,
+      "sha256": "fda1a155114748d5eb78e85818d46860ce78ab31467e9f98b84be058e8f3082a",
+      "text": "    /**\n     * Identifies the set of all public members of a class or interface,\n     * including inherited members.\n     */"
+    },
+    {
+      "id": "06af3695ba647178b41d2839",
+      "kind": "javadoc",
+      "symbol": "sun.security.util.SecurityConstants",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "sun/security/util/SecurityConstants.java",
+      "start_line": 36,
+      "end_line": 39,
+      "sha256": "c4c495ef078e2ead26d7616e7fedd9644c786e0fc993251ea746f9176b591fac",
+      "text": "/**\n * Permission constants and string constants used to create permissions\n * used throughout the JDK.\n */"
+    },
+    {
+      "id": "113a2d9efcc859ea0ebf8d37",
+      "kind": "javadoc",
+      "symbol": "public Method copyMethod(Method arg)",
+      "reason": "Declaration contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "jdk/internal/reflect/ReflectionFactory.java",
+      "start_line": 362,
+      "end_line": 364,
+      "sha256": "2ef37fedd660273c537bf30b9d8bf26462138b614ae9f297d640a03bcaeb64fd",
+      "text": "    /** Makes a copy of the passed method. The returned method is a\n        \"child\" of the passed one; see the comments in Method.java for\n        details. */"
+    }
+  ],
+  "implementation": [
+    {
+      "id": "769e6050c5bb2216e90c23d9",
+      "kind": "method",
+      "symbol": "public Method[] getDeclaredMethods() throws SecurityException",
+      "reason": "Selected entry or dependency at depth 0",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2303,
+      "end_line": 2310,
+      "sha256": "a8a1f2830e2fe2c657516b6d535949f8f9304c97f0d02f73e220ff7363a9f846",
+      "text": "    @CallerSensitive\n    public Method[] getDeclaredMethods() throws SecurityException {\n        SecurityManager sm = System.getSecurityManager();\n        if (sm != null) {\n            checkMemberAccess(sm, Member.DECLARED, Reflection.getCallerClass(), true);\n        }\n        return copyMethods(privateGetDeclaredMethods(false));\n    }"
+    },
+    {
+      "id": "388f8d1587cf8471cc746ee5",
+      "kind": "method",
+      "symbol": "public static SecurityManager getSecurityManager()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/System.java",
+      "start_line": 375,
+      "end_line": 377,
+      "sha256": "d8f98f9af0ccdd896bbaf78720b03a039bbe0fb15d9fc5ac4680505fd233b319",
+      "text": "    public static SecurityManager getSecurityManager() {\n        return security;\n    }"
+    },
+    {
+      "id": "699e4504943b93127b25adee",
+      "kind": "method",
+      "symbol": "private void checkMemberAccess(SecurityManager sm, int which, Class<?> caller, boolean checkProxyInterfaces)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2836,
+      "end_line": 2851,
+      "sha256": "aa5bd6341bc3debbe871995dd15eb6abf437784c1e6630d0352b832acec3bad3",
+      "text": "    private void checkMemberAccess(SecurityManager sm, int which,\n                                   Class<?> caller, boolean checkProxyInterfaces) {\n        /* Default policy allows access to all {@link Member#PUBLIC} members,\n         * as well as access to classes that have the same class loader as the caller.\n         * In all other cases, it requires RuntimePermission(\"accessDeclaredMembers\")\n         * permission.\n         */\n        final ClassLoader ccl = ClassLoader.getClassLoader(caller);\n        if (which != Member.PUBLIC) {\n            final ClassLoader cl = getClassLoader0();\n            if (ccl != cl) {\n                sm.checkPermission(SecurityConstants.CHECK_MEMBER_ACCESS_PERMISSION);\n            }\n        }\n        this.checkPackageAccess(sm, ccl, checkProxyInterfaces);\n    }"
+    },
+    {
+      "id": "4c41829d1eb005bb60f8c205",
+      "kind": "method",
+      "symbol": "public static native Class<?> getCallerClass()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "jdk/internal/reflect/Reflection.java",
+      "start_line": 63,
+      "end_line": 65,
+      "sha256": "d55ffa97094b0d8ef96798640aba1059fd40d9a9415fe0ad5c8359c89aecc686",
+      "text": "    @CallerSensitive\n    @HotSpotIntrinsicCandidate\n    public static native Class<?> getCallerClass();"
+    },
+    {
+      "id": "4af22f6c3997bf02638127d1",
+      "kind": "method",
+      "symbol": "private static Method[] copyMethods(Method[] arg)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 3387,
+      "end_line": 3394,
+      "sha256": "b8de8211c7630f0622bbbadaf3477abb8dfd2c04509cc459965ecc6889d332af",
+      "text": "    private static Method[] copyMethods(Method[] arg) {\n        Method[] out = new Method[arg.length];\n        ReflectionFactory fact = getReflectionFactory();\n        for (int i = 0; i < arg.length; i++) {\n            out[i] = fact.copyMethod(arg[i]);\n        }\n        return out;\n    }"
+    },
+    {
+      "id": "a95f49983a1b29dd9fe5f10a",
+      "kind": "method",
+      "symbol": "private Method[] privateGetDeclaredMethods(boolean publicOnly)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 3158,
+      "end_line": 3175,
+      "sha256": "a22176f32ece03d9d59d47eaa6901efb278d50b0af0daa850e79c6de7a125848",
+      "text": "    private Method[] privateGetDeclaredMethods(boolean publicOnly) {\n        Method[] res;\n        ReflectionData<T> rd = reflectionData();\n        if (rd != null) {\n            res = publicOnly ? rd.declaredPublicMethods : rd.declaredMethods;\n            if (res != null) return res;\n        }\n        // No cached value available; request value from VM\n        res = Reflection.filterMethods(this, getDeclaredMethods0(publicOnly));\n        if (rd != null) {\n            if (publicOnly) {\n                rd.declaredPublicMethods = res;\n            } else {\n                rd.declaredMethods = res;\n            }\n        }\n        return res;\n    }"
+    },
+    {
+      "id": "b89d0e5fde051514e42b2719",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/reflect/Member.java:(line 53,col 5)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/reflect/Member.java",
+      "start_line": 53,
+      "end_line": 53,
+      "sha256": "55841af6ab89972427f5bd84ef577721d1f133650e04fae705d224cc77693981",
+      "text": "    public static final int DECLARED = 1;"
+    },
+    {
+      "id": "2de23af09631b1ae74bb8b53",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/System.java:(line 161,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/System.java",
+      "start_line": 161,
+      "end_line": 161,
+      "sha256": "d5749a6fdb0270c0ca6cc1a6efd3a121bc3d8670339c1f8fc0755a5116146869",
+      "text": "    private static volatile SecurityManager security;"
+    },
+    {
+      "id": "a580001e444d52559a1cf42a",
+      "kind": "method",
+      "symbol": " static ClassLoader getClassLoader(Class<?> caller)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/ClassLoader.java",
+      "start_line": 2045,
+      "end_line": 2052,
+      "sha256": "00105db94bfa0060e4afd91a912ca60ffbfe9dead7e67a65b7a7b5c5854ff5ac",
+      "text": "    static ClassLoader getClassLoader(Class<?> caller) {\n        // This can be null if the VM is requesting it\n        if (caller == null) {\n            return null;\n        }\n        // Circumvent security check since this is package-private\n        return caller.getClassLoader0();\n    }"
+    },
+    {
+      "id": "334cbbf5c4ee65578b7f4b6f",
+      "kind": "method",
+      "symbol": " ClassLoader getClassLoader0()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 836,
+      "end_line": 836,
+      "sha256": "afdb30eeef033fa44b9a08ac9bb3d5606ab01ff5a5001baa223ebecc13c55a1d",
+      "text": "    ClassLoader getClassLoader0() { return classLoader; }"
+    },
+    {
+      "id": "03350af308e56a50b04b1bf5",
+      "kind": "method",
+      "symbol": "public void checkPermission(Permission perm)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 321,
+      "end_line": 323,
+      "sha256": "38185f1d34373333cf6ee3b5a9ebc08bdf352b3720d7eb9bd3c96a3dc7039b70",
+      "text": "    public void checkPermission(Permission perm) {\n        java.security.AccessController.checkPermission(perm);\n    }"
+    },
+    {
+      "id": "2a921ebc0a1cb090b948523f",
+      "kind": "method",
+      "symbol": "private void checkPackageAccess(SecurityManager sm, final ClassLoader ccl, boolean checkProxyInterfaces)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2860,
+      "end_line": 2877,
+      "sha256": "e9c1c979d99cb344b006c1a12557e2c652c67ff45d93b27b4e9a8643f7b1fc60",
+      "text": "    private void checkPackageAccess(SecurityManager sm, final ClassLoader ccl,\n                                    boolean checkProxyInterfaces) {\n        final ClassLoader cl = getClassLoader0();\n\n        if (ReflectUtil.needsPackageAccessCheck(ccl, cl)) {\n            String pkg = this.getPackageName();\n            if (pkg != null && !pkg.isEmpty()) {\n                // skip the package access check on a proxy class in default proxy package\n                if (!Proxy.isProxyClass(this) || ReflectUtil.isNonPublicProxyClass(this)) {\n                    sm.checkPackageAccess(pkg);\n                }\n            }\n        }\n        // check package access on the proxy interfaces\n        if (checkProxyInterfaces && Proxy.isProxyClass(this)) {\n            ReflectUtil.checkProxyPackageAccess(ccl, this.getInterfaces());\n        }\n    }"
+    },
+    {
+      "id": "6cf70b928d98e2cc9cd9e783",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/reflect/Member.java:(line 47,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/reflect/Member.java",
+      "start_line": 47,
+      "end_line": 47,
+      "sha256": "7f40f21d421bd2e32caf1c0e9d3c3564984d3674ca1f4cf0eb44f1ca52e46835",
+      "text": "    public static final int PUBLIC = 0;"
+    },
+    {
+      "id": "89121b9cec96381b1b094c0a",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/sun/security/util/SecurityConstants.java:(line 109,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "sun/security/util/SecurityConstants.java",
+      "start_line": 109,
+      "end_line": 110,
+      "sha256": "1250b13d8d787ec0268c76b01b2046214e206ad1f1066fd956b4104985fb27d4",
+      "text": "    public static final RuntimePermission CHECK_MEMBER_ACCESS_PERMISSION =\n        new RuntimePermission(\"accessDeclaredMembers\");"
+    },
+    {
+      "id": "d4bbe27c9890deeb8ebc79c1",
+      "kind": "method",
+      "symbol": "private static ReflectionFactory getReflectionFactory()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 3508,
+      "end_line": 3516,
+      "sha256": "ed49baef3b58c67faf8089cd0eb9d9395591484c4b2caf4003ac3b7a39b19c55",
+      "text": "    private static ReflectionFactory getReflectionFactory() {\n        var factory = reflectionFactory;\n        if (factory != null) {\n            return factory;\n        }\n        return reflectionFactory =\n                java.security.AccessController.doPrivileged\n                        (new ReflectionFactory.GetReflectionFactoryAction());\n    }"
+    },
+    {
+      "id": "13d6563746189afd7624eac2",
+      "kind": "method",
+      "symbol": "public Method copyMethod(Method arg)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "jdk/internal/reflect/ReflectionFactory.java",
+      "start_line": 365,
+      "end_line": 367,
+      "sha256": "a6f91a0bc6960ad6b6f25ed0e51333acbb7fdcbf7c65709d3a690703bf5c9cb6",
+      "text": "    public Method copyMethod(Method arg) {\n        return langReflectAccess().copyMethod(arg);\n    }"
+    },
+    {
+      "id": "27793b92edae64d736e63fb2",
+      "kind": "method",
+      "symbol": "private ReflectionData<T> reflectionData()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2973,
+      "end_line": 2985,
+      "sha256": "39778366f9d3892684a1ee4f0e4a8e4c53723ab26e22245db7eeb6734065419f",
+      "text": "    private ReflectionData<T> reflectionData() {\n        SoftReference<ReflectionData<T>> reflectionData = this.reflectionData;\n        int classRedefinedCount = this.classRedefinedCount;\n        ReflectionData<T> rd;\n        if (reflectionData != null &&\n            (rd = reflectionData.get()) != null &&\n            rd.redefinedCount == classRedefinedCount) {\n            return rd;\n        }\n        // else no SoftReference or cleared SoftReference or stale ReflectionData\n        // -> create and replace new instance\n        return newReflectionData(reflectionData, classRedefinedCount);\n    }"
+    },
+    {
+      "id": "ce7e50e086309630a860669b",
+      "kind": "method",
+      "symbol": "public static Method[] filterMethods(Class<?> containingClass, Method[] methods)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "jdk/internal/reflect/Reflection.java",
+      "start_line": 271,
+      "end_line": 277,
+      "sha256": "f25e4a2ab2253b41df2b3f086bf95774603caa20b4b24f5634016ed8f6450411",
+      "text": "    public static Method[] filterMethods(Class<?> containingClass, Method[] methods) {\n        if (methodFilterMap == null) {\n            // Bootstrapping\n            return methods;\n        }\n        return (Method[])filter(methods, methodFilterMap.get(containingClass));\n    }"
+    },
+    {
+      "id": "8d52d018be235f1d83c58c75",
+      "kind": "method",
+      "symbol": "private native Method[] getDeclaredMethods0(boolean publicOnly)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 3406,
+      "end_line": 3406,
+      "sha256": "6afb38f3d2a2fc45f400557968e15a90b612157d10aab89c3fce5e5e608bda9f",
+      "text": "    private native Method[]      getDeclaredMethods0(boolean publicOnly);"
+    },
+    {
+      "id": "3a0d947a2edebaef67e6404a",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2950,col 9)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2950,
+      "end_line": 2950,
+      "sha256": "f8091a6a6dd805e042fb362ccda932b61b17add7eceea66962de544e6a4e100c",
+      "text": "        volatile Method[] declaredPublicMethods;"
+    },
+    {
+      "id": "e38f606d6caed81ecf74ae3f",
+      "kind": "field",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2944,col 9)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base",
+      "file": "java/lang/Class.java",
+      "start_line": 2944,
+      "end_line": 2944,
+      "sha256": "a8c433bfe37abbad9187b69579bbf5ef533f2ef7175544fb2eca295035184214",
+      "text": "        volatile Method[] declaredMethods;"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "java.lang.System.getSecurityManager()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "java.lang.Class.checkMemberAccess(java.lang.SecurityManager, int, java.lang.Class<?>, boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "jdk.internal.reflect.Reflection.getCallerClass()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "java.lang.Class.copyMethods(java.lang.reflect.Method[])",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "java.lang.Class.privateGetDeclaredMethods(boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2303,col 5)",
+      "target": "java.lang.reflect.Member.DECLARED",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/System.java:(line 375,col 5)",
+      "target": "java.lang.System.security",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "java.lang.ClassLoader.getClassLoader(java.lang.Class<?>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "java.lang.Class.getClassLoader0()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "java.lang.SecurityManager.checkPermission(java.security.Permission)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "java.lang.Class.checkPackageAccess(java.lang.SecurityManager, java.lang.ClassLoader, boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "java.lang.reflect.Member.PUBLIC",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2836,col 5)",
+      "target": "sun.security.util.SecurityConstants.CHECK_MEMBER_ACCESS_PERMISSION",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3387,col 5)",
+      "target": "java.lang.Class.getReflectionFactory()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3387,col 5)",
+      "target": "jdk.internal.reflect.ReflectionFactory.copyMethod(java.lang.reflect.Method)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.reflectionData()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "jdk.internal.reflect.Reflection.filterMethods(java.lang.Class<?>, java.lang.reflect.Method[])",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.getDeclaredMethods0(boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.ReflectionData.declaredPublicMethods",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.ReflectionData.declaredMethods",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.ReflectionData.declaredPublicMethods",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3158,col 5)",
+      "target": "java.lang.Class.ReflectionData.declaredMethods",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/ClassLoader.java:(line 2045,col 5)",
+      "target": "java.lang.Class.getClassLoader0()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 836,col 5)",
+      "target": "java.lang.Class.classLoader",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/SecurityManager.java:(line 321,col 5)",
+      "target": "java.security.AccessController.checkPermission(java.security.Permission)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.Class.getClassLoader0()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "sun.reflect.misc.ReflectUtil.needsPackageAccessCheck(java.lang.ClassLoader, java.lang.ClassLoader)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.Class.getPackageName()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.String.isEmpty()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.reflect.Proxy.isProxyClass(java.lang.Class<?>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "sun.reflect.misc.ReflectUtil.isNonPublicProxyClass(java.lang.Class<?>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.SecurityManager.checkPackageAccess(java.lang.String)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.reflect.Proxy.isProxyClass(java.lang.Class<?>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "sun.reflect.misc.ReflectUtil.checkProxyPackageAccess(java.lang.ClassLoader, java.lang.Class<?>...)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2860,col 5)",
+      "target": "java.lang.Class.getInterfaces()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/sun/security/util/SecurityConstants.java:(line 109,col 5)",
+      "target": "java.lang.RuntimePermission.RuntimePermission(java.lang.String)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3508,col 5)",
+      "target": "java.security.AccessController.doPrivileged(java.security.PrivilegedAction<T>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3508,col 5)",
+      "target": "jdk.internal.reflect.ReflectionFactory.GetReflectionFactoryAction.GetReflectionFactoryAction()",
+      "status": "no_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3508,col 5)",
+      "target": "java.lang.Class.reflectionFactory",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 3508,col 5)",
+      "target": "java.lang.Class.reflectionFactory",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/ReflectionFactory.java:(line 365,col 5)",
+      "target": "jdk.internal.reflect.LangReflectAccess.copyMethod(java.lang.reflect.Method)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/ReflectionFactory.java:(line 365,col 5)",
+      "target": "jdk.internal.reflect.ReflectionFactory.langReflectAccess()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2973,col 5)",
+      "target": "java.lang.ref.SoftReference.get()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2973,col 5)",
+      "target": "java.lang.Class.newReflectionData(java.lang.ref.SoftReference<java.lang.Class.ReflectionData<T>>, int)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2973,col 5)",
+      "target": "java.lang.Class.reflectionData",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2973,col 5)",
+      "target": "java.lang.Class.classRedefinedCount",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/java/lang/Class.java:(line 2973,col 5)",
+      "target": "java.lang.Class.ReflectionData.redefinedCount",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/Reflection.java:(line 271,col 5)",
+      "target": "jdk.internal.reflect.Reflection.filter(java.lang.reflect.Member[], java.lang.String[])",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/Reflection.java:(line 271,col 5)",
+      "target": "java.util.Map.get(java.lang.Object)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/Reflection.java:(line 271,col 5)",
+      "target": "jdk.internal.reflect.Reflection.methodFilterMap",
+      "status": "field_source"
+    },
+    {
+      "from": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/declared-methods-context/verified-run/source-archives/0/java.base/jdk/internal/reflect/Reflection.java:(line 271,col 5)",
+      "target": "jdk.internal.reflect.Reflection.methodFilterMap",
+      "status": "field_source"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private void checkMemberAccess(SecurityManager sm, int which, Class<?> caller, boolean checkProxyInterfaces)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "native_boundary",
+      "symbol": "public static native Class<?> getCallerClass()",
+      "reason": "Java source declares a native method; native implementation not collected"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private static Method[] copyMethods(Method[] arg)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private Method[] privateGetDeclaredMethods(boolean publicOnly)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": " static ClassLoader getClassLoader(Class<?> caller)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.getClassLoader0()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": " ClassLoader getClassLoader0()",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.classLoader",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.security.AccessController.checkPermission(java.security.Permission)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private void checkPackageAccess(SecurityManager sm, final ClassLoader ccl, boolean checkProxyInterfaces)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.reflect.misc.ReflectUtil.needsPackageAccessCheck(java.lang.ClassLoader, java.lang.ClassLoader)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.getPackageName()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.String.isEmpty()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.reflect.Proxy.isProxyClass(java.lang.Class<?>)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.reflect.misc.ReflectUtil.isNonPublicProxyClass(java.lang.Class<?>)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.SecurityManager.checkPackageAccess(java.lang.String)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.reflect.misc.ReflectUtil.checkProxyPackageAccess(java.lang.ClassLoader, java.lang.Class<?>...)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.getInterfaces()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.RuntimePermission.RuntimePermission(java.lang.String)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private static ReflectionFactory getReflectionFactory()",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.security.AccessController.doPrivileged(java.security.PrivilegedAction<T>)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "declaration_without_source",
+      "symbol": "jdk.internal.reflect.ReflectionFactory.GetReflectionFactoryAction.GetReflectionFactoryAction()",
+      "reason": "Binary/native or source lookup unavailable"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.reflectionFactory",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "jdk.internal.reflect.LangReflectAccess.copyMethod(java.lang.reflect.Method)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "jdk.internal.reflect.ReflectionFactory.langReflectAccess()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private ReflectionData<T> reflectionData()",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.ref.SoftReference.get()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.newReflectionData(java.lang.ref.SoftReference<java.lang.Class.ReflectionData<T>>, int)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.reflectionData",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.classRedefinedCount",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.Class.ReflectionData.redefinedCount",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "public static Method[] filterMethods(Class<?> containingClass, Method[] methods)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "jdk.internal.reflect.Reflection.filter(java.lang.reflect.Member[], java.lang.String[])",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Map.get(java.lang.Object)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "jdk.internal.reflect.Reflection.methodFilterMap",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private native Method[] getDeclaredMethods0(boolean publicOnly)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "native_boundary",
+      "symbol": "private native Method[] getDeclaredMethods0(boolean publicOnly)",
+      "reason": "Java source declares a native method; native implementation not collected"
+    },
+    {
+      "kind": "contract_closure_unverified",
+      "symbol": "java.lang.Class.getDeclaredMethods()",
+      "reason": "Linked/inherited/interface contracts are not automatically expanded"
+    },
+    {
+      "kind": "runtime_dispatch_unverified",
+      "symbol": "java.lang.Class.getDeclaredMethods()",
+      "reason": "Static resolution does not establish every receiver/provider implementation"
+    },
+    {
+      "kind": "returned_object_behavior_unverified",
+      "symbol": "java.lang.Class.getDeclaredMethods()",
+      "reason": "Returned-object and callback methods are not automatically selected"
+    },
+    {
+      "kind": "field_resolution_best_effort",
+      "symbol": "java.lang.Class.getDeclaredMethods()",
+      "reason": "Only source-resolvable field references collected; declarations and initializers may be incomplete"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 80000,
+    "nodes": 21,
+    "included_chars": 28624
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "provenance": {
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "sha256": "f8d5054692fa4a2b2f1b2c3195321fe99aeab9ea1bda478e47030443d830afa9"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "dc79289ef94b29e2af0574800067dd9ac2e91c360091a9706f717501eaf30da2"
+  }
+}

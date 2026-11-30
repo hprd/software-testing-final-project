@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-30",
+  "scope": "Documentation-only recheck; no LLM calls",
+  "files": [
+    {
+      "path": "evidence/documentation-recheck/EXCERPTS.md",
+      "sha256": "551628633a1a9f3ec267b2c025173165920beed5668c32b8045691c16219d704"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-baseline-test.xml",
+      "sha256": "eef8583f8f1615e0767dbed28e66a72ce1519ccc03c8afab4831b3022e65a064"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-baseline.log",
+      "sha256": "687f552dd1c9bd9d646064ff32eeaafaab91ce8934f5f4bcc5b5ce0c9ec05465"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-inventory-summary.json",
+      "sha256": "632ce9665facae2168c01bd1e2414bda87ca86c836d38acbd66cdce8e96ccbe3"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-jdk-api-queue.jsonl",
+      "sha256": "38c4bb6bff18e84f61ea6342669e8c1ee673bb3174ef2e0b9e50b80d2b63f25f"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-jdk-coverage.json",
+      "sha256": "c24703ea6c1a414b8f82817d0ed9729ff8e18fcab17fe3593a9e38e45c800aa5"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-provenance.json",
+      "sha256": "523c1cf2a5137401a3b0c9c874cee36782b89347145ee4f45f0c2752c91f2a17"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-target-method.java.txt",
+      "sha256": "18c5df2e783d87533982f5fc5e215e77ea7b0af878409630e5337f2f84215864"
+    },
+    {
+      "path": "evidence/documentation-recheck/fresh-test-calls.jsonl",
+      "sha256": "65dfd7edbc8be97b691392e523d5428c8f17aac77332a03e6814bd32f4304ba0"
+    },
+    {
+      "path": "evidence/documentation-recheck/inputs.json",
+      "sha256": "59dd4decd3c4dcf9e4991fa549ff97ed4727d32c58acc68059c3ebf5ee1948d9"
+    },
+    {
+      "path": "evidence/documentation-recheck/licenses/COMMONS-LANG-LICENSE.txt",
+      "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
+    },
+    {
+      "path": "evidence/documentation-recheck/licenses/COMMONS-LANG-NOTICE.txt",
+      "sha256": "cf09f75076609b76308528f42dd3c1595643a9a1fc5c275600fd578c567f1821"
+    },
+    {
+      "path": "evidence/documentation-recheck/licenses/JUNIT-LICENSE-notice.md",
+      "sha256": "c7d843e0faf8a251278c9220f6b5326a42a01f08b855c1ec871bcef6211a7e2a"
+    },
+    {
+      "path": "evidence/documentation-recheck/licenses/JUNIT-LICENSE.md",
+      "sha256": "5aa4cd44c111add178d1c2e2fe36d58a484012c80167df925f826cd64d411bf0"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-and-junit-javaparser.json",
+      "sha256": "3206199f07a014b197f6f06471f47c1a1fd105208964c9ee23b5de5c9b5c984f"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-and-junit-javaparser.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-and-junit-spoon.json",
+      "sha256": "5e300bbdf933b745f18a41726956a6f38547b9a8f47d2cbc50bdbbac6ed03e42"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-and-junit-spoon.log",
+      "sha256": "bfe124cc47a1db742429aaeefbc67fd796629654f5900699b3fe30e614d3004b"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-only-javaparser.json",
+      "sha256": "388c282931c8450281f51c93654581cfe1b7ddd35a2cd0e33f8902da8bdac30d"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-only-javaparser.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-only-spoon.json",
+      "sha256": "792f36c0e60a3f319708892d90333bbb9cac1b5c98c251f95d3f80de793d08fe"
+    },
+    {
+      "path": "evidence/documentation-recheck/project-only-spoon.log",
+      "sha256": "bfe124cc47a1db742429aaeefbc67fd796629654f5900699b3fe30e614d3004b"
+    },
+    {
+      "path": "evidence/documentation-recheck/provenance.json",
+      "sha256": "23dac9539403ca83b565b196682a02b906d31081bd3d0c7a641b8a8940ba0acf"
+    },
+    {
+      "path": "evidence/documentation-recheck/sources/org/apache/commons/lang3/stream/Streams.java",
+      "sha256": "d3c56429c9811c07ad16c5bee16e788e2fe223fc0420502e749169ca81a29b6c"
+    },
+    {
+      "path": "evidence/documentation-recheck/sources/org/junit/jupiter/api/Assertions.java",
+      "sha256": "ee3cd48278d2abe4021cefbc1df0a6238e1c862240e50678f95aa25c1da40a99"
+    },
+    {
+      "path": "evidence/documentation-recheck/subject-classpath.txt",
+      "sha256": "2ee55b06dc7dab9b3c08b9c06d20eb8eca6c3788750b5339c8ed82039a5bc247"
+    },
+    {
+      "path": "evidence/documentation-recheck/summary.json",
+      "sha256": "a81586dcc7bc6dd5b78376332759631a098eed7f8e6498d99c12cde3808a3762"
+    },
+    {
+      "path": "evidence/documentation-recheck/targets.json",
+      "sha256": "29e09d6026482c34c1d2051d5e5f81292aec15735d81a5fb6ccdd7e9dd656fdf"
+    },
+    {
+      "path": "recheck_documentation.py",
+      "sha256": "f611673fa6b81d9ad42313d7d529da17b9647b74e477e14eae7f43fc9eea0481"
+    },
+    {
+      "path": "src/main/java/DocumentationProbe.java",
+      "sha256": "2e1b9cef3d06171c3884ac54d8ca293bef3ccd252c133d553129b479d41c777f"
+    }
+  ],
+  "omitted_full_inventory_sha256": "cb8643fa6e6b32264d1756aff3edfb346d7f0d12ed94d0539a67c6000cf191ea"
+}

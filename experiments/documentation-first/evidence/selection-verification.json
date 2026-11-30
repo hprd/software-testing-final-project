@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-30T09:29:21.759061+00:00",
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "passed": [
+    "python3.11 Agent/tests/test_documentation_selection.py",
+    "python3.11 Agent/tests/test_documentation.py",
+    "python3.11 Agent/tests/test_analyze_api.py",
+    "python3.11 Agent/tests/test_prepare_context.py",
+    "Python compilation checks",
+    "git diff --check"
+  ],
+  "scope": [
+    "Real compiler/parser for inheritance, definitions, class conditions, protocol exhaustion, source ranges, cache and expansion gates.",
+    "Small coding-assistant-authored reference fixtures; not independently reviewed or a general completeness benchmark.",
+    "Deterministic fake responses exercise the LLM interfaces; the separate live response is preserved independently."
+  ],
+  "source_sha256": {
+    "Agent/documentation_selection.py": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+    "Agent/prepare_context.py": "43a7b95c3893e74d911e0454cf5b3ddbb3e270081a9865df3106f792558e3c89",
+    "Agent/analyze_api.py": "99817cfd400da5531b3b6822112c521f8112de2eb593f7cb9207ccdb49abd9af",
+    "Agent/tests/test_documentation_selection.py": "6dd33c8467870fe781b5da9440bcf3620f7e4ea32d23625ffea5e26f759acfc3",
+    "Agent/tests/test_documentation.py": "269e80f139ffcd7f9ed3cff2f259a36a13e82a1172e93898ce3cf1210244358f",
+    "Agent/tests/test_analyze_api.py": "6420efb937da0b6572ff9eaa66247fbb025557dd0347fd768810a62d2cadeeb8",
+    "Agent/tests/test_prepare_context.py": "6b855ba1123c049842c6e424762d78e02645d0d940ca3f2b561cfb02505b75a9",
+    "Agent/tests/docs-fixture/docsfixture/Contract.java": "361c009046e027b9b670805a2c30e122539b21719e0c1947390ca057ed6bb156",
+    "Agent/tests/docs-fixture/docsfixture/Base.java": "df8444e6479bcab267abf840f019355d4c89878a161f5865674b6fd60649b011",
+    "Agent/tests/docs-fixture/docsfixture/DocsInput.java": "6c8195b93015de1a000ee5143389f72c9235b574141a9d480106ba39cb191727",
+    "Agent/tests/docs-fixture/docsfixture/StreamInput.java": "11048a6ecd0d84aa1f243a6d4ab5baba006147b20f51fbf2f33e3c6d764c6a62",
+    "Agent/tests/docs-fixture/docsfixture/Definitions.java": "4d16c11bd55944a3474e6a7328360d56f6621d90befc19355df163c2cb4617b6",
+    "Agent/tests/docs-fixture/docsfixture/ProtocolInput.java": "c791f75a3ccf90197f1447b26c3b345eb75935dff6aca93109ae4325d622339c"
+  }
+}

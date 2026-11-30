@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-30T10:04:01.265741+00:00",
+  "scope": "Offline coverage controls, not model inference or independent semantic review",
+  "passed": [
+    "test_contract_coverage.py",
+    "test_analyze_api.py",
+    "test_documentation.py (real compiler/parser and candidate-gated expansion)",
+    "Python compilation",
+    "git diff --check"
+  ],
+  "source_sha256": {
+    "Agent/analyze_api.py": "fe213b8425b8708657943b9e922da4a272289ef2d330c4d2c170f7a66ecd065a",
+    "Agent/contract_coverage.py": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+    "Agent/documentation_text.py": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+    "Agent/documentation_selection.py": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+    "Agent/contracts/coverage/CLASS-DECLARED-METHODS.json": "35f13cecd1c4073bcbf36ccb2d3e083177dd8e5eddbb9e647c3ba33bf449fb57",
+    "Agent/expand_implementation.py": "aafb976dcd42db7551b759d8c41ddc9b1c123f29d785ad5d9e486b07c06e3bc8",
+    "Agent/tests/test_contract_coverage.py": "5416c58e8bae8c1cbb43b0551827e164374157d27989337f1773579129cbb30d",
+    "Agent/tests/test_analyze_api.py": "58a18e8326df5a27e4165dc623b01cc3525039cf09b3f2d21559bdb5a2b6ac36",
+    "Agent/tests/test_documentation.py": "2a7d763c05dff59f5c0c9aa14b95cf00b6f4dbcb893b61d43c8c1d537f5b2e4a"
+  },
+  "historical_adaptation": "The unchanged attempt-5 answer is preserved separately. This offline diagnostic maps its exact quotes to new passage IDs and supplies optimistic background accounting for unmatched passages; it is not a model answer and not validated semantic coverage.",
+  "detected_missing_guarantees": [
+    "no_declared_methods",
+    "array_primitive_void",
+    "security_manager_condition",
+    "declared_member_access_denied",
+    "package_access_denied"
+  ],
+  "live_model_requests": 0,
+  "semantic_validation": "not_established"
+}

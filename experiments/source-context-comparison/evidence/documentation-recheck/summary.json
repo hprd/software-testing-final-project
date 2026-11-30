@@ -1,0 +1,30 @@
+{
+  "scope": "Direct method/class source documentation; no LLM review or dependency closure",
+  "fresh_legacy_collector": {
+    "groups": 21,
+    "documented": 15,
+    "unavailable": 6
+  },
+  "probes": {
+    "project-only-javaparser": {
+      "extracted": 1,
+      "total": 6,
+      "diagnostics": 0
+    },
+    "project-only-spoon": {
+      "extracted": 1,
+      "total": 6,
+      "diagnostics": 0
+    },
+    "project-and-junit-javaparser": {
+      "extracted": 6,
+      "total": 6,
+      "diagnostics": 0
+    },
+    "project-and-junit-spoon": {
+      "extracted": 6,
+      "total": 6,
+      "diagnostics": 0
+    }
+  }
+}

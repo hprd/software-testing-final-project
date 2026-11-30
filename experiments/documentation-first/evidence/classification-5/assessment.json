@@ -1,0 +1,26 @@
+{
+  "assessor": "coding assistant; not independent human validation",
+  "recorded_utc": "2026-11-30T09:48:18.739320+00:00",
+  "outcome": "quotation_and_schema_checks_passed_but_overlapping_ordering_proposals_and_missing_guarantees",
+  "pipeline_status": "classification_proposal_requires_review",
+  "model_status": "alternatives_found",
+  "evidence_checks": {
+    "fact_quotes_passed": 4,
+    "explicit_alternative_quotes_passed": 1,
+    "unquoted_inferred_alternatives": 1
+  },
+  "observations": [
+    "The documented ordering freedom was identified. Four facts and two alternatives were returned.",
+    "Both alternatives describe ordering; the second adds class-loader/loading-time scenarios and should not be counted as a separate freedom.",
+    "The second is correctly labeled as an inference by empty source/quote fields, but no evidence establishes it as a distinct same-input alternative. Its type/class-loader identity assumptions need review.",
+    "Repeated invocations or different JVMs/loaders are scenarios, not necessary preconditions for specification-permitted ordering freedom. An actual reordering opportunity requires at least two distinguishable returned entries.",
+    "SecurityException conditions and explicit empty-array cases are present in the input but absent from extracted facts. Promises are not complete.",
+    "The four facts include a same-name/parameter/different-return case; calling this Java overloading solely by return type is misleading, although such methods can occur in class files.",
+    "The response gives no concrete pair of example outcomes despite the request.",
+    "Passing quotes and structure does not validate contract interpretation or approve code generation. No implementation gathering, second assessment, generated code or NonDex change followed."
+  ],
+  "limits": [
+    "One known positive reconstruction control with an ordering example in the prompt; not evidence of general accuracy.",
+    "Compared with attempt 4, both text rendering and prompt examples/instructions changed; causal effects cannot be isolated."
+  ]
+}

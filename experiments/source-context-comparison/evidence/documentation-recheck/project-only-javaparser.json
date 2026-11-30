@@ -1,0 +1,82 @@
+{
+  "tool": "javaparser",
+  "runtime": "11.0.33+10",
+  "diagnostics": [],
+  "results": [
+    {
+      "api_id": "ed6d9af1c7049338cab2",
+      "owner": "org.apache.commons.lang3.stream.Streams",
+      "signature": "<E>of(java.util.Enumeration<E>)",
+      "match_count": 1,
+      "status": "documentation_extracted",
+      "matches": [
+        {
+          "resolved_signature": "org.apache.commons.lang3.stream.Streams.of(java.util.Enumeration<E>)",
+          "source": {
+            "file": "org/apache/commons/lang3/stream/Streams.java",
+            "start_line": 687,
+            "end_line": 689,
+            "text": "    public static <E> Stream<E> of(final Enumeration<E> enumeration) {\n        return StreamSupport.stream(new EnumerationSpliterator<>(Long.MAX_VALUE, Spliterator.ORDERED, enumeration), false);\n    }"
+          },
+          "javadoc": {
+            "file": "org/apache/commons/lang3/stream/Streams.java",
+            "start_line": 679,
+            "end_line": 686,
+            "text": "    /**\n     * Streams the elements of the given enumeration in order.\n     *\n     * @param <E> The enumeration element type.\n     * @param enumeration The enumeration to stream.\n     * @return A new stream.\n     * @since 3.13.0\n     */"
+          },
+          "class_javadoc": {
+            "file": "org/apache/commons/lang3/stream/Streams.java",
+            "start_line": 47,
+            "end_line": 76,
+            "text": "/**\n * Provides utility functions, and classes for working with the {@link java.util.stream} package, or more generally, with Java 8 lambdas. More specifically, it\n * attempts to address the fact that lambdas are supposed not to throw Exceptions, at least not checked Exceptions, AKA instances of {@link Exception}. This\n * enforces the use of constructs like:\n *\n * <pre>{@code\n * Consumer<java.lang.reflect.Method> consumer = m -> {\n *     try {\n *         m.invoke(o, args);\n *     } catch (Throwable t) {\n *         throw Failable.rethrow(t);\n *     }\n * };\n * stream.forEach(consumer);\n * }</pre>\n * <p>\n * Using a {@link FailableStream}, this can be rewritten as follows:\n * </p>\n *\n * <pre>{@code\n * Streams.failable(stream).forEach(m -> m.invoke(o, args));\n * }</pre>\n * <p>\n * Obviously, the second version is much more concise and the spirit of Lambda expressions is met better than in the first version.\n * </p>\n *\n * @see Stream\n * @see Failable\n * @since 3.11\n */"
+          }
+        }
+      ]
+    },
+    {
+      "api_id": "115629874c6ae53f3397",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(int,int)",
+      "match_count": 0,
+      "status": "missing_or_ambiguous",
+      "matches": []
+    },
+    {
+      "api_id": "0426577ffe58a4285aa7",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(java.lang.Object,java.lang.Object)",
+      "match_count": 0,
+      "status": "missing_or_ambiguous",
+      "matches": []
+    },
+    {
+      "api_id": "25dbbaa3916dd1d7fc52",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertEquals(long,long)",
+      "match_count": 0,
+      "status": "missing_or_ambiguous",
+      "matches": []
+    },
+    {
+      "api_id": "6e62b0a59bcd613aec60",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertFalse(boolean)",
+      "match_count": 0,
+      "status": "missing_or_ambiguous",
+      "matches": []
+    },
+    {
+      "api_id": "d8bbb75c14cfda6c72c6",
+      "owner": "org.junit.jupiter.api.Assertions",
+      "signature": "assertTrue(boolean)",
+      "match_count": 0,
+      "status": "missing_or_ambiguous",
+      "matches": []
+    }
+  ],
+  "limitations": [
+    "Versioned source files supplied explicitly; no automatic source discovery",
+    "Direct method/class Javadoc only; linked/inherited closure and helper context not established",
+    "Generic type arguments erased for matching these six targets; no claim of general overload resolution"
+  ]
+}

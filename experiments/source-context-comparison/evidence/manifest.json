@@ -1,0 +1,146 @@
+{
+  "java_version": "yp_bind_client_create_v3: RPC: Unknown host\nyp_bind_client_create_v3: RPC: Unknown host\nopenjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+  "runs": [
+    {
+      "tool": "javaparser",
+      "command": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xmx3g",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/source-context-comparison/target/classes:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-symbol-solver-core/3.28.2/javaparser-symbol-solver-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/javassist/javassist/3.31.0-GA/javassist-3.31.0-GA.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/fr/inria/gforge/spoon/spoon-core/10.4.2/spoon-core-10.4.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/eclipse/jdt/org.eclipse.jdt.core/3.33.0/org.eclipse.jdt.core-3.33.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/martiansoftware/jsap/2.1/jsap-2.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/misc/scratch/hkp423/testing-tools/maven-repository/commons-io/commons-io/2.14.0/commons-io-2.14.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/maven-model/3.6.0/maven-model-3.6.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/codehaus/plexus/plexus-utils/3.1.0/plexus-utils-3.1.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/commons/commons-lang3/3.13.0/commons-lang3-3.13.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/commons/commons-compress/1.24.0/commons-compress-1.24.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/jspecify/jspecify/0.3.0/jspecify-0.3.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/shared/maven-invoker/3.2.0/maven-invoker-3.2.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/shared/maven-shared-utils/3.3.4/maven-shared-utils-3.3.4.jar:/misc/scratch/hkp423/testing-tools/maven-repository/javax/inject/javax.inject/1/javax.inject-1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+        "ContextProbe",
+        "javaparser",
+        "experiments/source-context-comparison/build/final-with-docs/sources",
+        "experiments/source-context-comparison/build/final-with-docs/javaparser.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "tool": "spoon",
+      "command": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xmx3g",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/source-context-comparison/target/classes:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-symbol-solver-core/3.28.2/javaparser-symbol-solver-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/javassist/javassist/3.31.0-GA/javassist-3.31.0-GA.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/fr/inria/gforge/spoon/spoon-core/10.4.2/spoon-core-10.4.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/eclipse/jdt/org.eclipse.jdt.core/3.33.0/org.eclipse.jdt.core-3.33.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/martiansoftware/jsap/2.1/jsap-2.1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/misc/scratch/hkp423/testing-tools/maven-repository/commons-io/commons-io/2.14.0/commons-io-2.14.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/maven-model/3.6.0/maven-model-3.6.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/codehaus/plexus/plexus-utils/3.1.0/plexus-utils-3.1.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/commons/commons-lang3/3.13.0/commons-lang3-3.13.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/commons/commons-compress/1.24.0/commons-compress-1.24.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/jspecify/jspecify/0.3.0/jspecify-0.3.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/shared/maven-invoker/3.2.0/maven-invoker-3.2.0.jar:/misc/scratch/hkp423/testing-tools/maven-repository/org/apache/maven/shared/maven-shared-utils/3.3.4/maven-shared-utils-3.3.4.jar:/misc/scratch/hkp423/testing-tools/maven-repository/javax/inject/javax.inject/1/javax.inject-1.jar:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+        "ContextProbe",
+        "spoon",
+        "experiments/source-context-comparison/build/final-with-docs/sources",
+        "experiments/source-context-comparison/build/final-with-docs/spoon.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "harness_sha256": "a7b7d97dfc24f4379f96cec5e38be6ca4ac4220f8fc913703129d2f3453700dc",
+  "pom.xml_sha256": "a9439ff8768ddc5e25eaa37f2799c058dee5a9a02643e8d0eae99572e8bbcf34",
+  "classpath.txt_sha256": "05476905f8f774c6cf161eddd6180cc709571a8643bece7cf398454edba83029",
+  "dependency_jars": [
+    {
+      "name": "javaparser-symbol-solver-core-3.28.2.jar",
+      "sha256": "4cb097c0834427939c01f4169dd0bab20068673913341c5b6db27be1a7445098"
+    },
+    {
+      "name": "javaparser-core-3.28.2.jar",
+      "sha256": "b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd"
+    },
+    {
+      "name": "javassist-3.31.0-GA.jar",
+      "sha256": "44b6b900ca352f4a0048e9428efab16582a014e10f8f65b4e58f5136c704624e"
+    },
+    {
+      "name": "guava-33.6.0-jre.jar",
+      "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+    },
+    {
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+    },
+    {
+      "name": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+    },
+    {
+      "name": "error_prone_annotations-2.47.0.jar",
+      "sha256": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d"
+    },
+    {
+      "name": "j2objc-annotations-3.1.jar",
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+    },
+    {
+      "name": "checker-qual-3.55.1.jar",
+      "sha256": "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288"
+    },
+    {
+      "name": "spoon-core-10.4.2.jar",
+      "sha256": "906075e5059c13a5727762257456751571c723eb1e4f81aa2a859b6507c437d8"
+    },
+    {
+      "name": "org.eclipse.jdt.core-3.33.0.jar",
+      "sha256": "c03cbbf5ab447d954efb8268a58dd9f2fe70f9e5d9be0a8371f79d785357eba3"
+    },
+    {
+      "name": "ecj-3.33.0.jar",
+      "sha256": "f7686c4960cf70c2ebc5c500a73a8cfc04541b730c18f1c5c21329889b137f45"
+    },
+    {
+      "name": "jsap-2.1.jar",
+      "sha256": "331746fa62cfbc3368260c5a2e660936ad11be612308c120a044e120361d474e"
+    },
+    {
+      "name": "slf4j-api-1.7.36.jar",
+      "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+    },
+    {
+      "name": "commons-io-2.14.0.jar",
+      "sha256": "e35d1df7232568ed4b81d9a9ed94a0159b3ff6cf1915cc21eef5cb55d7b157a2"
+    },
+    {
+      "name": "maven-model-3.6.0.jar",
+      "sha256": "a1bf0c7856afd1f1b9c81c22818328fb7a796b4047010e08f2e859d1896080a9"
+    },
+    {
+      "name": "plexus-utils-3.1.0.jar",
+      "sha256": "0ffa0ad084ebff5712540a7b7ea0abda487c53d3a18f78c98d1a3675dab9bf61"
+    },
+    {
+      "name": "commons-lang3-3.13.0.jar",
+      "sha256": "82f528cf718c7a3c2f30fc5bc784e3c6a0a10b17605dadb9e16c82ede11e6064"
+    },
+    {
+      "name": "jackson-databind-2.15.2.jar",
+      "sha256": "0eb2fdad6e40ab8832a78c9b22f58196dd970594e8d3d5a26ead87847c4f3a96"
+    },
+    {
+      "name": "jackson-annotations-2.15.2.jar",
+      "sha256": "04e21f94dcfee4b078fa5a5f53047b785aaba69d19de392f616e7a7fe5d3882f"
+    },
+    {
+      "name": "jackson-core-2.15.2.jar",
+      "sha256": "303c99e82b1faa91a0bae5d8fbeb56f7e2adf9b526a900dd723bf140d62bd4b4"
+    },
+    {
+      "name": "commons-compress-1.24.0.jar",
+      "sha256": "fbf2c5d275e513c08f4e4fb539726dbf3ac2142af956ba93efb983244f0c36bd"
+    },
+    {
+      "name": "jspecify-0.3.0.jar",
+      "sha256": "e1c7e1832b6095fcfcbe57485700c7330d53d4e57e2c5bbf9c71819b02e978be"
+    },
+    {
+      "name": "maven-invoker-3.2.0.jar",
+      "sha256": "51cdc34d2092a47f394b31e0545858c022030b47fcf30de16389c15ce7afd17c"
+    },
+    {
+      "name": "maven-shared-utils-3.3.4.jar",
+      "sha256": "7925d9c5a0e2040d24b8fae3f612eb399cbffe5838b33ba368777dc7bddf6dda"
+    },
+    {
+      "name": "javax.inject-1.jar",
+      "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+    },
+    {
+      "name": "gson-2.10.1.jar",
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+    }
+  ]
+}

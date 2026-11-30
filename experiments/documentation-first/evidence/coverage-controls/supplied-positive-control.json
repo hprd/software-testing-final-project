@@ -1,0 +1,530 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "promise": "Returns an array containing Method objects reflecting all the\ndeclared methods of the class or interface represented by this Class object, including public, protected, default (package)\naccess, and private methods, but excluding inherited methods.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p1",
+      "quote": "Returns an array containing Method objects reflecting all the\ndeclared methods of the class or interface represented by this Class object, including public, protected, default (package)\naccess, and private methods, but excluding inherited methods."
+    },
+    {
+      "promise": "If this Class object represents a type that has multiple\ndeclared methods with the same name and parameter types, but different\nreturn types, then the returned array has a Method object for\neach such method.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p2",
+      "quote": "If this Class object represents a type that has multiple\ndeclared methods with the same name and parameter types, but different\nreturn types, then the returned array has a Method object for\neach such method."
+    },
+    {
+      "promise": "If this Class object represents a type that has a class\ninitialization method <clinit>, then the returned array does\nnot have a corresponding Method object.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p3",
+      "quote": "If this Class object represents a type that has a class\ninitialization method <clinit>, then the returned array does\nnot have a corresponding Method object."
+    },
+    {
+      "promise": "If this Class object represents a class or interface with no\ndeclared methods, then the returned array has length 0.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p4",
+      "quote": "If this Class object represents a class or interface with no\ndeclared methods, then the returned array has length 0."
+    },
+    {
+      "promise": "If this Class object represents an array type, a primitive\ntype, or void, then the returned array has length 0.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p5",
+      "quote": "If this Class object represents an array type, a primitive\ntype, or void, then the returned array has length 0."
+    },
+    {
+      "promise": "The elements in the returned array are not sorted and are not in any\nparticular order.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any\nparticular order."
+    },
+    {
+      "promise": "@return  the array of Method objects representing all the\n         declared methods of this class",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p7",
+      "quote": "@return  the array of Method objects representing all the\n         declared methods of this class"
+    },
+    {
+      "promise": "@throws  SecurityException\n         If a security manager, s, is present and any of the\n         following conditions is met:\n\n         \n\n\n         \n the caller's class loader is not the same as the\n         class loader of this class and invocation of\n         s.checkPermission method with\n         RuntimePermission(\"accessDeclaredMembers\")\n         denies access to the declared methods within this class\n\n         \n the caller's class loader is not the same as or an\n         ancestor of the class loader for the current class and\n         invocation of s.checkPackageAccess() denies access to the package\n         of this class",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc1.p8",
+      "quote": "@throws  SecurityException\n         If a security manager, s, is present and any of the\n         following conditions is met:\n\n         \n\n\n         \n the caller's class loader is not the same as the\n         class loader of this class and invocation of\n         s.checkPermission method with\n         RuntimePermission(\"accessDeclaredMembers\")\n         denies access to the declared methods within this class\n\n         \n the caller's class loader is not the same as or an\n         ancestor of the class loader for the current class and\n         invocation of s.checkPackageAccess() denies access to the package\n         of this class"
+    },
+    {
+      "promise": "Instances of the class Class represent classes and interfaces\nin a running Java application. An enum type is a kind of class and an\nannotation type is a kind of interface. Every array also\nbelongs to a class that is reflected as a Class object\nthat is shared by all arrays with the same element type and number\nof dimensions.  The primitive Java types (boolean,\nbyte, char, short,\nint, long, float, and\ndouble), and the keyword void are also\nrepresented as Class objects.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc2",
+      "quote": "Instances of the class Class represent classes and interfaces\nin a running Java application. An enum type is a kind of class and an\nannotation type is a kind of interface. Every array also\nbelongs to a class that is reflected as a Class object\nthat is shared by all arrays with the same element type and number\nof dimensions.  The primitive Java types (boolean,\nbyte, char, short,\nint, long, float, and\ndouble), and the keyword void are also\nrepresented as Class objects."
+    },
+    {
+      "promise": "Class has no public constructor. Instead a Class\nobject is constructed automatically by the Java Virtual Machine\nwhen a class loader invokes one of the\ndefineClass methods\nand passes the bytes of a class file.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc3",
+      "quote": "Class has no public constructor. Instead a Class\nobject is constructed automatically by the Java Virtual Machine\nwhen a class loader invokes one of the\ndefineClass methods\nand passes the bytes of a class file."
+    },
+    {
+      "promise": "The methods of class Class expose many characteristics of a\nclass or interface. Most characteristics are derived from the class\nfile that the class loader passed to the Java Virtual Machine. A few\ncharacteristics are determined by the class loading environment at run time,\nsuch as the module returned by getModule().",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc4",
+      "quote": "The methods of class Class expose many characteristics of a\nclass or interface. Most characteristics are derived from the class\nfile that the class loader passed to the Java Virtual Machine. A few\ncharacteristics are determined by the class loading environment at run time,\nsuch as the module returned by getModule()."
+    },
+    {
+      "promise": "Some methods of class Class expose whether the declaration of\na class or interface in Java source code was enclosed within\nanother declaration. Other methods describe how a class or interface\nis situated in a nest. A nest is a set of\nclasses and interfaces, in the same run-time package, that\nallow mutual access to their private members.\nThe classes and interfaces are known as nestmates.\nOne nestmate acts as the\nnest host, and enumerates the other nestmates which\nbelong to the nest; each of them in turn records it as the nest host.\nThe classes and interfaces which belong to a nest, including its host, are\ndetermined when\nclass files are generated, for example, a Java compiler\nwill typically record a top-level class as the host of a nest where the\nother members are the classes and interfaces whose declarations are\nenclosed within the top-level class declaration.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc5",
+      "quote": "Some methods of class Class expose whether the declaration of\na class or interface in Java source code was enclosed within\nanother declaration. Other methods describe how a class or interface\nis situated in a nest. A nest is a set of\nclasses and interfaces, in the same run-time package, that\nallow mutual access to their private members.\nThe classes and interfaces are known as nestmates.\nOne nestmate acts as the\nnest host, and enumerates the other nestmates which\nbelong to the nest; each of them in turn records it as the nest host.\nThe classes and interfaces which belong to a nest, including its host, are\ndetermined when\nclass files are generated, for example, a Java compiler\nwill typically record a top-level class as the host of a nest where the\nother members are the classes and interfaces whose declarations are\nenclosed within the top-level class declaration."
+    },
+    {
+      "promise": "The following example uses a Class object to print the\nclass name of an object:\n\n\n\n\n    void printClassName(Object obj) {\n        System.out.println(\"The class of \" + obj +\n                           \" is \" + obj.getClass().getName());\n    }",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc6",
+      "quote": "The following example uses a Class object to print the\nclass name of an object:\n\n\n\n\n    void printClassName(Object obj) {\n        System.out.println(\"The class of \" + obj +\n                           \" is \" + obj.getClass().getName());\n    }"
+    },
+    {
+      "promise": "It is also possible to get the Class object for a named\ntype (or for void) using a class literal.  See Section 15.8.2 of\nThe Java\u2122 Language Specification.\nFor example:\n\n\n\n    System.out.println(\"The name of class Foo is: \"+Foo.class.getName());",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc7",
+      "quote": "It is also possible to get the Class object for a named\ntype (or for void) using a class literal.  See Section 15.8.2 of\nThe Java\u2122 Language Specification.\nFor example:\n\n\n\n    System.out.println(\"The name of class Foo is: \"+Foo.class.getName());"
+    },
+    {
+      "promise": "@param <T> the type of the class modeled by this Class\nobject.  For example, the type of String.class is Class<String>.  Use Class<?> if the class being modeled is\nunknown.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc8",
+      "quote": "@param <T> the type of the class modeled by this Class\nobject.  For example, the type of String.class is Class<String>.  Use Class<?> if the class being modeled is\nunknown."
+    },
+    {
+      "promise": "Throws a SecurityException if the calling thread is not allowed\nto access the specified package.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p1",
+      "quote": "Throws a SecurityException if the calling thread is not allowed\nto access the specified package."
+    },
+    {
+      "promise": "During class loading, this method may be called by the loadClass\nmethod of class loaders and by the Java Virtual Machine to ensure that\nthe caller is allowed to access the package of the class that is\nbeing loaded.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p2",
+      "quote": "During class loading, this method may be called by the loadClass\nmethod of class loaders and by the Java Virtual Machine to ensure that\nthe caller is allowed to access the package of the class that is\nbeing loaded."
+    },
+    {
+      "promise": "This method checks if the specified package starts with or equals\nany of the packages in the package.access Security Property.\nAn implementation may also check the package against an additional\nlist of restricted packages as noted below. If the package is restricted,\n#checkPermission(Permission) is called with a\nRuntimePermission(\"accessClassInPackage.\"+pkg) permission.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p3",
+      "quote": "This method checks if the specified package starts with or equals\nany of the packages in the package.access Security Property.\nAn implementation may also check the package against an additional\nlist of restricted packages as noted below. If the package is restricted,\n#checkPermission(Permission) is called with a\nRuntimePermission(\"accessClassInPackage.\"+pkg) permission."
+    },
+    {
+      "promise": "If this method is overridden, then super.checkPackageAccess\nshould be called as the first line in the overridden method.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p4",
+      "quote": "If this method is overridden, then super.checkPackageAccess\nshould be called as the first line in the overridden method."
+    },
+    {
+      "promise": "@implNote\nThis implementation also restricts all non-exported packages of modules\nloaded by the platform class loader or its ancestors. A \"non-exported package\"\nrefers to a package that is not exported to all modules. Specifically,\nit refers to a package that either is not exported at all by its\ncontaining module or is exported in a qualified fashion by its\ncontaining module.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p5",
+      "quote": "@implNote\nThis implementation also restricts all non-exported packages of modules\nloaded by the platform class loader or its ancestors. A \"non-exported package\"\nrefers to a package that is not exported to all modules. Specifically,\nit refers to a package that either is not exported at all by its\ncontaining module or is exported in a qualified fashion by its\ncontaining module."
+    },
+    {
+      "promise": "@param      pkg   the package name.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p6",
+      "quote": "@param      pkg   the package name."
+    },
+    {
+      "promise": "@throws     SecurityException  if the calling thread does not have\n            permission to access the specified package.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p7",
+      "quote": "@throws     SecurityException  if the calling thread does not have\n            permission to access the specified package."
+    },
+    {
+      "promise": "@throws     NullPointerException if the package name argument is\n            null.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc9.p8",
+      "quote": "@throws     NullPointerException if the package name argument is\n            null."
+    },
+    {
+      "promise": "Throws a SecurityException if the requested\naccess, specified by the given permission, is not permitted based\non the security policy currently in effect.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc10.p1",
+      "quote": "Throws a SecurityException if the requested\naccess, specified by the given permission, is not permitted based\non the security policy currently in effect."
+    },
+    {
+      "promise": "This method calls AccessController.checkPermission\nwith the given permission.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc10.p2",
+      "quote": "This method calls AccessController.checkPermission\nwith the given permission."
+    },
+    {
+      "promise": "@param     perm   the requested permission.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc10.p3",
+      "quote": "@param     perm   the requested permission."
+    },
+    {
+      "promise": "@exception SecurityException if access is not permitted based on\n           the current security policy.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc10.p4",
+      "quote": "@exception SecurityException if access is not permitted based on\n           the current security policy."
+    },
+    {
+      "promise": "@exception NullPointerException if the permission argument is\n           null.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc10.p5",
+      "quote": "@exception NullPointerException if the permission argument is\n           null."
+    },
+    {
+      "promise": "Returns the platform class loader.  All\nplatform classes are visible to\nthe platform class loader.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc11.p1",
+      "quote": "Returns the platform class loader.  All\nplatform classes are visible to\nthe platform class loader."
+    },
+    {
+      "promise": "@implNote The name of the builtin platform class loader is\n\"platform\".",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc11.p2",
+      "quote": "@implNote The name of the builtin platform class loader is\n\"platform\"."
+    },
+    {
+      "promise": "@return  The platform ClassLoader.",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc11.p3",
+      "quote": "@return  The platform ClassLoader."
+    },
+    {
+      "promise": "@throws  SecurityException\n         If a security manager is present, and the caller's class loader is\n         not null, and the caller's class loader is not the same\n         as or an ancestor of the platform class loader,\n         and the caller does not have the\n         RuntimePermission(\"getClassLoader\")",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc11.p4",
+      "quote": "@throws  SecurityException\n         If a security manager is present, and the caller's class loader is\n         not null, and the caller's class loader is not the same\n         as or an ancestor of the platform class loader,\n         and the caller does not have the\n         RuntimePermission(\"getClassLoader\")"
+    },
+    {
+      "promise": "@spec JPMS",
+      "conditions": "All conditions in the quoted passage apply",
+      "source": "doc11.p6",
+      "quote": "@spec JPMS"
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        1
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "promise",
+      "facts": [
+        3
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p4",
+      "kind": "promise",
+      "facts": [
+        4
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p5",
+      "kind": "promise",
+      "facts": [
+        5
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p6",
+      "kind": "promise",
+      "facts": [
+        6
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p7",
+      "kind": "promise",
+      "facts": [
+        7
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p8",
+      "kind": "promise",
+      "facts": [
+        8
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc1.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc2",
+      "kind": "promise",
+      "facts": [
+        9
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc3",
+      "kind": "promise",
+      "facts": [
+        10
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc4",
+      "kind": "promise",
+      "facts": [
+        11
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc5",
+      "kind": "promise",
+      "facts": [
+        12
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc6",
+      "kind": "promise",
+      "facts": [
+        13
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc7",
+      "kind": "promise",
+      "facts": [
+        14
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc8",
+      "kind": "promise",
+      "facts": [
+        15
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p1",
+      "kind": "promise",
+      "facts": [
+        16
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p2",
+      "kind": "promise",
+      "facts": [
+        17
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p3",
+      "kind": "promise",
+      "facts": [
+        18
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p4",
+      "kind": "promise",
+      "facts": [
+        19
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p5",
+      "kind": "promise",
+      "facts": [
+        20
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p6",
+      "kind": "promise",
+      "facts": [
+        21
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p7",
+      "kind": "promise",
+      "facts": [
+        22
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p8",
+      "kind": "promise",
+      "facts": [
+        23
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc9.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p1",
+      "kind": "promise",
+      "facts": [
+        24
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p2",
+      "kind": "promise",
+      "facts": [
+        25
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p3",
+      "kind": "promise",
+      "facts": [
+        26
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p4",
+      "kind": "promise",
+      "facts": [
+        27
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p5",
+      "kind": "promise",
+      "facts": [
+        28
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc10.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p1",
+      "kind": "promise",
+      "facts": [
+        29
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p2",
+      "kind": "promise",
+      "facts": [
+        30
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p3",
+      "kind": "promise",
+      "facts": [
+        31
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p4",
+      "kind": "promise",
+      "facts": [
+        32
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    },
+    {
+      "source": "doc11.p6",
+      "kind": "promise",
+      "facts": [
+        33
+      ],
+      "reason": "Explicitly supplied test evidence; not an LLM classification"
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "Method order may be A,B or B,A",
+      "conditions": "Two distinguishable methods",
+      "preserves": [
+        "Every extracted guarantee remains binding"
+      ],
+      "why_allowed": "Ordering unspecified",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    }
+  ],
+  "missing_information": []
+}

@@ -1,0 +1,77 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "promise": "The returned array contains Method objects reflecting all declared methods of the class or interface, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+      "conditions": "When this Class object represents a type with declared methods",
+      "source": "doc1",
+      "quote": "Returns an array containing {@code Method} objects reflecting all the declared methods of the class or interface represented by this {@code Class} object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+    },
+    {
+      "promise": "If a class has multiple declared methods with the same name and parameter types but different return types, the returned array includes a Method object for each such method",
+      "conditions": "When this Class object represents a type that has multiple declared methods with the same signature but different return types",
+      "source": "doc1",
+      "quote": "If this {@code Class} object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a {@code Method} object for each such method."
+    },
+    {
+      "promise": "The returned array does not include a Method object for the class initialization method <clinit>",
+      "conditions": "When this Class object represents a type that has a class initialization method",
+      "source": "doc1",
+      "quote": "If this {@code Class} object represents a type that has a class initialization method {@code <clinit>}, then the returned array does not have a corresponding {@code Method} object."
+    },
+    {
+      "promise": "The returned array has length 0 if the class or interface has no declared methods, or if it represents an array type, a primitive type, or void",
+      "conditions": "When this Class object represents a class or interface with no declared methods, or represents an array type, a primitive type, or void",
+      "source": "doc1",
+      "quote": "If this {@code Class} object represents a class or interface with no declared methods, then the returned array has length 0. If this {@code Class} object represents an array type, a primitive type, or void, then the returned array has length 0."
+    },
+    {
+      "promise": "The elements in the returned array are not sorted and are not in any particular order",
+      "conditions": "Always for the returned array of Method objects",
+      "source": "doc1",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The order of Method objects in the returned array can vary between different executions or JVM implementations",
+      "conditions": "When the same Class object is used to call getDeclaredMethods() multiple times",
+      "preserves": [
+        "All declared methods are included",
+        "No inherited methods are included",
+        "No <clinit> method is included",
+        "Array length is 0 if no declared methods exist or if representing array/primitive/void types"
+      ],
+      "why_allowed": "The documentation explicitly states that the elements in the returned array are not sorted and are not in any particular order, which allows for different ordering as long as all required elements are present.",
+      "source": "doc1",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    },
+    {
+      "behavior": "Two identical Class objects may return Method arrays with the same elements but in a different order when getDeclaredMethods() is called",
+      "conditions": "When comparing results from two separate calls to getDeclaredMethods() on the same Class object",
+      "preserves": [
+        "All declared methods are included",
+        "No inherited methods are included",
+        "No <clinit> method is included",
+        "Array length is 0 if no declared methods exist or if representing array/primitive/void types"
+      ],
+      "why_allowed": "The documentation does not mandate a specific order, so different JVM implementations or even different calls to the same method can return elements in varying orders as long as all required elements are included.",
+      "source": "doc1",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    },
+    {
+      "behavior": "A class with multiple methods having identical signatures but different return types can have its Method objects appear in varying orders within the returned array across different invocations or JVMs",
+      "conditions": "When a Class object represents a type with overloaded methods that differ only by return type",
+      "preserves": [
+        "Each overloaded method is represented by a distinct Method object",
+        "All such methods are included in the array",
+        "No inherited methods are included",
+        "No <clinit> method is included"
+      ],
+      "why_allowed": "The documentation does not specify an ordering for elements with identical signatures but different return types, allowing implementations to choose any order as long as all such methods are represented.",
+      "source": "doc1",
+      "quote": "If this {@code Class} object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a {@code Method} object for each such method."
+    }
+  ],
+  "missing_information": []
+}

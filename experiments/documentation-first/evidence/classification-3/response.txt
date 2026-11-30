@@ -1,0 +1,89 @@
+{
+    "status": "alternatives_found",
+    "facts": [
+        {
+            "promise": "The returned array contains Method objects reflecting all declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods.",
+            "conditions": "When the Class object represents a type with declared methods.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "Returns an array containing {@code Method} objects reflecting all the declared methods of the class or interface represented by this {@code Class} object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+        },
+        {
+            "promise": "If a class has multiple declared methods with the same name and parameter types but different return types, the returned array includes a Method object for each such method.",
+            "conditions": "When the Class object represents a type that has multiple declared methods with the same signature but different return types.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "If this {@code Class} object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a {@code Method} object for each such method."
+        },
+        {
+            "promise": "The returned array does not include a Method object for the class initialization method <clinit>.",
+            "conditions": "When the Class object represents a type that has a class initialization method.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "If this {@code Class} object represents a type that has a class initialization method {@code <clinit>}, then the returned array does <em>not</em> have a corresponding {@code Method} object."
+        },
+        {
+            "promise": "The elements in the returned array are not sorted and are not in any particular order.",
+            "conditions": "For all invocations of getDeclaredMethods() on any Class object.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "The elements in the returned array are not sorted and are not in any particular order."
+        },
+        {
+            "promise": "If the Class object represents a class or interface with no declared methods, then the returned array has length 0.",
+            "conditions": "When the Class object represents a type with no declared methods.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "If this {@code Class} object represents a class or interface with no declared methods, then the returned array has length 0."
+        },
+        {
+            "promise": "If the Class object represents an array type, a primitive type, or void, then the returned array has length 0.",
+            "conditions": "When the Class object represents an array type, a primitive type, or void.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "If this {@code Class} object represents an array type, a primitive type, or void, then the returned array has length 0."
+        },
+        {
+            "promise": "The API throws SecurityException if a security manager is present and access to declared methods is denied.",
+            "conditions": "When a security manager is installed and access checks fail.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "If a security manager, <i>s</i>, is present and any of the following conditions is met: ... denies access to the declared methods within this class"
+        }
+    ],
+    "alternatives": [
+        {
+            "behavior": "The order of Method objects in the returned array can vary between different invocations or different JVM implementations.",
+            "conditions": "When the Class object has multiple declared methods and no specific ordering is required by the API.",
+            "preserves": [
+                "All declared methods are included",
+                "Inherited methods are excluded",
+                "The <clinit> method is excluded",
+                "Array length is 0 for types with no declared methods or for array/primitive/void types"
+            ],
+            "why_allowed": "The documentation explicitly states that the elements in the returned array are not sorted and are not in any particular order.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "The elements in the returned array are not sorted and are not in any particular order."
+        },
+        {
+            "behavior": "Two invocations of getDeclaredMethods() on the same Class object may return arrays with different internal ordering of Method objects.",
+            "conditions": "When the Class object has multiple declared methods and the JVM implementation does not enforce a consistent ordering.",
+            "preserves": [
+                "All declared methods are included",
+                "Inherited methods are excluded",
+                "The <clinit> method is excluded",
+                "Array length is 0 for types with no declared methods or for array/primitive/void types"
+            ],
+            "why_allowed": "The documentation does not mandate a specific order, allowing implementations to choose their own internal ordering strategy.",
+            "source": "f70f5e7f4eadfb73689200c2",
+            "quote": "The elements in the returned array are not sorted and are not in any particular order."
+        },
+        {
+            "behavior": "An implementation may return a different internal representation of the same set of Method objects (e.g., using a different data structure or internal indexing) as long as the external behavior matches the documented contract.",
+            "conditions": "When the Class object has declared methods and the JVM implementation chooses to vary its internal storage or retrieval mechanism.",
+            "preserves": [
+                "All declared methods are included",
+                "Inherited methods are excluded",
+                "The <clinit> method is excluded",
+                "Array length is 0 for types with no declared methods or for array/primitive/void types"
+            ],
+            "why_allowed": "The API contract only specifies the content and exclusion criteria of the returned array, not its internal representation.",
+            "source": "",
+            "quote": ""
+        }
+    ],
+    "missing_information": []
+}

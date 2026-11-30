@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-30T09:43:51.739107+00:00",
+  "version": "extension-v2-docs-first-9-plain-text-distinct-behaviors",
+  "scope": "Revalidation of unchanged saved response, no new model call, no historical result replacement",
+  "validator_sha256": "f5c32d96842ab709cf853836f0b5a0ae7e1bb3fd57a9571452e5227038a09416",
+  "text_renderer_sha256": "a17df7f26383f5950d86c11e5ef2d090edc84b34072b7f47bcf0d849de726ec3",
+  "schema_and_plain_text_quotation_checks": "passed",
+  "fact_quotes_passed": 5,
+  "alternative_quotes_passed": 3,
+  "semantic_validation": "not_established",
+  "remaining_issues": [
+    "Overlapping ordering proposals",
+    "Supplied security conditions omitted from promises",
+    "No concrete pair of example outcomes"
+  ],
+  "approved_for_generation": false
+}

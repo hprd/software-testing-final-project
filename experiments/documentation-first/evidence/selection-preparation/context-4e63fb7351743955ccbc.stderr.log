@@ -1,0 +1,7 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by com.google.gson.internal.reflect.ReflectionHelper (file:/misc/scratch/hkp423/testing-tools/maven-repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar) to constructor java.util.Collections$EmptyList()
+WARNING: Please consider reporting this to the maintainers of com.google.gson.internal.reflect.ReflectionHelper
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release

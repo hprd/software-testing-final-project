@@ -9,10 +9,10 @@ The review target is deliberately selected as a known manual experiment. This is
 1. `Agent/run.py` runs a fresh unpatched target baseline and inventories the full project's conventional main/test source roots using `Agent/src/Inventory.java`.
 2. The experiment wrapper selects records in the pinned source bounds of `testOfEnumeration`. It preserves all calls within the method, including constructors, references, project calls, and unresolved calls; selection does not depend on an expected classification.
 3. `Agent/contracts_deep_dive.py` groups those calls and extracts raw class and same-name method Javadoc from the selected JDK's `lib/src.zip`. It retains source-archive and documentation hashes and leaves unavailable documentation explicit.
-4. `Agent/pipeline.py` asks the model's inventory-review role to list every scoped API group, then uses `Agent/orchestrator.py` for the contract-extraction, variation-proposal, and adversarial-review roles on `Hashtable.keys()`. These are sequential requests to the same local model.
+4. `Agent/pipeline.py` routes the selected `Hashtable.keys()` group directly to `Agent/orchestrator.py` for contract extraction, variation proposals, and adversarial review. These are sequential requests to the same local model; there is no LLM inventory-listing step.
 5. Record a separate source-based assessment of the actual model response. The coding assistant's assessment is not independent human validation. A model proposal and a matching quotation do not establish a correct contract interpretation or a valid implementation.
 
-The wrapper calls the existing infrastructure; it does not replace its prompts, supply the manual reversal scenario, or feed the scanner's built-in Hashtable `findings.json` rule to the LLM. The staged reviewer sees documentation and an API signature, without the manual patch or its failure result. The list-review role sees the scoped API groups and sample call expressions. This run does not generate or execute a perturbation.
+The wrapper calls the existing infrastructure; it does not replace its prompts, supply the manual reversal scenario, or feed the scanner's built-in Hashtable `findings.json` rule to the LLM. The staged reviewer sees documentation and an API signature, without the manual patch or its failure result. Compiler grouping and sample call expressions are retained as inventory metadata. The current path does not generate or execute a perturbation.
 
 The method-bound selection is specific to the pinned source format. The scanner uses an approximate classpath assembled from the Maven cache and does not trace values across statements or methods. Documentation collection includes same-name overloads and does not automatically expand all inherited or linked contracts. These limits remain visible even if the model review completes.
 
@@ -38,4 +38,10 @@ python3.11 experiments/classifying-nondeterministic-specification/run.py review 
 
 Preparation requires the pinned revision with clean tracked source. It requires a fresh passing single-target Surefire report before collecting documentation. The baseline runs offline and clears inherited JVM/Maven options. Review preserves the exact request JSON before each request and the full response afterward, including failures. It refuses to overwrite an existing request directory; preserve interrupted evidence and use another output for a fresh attempt.
 
+The saved November 20 pilot used the earlier path, including an inventory-listing request. Its results and original requests remain historical evidence; a fresh run now starts model analysis with contract extraction.
+
 `build/` contains the full generated inventory and local run artifacts and is ignored. Selected shareable evidence is under `evidence/`; [RESULTS.md](RESULTS.md) records the live run and its separate source-based assessment. The model proposed ordering variability, but its staged review stopped at quotation validation before the critic. Absolute paths in saved evidence describe the original run and are not portable setup requirements.
+
+## Documentation coverage follow-up
+
+The [November 30 recheck](../source-context-comparison/DOCUMENTATION-RECHECK.md) reproduced preparation and recovered direct Javadoc/source for all six non-JDK groups with both JavaParser and Spoon when supplied the pinned project source and matching JUnit 5.14.4 source JAR. The default JDK-only collector still reports those six gaps; the supplementary extraction is not yet integrated into the review payload. No new LLM review was run.

@@ -1,0 +1,1191 @@
+{
+  "tool": "Spoon 10.4.2",
+  "configuration": "Java 11 compliance; noClasspath=false; runtime JDK classpath; same selected source root; depth 2, cap 40 methods per root",
+  "diagnostics": [],
+  "roots": [
+    {
+      "target": "java.util.Hashtable#keys",
+      "javadoc": [
+        {
+          "file": "java/util/Hashtable.java",
+          "start_line": 260,
+          "end_line": 271,
+          "text": "/**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */"
+        }
+      ],
+      "class_javadoc": [
+        {
+          "file": "java/util/Hashtable.java",
+          "start_line": 34,
+          "end_line": 134,
+          "text": "/**\n * This class implements a hash table, which maps keys to values. Any\n * non-{@code null} object can be used as a key or as a value. <p>\n *\n * To successfully store and retrieve objects from a hashtable, the\n * objects used as keys must implement the {@code hashCode}\n * method and the {@code equals} method. <p>\n *\n * An instance of {@code Hashtable} has two parameters that affect its\n * performance: <i>initial capacity</i> and <i>load factor</i>.  The\n * <i>capacity</i> is the number of <i>buckets</i> in the hash table, and the\n * <i>initial capacity</i> is simply the capacity at the time the hash table\n * is created.  Note that the hash table is <i>open</i>: in the case of a \"hash\n * collision\", a single bucket stores multiple entries, which must be searched\n * sequentially.  The <i>load factor</i> is a measure of how full the hash\n * table is allowed to get before its capacity is automatically increased.\n * The initial capacity and load factor parameters are merely hints to\n * the implementation.  The exact details as to when and whether the rehash\n * method is invoked are implementation-dependent.<p>\n *\n * Generally, the default load factor (.75) offers a good tradeoff between\n * time and space costs.  Higher values decrease the space overhead but\n * increase the time cost to look up an entry (which is reflected in most\n * {@code Hashtable} operations, including {@code get} and {@code put}).<p>\n *\n * The initial capacity controls a tradeoff between wasted space and the\n * need for {@code rehash} operations, which are time-consuming.\n * No {@code rehash} operations will <i>ever</i> occur if the initial\n * capacity is greater than the maximum number of entries the\n * {@code Hashtable} will contain divided by its load factor.  However,\n * setting the initial capacity too high can waste space.<p>\n *\n * If many entries are to be made into a {@code Hashtable},\n * creating it with a sufficiently large capacity may allow the\n * entries to be inserted more efficiently than letting it perform\n * automatic rehashing as needed to grow the table. <p>\n *\n * This example creates a hashtable of numbers. It uses the names of\n * the numbers as keys:\n * <pre>   {@code\n *   Hashtable<String, Integer> numbers\n *     = new Hashtable<String, Integer>();\n *   numbers.put(\"one\", 1);\n *   numbers.put(\"two\", 2);\n *   numbers.put(\"three\", 3);}</pre>\n *\n * <p>To retrieve a number, use the following code:\n * <pre>   {@code\n *   Integer n = numbers.get(\"two\");\n *   if (n != null) {\n *     System.out.println(\"two = \" + n);\n *   }}</pre>\n *\n * <p>The iterators returned by the {@code iterator} method of the collections\n * returned by all of this class's \"collection view methods\" are\n * <em>fail-fast</em>: if the Hashtable is structurally modified at any time\n * after the iterator is created, in any way except through the iterator's own\n * {@code remove} method, the iterator will throw a {@link\n * ConcurrentModificationException}.  Thus, in the face of concurrent\n * modification, the iterator fails quickly and cleanly, rather than risking\n * arbitrary, non-deterministic behavior at an undetermined time in the future.\n * The Enumerations returned by Hashtable's {@link #keys keys} and\n * {@link #elements elements} methods are <em>not</em> fail-fast; if the\n * Hashtable is structurally modified at any time after the enumeration is\n * created then the results of enumerating are undefined.\n *\n * <p>Note that the fail-fast behavior of an iterator cannot be guaranteed\n * as it is, generally speaking, impossible to make any hard guarantees in the\n * presence of unsynchronized concurrent modification.  Fail-fast iterators\n * throw {@code ConcurrentModificationException} on a best-effort basis.\n * Therefore, it would be wrong to write a program that depended on this\n * exception for its correctness: <i>the fail-fast behavior of iterators\n * should be used only to detect bugs.</i>\n *\n * <p>As of the Java 2 platform v1.2, this class was retrofitted to\n * implement the {@link Map} interface, making it a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n *\n * Java Collections Framework</a>.  Unlike the new collection\n * implementations, {@code Hashtable} is synchronized.  If a\n * thread-safe implementation is not needed, it is recommended to use\n * {@link HashMap} in place of {@code Hashtable}.  If a thread-safe\n * highly-concurrent implementation is desired, then it is recommended\n * to use {@link java.util.concurrent.ConcurrentHashMap} in place of\n * {@code Hashtable}.\n *\n * @param <K> the type of keys maintained by this map\n * @param <V> the type of mapped values\n *\n * @author  Arthur van Hoff\n * @author  Josh Bloch\n * @author  Neal Gafter\n * @see     Object#equals(java.lang.Object)\n * @see     Object#hashCode()\n * @see     Hashtable#rehash()\n * @see     Collection\n * @see     Map\n * @see     HashMap\n * @see     TreeMap\n * @since 1.0\n */"
+        }
+      ],
+      "result": {
+        "methods": [
+          {
+            "depth": 0,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 260,
+              "end_line": 274,
+              "text": "/**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */\n    public synchronized Enumeration<K> keys() {\n        return this.<K>getEnumeration(KEYS);\n    }"
+            },
+            "calls": [
+              {
+                "expression": "this.<K>getEnumeration(java.util.Hashtable.KEYS)",
+                "target": "java.util.Hashtable#getEnumeration(int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 618,
+                  "end_line": 624,
+                  "text": "private <T> Enumeration<T> getEnumeration(int type) {\n        if (count == 0) {\n            return Collections.emptyEnumeration();\n        } else {\n            return new Enumerator<>(type, false);\n        }\n    }"
+                },
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "java.util.Hashtable.KEYS",
+                "target": "java.util.Hashtable.KEYS",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1425,
+                  "end_line": 1426,
+                  "text": "// Types of Enumerations/Iterations\n    private static final int KEYS = 0;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 618,
+              "end_line": 624,
+              "text": "private <T> Enumeration<T> getEnumeration(int type) {\n        if (count == 0) {\n            return Collections.emptyEnumeration();\n        } else {\n            return new Enumerator<>(type, false);\n        }\n    }"
+            },
+            "calls": [
+              {
+                "expression": "java.util.Collections.emptyEnumeration()",
+                "target": "java.util.Collections#emptyEnumeration()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "new Enumerator<>(type, false)",
+                "target": "java.util.Hashtable.Enumerator#java.util.Hashtable$Enumerator(int,boolean)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1457,
+                  "end_line": 1460,
+                  "text": "Enumerator(int type, boolean iterator) {\n            this.type = type;\n            this.iterator = iterator;\n        }"
+                },
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "count",
+                "target": "count",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 144,
+                  "end_line": 147,
+                  "text": "/**\n     * The total number of entries in the hash table.\n     */\n    private transient int count;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 1457,
+              "end_line": 1460,
+              "text": "Enumerator(int type, boolean iterator) {\n            this.type = type;\n            this.iterator = iterator;\n        }"
+            },
+            "calls": [
+              {
+                "expression": "super()",
+                "target": "java.lang.Object#java.lang.Object()",
+                "resolution": "declaration_only"
+              }
+            ],
+            "fields": [
+              {
+                "expression": "this.type",
+                "target": "type",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1442,
+                  "end_line": 1442,
+                  "text": "final int type;"
+                }
+              },
+              {
+                "expression": "this.iterator",
+                "target": "iterator",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1444,
+                  "end_line": 1448,
+                  "text": "/**\n         * Indicates whether this Enumerator is serving as an Iterator\n         * or an Enumeration.  (true -> Iterator).\n         */\n        final boolean iterator;"
+                }
+              }
+            ]
+          }
+        ],
+        "queued_after_node_cap": 0
+      }
+    },
+    {
+      "target": "java.util.stream.ReferencePipeline#findFirst",
+      "javadoc": [],
+      "class_javadoc": [
+        {
+          "file": "java/util/stream/ReferencePipeline.java",
+          "start_line": 48,
+          "end_line": 56,
+          "text": "/**\n * Abstract base class for an intermediate pipeline stage or pipeline source\n * stage implementing whose elements are of type {@code U}.\n *\n * @param <P_IN> type of elements in the upstream source\n * @param <P_OUT> type of elements in produced by this stage\n *\n * @since 1.8\n */"
+        }
+      ],
+      "result": {
+        "methods": [
+          {
+            "depth": 0,
+            "source": {
+              "file": "java/util/stream/ReferencePipeline.java",
+              "start_line": 541,
+              "end_line": 544,
+              "text": "@Override\n    public final Optional<P_OUT> findFirst() {\n        return evaluate(FindOps.makeRef(true));\n    }"
+            },
+            "calls": [
+              {
+                "expression": "evaluate(java.util.stream.FindOps.makeRef(true))",
+                "target": "java.util.stream.AbstractPipeline#evaluate(java.util.stream.TerminalOp)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 217,
+                  "end_line": 235,
+                  "text": "// Terminal evaluation methods\n\n    /**\n     * Evaluate the pipeline with a terminal operation to produce a result.\n     *\n     * @param <R> the type of result\n     * @param terminalOp the terminal operation to be applied to the pipeline.\n     * @return the result\n     */\n    final <R> R evaluate(TerminalOp<E_OUT, R> terminalOp) {\n        assert getOutputShape() == terminalOp.inputShape();\n        if (linkedOrConsumed)\n            throw new IllegalStateException(MSG_STREAM_LINKED);\n        linkedOrConsumed = true;\n\n        return isParallel()\n               ? terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))\n               : terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()));\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "java.util.stream.FindOps.makeRef(true)",
+                "target": "java.util.stream.FindOps#makeRef(boolean)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 49,
+                  "end_line": 61,
+                  "text": "/**\n     * Constructs a {@code TerminalOp} for streams of objects.\n     *\n     * @param <T> the type of elements of the stream\n     * @param mustFindFirst whether the {@code TerminalOp} must produce the\n     *        first element in the encounter order\n     * @return a {@code TerminalOp} implementing the find operation\n     */\n    @SuppressWarnings(\"unchecked\")\n    public static <T> TerminalOp<T, Optional<T>> makeRef(boolean mustFindFirst) {\n        return (TerminalOp<T, Optional<T>>)\n                (mustFindFirst ? FindSink.OfRef.OP_FIND_FIRST : FindSink.OfRef.OP_FIND_ANY);\n    }"
+                },
+                "has_body": true
+              }
+            ],
+            "fields": []
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 217,
+              "end_line": 235,
+              "text": "// Terminal evaluation methods\n\n    /**\n     * Evaluate the pipeline with a terminal operation to produce a result.\n     *\n     * @param <R> the type of result\n     * @param terminalOp the terminal operation to be applied to the pipeline.\n     * @return the result\n     */\n    final <R> R evaluate(TerminalOp<E_OUT, R> terminalOp) {\n        assert getOutputShape() == terminalOp.inputShape();\n        if (linkedOrConsumed)\n            throw new IllegalStateException(MSG_STREAM_LINKED);\n        linkedOrConsumed = true;\n\n        return isParallel()\n               ? terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))\n               : terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()));\n    }"
+            },
+            "calls": [
+              {
+                "expression": "getOutputShape()",
+                "target": "java.util.stream.AbstractPipeline#getOutputShape()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 555,
+                  "end_line": 565,
+                  "text": "// Shape-specific abstract methods, implemented by XxxPipeline classes\n\n    /**\n     * Get the output shape of the pipeline.  If the pipeline is the head,\n     * then it's output shape corresponds to the shape of the source.\n     * Otherwise, it's output shape corresponds to the output shape of the\n     * associated operation.\n     *\n     * @return the output shape\n     */\n    abstract StreamShape getOutputShape();"
+                },
+                "has_body": false
+              },
+              {
+                "expression": "terminalOp.inputShape()",
+                "target": "java.util.stream.TerminalOp#inputShape()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 46,
+                  "end_line": 53,
+                  "text": "/**\n     * Gets the shape of the input type of this operation.\n     *\n     * @implSpec The default returns {@code StreamShape.REFERENCE}.\n     *\n     * @return StreamShape of the input type of this operation\n     */\n    default StreamShape inputShape() { return StreamShape.REFERENCE; }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "new java.lang.IllegalStateException(java.util.stream.AbstractPipeline.MSG_STREAM_LINKED)",
+                "target": "java.lang.IllegalStateException#java.lang.IllegalStateException(java.lang.String)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "isParallel()",
+                "target": "java.util.stream.AbstractPipeline#isParallel()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 371,
+                  "end_line": 374,
+                  "text": "@Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))",
+                "target": "java.util.stream.TerminalOp#evaluateParallel(java.util.stream.PipelineHelper,java.util.Spliterator)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 68,
+                  "end_line": 85,
+                  "text": "/**\n     * Performs a parallel evaluation of the operation using the specified\n     * {@code PipelineHelper}, which describes the upstream intermediate\n     * operations.\n     *\n     * @implSpec The default performs a sequential evaluation of the operation\n     * using the specified {@code PipelineHelper}.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source spliterator\n     * @return the result of the evaluation\n     */\n    default <P_IN> R evaluateParallel(PipelineHelper<E_IN> helper,\n                                      Spliterator<P_IN> spliterator) {\n        if (Tripwire.ENABLED)\n            Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\");\n        return evaluateSequential(helper, spliterator);\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "sourceSpliterator(terminalOp.getOpFlags())",
+                "target": "java.util.stream.AbstractPipeline#sourceSpliterator(int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 389,
+                  "end_line": 453,
+                  "text": "/**\n     * Get the source spliterator for this pipeline stage.  For a sequential or\n     * stateless parallel pipeline, this is the source spliterator.  For a\n     * stateful parallel pipeline, this is a spliterator describing the results\n     * of all computations up to and including the most recent stateful\n     * operation.\n     */\n    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.getOpFlags()",
+                "target": "java.util.stream.TerminalOp#getOpFlags()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 55,
+                  "end_line": 66,
+                  "text": "/**\n     * Gets the stream flags of the operation.  Terminal operations may set a\n     * limited subset of the stream flags defined in {@link StreamOpFlag}, and\n     * these flags are combined with the previously combined stream and\n     * intermediate operation flags for the pipeline.\n     *\n     * @implSpec The default implementation returns zero.\n     *\n     * @return the stream flags for this operation\n     * @see StreamOpFlag\n     */\n    default int getOpFlags() { return 0; }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()))",
+                "target": "java.util.stream.TerminalOp#evaluateSequential(java.util.stream.PipelineHelper,java.util.Spliterator)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 87,
+                  "end_line": 97,
+                  "text": "/**\n     * Performs a sequential evaluation of the operation using the specified\n     * {@code PipelineHelper}, which describes the upstream intermediate\n     * operations.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source spliterator\n     * @return the result of the evaluation\n     */\n    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+                },
+                "has_body": false
+              },
+              {
+                "expression": "sourceSpliterator(terminalOp.getOpFlags())",
+                "target": "java.util.stream.AbstractPipeline#sourceSpliterator(int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 389,
+                  "end_line": 453,
+                  "text": "/**\n     * Get the source spliterator for this pipeline stage.  For a sequential or\n     * stateless parallel pipeline, this is the source spliterator.  For a\n     * stateful parallel pipeline, this is a spliterator describing the results\n     * of all computations up to and including the most recent stateful\n     * operation.\n     */\n    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.getOpFlags()",
+                "target": "java.util.stream.TerminalOp#getOpFlags()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 55,
+                  "end_line": 66,
+                  "text": "/**\n     * Gets the stream flags of the operation.  Terminal operations may set a\n     * limited subset of the stream flags defined in {@link StreamOpFlag}, and\n     * these flags are combined with the previously combined stream and\n     * intermediate operation flags for the pipeline.\n     *\n     * @implSpec The default implementation returns zero.\n     *\n     * @return the stream flags for this operation\n     * @see StreamOpFlag\n     */\n    default int getOpFlags() { return 0; }"
+                },
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "linkedOrConsumed",
+                "target": "linkedOrConsumed",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 132,
+                  "end_line": 135,
+                  "text": "/**\n     * True if this pipeline has been linked or consumed\n     */\n    private boolean linkedOrConsumed;"
+                }
+              },
+              {
+                "expression": "java.util.stream.AbstractPipeline.MSG_STREAM_LINKED",
+                "target": "java.util.stream.AbstractPipeline.MSG_STREAM_LINKED",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 74,
+                  "end_line": 74,
+                  "text": "private static final String MSG_STREAM_LINKED = \"stream has already been operated upon or closed\";"
+                }
+              },
+              {
+                "expression": "linkedOrConsumed",
+                "target": "linkedOrConsumed",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 132,
+                  "end_line": 135,
+                  "text": "/**\n     * True if this pipeline has been linked or consumed\n     */\n    private boolean linkedOrConsumed;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/stream/FindOps.java",
+              "start_line": 49,
+              "end_line": 61,
+              "text": "/**\n     * Constructs a {@code TerminalOp} for streams of objects.\n     *\n     * @param <T> the type of elements of the stream\n     * @param mustFindFirst whether the {@code TerminalOp} must produce the\n     *        first element in the encounter order\n     * @return a {@code TerminalOp} implementing the find operation\n     */\n    @SuppressWarnings(\"unchecked\")\n    public static <T> TerminalOp<T, Optional<T>> makeRef(boolean mustFindFirst) {\n        return (TerminalOp<T, Optional<T>>)\n                (mustFindFirst ? FindSink.OfRef.OP_FIND_FIRST : FindSink.OfRef.OP_FIND_ANY);\n    }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_FIRST",
+                "target": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_FIRST",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 197,
+                  "end_line": 199,
+                  "text": "static final TerminalOp<?, ?> OP_FIND_FIRST = new FindOp<>(true,\n                    StreamShape.REFERENCE, Optional.empty(),\n                    Optional::isPresent, FindSink.OfRef::new);"
+                }
+              },
+              {
+                "expression": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_ANY",
+                "target": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_ANY",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 201,
+                  "end_line": 203,
+                  "text": "static final TerminalOp<?, ?> OP_FIND_ANY = new FindOp<>(false,\n                    StreamShape.REFERENCE, Optional.empty(),\n                    Optional::isPresent, FindSink.OfRef::new);"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 555,
+              "end_line": 565,
+              "text": "// Shape-specific abstract methods, implemented by XxxPipeline classes\n\n    /**\n     * Get the output shape of the pipeline.  If the pipeline is the head,\n     * then it's output shape corresponds to the shape of the source.\n     * Otherwise, it's output shape corresponds to the output shape of the\n     * associated operation.\n     *\n     * @return the output shape\n     */\n    abstract StreamShape getOutputShape();"
+            },
+            "calls": [],
+            "fields": []
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 46,
+              "end_line": 53,
+              "text": "/**\n     * Gets the shape of the input type of this operation.\n     *\n     * @implSpec The default returns {@code StreamShape.REFERENCE}.\n     *\n     * @return StreamShape of the input type of this operation\n     */\n    default StreamShape inputShape() { return StreamShape.REFERENCE; }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "java.util.stream.StreamShape.REFERENCE",
+                "target": "java.util.stream.StreamShape.REFERENCE",
+                "source": {
+                  "file": "java/util/stream/StreamShape.java",
+                  "start_line": 50,
+                  "end_line": 54,
+                  "text": "/**\n     * The shape specialization corresponding to {@code Stream} and elements\n     * that are object references.\n     */\n    REFERENCE"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 371,
+              "end_line": 374,
+              "text": "@Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "sourceStage.parallel",
+                "target": "parallel",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 145,
+                  "end_line": 149,
+                  "text": "/**\n     * True if pipeline is parallel, otherwise the pipeline is sequential; only\n     * valid for the source stage.\n     */\n    private boolean parallel;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 68,
+              "end_line": 85,
+              "text": "/**\n     * Performs a parallel evaluation of the operation using the specified\n     * {@code PipelineHelper}, which describes the upstream intermediate\n     * operations.\n     *\n     * @implSpec The default performs a sequential evaluation of the operation\n     * using the specified {@code PipelineHelper}.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source spliterator\n     * @return the result of the evaluation\n     */\n    default <P_IN> R evaluateParallel(PipelineHelper<E_IN> helper,\n                                      Spliterator<P_IN> spliterator) {\n        if (Tripwire.ENABLED)\n            Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\");\n        return evaluateSequential(helper, spliterator);\n    }"
+            },
+            "calls": [
+              {
+                "expression": "java.util.stream.Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\")",
+                "target": "java.util.stream.Tripwire#trip(java.lang.Class,java.lang.String)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "getClass()",
+                "target": "java.lang.Object#getClass()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "evaluateSequential(helper, spliterator)",
+                "target": "java.util.stream.TerminalOp#evaluateSequential(java.util.stream.PipelineHelper,java.util.Spliterator)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 87,
+                  "end_line": 97,
+                  "text": "/**\n     * Performs a sequential evaluation of the operation using the specified\n     * {@code PipelineHelper}, which describes the upstream intermediate\n     * operations.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source spliterator\n     * @return the result of the evaluation\n     */\n    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+                },
+                "has_body": false
+              }
+            ],
+            "fields": [
+              {
+                "expression": "java.util.stream.Tripwire.ENABLED",
+                "target": "java.util.stream.Tripwire.ENABLED",
+                "source": null
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 389,
+              "end_line": 453,
+              "text": "/**\n     * Get the source spliterator for this pipeline stage.  For a sequential or\n     * stateless parallel pipeline, this is the source spliterator.  For a\n     * stateful parallel pipeline, this is a spliterator describing the results\n     * of all computations up to and including the most recent stateful\n     * operation.\n     */\n    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+            },
+            "calls": [
+              {
+                "expression": "((java.util.Spliterator<?>) (sourceStage.sourceSupplier.get()))",
+                "target": "java.util.function.Supplier#get()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "new java.lang.IllegalStateException(java.util.stream.AbstractPipeline.MSG_CONSUMED)",
+                "target": "java.lang.IllegalStateException#java.lang.IllegalStateException(java.lang.String)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "isParallel()",
+                "target": "java.util.stream.AbstractPipeline#isParallel()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 371,
+                  "end_line": 374,
+                  "text": "@Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "p.opIsStateful()",
+                "target": "java.util.stream.AbstractPipeline#opIsStateful()",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 633,
+                  "end_line": 643,
+                  "text": "// Op-specific abstract methods, implemented by the operation class\n\n    /**\n     * Returns whether this operation is stateful or not.  If it is stateful,\n     * then the method\n     * {@link #opEvaluateParallel(PipelineHelper, java.util.Spliterator, java.util.function.IntFunction)}\n     * must be overridden.\n     *\n     * @return {@code true} if this operation is stateful\n     */\n    abstract boolean opIsStateful();"
+                },
+                "has_body": false
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)",
+                "target": "java.util.stream.StreamOpFlag#isKnown(int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 482,
+                  "end_line": 492,
+                  "text": "/**\n     * Checks if this flag is set on stream flags, injected on operation flags,\n     * and injected on combined stream and operation flags.\n     *\n     * @param flags the stream flags, operation flags, or combined stream and\n     *        operation flags\n     * @return true if this flag is known, otherwise false.\n     */\n    boolean isKnown(int flags) {\n        return (flags & preserve) == set;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "p.opEvaluateParallelLazy(u, spliterator)",
+                "target": "java.util.stream.AbstractPipeline#opEvaluateParallelLazy(java.util.stream.PipelineHelper,java.util.Spliterator)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 687,
+                  "end_line": 711,
+                  "text": "/**\n     * Returns a {@code Spliterator} describing a parallel evaluation of the\n     * operation, using the specified {@code PipelineHelper} which describes the\n     * upstream intermediate operations.  Only called on stateful operations.\n     * It is not necessary (though acceptable) to do a full computation of the\n     * result here; it is preferable, if possible, to describe the result via a\n     * lazily evaluated spliterator.\n     *\n     * @implSpec The default implementation behaves as if:\n     * <pre>{@code\n     *     return evaluateParallel(helper, i -> (E_OUT[]) new\n     * Object[i]).spliterator();\n     * }</pre>\n     * and is suitable for implementations that cannot do better than a full\n     * synchronous evaluation.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source {@code Spliterator}\n     * @return a {@code Spliterator} describing the result of the evaluation\n     */\n    @SuppressWarnings(\"unchecked\")\n    <P_IN> Spliterator<E_OUT> opEvaluateParallelLazy(PipelineHelper<E_OUT> helper,\n                                                     Spliterator<P_IN> spliterator) {\n        return opEvaluateParallel(helper, spliterator, i -> (E_OUT[]) new Object[i]).spliterator();\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "spliterator.hasCharacteristics(java.util.Spliterator.SIZED)",
+                "target": "java.util.Spliterator#hasCharacteristics(int)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags)",
+                "target": "java.util.stream.StreamOpFlag#combineOpFlags(int,int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 638,
+                  "end_line": 692,
+                  "text": "/**\n     * Combines stream or operation flags with previously combined stream and\n     * operation flags to produce updated combined stream and operation flags.\n     * <p>\n     * A flag set on stream flags or injected on operation flags,\n     * and injected combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag set on stream flags or injected on operation flags,\n     * and cleared on the combined stream and operation flags,\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag set on the stream flags or injected on operation flags,\n     * and preserved on the combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags or cleared/preserved on operation\n     * flags, and injected on the combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags or cleared/preserved on operation\n     * flags, and cleared on the combined stream and operation flags,\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags,\n     * and preserved on the combined stream and operation flags\n     * will be preserved on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag cleared on operation flags,\n     * and preserved on the combined stream and operation flags\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag preserved on operation flags,\n     * and preserved on the combined stream and operation flags\n     * will be preserved on the updated combined stream and operation flags.\n     *\n     * @param newStreamOrOpFlags the stream or operation flags.\n     * @param prevCombOpFlags previously combined stream and operation flags.\n     *        The value {#link INITIAL_OPS_VALUE} must be used as the seed value.\n     * @return the updated combined stream and operation flags.\n     */\n    static int combineOpFlags(int newStreamOrOpFlags, int prevCombOpFlags) {\n        // 0x01 or 0x10 nibbles are transformed to 0x11\n        // 0x00 nibbles remain unchanged\n        // Then all the bits are flipped\n        // Then the result is logically or'ed with the operation flags.\n        return (prevCombOpFlags & StreamOpFlag.getMask(newStreamOrOpFlags)) | newStreamOrOpFlags;\n    }"
+                },
+                "has_body": true
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags)",
+                "target": "java.util.stream.StreamOpFlag#combineOpFlags(int,int)",
+                "resolution": "source",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 638,
+                  "end_line": 692,
+                  "text": "/**\n     * Combines stream or operation flags with previously combined stream and\n     * operation flags to produce updated combined stream and operation flags.\n     * <p>\n     * A flag set on stream flags or injected on operation flags,\n     * and injected combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag set on stream flags or injected on operation flags,\n     * and cleared on the combined stream and operation flags,\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag set on the stream flags or injected on operation flags,\n     * and preserved on the combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags or cleared/preserved on operation\n     * flags, and injected on the combined stream and operation flags,\n     * will be injected on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags or cleared/preserved on operation\n     * flags, and cleared on the combined stream and operation flags,\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag not set on the stream flags,\n     * and preserved on the combined stream and operation flags\n     * will be preserved on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag cleared on operation flags,\n     * and preserved on the combined stream and operation flags\n     * will be cleared on the updated combined stream and operation flags.\n     *\n     * <p>\n     * A flag preserved on operation flags,\n     * and preserved on the combined stream and operation flags\n     * will be preserved on the updated combined stream and operation flags.\n     *\n     * @param newStreamOrOpFlags the stream or operation flags.\n     * @param prevCombOpFlags previously combined stream and operation flags.\n     *        The value {#link INITIAL_OPS_VALUE} must be used as the seed value.\n     * @return the updated combined stream and operation flags.\n     */\n    static int combineOpFlags(int newStreamOrOpFlags, int prevCombOpFlags) {\n        // 0x01 or 0x10 nibbles are transformed to 0x11\n        // 0x00 nibbles remain unchanged\n        // Then all the bits are flipped\n        // Then the result is logically or'ed with the operation flags.\n        return (prevCombOpFlags & StreamOpFlag.getMask(newStreamOrOpFlags)) | newStreamOrOpFlags;\n    }"
+                },
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 117,
+                  "end_line": 123,
+                  "text": "/**\n     * The source spliterator. Only valid for the head pipeline.\n     * Before the pipeline is consumed if non-null then {@code sourceSupplier}\n     * must be null. After the pipeline is consumed if non-null then is set to\n     * null.\n     */\n    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 117,
+                  "end_line": 123,
+                  "text": "/**\n     * The source spliterator. Only valid for the head pipeline.\n     * Before the pipeline is consumed if non-null then {@code sourceSupplier}\n     * must be null. After the pipeline is consumed if non-null then is set to\n     * null.\n     */\n    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 117,
+                  "end_line": 123,
+                  "text": "/**\n     * The source spliterator. Only valid for the head pipeline.\n     * Before the pipeline is consumed if non-null then {@code sourceSupplier}\n     * must be null. After the pipeline is consumed if non-null then is set to\n     * null.\n     */\n    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 125,
+                  "end_line": 130,
+                  "text": "/**\n     * The source supplier. Only valid for the head pipeline. Before the\n     * pipeline is consumed if non-null then {@code sourceSpliterator} must be\n     * null. After the pipeline is consumed if non-null then is set to null.\n     */\n    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 125,
+                  "end_line": 130,
+                  "text": "/**\n     * The source supplier. Only valid for the head pipeline. Before the\n     * pipeline is consumed if non-null then {@code sourceSpliterator} must be\n     * null. After the pipeline is consumed if non-null then is set to null.\n     */\n    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 125,
+                  "end_line": 130,
+                  "text": "/**\n     * The source supplier. Only valid for the head pipeline. Before the\n     * pipeline is consumed if non-null then {@code sourceSpliterator} must be\n     * null. After the pipeline is consumed if non-null then is set to null.\n     */\n    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "java.util.stream.AbstractPipeline.MSG_CONSUMED",
+                "target": "java.util.stream.AbstractPipeline.MSG_CONSUMED",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 75,
+                  "end_line": 75,
+                  "text": "private static final String MSG_CONSUMED = \"source already consumed or closed\";"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceAnyStateful",
+                "target": "sourceAnyStateful",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 137,
+                  "end_line": 141,
+                  "text": "/**\n     * True if there are any stateful ops in the pipeline; only valid for the\n     * source stage.\n     */\n    private boolean sourceAnyStateful;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.nextStage",
+                "target": "nextStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 96,
+                  "end_line": 101,
+                  "text": "/**\n     * The next stage in the pipeline, or null if this is the last stage.\n     * Effectively final at the point of linking to the next pipeline.\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private AbstractPipeline nextStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 77,
+                  "end_line": 82,
+                  "text": "/**\n     * Backlink to the head of the pipeline chain (self if this is the source\n     * stage).\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "p.nextStage",
+                "target": "nextStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 96,
+                  "end_line": 101,
+                  "text": "/**\n     * The next stage in the pipeline, or null if this is the last stage.\n     * Effectively final at the point of linking to the next pipeline.\n     */\n    @SuppressWarnings(\"rawtypes\")\n    private AbstractPipeline nextStage;"
+                }
+              },
+              {
+                "expression": "p.sourceOrOpFlags",
+                "target": "sourceOrOpFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 90,
+                  "end_line": 94,
+                  "text": "/**\n     * The operation flags for the intermediate operation represented by this\n     * pipeline object.\n     */\n    protected final int sourceOrOpFlags;"
+                }
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.SHORT_CIRCUIT",
+                "target": "java.util.stream.StreamOpFlag.SHORT_CIRCUIT",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 299,
+                  "end_line": 328,
+                  "text": "// The following Spliterator characteristics are not currently used but a\n    // gap in the bit set is deliberately retained to enable corresponding\n    // stream flags if//when required without modification to other flag values.\n    //\n    // 4, 0x00000100 NONNULL(4, ...\n    // 5, 0x00000400 IMMUTABLE(5, ...\n    // 6, 0x00001000 CONCURRENT(6, ...\n    // 7, 0x00004000 SUBSIZED(7, ...\n\n    // The following 4 flags are currently undefined and a free for any further\n    // spliterator characteristics.\n    //\n    //  8, 0x00010000\n    //  9, 0x00040000\n    // 10, 0x00100000\n    // 11, 0x00400000\n\n    // The following flags are specific to streams and operations\n    //\n\n    /**\n     * Characteristic value signifying that an operation may short-circuit the\n     * stream.\n     * <p>\n     * An intermediate operation can preserve or inject this value,\n     * or a terminal operation can preserve or inject this value.\n     */\n    // 12, 0x01000000\n    SHORT_CIRCUIT(12,\n                  set(Type.OP).set(Type.TERMINAL_OP))"
+                }
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.IS_SHORT_CIRCUIT",
+                "target": "java.util.stream.StreamOpFlag.IS_SHORT_CIRCUIT",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 627,
+                  "end_line": 630,
+                  "text": "/**\n     * The bit value to inject {@link #SHORT_CIRCUIT}.\n     */\n    static final int IS_SHORT_CIRCUIT = SHORT_CIRCUIT.set;"
+                }
+              },
+              {
+                "expression": "java.util.Spliterator.SIZED",
+                "target": "java.util.Spliterator.SIZED",
+                "source": null
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "target": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 622,
+                  "end_line": 625,
+                  "text": "/**\n     * The bit value to clear {@link #SIZED}.\n     */\n    static final int NOT_SIZED = SIZED.clear;"
+                }
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "target": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 617,
+                  "end_line": 620,
+                  "text": "/**\n     * The bit value to set {@link #SIZED}.\n     */\n    static final int IS_SIZED = SIZED.set;"
+                }
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "target": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 617,
+                  "end_line": 620,
+                  "text": "/**\n     * The bit value to set {@link #SIZED}.\n     */\n    static final int IS_SIZED = SIZED.set;"
+                }
+              },
+              {
+                "expression": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "target": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 622,
+                  "end_line": 625,
+                  "text": "/**\n     * The bit value to clear {@link #SIZED}.\n     */\n    static final int NOT_SIZED = SIZED.clear;"
+                }
+              },
+              {
+                "expression": "p.depth",
+                "target": "depth",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 103,
+                  "end_line": 108,
+                  "text": "/**\n     * The number of intermediate operations between this pipeline object\n     * and the stream source if sequential, or the previous stateful if parallel.\n     * Valid at the point of pipeline preparation for evaluation.\n     */\n    private int depth;"
+                }
+              },
+              {
+                "expression": "p.combinedFlags",
+                "target": "combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 110,
+                  "end_line": 115,
+                  "text": "/**\n     * The combined source and operation flags for the source and all operations\n     * up to and including the operation represented by this pipeline object.\n     * Valid at the point of pipeline preparation for evaluation.\n     */\n    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "u.combinedFlags",
+                "target": "combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 110,
+                  "end_line": 115,
+                  "text": "/**\n     * The combined source and operation flags for the source and all operations\n     * up to and including the operation represented by this pipeline object.\n     * Valid at the point of pipeline preparation for evaluation.\n     */\n    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "combinedFlags",
+                "target": "combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 110,
+                  "end_line": 115,
+                  "text": "/**\n     * The combined source and operation flags for the source and all operations\n     * up to and including the operation represented by this pipeline object.\n     * Valid at the point of pipeline preparation for evaluation.\n     */\n    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "combinedFlags",
+                "target": "combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 110,
+                  "end_line": 115,
+                  "text": "/**\n     * The combined source and operation flags for the source and all operations\n     * up to and including the operation represented by this pipeline object.\n     * Valid at the point of pipeline preparation for evaluation.\n     */\n    private int combinedFlags;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 55,
+              "end_line": 66,
+              "text": "/**\n     * Gets the stream flags of the operation.  Terminal operations may set a\n     * limited subset of the stream flags defined in {@link StreamOpFlag}, and\n     * these flags are combined with the previously combined stream and\n     * intermediate operation flags for the pipeline.\n     *\n     * @implSpec The default implementation returns zero.\n     *\n     * @return the stream flags for this operation\n     * @see StreamOpFlag\n     */\n    default int getOpFlags() { return 0; }"
+            },
+            "calls": [],
+            "fields": []
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 87,
+              "end_line": 97,
+              "text": "/**\n     * Performs a sequential evaluation of the operation using the specified\n     * {@code PipelineHelper}, which describes the upstream intermediate\n     * operations.\n     *\n     * @param helper the pipeline helper\n     * @param spliterator the source spliterator\n     * @return the result of the evaluation\n     */\n    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+            },
+            "calls": [],
+            "fields": []
+          }
+        ],
+        "queued_after_node_cap": 0
+      }
+    }
+  ],
+  "explicit_supplementary_lookups": [
+    {
+      "lookup": [
+        "Stream.java",
+        "findFirst"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.Stream#findFirst()",
+          "source": {
+            "file": "java/util/stream/Stream.java",
+            "start_line": 1096,
+            "end_line": 1108,
+            "text": "/**\n     * Returns an {@link Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty.  If the stream has\n     * no encounter order, then any element may be returned.\n     *\n     * <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting\n     * terminal operation</a>.\n     *\n     * @return an {@code Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty\n     * @throws NullPointerException if the element selected is null\n     */\n    Optional<T> findFirst();"
+          },
+          "javadoc": [
+            {
+              "file": "java/util/stream/Stream.java",
+              "start_line": 1096,
+              "end_line": 1107,
+              "text": "/**\n     * Returns an {@link Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty.  If the stream has\n     * no encounter order, then any element may be returned.\n     *\n     * <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting\n     * terminal operation</a>.\n     *\n     * @return an {@code Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty\n     * @throws NullPointerException if the element selected is null\n     */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "ReferencePipeline.java",
+        "unordered"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.ReferencePipeline#unordered()",
+          "source": {
+            "file": "java/util/stream/ReferencePipeline.java",
+            "start_line": 145,
+            "end_line": 159,
+            "text": "// Stream\n\n    // Stateless intermediate operations from Stream\n\n    @Override\n    public Stream<P_OUT> unordered() {\n        if (!isOrdered())\n            return this;\n        return new StatelessOp<P_OUT, P_OUT>(this, StreamShape.REFERENCE, StreamOpFlag.NOT_ORDERED) {\n            @Override\n            Sink<P_OUT> opWrapSink(int flags, Sink<P_OUT> sink) {\n                return sink;\n            }\n        };\n    }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "evaluateParallel"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindOp#evaluateParallel(java.util.stream.PipelineHelper,java.util.Spliterator)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 154,
+            "end_line": 161,
+            "text": "@Override\n        public <P_IN> O evaluateParallel(PipelineHelper<T> helper,\n                                         Spliterator<P_IN> spliterator) {\n            // This takes into account the upstream ops flags and the terminal\n            // op flags and therefore takes into account findFirst or findAny\n            boolean mustFindFirst = StreamOpFlag.ORDERED.isKnown(helper.getStreamAndOpFlags());\n            return new FindTask<>(this, mustFindFirst, helper, spliterator).invoke();\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "doLeaf"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindTask#doLeaf()",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 317,
+            "end_line": 333,
+            "text": "@Override\n        protected O doLeaf() {\n            O result = helper.wrapAndCopyInto(op.sinkSupplier.get(), spliterator).get();\n            if (!mustFindFirst) {\n                if (result != null)\n                    shortCircuit(result);\n                return null;\n            }\n            else {\n                if (result != null) {\n                    foundResult(result);\n                    return result;\n                }\n                else\n                    return null;\n            }\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "onCompletion"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindTask#onCompletion(java.util.concurrent.CountedCompleter)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 335,
+            "end_line": 349,
+            "text": "@Override\n        public void onCompletion(CountedCompleter<?> caller) {\n            if (mustFindFirst) {\n                    for (FindTask<P_IN, P_OUT, O> child = leftChild, p = null; child != p;\n                         p = child, child = rightChild) {\n                    O result = child.getLocalResult();\n                    if (result != null && op.presentPredicate.test(result)) {\n                        setLocalResult(result);\n                        foundResult(result);\n                        break;\n                    }\n                }\n            }\n            super.onCompletion(caller);\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "evaluateSequential"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindOp#evaluateSequential(java.util.stream.PipelineHelper,java.util.Spliterator)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 147,
+            "end_line": 152,
+            "text": "@Override\n        public <S> O evaluateSequential(PipelineHelper<T> helper,\n                                        Spliterator<S> spliterator) {\n            O result = helper.wrapAndCopyInto(sinkSupplier.get(), spliterator).get();\n            return result != null ? result : emptyValue;\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "accept"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindSink#accept(java.lang.Object)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 177,
+            "end_line": 183,
+            "text": "@Override\n        public void accept(T value) {\n            if (!hasValue) {\n                hasValue = true;\n                this.value = value;\n            }\n        }"
+          },
+          "javadoc": []
+        },
+        {
+          "declaration": "java.util.stream.FindOps$FindSink$OfInt#accept(int)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 209,
+            "end_line": 213,
+            "text": "@Override\n            public void accept(int value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Integer) value);\n            }"
+          },
+          "javadoc": []
+        },
+        {
+          "declaration": "java.util.stream.FindOps$FindSink$OfLong#accept(long)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 231,
+            "end_line": 235,
+            "text": "@Override\n            public void accept(long value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Long) value);\n            }"
+          },
+          "javadoc": []
+        },
+        {
+          "declaration": "java.util.stream.FindOps$FindSink$OfDouble#accept(double)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 253,
+            "end_line": 257,
+            "text": "@Override\n            public void accept(double value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Double) value);\n            }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "cancellationRequested"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.FindOps$FindSink#cancellationRequested()",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 185,
+            "end_line": 188,
+            "text": "@Override\n        public boolean cancellationRequested() {\n            return hasValue;\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "AbstractPipeline.java",
+        "isOrdered"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.AbstractPipeline#isOrdered()",
+          "source": {
+            "file": "java/util/stream/AbstractPipeline.java",
+            "start_line": 512,
+            "end_line": 514,
+            "text": "final boolean isOrdered() {\n        return StreamOpFlag.ORDERED.isKnown(combinedFlags);\n    }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "StreamOpFlag.java",
+        "isKnown"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.stream.StreamOpFlag#isKnown(int)",
+          "source": {
+            "file": "java/util/stream/StreamOpFlag.java",
+            "start_line": 482,
+            "end_line": 492,
+            "text": "/**\n     * Checks if this flag is set on stream flags, injected on operation flags,\n     * and injected on combined stream and operation flags.\n     *\n     * @param flags the stream flags, operation flags, or combined stream and\n     *        operation flags\n     * @return true if this flag is known, otherwise false.\n     */\n    boolean isKnown(int flags) {\n        return (flags & preserve) == set;\n    }"
+          },
+          "javadoc": [
+            {
+              "file": "java/util/stream/StreamOpFlag.java",
+              "start_line": 482,
+              "end_line": 489,
+              "text": "/**\n     * Checks if this flag is set on stream flags, injected on operation flags,\n     * and injected on combined stream and operation flags.\n     *\n     * @param flags the stream flags, operation flags, or combined stream and\n     *        operation flags\n     * @return true if this flag is known, otherwise false.\n     */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "Hashtable.java",
+        "hasMoreElements"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.Hashtable$Enumerator#hasMoreElements()",
+          "source": {
+            "file": "java/util/Hashtable.java",
+            "start_line": 1462,
+            "end_line": 1473,
+            "text": "public boolean hasMoreElements() {\n            Entry<?,?> e = entry;\n            int i = index;\n            Entry<?,?>[] t = table;\n            /* Use locals for faster loop iteration */\n            while (e == null && i > 0) {\n                e = t[--i];\n            }\n            entry = e;\n            index = i;\n            return e != null;\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "Hashtable.java",
+        "nextElement"
+      ],
+      "matches": [
+        {
+          "declaration": "java.util.Hashtable$Enumerator#nextElement()",
+          "source": {
+            "file": "java/util/Hashtable.java",
+            "start_line": 1475,
+            "end_line": 1492,
+            "text": "@SuppressWarnings(\"unchecked\")\n        public T nextElement() {\n            Entry<?,?> et = entry;\n            int i = index;\n            Entry<?,?>[] t = table;\n            /* Use locals for faster loop iteration */\n            while (et == null && i > 0) {\n                et = t[--i];\n            }\n            entry = et;\n            index = i;\n            if (et != null) {\n                Entry<?,?> e = lastReturned = entry;\n                entry = e.next;\n                return type == KEYS ? (T)e.key : (type == VALUES ? (T)e.value : (T)e);\n            }\n            throw new NoSuchElementException(\"Hashtable Enumerator\");\n        }"
+          },
+          "javadoc": []
+        }
+      ]
+    }
+  ],
+  "runtime": "11.0.33+10",
+  "elapsed_ms": 2324
+}

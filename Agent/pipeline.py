@@ -1,57 +1,22 @@
 #!/usr/bin/env python3
-"""Coordinate baseline, compiler inventory, model list review and contract stages."""
+"""Coordinate baseline, compiler inventory and per-API contract stages."""
 import argparse, collections, hashlib, json, pathlib, subprocess, sys
 import orchestrator
 import experiment
 import normative_review
 
 HERE = pathlib.Path(__file__).resolve().parent
-LIST_ROLE = ('ROLE: inventory reviewer. List every supplied API group ID exactly once. '
-             'Use only IDs in the input; do not infer missing calls or omit unresolved groups. '
-             'Return exactly {"api_ids":["..."],"notes":["..."]}. '
-             'The list is a compiler inventory, not proof of runtime dispatch or complete project coverage.')
 
 def read_jsonl(path):
     with path.open() as f:
         return [json.loads(line) for line in f if line.strip()]
 
-def review_list(groups, endpoint, model, timeout, request_fn=None):
-    supplied = [g['id'] for g in groups]
-    payload = [{'id': g['id'], 'owner': g.get('owner'), 'signature': g.get('signature'),
-                'kind': g.get('kind'), 'call_count': g.get('call_count'),
-                'sample_sites': g.get('sample_sites', [])} for g in groups]
-    response = orchestrator.ask(endpoint, model, LIST_ROLE, {'api_groups': payload}, timeout, request_fn)
-    ids = response['parsed'].get('api_ids')
-    if not isinstance(ids, list) or not all(isinstance(x, str) for x in ids):
-        raise ValueError('model list must contain string api_ids')
-    counts = collections.Counter(ids)
-    return {'response': response, 'missing_ids': [x for x in supplied if x not in counts],
-            'unknown_ids': sorted(set(ids) - set(supplied)),
-            'duplicate_ids': sorted(x for x, n in counts.items() if n > 1)}
-
-def run_pipeline(queue, output, endpoint, model, timeout, batch_size, limit, select, request_fn=None, normative_stages=None):
+def run_pipeline(queue, output, endpoint, model, timeout, limit, select, request_fn=None, normative_stages=None):
     groups = read_jsonl(queue)
     ids = [g.get('id') for g in groups]
     if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
         raise ValueError('queue IDs must be unique, nonempty strings')
     output.mkdir(parents=True, exist_ok=True)
-    listing = output / 'list-review'; listing.mkdir(exist_ok=True)
-    for offset in range(0, len(groups), batch_size):
-        batch = groups[offset:offset + batch_size]
-        digest = hashlib.sha256(json.dumps([model, batch], sort_keys=True).encode()).hexdigest()[:20]
-        path = listing / (digest + '.json')
-        if path.exists():
-            try:
-                old = json.loads(path.read_text())
-                if old.get('status') == 'complete': continue
-            except (ValueError, OSError): pass
-        try:
-            result = review_list(batch, endpoint, model, timeout, request_fn)
-            result.update({'status': 'complete', 'supplied_ids': [g['id'] for g in batch]})
-        except (ValueError, TypeError, KeyError, IndexError, OSError) as e:
-            result = {'status': 'error', 'error': str(e), 'supplied_ids': [g['id'] for g in batch]}
-        orchestrator.atomic_write(path, result)
-        print('list batch', offset // batch_size + 1, result['status'], flush=True)
     reviews = output / 'reviews'; reviews.mkdir(exist_ok=True)
     statuses = collections.Counter(); processed = 0
     manifest = []
@@ -96,7 +61,7 @@ def run_pipeline(queue, output, endpoint, model, timeout, batch_size, limit, sel
             orchestrator.atomic_write(output / 'manifest.json', {'groups': manifest, 'complete': False})
     summary = {'complete': True, 'queue': str(queue), 'group_count': len(groups),
                'call_count': sum(g.get('call_count', 0) for g in groups), 'statuses': dict(statuses),
-               'groups': manifest, 'warning': 'Model list review cannot add or remove compiler inventory entries. '
+               'groups': manifest, 'warning': 'Compiler inventory entries determine per-API review routing. '
                'Contract outputs are proposals requiring human review, not validated findings.'}
     orchestrator.atomic_write(output / 'manifest.json', summary)
     return summary
@@ -206,7 +171,7 @@ def main():
     p.add_argument('--output', type=pathlib.Path, required=True)
     p.add_argument('--endpoint', default='http://127.0.0.1:18080/v1/chat/completions')
     p.add_argument('--model', default='local-coder'); p.add_argument('--timeout', type=int, default=1800)
-    p.add_argument('--batch-size', type=int, default=15); p.add_argument('--limit', type=int)
+    p.add_argument('--limit', type=int)
     p.add_argument('--select', action='append', default=[])
     p.add_argument('--normative-resolved', type=pathlib.Path, help='Run extraction and audit before staged variation analysis')
     p.add_argument('--normative-limit', type=int, default=1)
@@ -217,7 +182,7 @@ def main():
     p.add_argument('--experiment-timeout', type=int, default=900)
     p.add_argument('--baseline', nargs=argparse.REMAINDER, help='Baseline command; must be last')
     a = p.parse_args()
-    if a.batch_size < 1 or (a.limit is not None and a.limit < 1) or a.experiment_timeout < 1 or a.normative_limit < 1: p.error('batch-size, limits and experiment-timeout must be positive')
+    if (a.limit is not None and a.limit < 1) or a.experiment_timeout < 1 or a.normative_limit < 1: p.error('limits and experiment-timeout must be positive')
     if a.normative_source_kind and not a.normative_resolved: p.error('--normative-source-kind requires --normative-resolved')
     if a.experiment and not (a.experiment_project or a.project): p.error('--experiment requires --experiment-project (or --project for a fresh run)')
     if a.experiment and not (a.java_home and a.maven and a.maven_repo): p.error('--experiment requires --java-home, --maven and --maven-repo')
@@ -237,7 +202,7 @@ def main():
     normative_stages = None
     if a.normative_resolved:
         normative_stages = run_normative_stages(queue, a.normative_resolved, a.output, a.endpoint, a.model, a.timeout, a.select, a.normative_limit, kinds=a.normative_source_kind)
-    summary = run_pipeline(queue, a.output, a.endpoint, a.model, a.timeout, a.batch_size, a.limit, a.select, normative_stages=normative_stages)
+    summary = run_pipeline(queue, a.output, a.endpoint, a.model, a.timeout, a.limit, a.select, normative_stages=normative_stages)
     if normative_stages is not None:
         summary['normative_manifest'] = str(a.output/'normative-manifest.json')
         orchestrator.atomic_write(a.output/'manifest.json', summary)

@@ -1,0 +1,96 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-2",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "85f8a934898c78c394e20666d5d25a34216f45f221a64c212ea9e6d01868fecd",
+  "started_utc": "2026-11-30T08:21:06.495527+00:00",
+  "runner_sha256": "3b15fd4cf7035766a03a33c153d8fe46be1c562540204909c62ac68ffe763e60",
+  "semantic_validation": "not_established",
+  "prompt_tokens": 4945,
+  "max_output_tokens": 2800,
+  "model_requests": 1,
+  "parsed": {
+    "status": "no_variation_identified",
+    "facts": [
+      {
+        "id": "f1",
+        "claim": "The method returns an array of Method objects reflecting all declared methods of the class or interface represented by this Class object",
+        "conditions": "The class or interface has declared methods",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "Returns an array containing {@code Method} objects reflecting all the declared methods of the class or interface represented by this {@code Class} object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+      },
+      {
+        "id": "f2",
+        "claim": "If multiple declared methods have the same name and parameter types but different return types, the returned array includes a Method object for each such method",
+        "conditions": "The class or interface has multiple declared methods with same signature but different return types",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "If this {@code Class} object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a {@code Method} object for each such method."
+      },
+      {
+        "id": "f3",
+        "claim": "The returned array does not include a Method object for the class initialization method <clinit>",
+        "conditions": "The class or interface has a class initialization method",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "If this {@code Class} object represents a type that has a class initialization method {@code <clinit>}, then the returned array does not have a corresponding {@code Method} object."
+      },
+      {
+        "id": "f4",
+        "claim": "The returned array has length 0 if the class or interface has no declared methods",
+        "conditions": "The class or interface has no declared methods",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "If this {@code Class} object represents a class or interface with no declared methods, then the returned array has length 0."
+      },
+      {
+        "id": "f5",
+        "claim": "The returned array has length 0 if the class or interface is an array type, primitive type, or void",
+        "conditions": "The class or interface is an array type, primitive type, or void",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "If this {@code Class} object represents an array type, a primitive type, or void, then the returned array has length 0."
+      },
+      {
+        "id": "f6",
+        "claim": "The elements in the returned array are not sorted and are not in any particular order",
+        "conditions": "None specified",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "The elements in the returned array are not sorted and are not in any particular order."
+      },
+      {
+        "id": "f7",
+        "claim": "A SecurityException is thrown if a security manager is present and access to declared methods is denied",
+        "conditions": "Security manager is present and access is denied based on class loader or package access",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "If a security manager, <i>s</i>, is present and any of the following conditions is met: ... the caller's class loader is not the same as the class loader of this class and invocation of {@link SecurityManager#checkPermission s.checkPermission} method with {@code RuntimePermission(\"accessDeclaredMembers\")} denies access to the declared methods within this class ... the caller's class loader is not the same as or an ancestor of the class loader for the current class and invocation of {@link SecurityManager#checkPackageAccess s.checkPackageAccess()} denies access to the package of this class"
+      },
+      {
+        "id": "f8",
+        "claim": "The method is available since Java 1.1",
+        "conditions": "None specified",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "@since 1.1"
+      },
+      {
+        "id": "f9",
+        "claim": "The Class object represents classes, interfaces, enums, annotations, arrays, and primitive types",
+        "conditions": "None specified",
+        "excerpt_id": "6708c0bf1ed6fc1b7421c850",
+        "quote": "Instances of the class {@code Class} represent classes and interfaces in a running Java application. An enum type is a kind of class and an annotation type is a kind of interface. Every array also belongs to a class that is reflected as a {@code Class} object that is shared by all arrays with the same element type and number of dimensions. The primitive Java types ({@code boolean}, {@code byte}, {@code char}, {@code short}, {@code int}, {@code long}, {@code float}, and {@code double}), and the keyword {@code void} are also represented as {@code Class} objects."
+      },
+      {
+        "id": "f10",
+        "claim": "The method is not affected by class loader differences for classes defined in different loaders",
+        "conditions": "Security manager present and access denied due to class loader mismatch",
+        "excerpt_id": "f70f5e7f4eadfb73689200c2",
+        "quote": "the caller's class loader is not the same as the class loader of this class and invocation of {@link SecurityManager#checkPermission s.checkPermission} method with {@code RuntimePermission(\"accessDeclaredMembers\")} denies access to the declared methods within this class"
+      }
+    ],
+    "candidates": [],
+    "unknowns": [
+      "Whether the order of Method objects in the returned array is consistent across JVM implementations",
+      "Whether the exact same Method objects are returned on repeated calls for the same Class object",
+      "Whether the returned Method objects are cached or newly instantiated on each call"
+    ],
+    "context_requests": []
+  },
+  "error": "Unverifiable quotation; raw Javadoc markup must be preserved"
+}

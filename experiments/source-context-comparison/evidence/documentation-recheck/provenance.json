@@ -1,0 +1,58 @@
+{
+  "prepared_run": "experiments/classifying-nondeterministic-specification/build/documentation-recheck",
+  "preparation": {
+    "subject_revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+    "subject": "/misc/scratch/hkp423/software-testing-final-project/search/sources/commons-lang",
+    "source": "src/test/java/org/apache/commons/lang3/stream/StreamsTest.java",
+    "source_sha256": "edbcffac9b1c3b678b9a35bcaa8bc1789a4fbc0d4b53382061a3988459cbb3bc",
+    "method": "testOfEnumeration",
+    "method_lines": [
+      234,
+      248
+    ],
+    "scoped_call_count": 47,
+    "scope_selection": "Pinned source method bounds; no filtering by expected API classification.",
+    "review_selection": "Known Hashtable.keys() pilot; other extracted API groups are not contract-reviewed.",
+    "manual_rule_findings_used_as_model_input": false,
+    "prepared_utc": "2026-11-30T07:08:48.952989+00:00",
+    "infrastructure_sha256": {
+      "run.py": "ea8cba9da432039c01d9a8f8ffc40e5569e49b11d8c519eaeaa65f3834852a59",
+      "src/Inventory.java": "2f569490918e99dac9bae8a2ea01892ef13567eb217ae977abd341ad135e9d5a",
+      "contracts_deep_dive.py": "a49d34fd1230298cb7db7958091cc6c4b76291278021d328812ed8aed24a097b",
+      "src/Docs.java": "f1aa017c3324e4b46c77a29804c1245c066effb54d4765ce5c50eef8d3c5f7e2",
+      "pipeline.py": "0a8585127889d8f111aac12c548a7e678a64331a3f4c5c53ddd6493e331d8315",
+      "orchestrator.py": "71da7bd8eb2459d5ce5a0948337cacfba3e9ab093d24236f7f9c617665dbe4e9"
+    }
+  },
+  "harness_sha256": "2e1b9cef3d06171c3884ac54d8ca293bef3ccd252c133d553129b479d41c777f",
+  "runner_sha256": "f611673fa6b81d9ad42313d7d529da17b9647b74e477e14eae7f43fc9eea0481",
+  "parser_jar_hashes": {
+    "javaparser-symbol-solver-core-3.28.2.jar": "4cb097c0834427939c01f4169dd0bab20068673913341c5b6db27be1a7445098",
+    "javaparser-core-3.28.2.jar": "b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd",
+    "javassist-3.31.0-GA.jar": "44b6b900ca352f4a0048e9428efab16582a014e10f8f65b4e58f5136c704624e",
+    "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
+    "failureaccess-1.0.3.jar": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+    "error_prone_annotations-2.47.0.jar": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d",
+    "j2objc-annotations-3.1.jar": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+    "checker-qual-3.55.1.jar": "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288",
+    "spoon-core-10.4.2.jar": "906075e5059c13a5727762257456751571c723eb1e4f81aa2a859b6507c437d8",
+    "org.eclipse.jdt.core-3.33.0.jar": "c03cbbf5ab447d954efb8268a58dd9f2fe70f9e5d9be0a8371f79d785357eba3",
+    "ecj-3.33.0.jar": "f7686c4960cf70c2ebc5c500a73a8cfc04541b730c18f1c5c21329889b137f45",
+    "jsap-2.1.jar": "331746fa62cfbc3368260c5a2e660936ad11be612308c120a044e120361d474e",
+    "slf4j-api-1.7.36.jar": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+    "commons-io-2.14.0.jar": "e35d1df7232568ed4b81d9a9ed94a0159b3ff6cf1915cc21eef5cb55d7b157a2",
+    "maven-model-3.6.0.jar": "a1bf0c7856afd1f1b9c81c22818328fb7a796b4047010e08f2e859d1896080a9",
+    "plexus-utils-3.1.0.jar": "0ffa0ad084ebff5712540a7b7ea0abda487c53d3a18f78c98d1a3675dab9bf61",
+    "commons-lang3-3.13.0.jar": "82f528cf718c7a3c2f30fc5bc784e3c6a0a10b17605dadb9e16c82ede11e6064",
+    "jackson-databind-2.15.2.jar": "0eb2fdad6e40ab8832a78c9b22f58196dd970594e8d3d5a26ead87847c4f3a96",
+    "jackson-annotations-2.15.2.jar": "04e21f94dcfee4b078fa5a5f53047b785aaba69d19de392f616e7a7fe5d3882f",
+    "jackson-core-2.15.2.jar": "303c99e82b1faa91a0bae5d8fbeb56f7e2adf9b526a900dd723bf140d62bd4b4",
+    "commons-compress-1.24.0.jar": "fbf2c5d275e513c08f4e4fb539726dbf3ac2142af956ba93efb983244f0c36bd",
+    "jspecify-0.3.0.jar": "e1c7e1832b6095fcfcbe57485700c7330d53d4e57e2c5bbf9c71819b02e978be",
+    "maven-invoker-3.2.0.jar": "51cdc34d2092a47f394b31e0545858c022030b47fcf30de16389c15ce7afd17c",
+    "maven-shared-utils-3.3.4.jar": "7925d9c5a0e2040d24b8fae3f612eb399cbffe5838b33ba368777dc7bddf6dda",
+    "javax.inject-1.jar": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff",
+    "gson-2.10.1.jar": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+  }
+}

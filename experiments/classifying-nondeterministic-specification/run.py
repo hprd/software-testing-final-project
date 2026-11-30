@@ -138,7 +138,7 @@ def main():
                 raise
 
         result = pipeline.run_pipeline(out / 'documentation/api-queue.jsonl', out / 'pipeline',
-                                       args.endpoint, args.model, args.timeout, 50, 1,
+                                       args.endpoint, args.model, args.timeout, 1,
                                        ['java.util.Hashtable.keys()'], request_fn=request_fn)
         write(out / 'review-run.json', {'provenance': provenance, 'endpoint': args.endpoint,
                                       'model': args.model, 'request_count': count,

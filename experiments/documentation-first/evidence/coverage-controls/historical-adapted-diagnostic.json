@@ -1,0 +1,314 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "promise": "The returned array contains Method objects reflecting all declared methods of the class or interface, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+      "conditions": "When the Class object represents a type with declared methods",
+      "source": "doc1.p1",
+      "quote": "Returns an array containing Method objects reflecting all the declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+    },
+    {
+      "promise": "If multiple declared methods have the same name and parameter types but different return types, the returned array includes a Method object for each such method",
+      "conditions": "When the Class object represents a type with overloaded methods having same signature but different return types",
+      "source": "doc1.p2",
+      "quote": "If this Class object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a Method object for each such method."
+    },
+    {
+      "promise": "The returned array does not include a Method object for the class initialization method <clinit>",
+      "conditions": "When the Class object represents a type that has a class initialization method",
+      "source": "doc1.p3",
+      "quote": "If this Class object represents a type that has a class initialization method <clinit>, then the returned array does not have a corresponding Method object."
+    },
+    {
+      "promise": "The elements in the returned array are not sorted and are not in any particular order",
+      "conditions": "Always, for all valid inputs",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The order of Method objects in the returned array can vary between different invocations or implementations",
+      "conditions": "When the same Class object is used to call getDeclaredMethods() multiple times, or when different JVMs or class loaders are involved",
+      "preserves": [
+        "All declared methods are included",
+        "Inherited methods are excluded",
+        "The <clinit> method is excluded",
+        "The array length is correct for the number of declared methods"
+      ],
+      "why_allowed": "The documentation explicitly states that the elements in the returned array are not sorted and are not in any particular order, which allows for different ordering as long as all required elements are present.",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    },
+    {
+      "behavior": "Different Class objects representing the same type may return arrays with different orders of Method objects",
+      "conditions": "When two Class objects represent the same class or interface but are loaded by different class loaders or at different times",
+      "preserves": [
+        "All declared methods are included",
+        "Inherited methods are excluded",
+        "The <clinit> method is excluded",
+        "The array length is correct for the number of declared methods"
+      ],
+      "why_allowed": "While the documentation does not directly state that different Class objects can have different orders, it allows for variation in ordering and does not mandate consistency across class loaders or loading times. This implies that such variation is acceptable.",
+      "source": "",
+      "quote": ""
+    }
+  ],
+  "missing_information": [],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        1
+      ],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "promise",
+      "facts": [
+        3
+      ],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p6",
+      "kind": "promise",
+      "facts": [
+        4
+      ],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc1.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc9.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc10.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    },
+    {
+      "source": "doc11.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Offline diagnostic accounting, not a model or semantic background judgment"
+    }
+  ]
+}

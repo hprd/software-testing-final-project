@@ -1,0 +1,6 @@
+{
+  "tool": "spoon",
+  "fatal_error": "ModelBuildingException: The package java.lang.annotation does not exist or is empty at /misc/scratch/hkp423/software-testing-final-project/experiments/source-context-comparison/build/run-4/sources/module-info.java:80",
+  "runtime": "11.0.33+10",
+  "elapsed_ms": 2278
+}

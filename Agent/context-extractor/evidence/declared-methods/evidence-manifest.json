@@ -1,0 +1,101 @@
+{
+  "scope": "First executable preparation checkpoint; native boundary and Java return-path refinement next",
+  "files": [
+    {
+      "path": "4e63fb7351743955ccbc.request.json",
+      "sha256": "b59348b5c4858502636c6a12ee9e174a2a07fdb5c10d99638707013a1e3a89d1"
+    },
+    {
+      "path": "JDK-ADDITIONAL_LICENSE_INFO.txt",
+      "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916"
+    },
+    {
+      "path": "JDK-ASSEMBLY_EXCEPTION.txt",
+      "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    },
+    {
+      "path": "JDK-LICENSE.txt",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    {
+      "path": "PREVIEW.md",
+      "sha256": "0531e3289b0a6d50f5c154c757735bb7038e4a578af661bb1e560ed9e89fa513"
+    },
+    {
+      "path": "baseline.stderr.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "baseline.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-backend.stderr.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "build-backend.stdout.log",
+      "sha256": "b6a7bd1f6165ac089ea5e890e5291b11ddd159f4121d3f48f7006bc189601b04"
+    },
+    {
+      "path": "bundles/4e63fb7351743955ccbc.json",
+      "sha256": "45431f48bbf6c1a90b3dfb4933993d52260c7069b7b6aba8123cec54390bdfff"
+    },
+    {
+      "path": "calls.jsonl",
+      "sha256": "78a87acc185e3841a7a5939cfd58579a4d9c3108629b5b00cb72327da00e653c"
+    },
+    {
+      "path": "compile-input.stderr.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "compile-input.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compile-scanner.stderr.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "compile-scanner.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "context-4e63fb7351743955ccbc.stderr.log",
+      "sha256": "d154522c6771efc72a976294dfa2223506d1c835895e7b8c4f48f739c0a554e2"
+    },
+    {
+      "path": "context-4e63fb7351743955ccbc.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "groups.json",
+      "sha256": "007f69192014234602dd5e05f85a65a6ced732e350ee437c7412b7ebd907f25b"
+    },
+    {
+      "path": "inventory.stderr.log",
+      "sha256": "679675d43744163889977ebd5635a003adda87bf09833f5becfa853e1649e2e2"
+    },
+    {
+      "path": "inventory.stdout.log",
+      "sha256": "2f83ae4c2953e61854c8bdd65cfb3a5b7301eb58fdfac380a35151b92cbdf53e"
+    },
+    {
+      "path": "java-version.stderr.log",
+      "sha256": "305bf2b9deb2756844ef9b159f69b2f849b7d332d7edaa3e5870a5eb7c76ab44"
+    },
+    {
+      "path": "java-version.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "59ff7b7a655676fc22c1f49331c4dd8c11dc4eb79b5c1172c9d61dc412af215c"
+    },
+    {
+      "path": "VALIDATION.json",
+      "sha256": "a6ca13a4d0dbf0a7e863fa4b47aed848bc5bdd4829b205197eea186757268152"
+    }
+  ]
+}

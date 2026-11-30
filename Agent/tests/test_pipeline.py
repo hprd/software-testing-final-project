@@ -6,11 +6,9 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 def responses(items):
     it = iter(items)
     def send(req, timeout):
+        assert 'inventory reviewer' not in json.loads(req.data)['messages'][1]['content']
         return io.BytesIO(json.dumps({'choices':[{'message':{'content':json.dumps(next(it))}}]}).encode())
     return send
-r = m.review_list([{'id':'a'}, {'id':'b'}], 'http://unused', 'fake', 1,
-                  responses([{'api_ids':['a','a','invented'], 'notes':[]}]))
-assert r['missing_ids'] == ['b'] and r['unknown_ids'] == ['invented'] and r['duplicate_ids'] == ['a']
 record = {'id':'a', 'owner':'Example', 'signature':'f()', 'kind':'method', 'call_count':1,
           'status':'pending_review', 'contract_context':{'class':{'doc':'A documented example.'},
           'matching_method_name_overloads':[]}}
@@ -21,13 +19,28 @@ critic = {'reviews':[], 'missing_contracts':['other contracts']}
 with tempfile.TemporaryDirectory() as td:
     td = pathlib.Path(td); queue = td/'queue.jsonl'
     queue.write_text('\n'.join(json.dumps(x) for x in [record,missing])+'\n')
-    result = m.run_pipeline(queue,td/'out','http://unused','fake',1,2,None,[],responses([
-        {'api_ids':['a'], 'notes':[]}, extract, variation, critic]))
+    result = m.run_pipeline(queue,td/'out','http://unused','fake',1,None,[],responses([
+        extract, variation, critic]))
     assert result['call_count'] == 3 and result['statuses'] == {'requires_human_review':1,'documentation_unavailable':1}
-    assert json.loads(next((td/'out/list-review').glob('*.json')).read_text())['missing_ids'] == ['b']
-    result = m.run_pipeline(queue,td/'out','http://unused','fake',1,2,None,[],responses([]))
+    assert not (td/'out/list-review').exists()
+    # Old list-review artifacts are ignored and preserved when resuming an earlier run.
+    legacy = td/'out/list-review/legacy.json'; legacy.parent.mkdir(); legacy.write_text('{"status":"error"}')
+    result = m.run_pipeline(queue,td/'out','http://unused','fake',1,None,[],responses([]))
     assert result['statuses']['requires_human_review'] == 1
-print('PASS: list discrepancies, unavailable groups, contract delegation and resume')
+    assert legacy.read_text() == '{"status":"error"}'
+print('PASS: direct contract delegation, unavailable groups and resume with legacy artifacts')
+# Selection and limits route compiler groups without sending other APIs to the model.
+with tempfile.TemporaryDirectory() as td:
+    td = pathlib.Path(td); queue = td/'queue.jsonl'
+    other = dict(record, id='c', signature='g()')
+    queue.write_text('\n'.join(json.dumps(x) for x in [record,other,missing])+'\n')
+    result = m.run_pipeline(queue,td/'selected','http://unused','fake',1,None,['Example.g()'],
+                            responses([extract,variation,critic]))
+    assert [g['status'] for g in result['groups']] == ['not_selected','requires_human_review','documentation_unavailable']
+    result = m.run_pipeline(queue,td/'limited','http://unused','fake',1,1,[],
+                            responses([extract,variation,critic]))
+    assert [g['status'] for g in result['groups']] == ['requires_human_review','not_processed_limit','documentation_unavailable']
+print('PASS: selection and limits apply directly to per-API analysis')
 # Experiment routing is opt-in and requires the matching completed API review.
 with tempfile.TemporaryDirectory() as td:
     td = pathlib.Path(td); calls=[]
@@ -62,10 +75,10 @@ with tempfile.TemporaryDirectory() as td:
         progress(result);return result
     stages=m.run_normative_stages(queue,resolved,out,'http://unused','fake',1,[],1,review_fn=normative)
     assert stages['a']['status']=='requires_human_review' and calls==['normative']
-    result=m.run_pipeline(queue,out,'http://unused','fake',1,2,None,[],responses([
-        {'api_ids':['a'],'notes':[]}, extract, variation, critic]),normative_stages=stages)
+    result=m.run_pipeline(queue,out,'http://unused','fake',1,None,[],responses([
+        extract, variation, critic]),normative_stages=stages)
     assert result['groups'][0]['status']=='requires_human_review' and result['groups'][0]['normative_review']['path']
-    blocked=m.run_pipeline(queue,out,'http://unused','fake',1,2,None,[],responses([]),normative_stages={'a':{'status':'incomplete_requires_human_review'}})
+    blocked=m.run_pipeline(queue,out,'http://unused','fake',1,None,[],responses([]),normative_stages={'a':{'status':'incomplete_requires_human_review'}})
     assert blocked['groups'][0]['status']=='normative_review_unavailable'
 print('PASS: normative passes gate later staged contract analysis')
 # A cached normative result is reusable only when source coverage and audit records validate.

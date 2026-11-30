@@ -25,6 +25,10 @@ A first run against Commons Lang revision `d58c7ed8d4d3283ee5fbd01a866ce9a10ecf8
 
 A reproducible method-scoped live experiment using these inventory, documentation, and staged-review components is in [experiments/classifying-nondeterministic-specification](../experiments/classifying-nondeterministic-specification/README.md). The manual fixtures and their stock NonDex comparison runs are under [manual-perturbations](../experiments/manual-perturbations/README.md).
 
+## New bounded source-context preparation
+
+Use [CONTEXT-PREPARATION.md](CONTEXT-PREPARATION.md) for the standalone documentation-first flow: explicit-file javac inventory, JavaParser documentation collection, a documentation-only classification call, conditional implementation expansion and a second source-assessment call. Documentation is the default preparation stage; bundles can be cached with source integrity checks. Existing-support checks default on; reconstruction runs use `--no-check-existing-support`. These commands are separate from the legacy coordinator. The latest [Class reconstruction attempt](../experiments/documentation-first/RESULTS.md) passes JSON/plain-text quotation checks and proposes ordering freedom, but duplicate ideas and omitted guarantees still require review. No generated perturbation or integration followed.
+
 ## Documentation and perturbation review queue
 
 Run the contract-preparation stage after an inventory:
@@ -69,7 +73,7 @@ This may make three model calls. Successful results are retained and skipped on 
 
 ## Overall coordinator
 
-`pipeline.py` connects the baseline and compiler inventory in `run.py`, the JDK documentation queue, a model list-review stage, and the staged contract reviewer. For a fresh project run (the baseline command must be last):
+`pipeline.py` connects the baseline and compiler inventory in `run.py`, the JDK documentation queue, and the per-API staged contract reviewer. For a fresh project run (the baseline command must be last):
 
 ```sh
 python3.11 Agent/pipeline.py \
@@ -82,7 +86,7 @@ python3.11 Agent/pipeline.py \
   '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
-Or reuse a prepared queue: `python3.11 Agent/pipeline.py --queue Agent/results/contracts/api-queue.jsonl --output Agent/results/full-pipeline --limit 3`. The model is asked to list every compiler-observed group in bounded batches; missing, invented and duplicate IDs are recorded in `list-review/`. The compiler inventory remains authoritative for routing: model omissions never silently exclude a group, and model additions do not become calls. The model sees grouped signatures and sample locations, not entire source files, and cannot discover calls missed by the scanner. The manifest keeps every group, including unresolved or unavailable documentation. `--limit` caps new contract reviews, `--select` can restrict them by owner/signature substring, and `--batch-size` controls list-review batch size. Without a limit the program attempts all eligible groups; this may take a very long time on the local single-slot model. Completed list batches and successful contract reviews are reused, while errors are retried. Fresh runs rerun the baseline and inventory; use `--queue` to resume without doing so.
+Or reuse a prepared queue: `python3.11 Agent/pipeline.py --queue Agent/results/contracts/api-queue.jsonl --output Agent/results/full-pipeline --limit 3`. Compiler-observed groups route directly to per-API contract extraction, variation proposals, and adversarial review; there is no LLM inventory-listing request. Grouping avoids repeated analysis of calls to the same API. Call counts and sample sites remain in the manifest, which keeps every group, including unresolved or unavailable documentation. `--limit` caps new contract reviews and `--select` restricts them by owner/signature substring. Without a limit the program attempts all eligible groups; this may take a very long time on the local single-slot model. Successful contract reviews are reused, while errors are retried. Fresh runs rerun the baseline and inventory; use `--queue` to resume without doing so. The former `--batch-size` option has been removed. Existing `list-review/` artifacts are ignored and preserved when resuming older outputs.
 
 Contract stages run once per owner/signature/call-kind group, not once per individual site. Their outputs are unvalidated proposals requiring human review. The manifest and list results are not findings and do not establish complete coverage, correct overload resolution, concrete runtime receiver contracts, or dataflow. A nonzero baseline is recorded by `run.py` and must be inspected; it does not automatically stop later analysis. Inspect `baseline.log`, compiler diagnostics, and all staged responses before interpreting results. Run `python3.11 Agent/tests/test_pipeline.py` for coordinator controls. The live pilot and manual assessments are in `LIVE-EVALUATION.md`.
 
@@ -164,7 +168,7 @@ python3.11 Agent/pipeline.py \
   --experiment-timeout 900
 ```
 
-For a fresh project inventory, use the earlier `--project` example and add the `--experiment`, `--maven`, and `--experiment-timeout` options **before** `--baseline`; the project passed to `--project` is also the experiment subject unless `--experiment-project` is specified. With a full queue, model list review still processes all inventory groups in batches even when `--select` limits the contract reviews, so it can take substantial time. A previously completed matching review is reused only when its API ID, reviewer version and model match; an errored or unselected review does not open the experiment gate.
+For a fresh project inventory, use the earlier `--project` example and add the `--experiment`, `--maven`, and `--experiment-timeout` options **before** `--baseline`; the project passed to `--project` is also the experiment subject unless `--experiment-project` is specified. Only eligible API groups selected for contract review trigger model requests (plus the optional normative passes when enabled). A previously completed matching review is reused only when its API ID, reviewer version and model match; an errored or unselected review does not open the experiment gate.
 
 The final `manifest.json` has an `experiment` object with the adapter, relevant model-review path, fixture result path and status. `not_run_contract_review_unavailable` means there was no matching completed review; `not_run_output_exists` preserves existing experiment evidence and requires a new pipeline output directory for a new run. Other `inconclusive_*` statuses come from the fixture runner's baseline, identity, controls or attribution checks. A `confirmed_scoped_order_dependency` applies only to the known two-key plain-table fixture and assertion. Without `--experiment`, the coordinator does not run perturbations. Unregistered APIs or arbitrary model proposals cannot be executed by this adapter.
 

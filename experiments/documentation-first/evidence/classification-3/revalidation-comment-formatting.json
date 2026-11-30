@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-11-30T09:08:33.194776+00:00",
+  "prompt_version": "extension-v2-docs-first-6-quote-formatting",
+  "validator_sha256": "083afabf5b627042c20521b611b6479e3d0738e8d0b69238c978e1285b36118f",
+  "scope": "Revalidation of unchanged saved response; no new model call, historical result unchanged",
+  "rows": [
+    {
+      "kind": "facts",
+      "number": 1,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 2,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 3,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 4,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 5,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 6,
+      "quotation": "passed"
+    },
+    {
+      "kind": "facts",
+      "number": 7,
+      "quotation": "failed"
+    },
+    {
+      "kind": "alternatives",
+      "number": 1,
+      "quotation": "passed"
+    },
+    {
+      "kind": "alternatives",
+      "number": 2,
+      "quotation": "passed"
+    },
+    {
+      "kind": "alternatives",
+      "number": 3,
+      "quotation": "inference_without_quote"
+    }
+  ],
+  "overall": "failed",
+  "error": "Unverifiable quotation; only Javadoc comment decoration and whitespace may differ"
+}

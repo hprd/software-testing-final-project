@@ -1,0 +1,26 @@
+{
+  "project_revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "junit_coordinates": "org.junit.jupiter:junit-jupiter-api:5.14.4",
+  "junit_binary_sha256": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
+  "junit_sources_sha256": "2ed80181764e73964ee1d9db538df51e38e6f9ad45df1179d3f18abc6605e321",
+  "original_source_jar_was_absent": true,
+  "source_jar_origin": "Maven Central, explicitly retrieved before this probe",
+  "files": [
+    {
+      "scope": "project-only",
+      "path": "project-only/sources/org/apache/commons/lang3/stream/Streams.java",
+      "sha256": "d3c56429c9811c07ad16c5bee16e788e2fe223fc0420502e749169ca81a29b6c"
+    },
+    {
+      "scope": "project-and-junit",
+      "path": "project-and-junit/sources/org/apache/commons/lang3/stream/Streams.java",
+      "sha256": "d3c56429c9811c07ad16c5bee16e788e2fe223fc0420502e749169ca81a29b6c"
+    },
+    {
+      "scope": "project-and-junit",
+      "path": "project-and-junit/sources/org/junit/jupiter/api/Assertions.java",
+      "sha256": "ee3cd48278d2abe4021cefbc1df0a6238e1c862240e50678f95aa25c1da40a99"
+    }
+  ]
+}

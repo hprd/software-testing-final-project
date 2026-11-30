@@ -2,6 +2,8 @@
 
 Recorded November 20, 2026 (America/Chicago).
 
+Historical run: this pilot included an LLM inventory-listing request. That step was removed from the current classification path on November 29, 2026. The results and saved requests below describe the original run; no new live classification run is reported here.
+
 ## Preparation results
 
 The unchanged Commons Lang target passed its fresh unpatched baseline. The existing compiler inventory processed all 636 conventional project source files, recording 92,282 calls: 92,280 resolved and two unresolved. All eight scanner batches reported zero compiler errors; the two unresolved records are outside the selected method.
@@ -95,3 +97,7 @@ This is a known-site reconstruction pilot. It does not measure held-out accuracy
 ## Next work
 
 Improve exact source-quotation adherence and extraction of class-level facts while preserving the evidence checks. Expand inherited and interface documentation supply, then repeat in a fresh output directory and compare original responses and error counts against reviewed controls. Review the ordering candidate independently before connecting it to an implementation. The 14 unselected documented API groups have not been assessed for permitted variability in this pilot.
+
+## Documentation coverage recheck — November 30, 2026
+
+A fresh preparation run reproduced the passing baseline, inventory counts, 21 groups, and the same six JDK-only documentation gaps. Separate JavaParser and Spoon probes each recovered one group from project source alone and all six when matching JUnit 5.14.4 sources were also supplied. The limitation is source lookup/supply, not absent published documentation. These supplementary direct-documentation results are not yet integrated into the main collector; the original model failure above remains unchanged. See the [recheck report and evidence](../source-context-comparison/DOCUMENTATION-RECHECK.md). No LLM calls were made in this follow-up.

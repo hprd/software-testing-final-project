@@ -1,0 +1,68 @@
+{
+  "javaparser": {
+    "tool": "JavaParser 3.28.2 + SymbolSolver",
+    "elapsed_ms": 1312,
+    "roots": [
+      {
+        "target": "Hashtable.java#keys",
+        "method_or_constructor_declarations": 3,
+        "call_expressions": 3,
+        "call_resolution": {
+          "source": 2,
+          "declaration_only": 1
+        },
+        "source_targets_with_body": 2,
+        "source_targets_without_body": 0,
+        "field_reference_attempt_errors": 1
+      },
+      {
+        "target": "ReferencePipeline.java#findFirst",
+        "method_or_constructor_declarations": 10,
+        "call_expressions": 24,
+        "call_resolution": {
+          "source": 18,
+          "declaration_only": 6
+        },
+        "source_targets_with_body": 14,
+        "source_targets_without_body": 4,
+        "field_reference_attempt_errors": 17
+      }
+    ],
+    "supplementary_lookup_queries": 12,
+    "supplementary_matches": 15,
+    "diagnostics": 0
+  },
+  "spoon": {
+    "tool": "Spoon 10.4.2",
+    "elapsed_ms": 2324,
+    "roots": [
+      {
+        "target": "java.util.Hashtable#keys",
+        "method_or_constructor_declarations": 3,
+        "call_expressions": 4,
+        "call_resolution": {
+          "source": 2,
+          "declaration_only": 2
+        },
+        "source_targets_with_body": 2,
+        "source_targets_without_body": 0,
+        "field_reference_attempt_errors": 0
+      },
+      {
+        "target": "java.util.stream.ReferencePipeline#findFirst",
+        "method_or_constructor_declarations": 10,
+        "call_expressions": 24,
+        "call_resolution": {
+          "source": 18,
+          "declaration_only": 6
+        },
+        "source_targets_with_body": 14,
+        "source_targets_without_body": 4,
+        "field_reference_attempt_errors": 0
+      }
+    ],
+    "supplementary_lookup_queries": 12,
+    "supplementary_matches": 15,
+    "diagnostics": 0
+  }
+}

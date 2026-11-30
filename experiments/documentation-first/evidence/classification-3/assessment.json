@@ -1,0 +1,21 @@
+{
+  "assessor": "coding assistant; not independent human validation",
+  "recorded_utc": "2026-11-30T09:04:10.080460+00:00",
+  "outcome": "ordering_freedom_identified_but_response_rejected_for_quotations",
+  "model_status": "alternatives_found",
+  "pipeline_status": "error",
+  "observations": [
+    "Seven facts and three alternatives were returned in parseable JSON.",
+    "Alternatives 1 and 2 identify the known unspecified ordering freedom but substantially duplicate one another.",
+    "Alternative 2 adds an implementation-dependent condition; it is not necessary to establish specification freedom.",
+    "Alternative 3 describes internal representation without demonstrating an observable alternative through the API; it is not established as a useful perturbation dimension.",
+    "The requested concrete pair of example outcomes was not supplied.",
+    "All seven fact quotations and both nonempty alternative quotations fail whitespace-only matching against raw Javadoc.",
+    "The ordering quotation drops the comment-line star between any and particular; other quotations also remove markup, reword, or abbreviate source text.",
+    "No source expansion, implementation assessment, code generation or NonDex change followed this failed validation."
+  ],
+  "limits": [
+    "One positive reconstruction control, with an array-ordering example in the prompt; no general accuracy or isolated causal claim.",
+    "Prompt wording and output schema changed together; their effects cannot be separated by this comparison."
+  ]
+}

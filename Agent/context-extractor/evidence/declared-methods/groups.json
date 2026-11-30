@@ -1,0 +1,83 @@
+[
+  {
+    "owner": "java.lang.Object",
+    "signature": "Object()",
+    "kind": "method_invocation",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "1865ce2f4d51985ac222",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "line": 2,
+        "expression": "super()"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "line": 3,
+        "expression": "super()"
+      }
+    ],
+    "canonical_name": "java.lang.Object.<init>()",
+    "routing": {
+      "status": "bypassed_for_reconstruction",
+      "skip": false
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getDeclaredMethods()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaredMethods",
+    "parameter_types": [],
+    "id": "4e63fb7351743955ccbc",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "line": 8,
+        "expression": "Subject.class.getDeclaredMethods()"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "line": 9,
+        "expression": "Subject.class.getDeclaredMethods()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getDeclaredMethods()",
+    "routing": {
+      "status": "bypassed_for_reconstruction",
+      "skip": false
+    },
+    "selected": true
+  },
+  {
+    "owner": "java.lang.AssertionError",
+    "signature": "AssertionError(java.lang.Object)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "c210868c4379335d8705",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture/DeclaredMethodsFixture.java",
+        "line": 11,
+        "expression": "new AssertionError(\"Wrong method count\")"
+      }
+    ],
+    "canonical_name": "java.lang.AssertionError.<init>(java.lang.Object)",
+    "routing": {
+      "status": "bypassed_for_reconstruction",
+      "skip": false
+    },
+    "selected": false
+  }
+]

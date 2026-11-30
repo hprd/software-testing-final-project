@@ -1,0 +1,77 @@
+{
+  "status": "incomplete",
+  "errors": [
+    "Required guarantee/condition evidence omitted: no_declared_methods",
+    "Required guarantee/condition evidence omitted: array_primitive_void",
+    "Required guarantee/condition evidence omitted: security_manager_condition",
+    "Required guarantee/condition evidence omitted: declared_member_access_denied",
+    "Required guarantee/condition evidence omitted: package_access_denied"
+  ],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "matched",
+    "name": "CLASS-DECLARED-METHODS.json",
+    "sha256": "35f13cecd1c4073bcbf36ccb2d3e083177dd8e5eddbb9e647c3ba33bf449fb57",
+    "review": "Coding-assistant-authored source-based reconstruction reference; not independently human validated. Checks evidence coverage, not semantic entailment."
+  },
+  "requirements": [
+    {
+      "requirement": "contents",
+      "expected": "Include all declared methods with all access levels, excluding inherited methods.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "different_return_types",
+      "expected": "Represent every declared method with the same name and parameters but different return types.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "exclude_class_initializer",
+      "expected": "Exclude the class initialization method.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "no_declared_methods",
+      "expected": "Return an empty array for a class or interface with no declared methods.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "array_primitive_void",
+      "expected": "Return an empty array for array types, primitive types and void.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "ordering",
+      "expected": "No particular result order is guaranteed.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "security_manager_condition",
+      "expected": "Preserve the documented SecurityException behavior when a security manager is present and one of the stated access-denial branches holds.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "declared_member_access_denied",
+      "expected": "Preserve the distinct caller-loader and accessDeclaredMembers permission-denial branch.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "package_access_denied",
+      "expected": "Preserve the caller-loader same-or-ancestor qualification and package-access-denial branch.",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    }
+  ],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review"
+}

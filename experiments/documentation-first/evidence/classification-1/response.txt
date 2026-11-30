@@ -1,0 +1,82 @@
+{
+  "status": "no_variation_identified",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The method returns an array of Method objects reflecting all declared methods of the class or interface represented by this Class object.",
+      "conditions": "The class or interface represented by this Class object must have declared methods.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "Returns an array containing {@code Method} objects reflecting all the\n     * declared methods of the class or interface represented by this {@code\n     * Class} object, including public, protected, default (package)\n     * access, and private methods, but excluding inherited methods."
+    },
+    {
+      "id": "f2",
+      "claim": "If multiple declared methods exist with the same name and parameter types but different return types, the returned array contains a Method object for each such method.",
+      "conditions": "The class or interface represented by this Class object must have multiple declared methods with identical signatures but distinct return types.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "If this {@code Class} object represents a type that has multiple\n     * declared methods with the same name and parameter types, but different\n     * return types, then the returned array has a {@code Method} object for\n     * each such method."
+    },
+    {
+      "id": "f3",
+      "claim": "The returned array does not include a Method object for the class initialization method <clinit>.",
+      "conditions": "The class or interface represented by this Class object must have a class initialization method.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "If this {@code Class} object represents a type that has a class\n     * initialization method {@code <clinit>}, then the returned array does\n     * <em>not</em> have a corresponding {@code Method} object."
+    },
+    {
+      "id": "f4",
+      "claim": "If the class or interface represented by this Class object has no declared methods, the returned array has length 0.",
+      "conditions": "The class or interface represented by this Class object must be devoid of any declared methods.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "If this {@code Class} object represents a class or interface with no\n     * declared methods, then the returned array has length 0."
+    },
+    {
+      "id": "f5",
+      "claim": "If the class or interface represented by this Class object is an array type, a primitive type, or void, the returned array has length 0.",
+      "conditions": "The class or interface represented by this Class object must be one of: array type, primitive type, or void.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "If this {@code Class} object represents an array type, a primitive\n     * type, or void, then the returned array has length 0."
+    },
+    {
+      "id": "f6",
+      "claim": "The elements in the returned array are not sorted and are not in any particular order.",
+      "conditions": "The class or interface represented by this Class object must have declared methods.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "The elements in the returned array are not sorted and are not in any\n     * particular order."
+    },
+    {
+      "id": "f7",
+      "claim": "A SecurityException is thrown if a security manager is present and access to declared methods is denied.",
+      "conditions": "A security manager is present, and the caller's class loader is not the same as the class loader of this class or an ancestor of it, and invocation of checkPermission with RuntimePermission(\"accessDeclaredMembers\") denies access.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "@throws  SecurityException\n     *          If a security manager, <i>s</i>, is present and any of the\n     *          following conditions is met:\n     *\n     *          <ul>\n     *\n     *          <li> the caller's class loader is not the same as the\n     *          class loader of this class and invocation of\n     *          {@link SecurityManager#checkPermission\n     *          s.checkPermission} method with\n     *          {@code RuntimePermission(\"accessDeclaredMembers\")}\n     *          denies access to the declared methods within this class"
+    },
+    {
+      "id": "f8",
+      "claim": "A SecurityException is thrown if a security manager is present and access to the package of this class is denied.",
+      "conditions": "A security manager is present, and the caller's class loader is not the same as or an ancestor of the class loader for the current class, and invocation of checkPackageAccess denies access to the package of this class.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "          <li> the caller's class loader is not the same as or an\n     *          ancestor of the class loader for the current class and\n     *          invocation of {@link SecurityManager#checkPackageAccess\n     *          s.checkPackageAccess()} denies access to the package\n     *          of this class"
+    },
+    {
+      "id": "f9",
+      "claim": "The method is available since Java 1.1.",
+      "conditions": "None specified.",
+      "excerpt_id": "f70f5e7f4eadfb73689200c2",
+      "quote": "@since 1.1"
+    },
+    {
+      "id": "f10",
+      "claim": "The Class object represents classes, interfaces, enums, annotations, arrays, and primitive types.",
+      "conditions": "None specified.",
+      "excerpt_id": "6708c0bf1ed6fc1b7421c850",
+      "quote": "Instances of the class {@code Class} represent classes and interfaces\n * in a running Java application. An enum type is a kind of class and an\n * annotation type is a kind of interface. Every array also\n * belongs to a class that is reflected as a {@code Class} object\n * that is shared by all arrays with the same element type and number\n * of dimensions.  The primitive Java types ({@code boolean},\n * {@code byte}, {@code char}, {@code short},\n * {@code int}, {@code long}, {@code float}, and\n * {@code double}), and the keyword {@code void} are also\n * represented as {@code Class} objects."
+    }
+  ],
+  "candidates": [],
+  "unknowns": [
+    "Whether the order of methods in the returned array is consistent across different JVM implementations or runs.",
+    "Whether the returned Method objects are cached or newly instantiated on each invocation.",
+    "Whether the behavior changes based on module system configurations in newer JDK versions."
+  ],
+  "context_requests": []
+}

@@ -1,0 +1,8 @@
+{
+  "author": "coding assistant; not independent human review",
+  "status": "false_negative_on_known_reconstruction_control",
+  "basis": "Model fact f6 quotes the direct no-order guarantee, but no candidate was proposed. Existing NonDex permutation support is the separate development reference, not model input.",
+  "additional_issue": "Fact f7 conditions add an ancestor-classloader qualification absent from its cited first security clause; exact quotations do not establish semantic entailment.",
+  "implementation_expansion": "not_run_for_this_attempt",
+  "next_action": "One generic prompt clarification; preserve the original response and keep evidence gates unchanged."
+}

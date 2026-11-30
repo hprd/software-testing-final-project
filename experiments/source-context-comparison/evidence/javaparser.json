@@ -1,0 +1,1246 @@
+{
+  "tool": "JavaParser 3.28.2 + SymbolSolver",
+  "configuration": "Java 11 syntax; selected source root first, runtime reflection fallback; depth 2, cap 40 methods per root",
+  "parse_problems": [],
+  "roots": [
+    {
+      "target": "Hashtable.java#keys",
+      "javadoc": {
+        "file": "java/util/Hashtable.java",
+        "start_line": 260,
+        "end_line": 271,
+        "text": "    /**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */"
+      },
+      "class_javadoc": {
+        "file": "java/util/Hashtable.java",
+        "start_line": 34,
+        "end_line": 134,
+        "text": "/**\n * This class implements a hash table, which maps keys to values. Any\n * non-{@code null} object can be used as a key or as a value. <p>\n *\n * To successfully store and retrieve objects from a hashtable, the\n * objects used as keys must implement the {@code hashCode}\n * method and the {@code equals} method. <p>\n *\n * An instance of {@code Hashtable} has two parameters that affect its\n * performance: <i>initial capacity</i> and <i>load factor</i>.  The\n * <i>capacity</i> is the number of <i>buckets</i> in the hash table, and the\n * <i>initial capacity</i> is simply the capacity at the time the hash table\n * is created.  Note that the hash table is <i>open</i>: in the case of a \"hash\n * collision\", a single bucket stores multiple entries, which must be searched\n * sequentially.  The <i>load factor</i> is a measure of how full the hash\n * table is allowed to get before its capacity is automatically increased.\n * The initial capacity and load factor parameters are merely hints to\n * the implementation.  The exact details as to when and whether the rehash\n * method is invoked are implementation-dependent.<p>\n *\n * Generally, the default load factor (.75) offers a good tradeoff between\n * time and space costs.  Higher values decrease the space overhead but\n * increase the time cost to look up an entry (which is reflected in most\n * {@code Hashtable} operations, including {@code get} and {@code put}).<p>\n *\n * The initial capacity controls a tradeoff between wasted space and the\n * need for {@code rehash} operations, which are time-consuming.\n * No {@code rehash} operations will <i>ever</i> occur if the initial\n * capacity is greater than the maximum number of entries the\n * {@code Hashtable} will contain divided by its load factor.  However,\n * setting the initial capacity too high can waste space.<p>\n *\n * If many entries are to be made into a {@code Hashtable},\n * creating it with a sufficiently large capacity may allow the\n * entries to be inserted more efficiently than letting it perform\n * automatic rehashing as needed to grow the table. <p>\n *\n * This example creates a hashtable of numbers. It uses the names of\n * the numbers as keys:\n * <pre>   {@code\n *   Hashtable<String, Integer> numbers\n *     = new Hashtable<String, Integer>();\n *   numbers.put(\"one\", 1);\n *   numbers.put(\"two\", 2);\n *   numbers.put(\"three\", 3);}</pre>\n *\n * <p>To retrieve a number, use the following code:\n * <pre>   {@code\n *   Integer n = numbers.get(\"two\");\n *   if (n != null) {\n *     System.out.println(\"two = \" + n);\n *   }}</pre>\n *\n * <p>The iterators returned by the {@code iterator} method of the collections\n * returned by all of this class's \"collection view methods\" are\n * <em>fail-fast</em>: if the Hashtable is structurally modified at any time\n * after the iterator is created, in any way except through the iterator's own\n * {@code remove} method, the iterator will throw a {@link\n * ConcurrentModificationException}.  Thus, in the face of concurrent\n * modification, the iterator fails quickly and cleanly, rather than risking\n * arbitrary, non-deterministic behavior at an undetermined time in the future.\n * The Enumerations returned by Hashtable's {@link #keys keys} and\n * {@link #elements elements} methods are <em>not</em> fail-fast; if the\n * Hashtable is structurally modified at any time after the enumeration is\n * created then the results of enumerating are undefined.\n *\n * <p>Note that the fail-fast behavior of an iterator cannot be guaranteed\n * as it is, generally speaking, impossible to make any hard guarantees in the\n * presence of unsynchronized concurrent modification.  Fail-fast iterators\n * throw {@code ConcurrentModificationException} on a best-effort basis.\n * Therefore, it would be wrong to write a program that depended on this\n * exception for its correctness: <i>the fail-fast behavior of iterators\n * should be used only to detect bugs.</i>\n *\n * <p>As of the Java 2 platform v1.2, this class was retrofitted to\n * implement the {@link Map} interface, making it a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n *\n * Java Collections Framework</a>.  Unlike the new collection\n * implementations, {@code Hashtable} is synchronized.  If a\n * thread-safe implementation is not needed, it is recommended to use\n * {@link HashMap} in place of {@code Hashtable}.  If a thread-safe\n * highly-concurrent implementation is desired, then it is recommended\n * to use {@link java.util.concurrent.ConcurrentHashMap} in place of\n * {@code Hashtable}.\n *\n * @param <K> the type of keys maintained by this map\n * @param <V> the type of mapped values\n *\n * @author  Arthur van Hoff\n * @author  Josh Bloch\n * @author  Neal Gafter\n * @see     Object#equals(java.lang.Object)\n * @see     Object#hashCode()\n * @see     Hashtable#rehash()\n * @see     Collection\n * @see     Map\n * @see     HashMap\n * @see     TreeMap\n * @since 1.0\n */"
+      },
+      "result": {
+        "methods": [
+          {
+            "depth": 0,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 272,
+              "end_line": 274,
+              "text": "    public synchronized Enumeration<K> keys() {\n        return this.<K>getEnumeration(KEYS);\n    }"
+            },
+            "calls": [
+              {
+                "expression": "this.<K>getEnumeration(KEYS)",
+                "target": "java.util.Hashtable.getEnumeration(int)",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 618,
+                  "end_line": 624,
+                  "text": "    private <T> Enumeration<T> getEnumeration(int type) {\n        if (count == 0) {\n            return Collections.emptyEnumeration();\n        } else {\n            return new Enumerator<>(type, false);\n        }\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "KEYS",
+                "target": "java.util.Hashtable.KEYS",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1426,
+                  "end_line": 1426,
+                  "text": "    private static final int KEYS = 0;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 618,
+              "end_line": 624,
+              "text": "    private <T> Enumeration<T> getEnumeration(int type) {\n        if (count == 0) {\n            return Collections.emptyEnumeration();\n        } else {\n            return new Enumerator<>(type, false);\n        }\n    }"
+            },
+            "calls": [
+              {
+                "expression": "Collections.emptyEnumeration()",
+                "target": "java.util.Collections.emptyEnumeration()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "new Enumerator<>(type, false)",
+                "target": "java.util.Hashtable.Enumerator.Enumerator(int, boolean)",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1457,
+                  "end_line": 1460,
+                  "text": "        Enumerator(int type, boolean iterator) {\n            this.type = type;\n            this.iterator = iterator;\n        }"
+                },
+                "resolution": "source",
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "count",
+                "target": "java.util.Hashtable.count",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 147,
+                  "end_line": 147,
+                  "text": "    private transient int count;"
+                }
+              },
+              {
+                "expression": "Collections",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to Collections"
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/Hashtable.java",
+              "start_line": 1457,
+              "end_line": 1460,
+              "text": "        Enumerator(int type, boolean iterator) {\n            this.type = type;\n            this.iterator = iterator;\n        }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "this.type",
+                "target": "java.util.Hashtable.Enumerator.type",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1442,
+                  "end_line": 1442,
+                  "text": "        final int type;"
+                }
+              },
+              {
+                "expression": "this.iterator",
+                "target": "java.util.Hashtable.Enumerator.iterator",
+                "source": {
+                  "file": "java/util/Hashtable.java",
+                  "start_line": 1448,
+                  "end_line": 1448,
+                  "text": "        final boolean iterator;"
+                }
+              }
+            ]
+          }
+        ],
+        "queued_after_node_cap": 0
+      }
+    },
+    {
+      "target": "ReferencePipeline.java#findFirst",
+      "javadoc": null,
+      "class_javadoc": {
+        "file": "java/util/stream/ReferencePipeline.java",
+        "start_line": 48,
+        "end_line": 56,
+        "text": "/**\n * Abstract base class for an intermediate pipeline stage or pipeline source\n * stage implementing whose elements are of type {@code U}.\n *\n * @param <P_IN> type of elements in the upstream source\n * @param <P_OUT> type of elements in produced by this stage\n *\n * @since 1.8\n */"
+      },
+      "result": {
+        "methods": [
+          {
+            "depth": 0,
+            "source": {
+              "file": "java/util/stream/ReferencePipeline.java",
+              "start_line": 541,
+              "end_line": 544,
+              "text": "    @Override\n    public final Optional<P_OUT> findFirst() {\n        return evaluate(FindOps.makeRef(true));\n    }"
+            },
+            "calls": [
+              {
+                "expression": "evaluate(FindOps.makeRef(true))",
+                "target": "java.util.stream.AbstractPipeline.evaluate(java.util.stream.TerminalOp<E_OUT, R>)",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 226,
+                  "end_line": 235,
+                  "text": "    final <R> R evaluate(TerminalOp<E_OUT, R> terminalOp) {\n        assert getOutputShape() == terminalOp.inputShape();\n        if (linkedOrConsumed)\n            throw new IllegalStateException(MSG_STREAM_LINKED);\n        linkedOrConsumed = true;\n\n        return isParallel()\n               ? terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))\n               : terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()));\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "FindOps.makeRef(true)",
+                "target": "java.util.stream.FindOps.makeRef(boolean)",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 57,
+                  "end_line": 61,
+                  "text": "    @SuppressWarnings(\"unchecked\")\n    public static <T> TerminalOp<T, Optional<T>> makeRef(boolean mustFindFirst) {\n        return (TerminalOp<T, Optional<T>>)\n                (mustFindFirst ? FindSink.OfRef.OP_FIND_FIRST : FindSink.OfRef.OP_FIND_ANY);\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              }
+            ],
+            "fields": [
+              {
+                "expression": "FindOps",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to FindOps"
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 226,
+              "end_line": 235,
+              "text": "    final <R> R evaluate(TerminalOp<E_OUT, R> terminalOp) {\n        assert getOutputShape() == terminalOp.inputShape();\n        if (linkedOrConsumed)\n            throw new IllegalStateException(MSG_STREAM_LINKED);\n        linkedOrConsumed = true;\n\n        return isParallel()\n               ? terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))\n               : terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()));\n    }"
+            },
+            "calls": [
+              {
+                "expression": "getOutputShape()",
+                "target": "java.util.stream.AbstractPipeline.getOutputShape()",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 565,
+                  "end_line": 565,
+                  "text": "    abstract StreamShape getOutputShape();"
+                },
+                "resolution": "source",
+                "has_body": false
+              },
+              {
+                "expression": "terminalOp.inputShape()",
+                "target": "java.util.stream.TerminalOp.inputShape()",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 53,
+                  "end_line": 53,
+                  "text": "    default StreamShape inputShape() { return StreamShape.REFERENCE; }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "isParallel()",
+                "target": "java.util.stream.AbstractPipeline.isParallel()",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 371,
+                  "end_line": 374,
+                  "text": "    @Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.evaluateParallel(this, sourceSpliterator(terminalOp.getOpFlags()))",
+                "target": "java.util.stream.TerminalOp.evaluateParallel(java.util.stream.PipelineHelper<E_IN>, java.util.Spliterator<P_IN>)",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 80,
+                  "end_line": 85,
+                  "text": "    default <P_IN> R evaluateParallel(PipelineHelper<E_IN> helper,\n                                      Spliterator<P_IN> spliterator) {\n        if (Tripwire.ENABLED)\n            Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\");\n        return evaluateSequential(helper, spliterator);\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "sourceSpliterator(terminalOp.getOpFlags())",
+                "target": "java.util.stream.AbstractPipeline.sourceSpliterator(int)",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 396,
+                  "end_line": 453,
+                  "text": "    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.getOpFlags()",
+                "target": "java.util.stream.TerminalOp.getOpFlags()",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 66,
+                  "end_line": 66,
+                  "text": "    default int getOpFlags() { return 0; }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.evaluateSequential(this, sourceSpliterator(terminalOp.getOpFlags()))",
+                "target": "java.util.stream.TerminalOp.evaluateSequential(java.util.stream.PipelineHelper<E_IN>, java.util.Spliterator<P_IN>)",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 96,
+                  "end_line": 97,
+                  "text": "    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+                },
+                "resolution": "source",
+                "has_body": false
+              },
+              {
+                "expression": "sourceSpliterator(terminalOp.getOpFlags())",
+                "target": "java.util.stream.AbstractPipeline.sourceSpliterator(int)",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 396,
+                  "end_line": 453,
+                  "text": "    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "terminalOp.getOpFlags()",
+                "target": "java.util.stream.TerminalOp.getOpFlags()",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 66,
+                  "end_line": 66,
+                  "text": "    default int getOpFlags() { return 0; }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "new IllegalStateException(MSG_STREAM_LINKED)",
+                "target": "java.lang.IllegalStateException.IllegalStateException(java.lang.String)",
+                "resolution": "declaration_only"
+              }
+            ],
+            "fields": [
+              {
+                "expression": "linkedOrConsumed",
+                "target": "java.util.stream.AbstractPipeline.linkedOrConsumed",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 135,
+                  "end_line": 135,
+                  "text": "    private boolean linkedOrConsumed;"
+                }
+              },
+              {
+                "expression": "MSG_STREAM_LINKED",
+                "target": "java.util.stream.AbstractPipeline.MSG_STREAM_LINKED",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 74,
+                  "end_line": 74,
+                  "text": "    private static final String MSG_STREAM_LINKED = \"stream has already been operated upon or closed\";"
+                }
+              },
+              {
+                "expression": "linkedOrConsumed",
+                "target": "java.util.stream.AbstractPipeline.linkedOrConsumed",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 135,
+                  "end_line": 135,
+                  "text": "    private boolean linkedOrConsumed;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 1,
+            "source": {
+              "file": "java/util/stream/FindOps.java",
+              "start_line": 57,
+              "end_line": 61,
+              "text": "    @SuppressWarnings(\"unchecked\")\n    public static <T> TerminalOp<T, Optional<T>> makeRef(boolean mustFindFirst) {\n        return (TerminalOp<T, Optional<T>>)\n                (mustFindFirst ? FindSink.OfRef.OP_FIND_FIRST : FindSink.OfRef.OP_FIND_ANY);\n    }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "FindSink",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to FindSink"
+              },
+              {
+                "expression": "FindSink",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to FindSink"
+              },
+              {
+                "expression": "FindSink.OfRef.OP_FIND_FIRST",
+                "target": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_FIRST",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 197,
+                  "end_line": 199,
+                  "text": "            static final TerminalOp<?, ?> OP_FIND_FIRST = new FindOp<>(true,\n                    StreamShape.REFERENCE, Optional.empty(),\n                    Optional::isPresent, FindSink.OfRef::new);"
+                }
+              },
+              {
+                "expression": "FindSink.OfRef",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to FindSink.OfRef"
+              },
+              {
+                "expression": "FindSink.OfRef.OP_FIND_ANY",
+                "target": "java.util.stream.FindOps.FindSink.OfRef.OP_FIND_ANY",
+                "source": {
+                  "file": "java/util/stream/FindOps.java",
+                  "start_line": 201,
+                  "end_line": 203,
+                  "text": "            static final TerminalOp<?, ?> OP_FIND_ANY = new FindOp<>(false,\n                    StreamShape.REFERENCE, Optional.empty(),\n                    Optional::isPresent, FindSink.OfRef::new);"
+                }
+              },
+              {
+                "expression": "FindSink.OfRef",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to FindSink.OfRef"
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 565,
+              "end_line": 565,
+              "text": "    abstract StreamShape getOutputShape();"
+            },
+            "calls": [],
+            "fields": []
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 53,
+              "end_line": 53,
+              "text": "    default StreamShape inputShape() { return StreamShape.REFERENCE; }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "StreamShape",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamShape"
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 371,
+              "end_line": 374,
+              "text": "    @Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+            },
+            "calls": [],
+            "fields": [
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage.parallel",
+                "target": "java.util.stream.AbstractPipeline.parallel",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 149,
+                  "end_line": 149,
+                  "text": "    private boolean parallel;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 80,
+              "end_line": 85,
+              "text": "    default <P_IN> R evaluateParallel(PipelineHelper<E_IN> helper,\n                                      Spliterator<P_IN> spliterator) {\n        if (Tripwire.ENABLED)\n            Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\");\n        return evaluateSequential(helper, spliterator);\n    }"
+            },
+            "calls": [
+              {
+                "expression": "Tripwire.trip(getClass(), \"{0} triggering TerminalOp.evaluateParallel serial default\")",
+                "target": "java.util.stream.Tripwire.trip(java.lang.Class<?>, java.lang.String)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "getClass()",
+                "target": "java.lang.Object.getClass()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "evaluateSequential(helper, spliterator)",
+                "target": "java.util.stream.TerminalOp.evaluateSequential(java.util.stream.PipelineHelper<E_IN>, java.util.Spliterator<P_IN>)",
+                "source": {
+                  "file": "java/util/stream/TerminalOp.java",
+                  "start_line": 96,
+                  "end_line": 97,
+                  "text": "    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+                },
+                "resolution": "source",
+                "has_body": false
+              }
+            ],
+            "fields": [
+              {
+                "expression": "Tripwire",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to Tripwire"
+              },
+              {
+                "expression": "Tripwire",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to Tripwire"
+              },
+              {
+                "expression": "Tripwire.ENABLED",
+                "target": "java.util.stream.Tripwire.ENABLED",
+                "source": null
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/AbstractPipeline.java",
+              "start_line": 396,
+              "end_line": 453,
+              "text": "    @SuppressWarnings(\"unchecked\")\n    private Spliterator<?> sourceSpliterator(int terminalFlags) {\n        // Get the source spliterator of the pipeline\n        Spliterator<?> spliterator = null;\n        if (sourceStage.sourceSpliterator != null) {\n            spliterator = sourceStage.sourceSpliterator;\n            sourceStage.sourceSpliterator = null;\n        }\n        else if (sourceStage.sourceSupplier != null) {\n            spliterator = (Spliterator<?>) sourceStage.sourceSupplier.get();\n            sourceStage.sourceSupplier = null;\n        }\n        else {\n            throw new IllegalStateException(MSG_CONSUMED);\n        }\n\n        if (isParallel() && sourceStage.sourceAnyStateful) {\n            // Adapt the source spliterator, evaluating each stateful op\n            // in the pipeline up to and including this pipeline stage.\n            // The depth and flags of each pipeline stage are adjusted accordingly.\n            int depth = 1;\n            for (@SuppressWarnings(\"rawtypes\") AbstractPipeline u = sourceStage, p = sourceStage.nextStage, e = this;\n                 u != e;\n                 u = p, p = p.nextStage) {\n\n                int thisOpFlags = p.sourceOrOpFlags;\n                if (p.opIsStateful()) {\n                    depth = 0;\n\n                    if (StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)) {\n                        // Clear the short circuit flag for next pipeline stage\n                        // This stage encapsulates short-circuiting, the next\n                        // stage may not have any short-circuit operations, and\n                        // if so spliterator.forEachRemaining should be used\n                        // for traversal\n                        thisOpFlags = thisOpFlags & ~StreamOpFlag.IS_SHORT_CIRCUIT;\n                    }\n\n                    spliterator = p.opEvaluateParallelLazy(u, spliterator);\n\n                    // Inject or clear SIZED on the source pipeline stage\n                    // based on the stage's spliterator\n                    thisOpFlags = spliterator.hasCharacteristics(Spliterator.SIZED)\n                            ? (thisOpFlags & ~StreamOpFlag.NOT_SIZED) | StreamOpFlag.IS_SIZED\n                            : (thisOpFlags & ~StreamOpFlag.IS_SIZED) | StreamOpFlag.NOT_SIZED;\n                }\n                p.depth = depth++;\n                p.combinedFlags = StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags);\n            }\n        }\n\n        if (terminalFlags != 0)  {\n            // Apply flags from the terminal operation to last pipeline stage\n            combinedFlags = StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags);\n        }\n\n        return spliterator;\n    }"
+            },
+            "calls": [
+              {
+                "expression": "sourceStage.sourceSupplier.get()",
+                "target": "java.util.function.Supplier.get()",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "isParallel()",
+                "target": "java.util.stream.AbstractPipeline.isParallel()",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 371,
+                  "end_line": 374,
+                  "text": "    @Override\n    public final boolean isParallel() {\n        return sourceStage.parallel;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "p.opIsStateful()",
+                "target": "java.util.stream.AbstractPipeline.opIsStateful()",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 643,
+                  "end_line": 643,
+                  "text": "    abstract boolean opIsStateful();"
+                },
+                "resolution": "source",
+                "has_body": false
+              },
+              {
+                "expression": "StreamOpFlag.SHORT_CIRCUIT.isKnown(thisOpFlags)",
+                "target": "java.util.stream.StreamOpFlag.isKnown(int)",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 490,
+                  "end_line": 492,
+                  "text": "    boolean isKnown(int flags) {\n        return (flags & preserve) == set;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "p.opEvaluateParallelLazy(u, spliterator)",
+                "target": "java.util.stream.AbstractPipeline.opEvaluateParallelLazy(java.util.stream.PipelineHelper<E_OUT>, java.util.Spliterator<P_IN>)",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 707,
+                  "end_line": 711,
+                  "text": "    @SuppressWarnings(\"unchecked\")\n    <P_IN> Spliterator<E_OUT> opEvaluateParallelLazy(PipelineHelper<E_OUT> helper,\n                                                     Spliterator<P_IN> spliterator) {\n        return opEvaluateParallel(helper, spliterator, i -> (E_OUT[]) new Object[i]).spliterator();\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "spliterator.hasCharacteristics(Spliterator.SIZED)",
+                "target": "java.util.Spliterator.hasCharacteristics(int)",
+                "resolution": "declaration_only"
+              },
+              {
+                "expression": "StreamOpFlag.combineOpFlags(thisOpFlags, u.combinedFlags)",
+                "target": "java.util.stream.StreamOpFlag.combineOpFlags(int, int)",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 686,
+                  "end_line": 692,
+                  "text": "    static int combineOpFlags(int newStreamOrOpFlags, int prevCombOpFlags) {\n        // 0x01 or 0x10 nibbles are transformed to 0x11\n        // 0x00 nibbles remain unchanged\n        // Then all the bits are flipped\n        // Then the result is logically or'ed with the operation flags.\n        return (prevCombOpFlags & StreamOpFlag.getMask(newStreamOrOpFlags)) | newStreamOrOpFlags;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "StreamOpFlag.combineOpFlags(terminalFlags, combinedFlags)",
+                "target": "java.util.stream.StreamOpFlag.combineOpFlags(int, int)",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 686,
+                  "end_line": 692,
+                  "text": "    static int combineOpFlags(int newStreamOrOpFlags, int prevCombOpFlags) {\n        // 0x01 or 0x10 nibbles are transformed to 0x11\n        // 0x00 nibbles remain unchanged\n        // Then all the bits are flipped\n        // Then the result is logically or'ed with the operation flags.\n        return (prevCombOpFlags & StreamOpFlag.getMask(newStreamOrOpFlags)) | newStreamOrOpFlags;\n    }"
+                },
+                "resolution": "source",
+                "has_body": true
+              },
+              {
+                "expression": "new IllegalStateException(MSG_CONSUMED)",
+                "target": "java.lang.IllegalStateException.IllegalStateException(java.lang.String)",
+                "resolution": "declaration_only"
+              }
+            ],
+            "fields": [
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "MSG_CONSUMED",
+                "target": "java.util.stream.AbstractPipeline.MSG_CONSUMED",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 75,
+                  "end_line": 75,
+                  "text": "    private static final String MSG_CONSUMED = \"source already consumed or closed\";"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "sourceStage",
+                "target": "java.util.stream.AbstractPipeline.sourceStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 81,
+                  "end_line": 82,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private final AbstractPipeline sourceStage;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "Spliterator",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to Spliterator"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "combinedFlags",
+                "target": "java.util.stream.AbstractPipeline.combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 115,
+                  "end_line": 115,
+                  "text": "    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag",
+                "resolution": "unresolved",
+                "error": "UnsolvedSymbolException: Unsolved symbol : We are unable to find the value declaration corresponding to StreamOpFlag"
+              },
+              {
+                "expression": "combinedFlags",
+                "target": "java.util.stream.AbstractPipeline.combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 115,
+                  "end_line": 115,
+                  "text": "    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "java.util.stream.AbstractPipeline.sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 123,
+                  "end_line": 123,
+                  "text": "    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "java.util.stream.AbstractPipeline.sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 123,
+                  "end_line": 123,
+                  "text": "    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSpliterator",
+                "target": "java.util.stream.AbstractPipeline.sourceSpliterator",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 123,
+                  "end_line": 123,
+                  "text": "    private Spliterator<?> sourceSpliterator;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "java.util.stream.AbstractPipeline.sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 130,
+                  "end_line": 130,
+                  "text": "    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "java.util.stream.AbstractPipeline.sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 130,
+                  "end_line": 130,
+                  "text": "    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceSupplier",
+                "target": "java.util.stream.AbstractPipeline.sourceSupplier",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 130,
+                  "end_line": 130,
+                  "text": "    private Supplier<? extends Spliterator<?>> sourceSupplier;"
+                }
+              },
+              {
+                "expression": "sourceStage.sourceAnyStateful",
+                "target": "java.util.stream.AbstractPipeline.sourceAnyStateful",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 141,
+                  "end_line": 141,
+                  "text": "    private boolean sourceAnyStateful;"
+                }
+              },
+              {
+                "expression": "sourceStage.nextStage",
+                "target": "java.util.stream.AbstractPipeline.nextStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 100,
+                  "end_line": 101,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private AbstractPipeline nextStage;"
+                }
+              },
+              {
+                "expression": "p.nextStage",
+                "target": "java.util.stream.AbstractPipeline.nextStage",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 100,
+                  "end_line": 101,
+                  "text": "    @SuppressWarnings(\"rawtypes\")\n    private AbstractPipeline nextStage;"
+                }
+              },
+              {
+                "expression": "p.sourceOrOpFlags",
+                "target": "java.util.stream.AbstractPipeline.sourceOrOpFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 94,
+                  "end_line": 94,
+                  "text": "    protected final int sourceOrOpFlags;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag.IS_SHORT_CIRCUIT",
+                "target": "java.util.stream.StreamOpFlag.IS_SHORT_CIRCUIT",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 630,
+                  "end_line": 630,
+                  "text": "    static final int IS_SHORT_CIRCUIT = SHORT_CIRCUIT.set;"
+                }
+              },
+              {
+                "expression": "Spliterator.SIZED",
+                "target": "java.util.Spliterator.SIZED",
+                "source": null
+              },
+              {
+                "expression": "StreamOpFlag.NOT_SIZED",
+                "target": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 625,
+                  "end_line": 625,
+                  "text": "    static final int NOT_SIZED = SIZED.clear;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag.IS_SIZED",
+                "target": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 620,
+                  "end_line": 620,
+                  "text": "    static final int IS_SIZED = SIZED.set;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag.IS_SIZED",
+                "target": "java.util.stream.StreamOpFlag.IS_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 620,
+                  "end_line": 620,
+                  "text": "    static final int IS_SIZED = SIZED.set;"
+                }
+              },
+              {
+                "expression": "StreamOpFlag.NOT_SIZED",
+                "target": "java.util.stream.StreamOpFlag.NOT_SIZED",
+                "source": {
+                  "file": "java/util/stream/StreamOpFlag.java",
+                  "start_line": 625,
+                  "end_line": 625,
+                  "text": "    static final int NOT_SIZED = SIZED.clear;"
+                }
+              },
+              {
+                "expression": "p.depth",
+                "target": "java.util.stream.AbstractPipeline.depth",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 108,
+                  "end_line": 108,
+                  "text": "    private int depth;"
+                }
+              },
+              {
+                "expression": "p.combinedFlags",
+                "target": "java.util.stream.AbstractPipeline.combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 115,
+                  "end_line": 115,
+                  "text": "    private int combinedFlags;"
+                }
+              },
+              {
+                "expression": "u.combinedFlags",
+                "target": "java.util.stream.AbstractPipeline.combinedFlags",
+                "source": {
+                  "file": "java/util/stream/AbstractPipeline.java",
+                  "start_line": 115,
+                  "end_line": 115,
+                  "text": "    private int combinedFlags;"
+                }
+              }
+            ]
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 66,
+              "end_line": 66,
+              "text": "    default int getOpFlags() { return 0; }"
+            },
+            "calls": [],
+            "fields": []
+          },
+          {
+            "depth": 2,
+            "source": {
+              "file": "java/util/stream/TerminalOp.java",
+              "start_line": 96,
+              "end_line": 97,
+              "text": "    <P_IN> R evaluateSequential(PipelineHelper<E_IN> helper,\n                                Spliterator<P_IN> spliterator);"
+            },
+            "calls": [],
+            "fields": []
+          }
+        ],
+        "queued_after_node_cap": 0
+      }
+    }
+  ],
+  "explicit_supplementary_lookups": [
+    {
+      "lookup": [
+        "Stream.java",
+        "findFirst"
+      ],
+      "matches": [
+        {
+          "declaration": " abstract Optional<T> findFirst()",
+          "source": {
+            "file": "java/util/stream/Stream.java",
+            "start_line": 1108,
+            "end_line": 1108,
+            "text": "    Optional<T> findFirst();"
+          },
+          "javadoc": {
+            "file": "java/util/stream/Stream.java",
+            "start_line": 1096,
+            "end_line": 1107,
+            "text": "    /**\n     * Returns an {@link Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty.  If the stream has\n     * no encounter order, then any element may be returned.\n     *\n     * <p>This is a <a href=\"package-summary.html#StreamOps\">short-circuiting\n     * terminal operation</a>.\n     *\n     * @return an {@code Optional} describing the first element of this stream,\n     * or an empty {@code Optional} if the stream is empty\n     * @throws NullPointerException if the element selected is null\n     */"
+          }
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "ReferencePipeline.java",
+        "unordered"
+      ],
+      "matches": [
+        {
+          "declaration": "public Stream<P_OUT> unordered()",
+          "source": {
+            "file": "java/util/stream/ReferencePipeline.java",
+            "start_line": 149,
+            "end_line": 159,
+            "text": "    @Override\n    public Stream<P_OUT> unordered() {\n        if (!isOrdered())\n            return this;\n        return new StatelessOp<P_OUT, P_OUT>(this, StreamShape.REFERENCE, StreamOpFlag.NOT_ORDERED) {\n            @Override\n            Sink<P_OUT> opWrapSink(int flags, Sink<P_OUT> sink) {\n                return sink;\n            }\n        };\n    }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "evaluateParallel"
+      ],
+      "matches": [
+        {
+          "declaration": "public O evaluateParallel(PipelineHelper<T> helper, Spliterator<P_IN> spliterator)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 154,
+            "end_line": 161,
+            "text": "        @Override\n        public <P_IN> O evaluateParallel(PipelineHelper<T> helper,\n                                         Spliterator<P_IN> spliterator) {\n            // This takes into account the upstream ops flags and the terminal\n            // op flags and therefore takes into account findFirst or findAny\n            boolean mustFindFirst = StreamOpFlag.ORDERED.isKnown(helper.getStreamAndOpFlags());\n            return new FindTask<>(this, mustFindFirst, helper, spliterator).invoke();\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "doLeaf"
+      ],
+      "matches": [
+        {
+          "declaration": "protected O doLeaf()",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 317,
+            "end_line": 333,
+            "text": "        @Override\n        protected O doLeaf() {\n            O result = helper.wrapAndCopyInto(op.sinkSupplier.get(), spliterator).get();\n            if (!mustFindFirst) {\n                if (result != null)\n                    shortCircuit(result);\n                return null;\n            }\n            else {\n                if (result != null) {\n                    foundResult(result);\n                    return result;\n                }\n                else\n                    return null;\n            }\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "onCompletion"
+      ],
+      "matches": [
+        {
+          "declaration": "public void onCompletion(CountedCompleter<?> caller)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 335,
+            "end_line": 349,
+            "text": "        @Override\n        public void onCompletion(CountedCompleter<?> caller) {\n            if (mustFindFirst) {\n                    for (FindTask<P_IN, P_OUT, O> child = leftChild, p = null; child != p;\n                         p = child, child = rightChild) {\n                    O result = child.getLocalResult();\n                    if (result != null && op.presentPredicate.test(result)) {\n                        setLocalResult(result);\n                        foundResult(result);\n                        break;\n                    }\n                }\n            }\n            super.onCompletion(caller);\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "evaluateSequential"
+      ],
+      "matches": [
+        {
+          "declaration": "public O evaluateSequential(PipelineHelper<T> helper, Spliterator<S> spliterator)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 147,
+            "end_line": 152,
+            "text": "        @Override\n        public <S> O evaluateSequential(PipelineHelper<T> helper,\n                                        Spliterator<S> spliterator) {\n            O result = helper.wrapAndCopyInto(sinkSupplier.get(), spliterator).get();\n            return result != null ? result : emptyValue;\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "accept"
+      ],
+      "matches": [
+        {
+          "declaration": "public void accept(T value)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 177,
+            "end_line": 183,
+            "text": "        @Override\n        public void accept(T value) {\n            if (!hasValue) {\n                hasValue = true;\n                this.value = value;\n            }\n        }"
+          },
+          "javadoc": null
+        },
+        {
+          "declaration": "public void accept(int value)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 209,
+            "end_line": 213,
+            "text": "            @Override\n            public void accept(int value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Integer) value);\n            }"
+          },
+          "javadoc": null
+        },
+        {
+          "declaration": "public void accept(long value)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 231,
+            "end_line": 235,
+            "text": "            @Override\n            public void accept(long value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Long) value);\n            }"
+          },
+          "javadoc": null
+        },
+        {
+          "declaration": "public void accept(double value)",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 253,
+            "end_line": 257,
+            "text": "            @Override\n            public void accept(double value) {\n                // Boxing is OK here, since few values will actually flow into the sink\n                accept((Double) value);\n            }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "FindOps.java",
+        "cancellationRequested"
+      ],
+      "matches": [
+        {
+          "declaration": "public boolean cancellationRequested()",
+          "source": {
+            "file": "java/util/stream/FindOps.java",
+            "start_line": 185,
+            "end_line": 188,
+            "text": "        @Override\n        public boolean cancellationRequested() {\n            return hasValue;\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "AbstractPipeline.java",
+        "isOrdered"
+      ],
+      "matches": [
+        {
+          "declaration": " final boolean isOrdered()",
+          "source": {
+            "file": "java/util/stream/AbstractPipeline.java",
+            "start_line": 512,
+            "end_line": 514,
+            "text": "    final boolean isOrdered() {\n        return StreamOpFlag.ORDERED.isKnown(combinedFlags);\n    }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "StreamOpFlag.java",
+        "isKnown"
+      ],
+      "matches": [
+        {
+          "declaration": " boolean isKnown(int flags)",
+          "source": {
+            "file": "java/util/stream/StreamOpFlag.java",
+            "start_line": 490,
+            "end_line": 492,
+            "text": "    boolean isKnown(int flags) {\n        return (flags & preserve) == set;\n    }"
+          },
+          "javadoc": {
+            "file": "java/util/stream/StreamOpFlag.java",
+            "start_line": 482,
+            "end_line": 489,
+            "text": "    /**\n     * Checks if this flag is set on stream flags, injected on operation flags,\n     * and injected on combined stream and operation flags.\n     *\n     * @param flags the stream flags, operation flags, or combined stream and\n     *        operation flags\n     * @return true if this flag is known, otherwise false.\n     */"
+          }
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "Hashtable.java",
+        "hasMoreElements"
+      ],
+      "matches": [
+        {
+          "declaration": "public boolean hasMoreElements()",
+          "source": {
+            "file": "java/util/Hashtable.java",
+            "start_line": 1462,
+            "end_line": 1473,
+            "text": "        public boolean hasMoreElements() {\n            Entry<?,?> e = entry;\n            int i = index;\n            Entry<?,?>[] t = table;\n            /* Use locals for faster loop iteration */\n            while (e == null && i > 0) {\n                e = t[--i];\n            }\n            entry = e;\n            index = i;\n            return e != null;\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    },
+    {
+      "lookup": [
+        "Hashtable.java",
+        "nextElement"
+      ],
+      "matches": [
+        {
+          "declaration": "public T nextElement()",
+          "source": {
+            "file": "java/util/Hashtable.java",
+            "start_line": 1475,
+            "end_line": 1492,
+            "text": "        @SuppressWarnings(\"unchecked\")\n        public T nextElement() {\n            Entry<?,?> et = entry;\n            int i = index;\n            Entry<?,?>[] t = table;\n            /* Use locals for faster loop iteration */\n            while (et == null && i > 0) {\n                et = t[--i];\n            }\n            entry = et;\n            index = i;\n            if (et != null) {\n                Entry<?,?> e = lastReturned = entry;\n                entry = e.next;\n                return type == KEYS ? (T)e.key : (type == VALUES ? (T)e.value : (T)e);\n            }\n            throw new NoSuchElementException(\"Hashtable Enumerator\");\n        }"
+          },
+          "javadoc": null
+        }
+      ]
+    }
+  ],
+  "runtime": "11.0.33+10",
+  "elapsed_ms": 1312
+}

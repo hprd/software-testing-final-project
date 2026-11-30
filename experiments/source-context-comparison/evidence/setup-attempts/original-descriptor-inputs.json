@@ -1,0 +1,74 @@
+{
+  "source_archive_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "scope": "Manually selected source files, not the entire JDK",
+  "files": [
+    {
+      "archive_entry": "java.base/module-info.java",
+      "sha256": "8c38e925ed69d6b927175073c13f53af7dcab4197b7f2f7df99acf27162bec71"
+    },
+    {
+      "archive_entry": "java.base/java/util/Hashtable.java",
+      "sha256": "7b07a21e58bf3274ac1c16578c561b68d11e28f904019dc71012451cb7cf51be"
+    },
+    {
+      "archive_entry": "java.base/java/util/Dictionary.java",
+      "sha256": "1a74165e9f0ee9c7ab8f6f28d91f30da80a54e8b895fdf20540ba6b1393f8389"
+    },
+    {
+      "archive_entry": "java.base/java/util/Enumeration.java",
+      "sha256": "ffbc18eeb48a265b0e360bdd7373fd609f3e617f971f161caf3d3df047da2561"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/Stream.java",
+      "sha256": "542235e99d9c234a1a13a5dfd55344f2992b1e27cbcf64f9403a74b9b530d263"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/BaseStream.java",
+      "sha256": "9475398aad147ee8abe5a6acbfe87312dee462198c4adfd42f5fe59f26793aa5"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/ReferencePipeline.java",
+      "sha256": "c96acbbfabbc0071d2864bdf58dbda60e4ee5b3568834a2a24d0eef87d718fa3"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/AbstractPipeline.java",
+      "sha256": "62e6a3cd3c93848228a219bfe4aafda45885cd5c57c3182eb2042c0ced49a17e"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/PipelineHelper.java",
+      "sha256": "28b6c29e2f2aa559f79ae6746e41a78ff32909d048891f2e2beaf7877a9d05fe"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/FindOps.java",
+      "sha256": "3fb936952dbfb4793ca4cd0acc564b32158b1f16f6e33fa7a9b4b62ae8ba4f9f"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/StreamOpFlag.java",
+      "sha256": "07bace5892981a78cbe254e107b1b0cea27938959c2a8be07ae9d1da16752131"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/TerminalOp.java",
+      "sha256": "cec7fb033130546fb788d81349660b9f82659d895ef8953656bcddbb062a4035"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/TerminalSink.java",
+      "sha256": "5ea7d18ccb4e0314973f6e9445990d225be1c1a33520970d172932dcff47359d"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/Sink.java",
+      "sha256": "2cf671ed9494dd2af47c5668f54ae2f7102b381e6f245ca04debfede969ce5d5"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/AbstractShortCircuitTask.java",
+      "sha256": "3fc4cdc168aeba5ba49881376f6f86be73dcc482389138c13d6d56775569b722"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/AbstractTask.java",
+      "sha256": "dcd449f097d55a9f40c8d41c74985b72f48da1798677d0fe28667ce0be930130"
+    },
+    {
+      "archive_entry": "java.base/java/util/stream/StreamShape.java",
+      "sha256": "3709f4c1c79978445380c1421d9b533b3d9c1302f6ef038eefa0fe17938f1fdd"
+    }
+  ]
+}

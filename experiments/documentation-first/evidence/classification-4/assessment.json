@@ -1,0 +1,36 @@
+{
+  "assessor": "coding assistant; not independent human validation",
+  "recorded_utc": "2026-11-30T09:31:08.925349+00:00",
+  "outcome": "ordering_proposals_with_duplicate_scope_and_failed_fact_quotes",
+  "pipeline_status": "error",
+  "model_status": "alternatives_found",
+  "quotation_checks": {
+    "facts_passed": [
+      1,
+      2,
+      5
+    ],
+    "facts_failed": [
+      3,
+      4
+    ],
+    "alternatives_passed": [
+      1,
+      2,
+      3
+    ]
+  },
+  "observations": [
+    "Ordering freedom was identified again. All three alternatives concern ordering; two substantially duplicate each other and the third specializes the same freedom to methods with different return types.",
+    "Fact 3 drops <em> markup around not. Fact 4 joins two source paragraphs while omitting intervening <p> markup. Both violate the explicitly supplied quotation rules; decoration/whitespace normalization is already applied.",
+    "Alternative 3 cites a required-content passage rather than the explicit ordering-freedom passage; the interpretation needs source-based review.",
+    "The third alternative uses overloaded methods differing only by return type as shorthand; such methods may exist in class files, but Java source cannot overload solely by return type.",
+    "Required security-exception conditions were supplied but not extracted into the five facts or preserved-promise lists. No complete guarantee-coverage claim is warranted.",
+    "The requested concrete pair of example outcomes was not supplied.",
+    "No implementation expansion, second-call assessment, code generation or NonDex change followed."
+  ],
+  "limits": [
+    "One positive reconstruction control; prompt includes an array-ordering example.",
+    "Compact metadata, quotation instructions and passage selection changed since live attempt 3; this is not an isolated evaluation of selection."
+  ]
+}

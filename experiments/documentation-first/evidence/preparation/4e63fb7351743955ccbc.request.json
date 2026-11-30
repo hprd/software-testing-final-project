@@ -1,0 +1,19 @@
+{
+  "stage": "documentation",
+  "target": {
+    "id": "4e63fb7351743955ccbc",
+    "owner": "java.lang.Class",
+    "signature": "getDeclaredMethods()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaredMethods",
+    "parameter_types": []
+  },
+  "source_roots": [
+    "/misc/scratch/hkp423/software-testing-final-project/Agent/tests/context-fixture",
+    "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/run-2/source-archives/0/java.base"
+  ],
+  "classpath": [],
+  "max_depth": 2,
+  "max_nodes": 24,
+  "max_chars": 24000
+}
