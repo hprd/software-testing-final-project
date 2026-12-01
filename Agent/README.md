@@ -235,7 +235,46 @@ validation remain deterministic. See [the transformation results](../experiments
 for the unchanged Qwen candidate, corrected same-JVM witness and separate source
 review. Known behavior primitives should normally be reused without generation.
 
-## External registry planner and composer
+## NonDex registry fork
+
+The NonDex submodule now points at the project fork (branch `registry-extensions`,
+version `2.2.5-registry-SNAPSHOT`). NonDex reads `nondex-registry-1` files and
+composes their entries in its own Maven goal; it contains no per-API behavior. See
+[NonDex/docs/registry-extensions.md](../NonDex/docs/registry-extensions.md) for the
+fork's options and entry format. The project registry is
+[contracts/extensions/REGISTRY.json](contracts/extensions/REGISTRY.json). Its reviewed payload sources
+and compiled JARs are under `contracts/extensions/payloads/`.
+
+`nondex_registry.py` drives the project side, with no model calls:
+
+```sh
+python3.11 Agent/nondex_registry.py package --registry Agent/contracts/extensions/REGISTRY.json --entry ID
+python3.11 Agent/nondex_registry.py compose --registry Agent/contracts/extensions/REGISTRY.json \
+  --candidate ID [--candidate ID2] --output OUT/compose
+python3.11 Agent/nondex_registry.py validate-class --compose OUT/compose/result.json \
+  --entry class-declared-methods-reversal-v1 --output OUT/class
+python3.11 Agent/nondex_registry.py validate-entry --compose OUT/compose/result.json \
+  --entry hashtable-keys-reversal-v1 --output OUT/hashtable
+python3.11 -m unittest Agent.tests.test_nondex_registry
+```
+
+- `package` verifies the recorded source hashes, compiles the payload against
+  `java.base`, writes a deterministic JAR and records its hash in the registry.
+- `compose` builds stock instrumentation with the fork, then calls NonDex's
+  `ComposeMain`.
+- `validate-class` reruns the v1 23-case Class suite on NonDex's output.
+- `validate-entry` runs the 19-case suites in `extensions/probes/`.
+
+Subject runs through `mvn nondex:nondex` are in
+[experiments/registry-extensions](../experiments/registry-extensions/README.md).
+Entries stay `"enabled": false` and are staged with `-DnondexRegistryCandidates`.
+
+## External registry planner and composer (v1, pinned NonDex)
+
+This earlier route requires the NonDex submodule at `f1f407c`; its tests skip
+otherwise. To rerun it, use `git -C NonDex checkout f1f407c` and return with
+`git -C NonDex checkout registry-extensions`.
+
 
 `extension_registry.py` stages the reviewed Class transformation with unchanged
 NonDex. It makes no model calls and writes fresh output directories. Run from

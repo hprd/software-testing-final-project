@@ -1,0 +1,11 @@
+nondexFilter=java.base/java.lang.Class.getDeclaredMethods.*
+nondexMode=FULL
+nondexSeed=1181842
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject/.nondex
+nondexJarDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject/.nondex/registry/4668d566b8e3b8d6
+nondexExecid=EtP6AOemlGooDcJLCaGHD2SxXhXCmEOkYHDn8yEA0z8=
+nondexLogging=INFO
+test=

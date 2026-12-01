@@ -8,7 +8,7 @@ Today, supporting another API in NonDex involves understanding its contract, ide
 
 Finding additional flaky tests is an important outcome. The main research contribution is **automating discovery and implementation of new API support**, including measuring how much human work is still required. The end goal goes beyond manually demonstrating that one test can fail or asking an LLM to explain an API contract.
 
-This document describes the project design and general roadmap. Read [HANDOFF.md](HANDOFF.md) for current status, limitations, directory meanings, and reproduction instructions. The current milestone has established manual ordering witnesses and exercised the existing inventory/documentation/LLM pipeline on a known test. Reliable classification, generated perturbations, and integration remain unfinished; the handoff and [experiment index](experiments/README.md) record the outcomes and evidence.
+This document describes the project design and general roadmap. Read [HANDOFF.md](HANDOFF.md) for current status, limitations, directory meanings, and reproduction instructions. The current milestone has established manual ordering witnesses and exercised the existing inventory/documentation/LLM pipeline on a known test. Registry-based NonDex integration now works for reviewed entries. Reliable classification and model-generated payloads for uncovered APIs remain unfinished; the handoff and [experiment index](experiments/README.md) record the outcomes and evidence.
 
 ## Immediate working milestone
 
@@ -250,100 +250,61 @@ A failing client test is never itself proof of a valid perturbation. Comparing e
 
 On failure, save diagnostics and either reject or use the bounded repair path with the same constraints. Do not weaken an oracle or widen the accepted contract merely to accept generated code. Unsupported concurrent mutation, provider behavior or receiver subclasses stay excluded explicitly.
 
-### 8. Integrate through an external registry and unchanged NonDex
+### 8. Integrate through an external registry consumed by NonDex
 
-**Design decision: keep the pinned NonDex source and binaries unchanged.** A project-owned companion builder/launcher consumes an external extension registry, calls the stock instrumenter, and assembles a separate augmented instrumentation artifact. The test JVM uses that artifact together with the unchanged NonDex runtime. Adding a supported extension means adding a registry entry and reviewed behavior artifact, rather than editing NonDex's built-in lists. No LLM call belongs in this integration stage.
+**Design decision (revised November 30, 2026, at the user's direction): NonDex may change generically so it can consume our registry, but per-API alternate behaviors stay in the registry, never in NonDex's source.** The project's NonDex fork (`registry-extensions` branch, version `2.2.5-registry-SNAPSHOT`) gained a generic registry hook: the Maven goal composes selected registry entries with its stock instrumentation and runs tests against the result. Adding a new API means adding a registry entry and a reviewed, precompiled payload. It does not mean editing NonDex's selector lists or behavior code. No LLM call belongs in this integration stage.
 
-The first staged implementation is `Agent/extension_registry.py`: deterministic `plan`, `build` and `validate` commands around unchanged NonDex. The [disabled registry entry](Agent/contracts/extensions/CLASS-ORDERING.example.json) references the accepted generated source and standalone evidence; `--candidate` explicitly selects it for staging without enabling production support. The current guard template supports concrete, zero-argument, reference-array-returning methods on `java.lang.Class` in the pinned Java 11 `java.base` module. The executable validation suite currently covers only `getDeclaredMethods()`. Other receiver types need another deterministic guard template. Current results and reproduction are in [HANDOFF.md](HANDOFF.md) and [the integration report](experiments/class-ordering/REGISTRY-RESULTS.md).
+This supersedes the earlier "unchanged NonDex plus companion launcher" design. That design's staged implementation, `Agent/extension_registry.py`, and its [evidence](experiments/class-ordering/REGISTRY-RESULTS.md) are preserved as the pinned-NonDex route. It still refuses any NonDex revision other than `f1f407c`. Its seeded-choice adapter, exact-signature composition checks and stock-hook replacement were ported into the fork unchanged in behavior; the reconstruction controls produce identical decision traces through both routes.
 
-#### What the pinned implementation permits
+#### Responsibility boundary
 
-Inspection of the pinned revision establishes these boundaries:
+| Lives in NonDex (generic) | Lives in the project registry (per API) |
+| --- | --- |
+| `-DnondexRegistry` / `-DnondexRegistryCandidates` options and composition after stock instrumentation | [`Agent/contracts/extensions/REGISTRY.json`](Agent/contracts/extensions/REGISTRY.json) entries: exact target, hook template, declarative guard, overlap policy |
+| `RegistryComposer`: schema/identity/hash/JDK checks, exact-method bytecode transformation, generated entry classes, content-addressed output | Reviewed payload sources and their compiled JARs under `Agent/contracts/extensions/payloads/` |
+| `ExtensionRuntime`: guard evaluation, seeded original/alternate choice via public `ControlNondeterminism.shuffle`, stock fallback, per-extension counters | Evidence, review records and validation state (ignored by NonDex) |
+| A small fixed vocabulary of guard predicates and hook templates | Admission policy: which entries are `enabled`, which are staged as candidates |
 
-- `Instrumenter.instrument(rtJar, outJar)` is public, but its standard/special class sets and visitor selection are hard-coded in [Instrumenter.java](NonDex/nondex-instrumentation/src/main/java/edu/illinois/nondex/instr/Instrumenter.java). It does not accept a registry of extra targets.
-- The standard array selectors in [ClassVisitorShufflingAdder.java](NonDex/nondex-instrumentation/src/main/java/edu/illinois/nondex/instr/ClassVisitorShufflingAdder.java) use owner/name, then inject `ControlNondeterminism.shuffle(Object[])` and a result cast before successful returns. Our extension layer must additionally match exact JVM descriptors.
-- [ControlNondeterminism.java](NonDex/nondex-common/src/main/java/edu/illinois/nondex/shuffling/ControlNondeterminism.java) exposes an array shuffle that uses the existing initialization path, seed, mode, filter and exploration counters. There is no general public extension-choice API.
-- The stock Maven [AbstractNonDexMojo](NonDex/nondex-maven-plugin/src/main/java/edu/illinois/nondex/plugin/AbstractNonDexMojo.java) prepares `.nondex/nondex-instr.jar`; [NonDexMojo](NonDex/nondex-maven-plugin/src/main/java/edu/illinois/nondex/plugin/NonDexMojo.java) passes the default directory to execution. [NonDexSurefireExecution](NonDex/nondex-maven-plugin/src/main/java/edu/illinois/nondex/plugin/NonDexSurefireExecution.java) combines that JAR with `nondex-common` in the Java module patch. A runtime `nondexJarDir` property does not by itself turn these goals into an external-registry launcher.
+The fork documents its own usage in [NonDex/docs/registry-extensions.md](NonDex/docs/registry-extensions.md). Project commands are in [Agent/README.md](Agent/README.md#nondex-registry-fork).
 
-Consequently, stock NonDex will not discover an external JSON file automatically. The companion owns discovery, composition and launch. A later native Maven-goal integration would require a generic upstream hook or our own separate Maven plugin, not per-API source edits. Do not depend on pre-populating stock caches, overwriting installed Maven artifacts, duplicate module patch ordering or classpath precedence as an extension mechanism.
-
-#### Build-time composition
+#### What composition does
 
 ```mermaid
 flowchart LR
-    R[External registry + reviewed behaviors] --> P[Validate and plan]
-    J[Pinned JDK + unchanged NonDex artifacts] --> S[Stock instrumentation]
-    P --> C[Companion composition builder]
+    R[REGISTRY.json + payload JARs] --> C[RegistryComposer in NonDex]
+    J[Build JDK java.base] --> S[Stock instrumentation, unchanged]
     S --> C
-    C --> A[Augmented instrumentation JAR + manifest]
-    A --> V[Isolated integrated controls]
-    V --> L[Companion launcher + unchanged NonDex runtime]
+    J --> C
+    C --> A[.nondex/registry/digest/nondex-instr.jar + manifest]
+    A --> T[Surefire test JVM: --patch-module java.base]
+    T --> E[ExtensionRuntime: guard, seeded choice, counters]
 ```
 
-The first adapter template is a transformation of a successful reference-array result. It preserves the original method body, metadata, caller-sensitive checks, exception paths and cache/copy logic. It is not arbitrary replacement of a Java API body. Iterators, streams, primitives, stateful behaviors, other modules, native/abstract methods and unavailable bytecode remain unsupported until suitable deterministic templates and controls exist.
+1. Stock `.nondex/nondex-instr.jar` and its MD5 cache are produced exactly as before and are never modified. Writing extension hooks into that JAR would make the stock cache reuse already-transformed classes on the next run.
+2. The composer selects `enabled` entries plus explicit candidates and validates them. It checks schema, unique ids, JDK `lib/modules` hash, payload JAR hash, exact owner/name/descriptor and invocation kind, return-hook count, payload signature `(R)R`, guard vocabulary, payload class collisions, and stock overlap. Any mismatch fails the build rather than guessing.
+3. For each entry it takes the target class from the stock output if present, otherwise from the build JDK. It transforms only the target method and verifies the other methods' instruction traces are unchanged. It also generates one `ExtensionEntry` subclass carrying the guard constants and forwarding to the payload.
+4. Output goes to `.nondex/registry/<input digest>/nondex-instr.jar` with fixed ZIP timestamps. The digest covers composer version, registry bytes, stock entry contents, target class bytes and payload bytes, so identical inputs reuse identical output and any change produces a new artifact.
+5. The test JVM patches `java.base` with the composed JAR. Everything else in the stock launch, the clean runs, the seed sequence, the reports and the debug goals is unchanged.
 
-Build stock instrumentation into a fresh private output using the pinned instrumenter. Copy every unmodified entry into the augmented artifact. For an added target, retrieve its runtime bytecode from the pinned JDK; if its class already exists in stock output, transform that stock class so other methods keep their existing hooks. For an entirely new class, start from pristine runtime bytes. Add only reviewed compiled payloads, generated dispatch adapters and build metadata. Do not edit the JDK installation or the `NonDex/` submodule.
+#### Hook template, guards and overlap
 
-The builder must validate method owner/name/descriptor, static versus instance shape, module, return type, method/return counts, helper descriptor, classfile validity and original/transformed byte hashes. Detect existing hooks before inserting anything. A missing pattern or unsupported shape is an error, never permission to guess. Resolve duplicate helper class names explicitly; do not rename reviewed bytecode silently. Keep transformation order deterministic and reject conflicting entries.
+The first template, `successful_reference_return_v1`, transforms a successful reference or reference-array result before each `areturn`. The original body, caller-sensitive checks, exception paths and caches are untouched; exceptional exits never reach the hook. The context passed to the guard is the receiver for instance methods, or the first reference argument for static methods.
 
-#### External entry and admission
+Guard predicates are `receiver_name_prefix` (Class receivers, package boundary required), `minimum_result_length`, `context_exact_class`, `context_minimum_size` and `context_default_filesystem`. They are generic predicates, not API names. Unknown keys are rejected. A guard that depends on a test name or caller stack is not expressible, deliberately; the manual witnesses' fixture-only selection was replaced by these guards plus seeded choice.
 
-The [example entry](Agent/contracts/extensions/CLASS-ORDERING.example.json) uses the prototype wire format consumed by the companion. It contains:
+`add_uncovered` requires that the target method contains no NonDex call. `replace_exact_stock_hook` requires exactly the stock `shuffle(Object[])` / `checkcast` / `areturn` pattern, replaces that call with the dispatcher, and calls the stock shuffle when the entry is disabled or outside its guard. No value is perturbed twice. Version 1 permits one entry per exact method.
 
-| Field | Meaning |
-| --- | --- |
-| `id`, `enabled`, `validation_state` | Stable behavior identity and explicit admission state; an example or model verdict is not active support. |
-| `target` | Module, internal owner name, exact method name/descriptor and invocation kind. |
-| `hook` | Supported deterministic template and required method/return-hook counts. |
-| `guard` | Declarative applicability, such as receiver-name prefix and minimum result length; compiled into deterministic code. |
-| `behavior` | Reviewed primitive or static result-transform source/artifact, exact helper signature and content hash. |
-| `choice` | Versioned deterministic adapter to NonDex exploration; no model-supplied RNG or selector. |
-| `stock_conflict` | Explicit overlap policy and expected stock instruction pattern, if replacement is authorized. |
-| `evidence`, compatibility pins | Contract/source review, standalone and integrated execution evidence, JDK/module/source and NonDex identity. |
+#### Seeded choice
 
-Paths resolve against the registry location. Check referenced content hashes and compatibility before compilation or reuse. A claimed validation status alone never admits an extension: validate its evidence binding and current activation probe. Multiple entries may share a helper only when the binary name and bytes agree. Version 1 permits at most one extension per exact method; no implicit chaining of independently valid transformations.
+An eligible call shuffles a fresh `[FALSE, TRUE]` marker array through the public NonDex shuffle and takes the alternate when `TRUE` lands first. The seed, FULL/ONE mode, filter, range, opportunity and exploration counters are therefore NonDex's own. The dispatcher lives under `edu.illinois.nondex`, so the filter attributes the choice to the intercepted API frame. Setting `nondexFilter` to that frame isolates a registry entry from all stock perturbations; the subject runs use this for attribution. The choice is binary (original or the payload's alternate), not a full permutation. Inserting new opportunities shifts the PRNG positions of later stock choices, so identical seeds do not imply identical combined traces.
 
-Null results and results below the declared size threshold must bypass new transformations without dereferencing or consuming them. Registry parsing and compilation happen before the test JVM starts. Runtime dispatch uses compiled constants/tables, not filesystem discovery, JSON parsing or model calls. General applications and third-party classloader instrumentation are outside the initial Java 11 `java.base` scope.
+`ExtensionRuntime` appends `invocations`, `eligible`, `choices`, `alternates` and `fallback` per entry to `<nondexDir>/<execution>/extensions` at JVM shutdown. This records activation separately from test outcome.
 
-#### Existing hooks and overlap policy
+#### Admission and the remaining boundary
 
-The default policy is `add_uncovered`: reject a target already handled by stock instrumentation on the selected path. Reuse existing validated behavior when it meets the need. Consult [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md), then verify the actual target bytes; method-name lists alone do not settle transitive or special-transformer overlap.
+A registry entry is configuration plus a reviewed behavior; it is not proof of legality. NonDex verifies identity, shape and wiring only. Contract review, payload review and control suites stay in the project ([`Agent/nondex_registry.py`](Agent/nondex_registry.py), [controls and subject runs](experiments/registry-extensions/README.md)). Entries stay `"enabled": false` and are staged with `nondexRegistryCandidates` until independently reviewed. Update [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md) when registry coverage is verified, keeping stock coverage and registry-extension coverage distinct.
 
-The Class reconstruction requires explicit `replace_exact_stock_hook` because this API is already supported. Replace exactly the stock shuffle call at the selected return with a companion dispatcher; do not add a second independent perturbation after it. Preserve other methods' stock hooks, existing result casts and all original method instructions. Require the pinned shuffle owner/name/descriptor and expected match count. Special/ambiguous existing instrumentation is rejected by the first template.
-
-Production dispatcher semantics are:
-
-1. Extension disabled or applicability guard false: call the original stock hook for an overridden target, or return the original result for an added target.
-2. Extension enabled and eligible: use only the external behavior's original/alternate choice; do not also apply the replaced stock shuffle.
-3. All non-targeted built-in paths retain stock behavior. Their later PRNG positions may change when new exploration opportunities are inserted; identical seeds do not imply identical full stock-versus-extended traces.
-
-An out-of-scope value may therefore still be shuffled by **stock** NonDex. Test that the extension is not invoked, rather than incorrectly asserting that the whole combined tool leaves that value unchanged. Disabling an extension restores stock behavior; a fixture-only force-identity/force-alternate control is distinct and must not be reported as production disable semantics. Order witnesses use paired execution in one JVM, not equality of incidental orders from independent JVMs.
-
-#### Seeded choice without changing the NonDex runtime
-
-The first implemented adapter passes a fresh two-element marker array `[original, alternate]` through the public `ControlNondeterminism.shuffle(Object[])` and select the marker in its first slot. This reuses the existing initialization, mode/filter/range handling, seed stream and opportunity accounting. If no exploration occurs, the original marker remains first. Allocate the markers afresh per opportunity; mutating/reusing a shared marker array would corrupt subsequent identity choices. Do not instantiate a second NonDex singleton, use an independent RNG or reflect into private fields.
-
-The scoped integrated controls exercise this public array-shuffle path, including filter attribution, excluded ranges and FULL/ONE seed replay. This is a seeded binary choice; it does not enumerate all array permutations. NonDex's actual-exploration counter can increase even when the original marker wins, so record extension selection and actual invocation separately. Place companion choice/dispatch frames under `edu.illinois.nondex.extensions` because the pinned runtime skips that prefix when finding the API frame. Invoke generated behavior only after choosing, and verify filters identify the target API rather than a helper. Bootstrap initialization, shutdown logging, filtering, disabled ranges and FULL/ONE modes have fixture controls. Broader startup/reentrancy and concurrent workloads remain validation work.
-
-The first payload family is pure, reviewed array transformation: no recursive instrumented API calls, IO, global randomness or state changes. If the public shim cannot preserve startup/filter/debug behavior, stop and reconsider a generic runtime hook rather than silently bypassing NonDex controls. Preserve the accepted Class payload unchanged; deterministic code owns fixture selection, enable controls and counters.
-
-#### Launch and cache ownership
-
-The companion initially launches the Java 11 fixture JVM directly with one composed `--patch-module java.base=...` argument containing the augmented instrumentation artifact and the unchanged pinned runtime/required dependencies. It owns seed/filter/range properties, execution IDs, output directories, process timeouts and result capture. Inspect actual module membership and bootstrap linkage; file presence alone does not establish activation. Use ordinary Surefire later through a companion launch/plugin adapter; do not claim the stock `mvn nondex:nondex` goal already consumes our registry.
-
-The wrapper reproduces and validates the necessary launch/runtime behavior; it does not automatically inherit the stock Maven plugin's orchestration, retries, summaries or debug minimization. Record these boundaries before evaluating project tests. A later separate Maven plugin can offer the convenient single command without changing stock NonDex.
-
-Cache identity includes the complete registry, enabled/overlap/guard policy, payload and adapter bytes, builder/template versions, NonDex artifacts, JDK runtime/module/source bytes and validation configuration. NonDex's JDK-byte MD5 cache is insufficient for registry changes. Keep fresh content-addressed augmented output separate from stock and previous runs. Embed the registry digest and transformed-class manifest; never modify a cached artifact in place. A changed policy, source, bytecode or runtime invalidates affected evidence and requires rebuilding/revalidation.
-
-#### Integration stages and first acceptance target
-
-1. **Plan deterministically.** Parse the disabled design entry, verify source/evidence/tool identity, resolve target bytes and stock conflicts, and print the planned add/replace/no-op operations. The first output should explain the Class hook replacement and unchanged built-ins. Unsupported entries remain explicit errors. This planner is the next implementation task; it does not exist yet.
-2. **Build a staged candidate.** Compile the unchanged accepted transformation, generate the adapter and compose the augmented artifact. A standalone-validated entry may be selected explicitly for staged integration tests, without becoming enabled production support. No inference or auto-repair of deterministic tooling.
-3. **Validate behavior and wiring.** Run direct transformation/guard tests, exact hook-count and filter/choice attribution probes, original versus stock versus extended cases, both security branches, contents/bridge/empty/cache controls, bootstrap and disabled fallback tests. Prove unrelated built-in paths remain active. Compare stock/extended-off per-mode behavior and hook structure; do not demand identical incidental output orders across JVMs.
-4. **Validate exploration.** Use fixed seeds, FULL and ONE, filter exclusion, exploration ranges, and a stable call trace. Check choice replay, opportunity counts and per-extension counters. Use fixture-only forced original/alternate modes for same-JVM order attribution separately from actual seeded runs. Different seeds need not all choose different outcomes. Run the pinned upstream regressions and representative unchanged subject tests; report known-invalid stock-path exclusions.
-5. **Admit and reuse.** Only after integrated checks and external review pass record `integrated_validated_for_scope`, bind the built artifact/evidence and enable that registry entry. Preserve failed builds/runs and manual work. A later API addition with a supported template needs only a new reviewed registry/payload entry; a new behavior family needs companion tooling, not a per-API NonDex patch.
-
-The first Class entry is reconstruction of existing support. Add a genuinely uncovered API only after this integration route passes. Update [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md) when new method/path coverage is actually verified, preserving the distinction between stock and companion-extension coverage. An external registry is configuration plus validated behavior; it is not itself proof of valid or integrated support.
+The submodule commit exists on a local fork branch until a remote fork is created. See [HANDOFF.md](HANDOFF.md) for the publishing step. A Gradle-plugin wiring, Java 8 `rt.jar` targets, non-`java.base` modules, iterators/streams that need stateful templates, and multi-entry chaining on one method remain out of scope.
 
 ### 9. Execute existing tests and attribute outcomes
 
@@ -549,7 +510,7 @@ This is the intended order of work. It builds on the existing `Agent/` documenta
 4. **Build the automated input preparation around NonDex.** Accept a Java project/test selection, extract method calls and overloads, compare against actual tool coverage, and collect applicable documentation and implementation context. Reuse and improve the existing `Agent/` inventory and documentation infrastructure where appropriate.
 5. **Connect the prepared inputs to the existing LLM invocation stages.** Extend the current coordinator into the NonDex workflow so that coverage filtering and input preparation lead to model analysis without manual per-API setup. Reuse the existing model requests for structured evidence, variations, constraints, and inconclusive outcomes; evaluate and improve their reliability.
 6. **Automate implementation and validation.** Start with generated behavior helpers and deterministic reviewed interception, following the bounded feedback loop above. Compile, check invariants and applicability, and revise or reject invalid candidates. Broader interception generation can be evaluated later. Preserve the evidence and human interventions.
-7. **Integrate through the external NonDex companion.** Keep NonDex unchanged; consume reviewed registry/payload entries, compose stock plus extension instrumentation, reuse seeded runtime choices, and validate both existing and newly supported paths. Follow the external-registry integration design above.
+7. **Integrate through the registry-enabled NonDex fork.** NonDex carries only the generic registry mechanism; reviewed per-API entries and payloads stay in the project registry. Compose stock plus extension instrumentation in the Maven goal, reuse seeded runtime choices, and validate both existing and newly supported paths. Follow the external-registry integration design above.
 8. **Evaluate the complete workflow.** Separate existing-API reconstruction from new coverage, freeze subject revisions and independently reviewed cases, report failures and exclusions, and measure automation quality and manual effort.
 9. **Extend to ChaosAPI after the NonDex workflow is established.** Adapt the behavior models, interception, and validation to its environmental, random, and timing strategies.
 

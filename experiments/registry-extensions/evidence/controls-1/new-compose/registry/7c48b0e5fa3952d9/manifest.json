@@ -1,0 +1,45 @@
+{
+  "composer": "nondex-registry-composer-1",
+  "input_digest": "7c48b0e5fa3952d9b21b862c4e3969fc0bd3ef43b9e4f98253898f13e8e5edef",
+  "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+  "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+  "stock_entries": 31,
+  "untouched_stock_entries": 31,
+  "entries": [
+    {
+      "id": "hashtable-keys-reversal-v1",
+      "target": "java/util/Hashtable.keys()Ljava/util/Enumeration;",
+      "policy": "add_uncovered",
+      "generated_entry": "edu/illinois/nondex/extensions/generated/Ee81eb17b9efffbbd",
+      "payload_sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52",
+      "original_class_sha256": "5360b1dd114d0834d324b34774a42b0f2618a924aad00c68650946b33ff2e550",
+      "transformed_class_sha256": "074e1d787857079563ac6622b0d17d8dc44d5a1b5624a4c456c6ccb707b6cf7e",
+      "inspection": {
+        "returns": 1,
+        "stock_hooks_before": 0,
+        "nondex_calls_before": 0,
+        "extension_hooks": 1,
+        "remaining_stock_hooks": 0,
+        "unrelated_methods_verified": 45
+      }
+    },
+    {
+      "id": "files-list-first-pair-swap-v1",
+      "target": "java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+      "policy": "add_uncovered",
+      "generated_entry": "edu/illinois/nondex/extensions/generated/E0282fa81f29d3e18",
+      "payload_sha256": "b162473eb98fcf20eea81280c79deda9663dc440a8943bdd95baefd48c204a87",
+      "original_class_sha256": "136634f7cff681551bcb1ddd62de3bd555f852be83ae0bf698740c169be6ce2e",
+      "transformed_class_sha256": "eef14a9ef054dd3ee6687f06fae7bbca31f02daa033d9503fb3befda9421b181",
+      "inspection": {
+        "returns": 1,
+        "stock_hooks_before": 0,
+        "nondex_calls_before": 0,
+        "extension_hooks": 1,
+        "remaining_stock_hooks": 0,
+        "unrelated_methods_verified": 82
+      }
+    }
+  ],
+  "jar_sha256": "66010cc7b416cc7079349fafda8119109f68e3519cb87dcfbd34b688f7a37069"
+}

@@ -1,0 +1,11 @@
+nondexFilter=.*
+nondexMode=FULL
+nondexSeed=1057510
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/io-files/subject/.nondex
+nondexJarDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/io-files/subject/.nondex
+nondexExecid=QjgRL+TED4Ewtaa0Sl8WCfTMxbad9iCe+w+xASju+A=
+nondexLogging=INFO
+test=

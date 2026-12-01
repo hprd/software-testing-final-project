@@ -1,0 +1,1544 @@
+{
+  "candidate": "class-declared-methods-reversal-commons-lang-v1",
+  "case": "lang-class",
+  "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex": {
+    "revision": "c9bcd5489524ef186545dc22092024db98c93cc6",
+    "tracked_changes": false
+  },
+  "plugin": "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex",
+  "registry": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8"
+  },
+  "revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "runs": 10,
+  "stages": {
+    "baseline": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=MethodUtilsTest",
+        "test"
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "baseline.log",
+      "log_sha256": "93d4ad7752142742679f1cd4d969ec5b2a07bb83f0da49da55592edf4283e0d9",
+      "seconds": 25.76,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 68
+      }
+    },
+    "recheck": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=MethodUtilsTest",
+        "test"
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "recheck.log",
+      "log_sha256": "d265ecef385b29cd377323897063002d920a64eafc37a7ea1e3fd4240c34dcb2",
+      "seconds": 8.88,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 68
+      }
+    },
+    "registry-combined": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=MethodUtilsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=class-declared-methods-reversal-commons-lang-v1",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/E4b03b208300f5d2e",
+              "id": "class-declared-methods-reversal-commons-lang-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 1,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 1,
+                "unrelated_methods_verified": 138
+              },
+              "original_class_sha256": "2867601d75233f4caec94946ad020b2c113f8756b58b3eb67adf424db7db9390",
+              "payload_sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970",
+              "policy": "replace_exact_stock_hook",
+              "target": "java/lang/Class.getDeclaredMethods()[Ljava/lang/reflect/Method;",
+              "transformed_class_sha256": "6e4ec27c1b0e8230cb315a921b6b0c53ccb4d388f0f78137456e134c11962f4e"
+            }
+          ],
+          "input_digest": "4668d566b8e3b8d627996f05a90a315970e708e13e8ba38273d77f5af34067e6",
+          "jar_sha256": "98da89c7b7b4ed8d73d402c1c67f6451db64f2ad988d0ac972150163692c9857",
+          "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+          "stock_entries": 31,
+          "untouched_stock_entries": 30
+        }
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject",
+      "executions": [
+        {
+          "execution_id": "62O3DWLLU34aKKL7XECGF3g5ZWm9oT9o1fmdtopcxU=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 85,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18956",
+            "SHUFFLES": "18955"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "8SNEWtymG9bUGqKlmaImym3ruLNTkAwad7fAcR8dY=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 80,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18955",
+            "SHUFFLES": "18955"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "9Lp6eJ6VN0H7G0UlPw5yyHhd7rXGyBEIX0BznNZXHuo=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 80,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18956",
+            "SHUFFLES": "18956"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "FhVuSZ5W75NSrFfFBJsUP2UrZ18A4FK3HCc0vq7+uRs=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 77,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18950",
+            "SHUFFLES": "18950"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "O60L7Dctnajn2hlMGMmvInS+14+WP4cf83aS8oz95Yk=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 82,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18972",
+            "SHUFFLES": "18972"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "TaMmgSp2WRceuVt4AvEOssFguuyzk4ydq+ld78S6kKM=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18949",
+            "SHUFFLES": "18948"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "eQlosk1jcK94VQCsqpT220zjovIOXNn4pzCTMcNNRQ=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 70,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18953"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "g4LtumMxM8g0kLIOWZb0kpPSAwzm+TVS0b58iSH7a0=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 93,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18949",
+            "SHUFFLES": "18949"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "hq4CqX9TbvGfulMCZ7z2eVko3KpGIVR7wAM3jbzf8=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 93,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18948",
+            "SHUFFLES": "18948"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "l1t4Ca6k8ie+CJkD+xvWHrMTi9oBEdzi5201xwm1iQ=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18948",
+            "SHUFFLES": "18948"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "mAmjpfncmUrqADhs9++Vxh6aSk7kNeXUkrpKPx+fs+w=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 82,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18937",
+            "SHUFFLES": "18937"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "n8cumU44LeSUP+yRJocQhxEmwLwnD2B5J3zC3MPcEtk=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18944",
+            "SHUFFLES": "18944"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "o6eeE54iT3bUmdZegQI1uEfPoGtYM+jUchmSZ5SmCQ=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 99,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18948",
+            "SHUFFLES": "18948"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "qwpmt2yNEMglqjk7jb2MBkgo0ppZR1bdC93VRgc8b1U=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 85,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18956",
+            "SHUFFLES": "18956"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "wR765QoylVg1rIbboop9H2GBADIV06QSXOqQgKdezcg=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 99,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18949",
+            "SHUFFLES": "18948"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "wvxwyirGg20uLDgUBLnZ9MtW69x7vK1l9F76yhy0Ayo=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 82,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18972",
+            "SHUFFLES": "18972"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "wwabCjT0LfpmDK+X2Garm0vnqOWCp5+ioOAGzmZlU=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18944",
+            "SHUFFLES": "18944"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "x3v9F0W0wEykPVUt3us3l+NUycB4aCKKdHv8TzpmU=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 82,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18936",
+            "SHUFFLES": "18935"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "xusY108TgVPflnPbQHWqkIgvnprXJYgsXkn70mAA=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 70,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18953"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "zkoiegs5Ge5H0qvaeSBGrI4ETjcW073K0S6H+mKz7w=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 77,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 106,
+              "invocations": 278
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18950",
+            "SHUFFLES": "18950"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-combined.log",
+      "log_sha256": "793448ab4565c31d5386079049c0371a4516bf948fb237a3a8c3bb1e16de81da",
+      "seconds": 51.36
+    },
+    "registry-isolated": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=MethodUtilsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=class-declared-methods-reversal-commons-lang-v1",
+        "-DnondexFilter=java.base/java.lang.Class.getDeclaredMethods.*",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/E4b03b208300f5d2e",
+              "id": "class-declared-methods-reversal-commons-lang-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 1,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 1,
+                "unrelated_methods_verified": 138
+              },
+              "original_class_sha256": "2867601d75233f4caec94946ad020b2c113f8756b58b3eb67adf424db7db9390",
+              "payload_sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970",
+              "policy": "replace_exact_stock_hook",
+              "target": "java/lang/Class.getDeclaredMethods()[Ljava/lang/reflect/Method;",
+              "transformed_class_sha256": "6e4ec27c1b0e8230cb315a921b6b0c53ccb4d388f0f78137456e134c11962f4e"
+            }
+          ],
+          "input_digest": "4668d566b8e3b8d627996f05a90a315970e708e13e8ba38273d77f5af34067e6",
+          "jar_sha256": "98da89c7b7b4ed8d73d402c1c67f6451db64f2ad988d0ac972150163692c9857",
+          "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+          "stock_entries": 31,
+          "untouched_stock_entries": 30
+        }
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject",
+      "executions": [
+        {
+          "execution_id": "70ftUt5YPjraLNoxudi4YauJ1rh2M9RyMphrzwQSy8=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 98,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "8mji6OhfSbK9gGDz86uq0d7+C9pHVrQns3HrfhZn85s=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 90,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "EtP6AOemlGooDcJLCaGHD2SxXhXCmEOkYHDn8yEA0z8=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 86,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "FxOJ3kj3oq6tJrv+2RwGxJyWjz4oZkBVYMJWwC+pI=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 86,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18910",
+            "SHUFFLES": "223"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "JWuNw5JUTDiADo574HrG+7HAgpDXdPJmP9OzP0hroI=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 87,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "LnS+6waFnYE8zef4khWoyqShgmtJhy7KevTj2ejSvBw=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "LxWkJdhUdsoi2MQLwrwF2E14SsVw7LnlQB1ACkjo7+A=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "OGn8g43IYRBu87Kvt3FvP0Z7yJk6rnglbRsMCdD5Tzo=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "REio+y6jAo24Kpw0bhd48HhrLaC81znd0xqBPZN0FLs=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 83,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "SYv8TaNkCligeuv7Ac1EZycipZKOOt+wtikgEAphAT4=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 83,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "VUvROCd4T4BN3mLD5fXUarEAQySCbFzcMPS8GNFB08=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 85,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "XDtyaIL2PQiXdytbX8zFsAHAE08k+tpnU4c0xTAQpQ=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 92,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "XTZbY1QhkZAy7SJkS+Dv5tC4KDScWnQUF64nNgyam24=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 98,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "dWOvHU4MFnfKgTdo66InSiSQq6P+3Rz8qkBqfmLeza4=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 81,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "fhJWQR8pFo57yn7oxLRRj7uoj7zcOPgYXeTDqzUz8b0=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 87,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18911",
+            "SHUFFLES": "223"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "ntlVP6ym+QMiDsMN7hffHLyA18pN3Pi573xkCCTj90=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 90,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "od1jZXfFwIadlo2gwXakmr6GNoAcBa6U2AfXT5n9hA=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 92,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "rbRKi0feDf6KwoJZ8dcmVqHcg3y6d2Gs8MBlnn9WG8=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 88,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18910",
+            "SHUFFLES": "223"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "uRSrNYLvjS9ZCBjqJxr7UNSZYBQn6750OKyRz91cVq4=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 85,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "w6gBF9h14m8jvYRL3KgePohFpIJCC7iysK2FIz9bMFE=",
+          "extensions": {
+            "class-declared-methods-reversal-commons-lang-v1": {
+              "alternates": 81,
+              "choices": 172,
+              "eligible": 172,
+              "fallback": 104,
+              "invocations": 276
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.lang.Class.getDeclaredMethods.*",
+          "invocations": {
+            "COUNT": "18912",
+            "SHUFFLES": "223"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-isolated.log",
+      "log_sha256": "704b7c1883876703e5b51a60e62cceb137f810f3052a80ebd3fdd828975e4b00",
+      "seconds": 51.56
+    },
+    "stock": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=MethodUtilsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-class/subject",
+      "executions": [
+        {
+          "execution_id": "0PIw4Jq9C3mbrX28y4O+eoeWrDOuDtrwf4EsXKQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18954"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "1yriGe1ShtpqsFbjD0ZEnTS6SjPEriZIPjouqibyQA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18954"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "20DTdpQCfG3t1fDZ81HlXSxjO1CjbLb9LAgv1A8IbM=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18954"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "2xfdSmv4frFoQ0aHfCIHjBfBqHyhhLGge8naBJ6cyKA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18955",
+            "SHUFFLES": "18954"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "3rnMDboyAyCouf66LY3jOIM+Jf2FzG8KHEqy0XjSUjk=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18937",
+            "SHUFFLES": "18937"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "87tMomUI01HthUeqkfYj7zzcl2Yk+RL7eO1QkteODig=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18954",
+            "SHUFFLES": "18954"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "FwpivEL+XYAeBa867B01uS7GiM9HnQAJV5yeYxhmI=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18950",
+            "SHUFFLES": "18950"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "IA4l1hFSKBpu4NAZDQNBDOVlx8akQglmMGw3h4ud0g=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18968",
+            "SHUFFLES": "18968"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "RmA3RqVcrIhyOixQVXrC29v+mc5he6IUAv+TEH7HNw=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18937",
+            "SHUFFLES": "18937"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "VBmvsWExt3S14U+gcroOZK0hAVEHSJM5D5A6qrugZ4=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18932",
+            "SHUFFLES": "18932"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "amWA1+61rEZB+FA3rJ3Lc3xDPfgRdPS7PNSoA9WDhs=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18936",
+            "SHUFFLES": "18936"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "d5UH9VdAvkPir5PVz4CR61ajdi6o97WOCCs41vGCsio=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18968",
+            "SHUFFLES": "18968"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "fQuFhFGWXxpeSysEKsCoQBl8y8Q0hvEWSIBZDYCY6k=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18938",
+            "SHUFFLES": "18938"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "hmorlEIBjzTvUcgZHuSuNdj0rijp82yMkufR8Y1ofA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18932",
+            "SHUFFLES": "18932"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "iKSTBaw7gKDXrehcnrjDOw6yWblBIzJWXfYJBHgzXI=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18937",
+            "SHUFFLES": "18937"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "qXqV3jesz6LWQIv35gtQMKs6cR5tc3rjAGax6cHshPU=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18936",
+            "SHUFFLES": "18936"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "scy+p9alzPKAaS69HCDMHRt6RrBpBggKQSZe94MZscw=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18937",
+            "SHUFFLES": "18935"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "v7ivKWG2F3wtoZYcTey7f+qtSVdtwGgGnf9DAMx6as=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18948",
+            "SHUFFLES": "18948"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "v8Kzv2XXP759zL4UMWZYhi6KOHJqSO7Ecn0PgWywM=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18938",
+            "SHUFFLES": "18937"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        },
+        {
+          "execution_id": "ywXVqc1bCyA2lUZWMF43amKLGuG7ZY5O0sGUL3ihJWo=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "18955",
+            "SHUFFLES": "18955"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 68
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "stock.log",
+      "log_sha256": "459f506645b23d382391e47dd2f8ce6b676bcbfd6153e773661b516192aba07f",
+      "seconds": 49.52
+    }
+  },
+  "status": "completed_requires_attribution_review",
+  "subject": "search/sources/commons-lang",
+  "subject_archive_sha256": "b625abf83a40327990dce4434efffe922d453003bbd0018aaf806166fe5c3a01",
+  "test": "MethodUtilsTest"
+}

@@ -1,0 +1,28 @@
+{
+  "composer": "nondex-registry-composer-1",
+  "input_digest": "4668d566b8e3b8d627996f05a90a315970e708e13e8ba38273d77f5af34067e6",
+  "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+  "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+  "stock_entries": 31,
+  "untouched_stock_entries": 30,
+  "entries": [
+    {
+      "id": "class-declared-methods-reversal-commons-lang-v1",
+      "target": "java/lang/Class.getDeclaredMethods()[Ljava/lang/reflect/Method;",
+      "policy": "replace_exact_stock_hook",
+      "generated_entry": "edu/illinois/nondex/extensions/generated/E4b03b208300f5d2e",
+      "payload_sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970",
+      "original_class_sha256": "2867601d75233f4caec94946ad020b2c113f8756b58b3eb67adf424db7db9390",
+      "transformed_class_sha256": "6e4ec27c1b0e8230cb315a921b6b0c53ccb4d388f0f78137456e134c11962f4e",
+      "inspection": {
+        "returns": 1,
+        "stock_hooks_before": 1,
+        "nondex_calls_before": 1,
+        "extension_hooks": 1,
+        "remaining_stock_hooks": 0,
+        "unrelated_methods_verified": 138
+      }
+    }
+  ],
+  "jar_sha256": "98da89c7b7b4ed8d73d402c1c67f6451db64f2ad988d0ac972150163692c9857"
+}

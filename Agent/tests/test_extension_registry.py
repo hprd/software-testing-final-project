@@ -9,8 +9,17 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import extension_registry as registry
+import subprocess
+
+PINNED=registry.read(registry.ROOT/'Agent/contracts/extensions/CLASS-ORDERING.example.json')['nondex_revision']
+HEAD=subprocess.check_output(['git','-C',str(registry.ROOT/'NonDex'),'rev-parse','HEAD'],text=True).strip()
+# The v1 companion is deliberately bound to unchanged pinned NonDex. The project
+# submodule now points at the registry-enabled fork; check out the pinned revision
+# in NonDex/ to rerun this historical suite (see Agent/README.md).
+requires_pinned=unittest.skipUnless(HEAD==PINNED,'v1 companion requires NonDex at '+PINNED[:7]+', found '+HEAD[:7])
 
 
+@requires_pinned
 class RegistryAdmissionTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
@@ -69,6 +78,7 @@ class RegistryAdmissionTests(unittest.TestCase):
             registry.build(argparse.Namespace(plan=path,output=self.folder/'build'))
 
 
+@requires_pinned
 class BytecodeCompositionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

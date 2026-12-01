@@ -1,0 +1,1688 @@
+{
+  "candidate": "hashtable-keys-reversal-v1",
+  "case": "lang-hashtable",
+  "filter": "java.base/java.util.Hashtable.keys.*",
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex": {
+    "revision": "c9bcd5489524ef186545dc22092024db98c93cc6",
+    "tracked_changes": false
+  },
+  "plugin": "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex",
+  "registry": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8"
+  },
+  "revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "runs": 10,
+  "stages": {
+    "baseline": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=StreamsTest#testOfEnumeration",
+        "test"
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "baseline.log",
+      "log_sha256": "2dc84f70c89263e0e2abb73ed766ff3b3eed216363baf292550d98eefc1706e2",
+      "seconds": 27.32,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1
+      }
+    },
+    "recheck": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=StreamsTest#testOfEnumeration",
+        "test"
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "recheck.log",
+      "log_sha256": "5195764b8e960f1b8ee99848682c0d7cebdcc741263c5769d6f9b24a7f9f0faa",
+      "seconds": 8.48,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1
+      }
+    },
+    "registry-combined": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=StreamsTest#testOfEnumeration",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=hashtable-keys-reversal-v1",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Ee81eb17b9efffbbd",
+              "id": "hashtable-keys-reversal-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 45
+              },
+              "original_class_sha256": "5360b1dd114d0834d324b34774a42b0f2618a924aad00c68650946b33ff2e550",
+              "payload_sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52",
+              "policy": "add_uncovered",
+              "target": "java/util/Hashtable.keys()Ljava/util/Enumeration;",
+              "transformed_class_sha256": "074e1d787857079563ac6622b0d17d8dc44d5a1b5624a4c456c6ccb707b6cf7e"
+            }
+          ],
+          "input_digest": "99909dd5dea8dbe229cbfb24f01fba8c20fc4f161f822b5b3e0e0e35d88321d9",
+          "jar_sha256": "c8ac5da61fbbb1667d9e2c54ad772b23f4e3404e8765200047c5809a8129cfd9",
+          "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject",
+      "executions": [
+        {
+          "execution_id": "2Oe88NrdYwrvxc4vgc+DnuU9GAyxinV2uA8RrXc8yH4=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 4,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "52GegH4JApbqDte0FOFfZIwa8xcEYlCyE9E0Xaao4E=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "9vbdvbXPkuLhXb24HJ5jIq1ARnWDsCG51MBV4D4R2w=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "BoAjVtkilzwe32KtvFtugwXbXgTykqtMaL8qv2Hijk=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7325"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "Ef157jt0QRCUC91wl6U9bJf8fbELSi3JvOOqw1C+A=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7323",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "FA7h1UFD4+yr31bcP+kOAql8WqbniVljQGjV4eK7fQI=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7323",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "J33mU147wlVPTwGpEE2QRJF9Y39v9RBRmnFraakBruw=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7325"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "RvbSEm73WUP2cYMUppJuL4kMcyskiNv+2g2cWzwBKm0=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "Uv5la+jGwqtZBr4yLcmI6TtuVQPDOjhrVKsVmljM8=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7323",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "XueaKEU2sOq7sdSiMMr7Q+r96OCe3AqpHd3fRJdc7OU=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7325"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "ZJfsuPVsDTpOzwoNuMsnEYbAQaJpDPdgtwWf0AVeM5M=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "eboh2WvwB3E9belgcxnso2Ll0biSUo2PU2xn7coH2s=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "fXVa6eCnm2iX3KcbAFIFegGsG7NF1OYxl4VFTuslxv8=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7325"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "gIkdHeHDerLIDmfq6RsVlKDJpkPHOCahiOIguE1FHnE=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "h+rzpX9KciS9cVYWl6d6XC2iqIaXjDOF0bPIkVlJrY=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "hRTD5YtBZcKRk4rCDCobSz3qXPfj1ktMq1KPSCnHNlU=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7325"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "kc3exE1psxhh3xkbjb3eA9Zep2v8rrGn7ewyRa3gCA=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7323",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "odfdhd23umtjJpfzmkSzkw8n9DFKcUHwmG9bOK+JCzA=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "7324"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "p3pE9xHfzvGjtn5wSD5IDnhW1zYseZ6Di1BcFv1fjLQ=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 4,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7324",
+            "SHUFFLES": "7324"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "rkt8AaI8NGmpzi1GketCph1HXYT0jutFYPyDwydf7w=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7323",
+            "SHUFFLES": "7323"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        }
+      ],
+      "exit_code": 1,
+      "log": "registry-combined.log",
+      "log_sha256": "50b87add05b1db4b87e94e605b04f4b7785ea505621bb8b69957a15bdb7217dc",
+      "seconds": 36.54
+    },
+    "registry-isolated": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=StreamsTest#testOfEnumeration",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=hashtable-keys-reversal-v1",
+        "-DnondexFilter=java.base/java.util.Hashtable.keys.*",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Ee81eb17b9efffbbd",
+              "id": "hashtable-keys-reversal-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 45
+              },
+              "original_class_sha256": "5360b1dd114d0834d324b34774a42b0f2618a924aad00c68650946b33ff2e550",
+              "payload_sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52",
+              "policy": "add_uncovered",
+              "target": "java/util/Hashtable.keys()Ljava/util/Enumeration;",
+              "transformed_class_sha256": "074e1d787857079563ac6622b0d17d8dc44d5a1b5624a4c456c6ccb707b6cf7e"
+            }
+          ],
+          "input_digest": "99909dd5dea8dbe229cbfb24f01fba8c20fc4f161f822b5b3e0e0e35d88321d9",
+          "jar_sha256": "c8ac5da61fbbb1667d9e2c54ad772b23f4e3404e8765200047c5809a8129cfd9",
+          "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject",
+      "executions": [
+        {
+          "execution_id": "36gM+IvqP2nynTc1xe8469hQsKbys46vk2vPC8QwLK0=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "49Atttqz+7l9yf6RnxrpTV9J1CdaS+33OdsymjKgwg=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 4,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "5kEltlmCm00U6Np5X9k1ZuC0Kj1IxQs2gkdoU8nLpZs=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "FQNIeEfyHz+LrKIGioCGZaBFUvzVe3nOYPHFHBEQ97k=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "LDZTkjou6T17C61eIZ7PexKV95iFChE6U7ItD4dd2mk=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "RGmUXNpkgv3YCJTsoqxUY7AWCEe9N+9VCKHle934wWw=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "UBDhR7bc6tQVcKTihifd+xUifjUACW82JfE0hsSKQvA=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "USwgSijxohRDsyJ597WGyBUJuHySoWIo9+auCk2SyCo=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "XtSqhXe+Y2RYW4VZUvn1V7r5Tq0wf7l3dEkLgHedGO8=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "bM9sUmb7kKkaqUtRSTVfCl65VYSV5aacS4ubFm6qNTw=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "baeTtubDC7dTxakBY4LOXSU59bt9nlpuYoZdAjuPwzU=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 0,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "g8YHDPVCJLbn9i14fQmQts6rRpXabOk+iuhceDKVHBc=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 3,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "gny0IGxZWsH4+hq4jGehTF2rlWtckMenkKj+Y9DpRxM=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 0,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "ioOpAwpeNsw1mHtyOMPFvwPBZLqXltXIkmSxWC0=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "sBd11tv9HSNAtGXzdo+2n9CajEgapEwlG7MkhmEIKag=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "tpuDvxSPWmH4nlChafbOYl8LPMG5f9IWERKet8dP4Hg=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 1,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 1,
+              "invocations": 5
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "uGI19H5aD7Z2M2VAyWgoS8q5uJtcJoMo3Qb94+v7kQ=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7325",
+            "SHUFFLES": "4"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "vxszFanxTSHAhVkr9hBbpC6Bs0HuTJ1ZB8YAqvJezE=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 4,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "wYAOAe3gYamNg2Bb0I83+9oL4h9NG8puH1moWbrwaD8=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "y8PsiA3cVQjLd0voFWDo+6+OOLP2w7Bp0Fdj1qsSc+0=",
+          "extensions": {
+            "hashtable-keys-reversal-v1": {
+              "alternates": 2,
+              "choices": 4,
+              "eligible": 4,
+              "fallback": 0,
+              "invocations": 4
+            }
+          },
+          "failures": [
+            {
+              "kind": "failure",
+              "message": "expected: <[OneOne, TwoTwo]> but was: <[TwoTwo, OneOne]>",
+              "test": "org.apache.commons.lang3.stream.StreamsTest#testOfEnumeration"
+            }
+          ],
+          "filter": "java.base/java.util.Hashtable.keys.*",
+          "invocations": {
+            "COUNT": "7326",
+            "SHUFFLES": "4"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "tests": 1
+          }
+        }
+      ],
+      "exit_code": 1,
+      "log": "registry-isolated.log",
+      "log_sha256": "079c6b94fe8d8493c3414ebd5937631e29f833f8732f66e0a869e8016750c40f",
+      "seconds": 36.79
+    },
+    "stock": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=StreamsTest#testOfEnumeration",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [],
+      "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject",
+      "executions": [
+        {
+          "execution_id": "13lmADn8Sjp1ronseHSeLOol5tjrvtkzhNPvb3TKcQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "70Xn49cqW8f382qqS+kbKWpWznZ9nc2CvalB2r5dEaM=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "9VZd1L22YuqXjraWSb8D+dwAMPwYLMV75Vb2DOCpQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7318"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "BBgA4AlSiiU2IMfhZGIQLu2kb7efRAYW06d18mcGcE=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "BNqsFNjhYN+ReuHq7fp4Z6u47dn5rRtpahSWSoI5jU=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7319"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "BrWDGqVK6ZjsZn9TFTRQoUTYm2stdxPJQ1T1h8WHzY=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "G15ylEsDylkkELGyoD1x8B1JWGvCpTZ7UrXncskVqg8=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "IcYx8dTYvJDLA1BU8GgMaypRumHzyI1WSOT14cK37U8=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "R9cdcJX+aNaFg9qEskcGrKzGEHBJSFr6dFKGs3Wa7aY=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "RodEOcG4WoIzDHlmhN9E1ZK8swrux7Sp6J16OiC6CQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "SXTHWPPTtxuRx4+hblNnNN27HRlfty5P+zmgUNTssMg=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7320",
+            "SHUFFLES": "7319"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "TE4y7cvLjMIXStdQ3cymgE7iK3PIAennrggGzBN5ym0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "YHv7WZihtFk7ALb5hZ8gzumQN5uUCmm2Kk9CVt6nZkY=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7319"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "cr1+XYu36+Jq6XF+Zb5AWa99ToECp5Kv6iuEOwYF9uA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7319"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "e9u0N4eKBUAt7JvIUClxkYx+dfGt8e6D02CeC1kuGQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7318",
+            "SHUFFLES": "7318"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "iyl6Yg1dqJfqzfhVq6LbP4b7GHPpoXA7R6Y+f+mT1NA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "nFL5Hx0dwQsRkhvWga9jSQuwcTZ6g2FPzBjqjvUmO8s=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "otEJW18GuPc8sw+d9UcI+W48D4dXtRNK2T25qDE86F0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7319"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "qIIssdTl+RkDbVXo0H9Dg0ULfkFYyveeryXcFhYrzQI=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7321",
+            "SHUFFLES": "7321"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        },
+        {
+          "execution_id": "vOv0r8MVM1lQAUmajf76KEguSHQ87G7QxvCrlvi2Ws=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "7319",
+            "SHUFFLES": "7319"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "stock.log",
+      "log_sha256": "e5b17b952416ac2fd8350e50d5e1c197bda1da4f23ac9311261cfdff1e77a039",
+      "seconds": 36.55
+    }
+  },
+  "status": "completed_requires_attribution_review",
+  "subject": "search/sources/commons-lang",
+  "subject_archive_sha256": "b625abf83a40327990dce4434efffe922d453003bbd0018aaf806166fe5c3a01",
+  "test": "StreamsTest#testOfEnumeration"
+}

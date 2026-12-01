@@ -1,5 +1,11 @@
 # External registry composition results
 
+> **Superseded route (later November 30):** the same composition and seeded choice now run inside the
+> project's NonDex fork, consuming `Agent/contracts/extensions/REGISTRY.json` from the Maven goal. The
+> 23 cases below pass there with identical decision traces; see
+> [registry-extensions/RESULTS.md](../registry-extensions/RESULTS.md). This report and its companion
+> remain the pinned-NonDex (`f1f407c`) record.
+
 November 30, 2026. The deterministic companion now plans, composes and validates
 the reviewed Class transformation alongside stock NonDex. NonDex source and
 existing JARs are unchanged. This reconstructs existing support; authoritative
@@ -85,7 +91,7 @@ failure caused a model request or a change to NonDex or the generated behavior.
 
 ## Reproduce and continue
 
-Use the three commands in [Agent/README.md](../../Agent/README.md#external-registry-planner-and-composer)
+Use the three commands in [Agent/README.md](../../Agent/README.md#external-registry-planner-and-composer-v1-pinned-nondex)
 with fresh output directories. The local final run is
 `experiments/class-ordering/build/registry-3/`; these build outputs are ignored,
 while the archived evidence is tracked by the main project.

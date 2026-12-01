@@ -1,0 +1,11 @@
+nondexFilter=java.base/java.util.Hashtable.keys.*
+nondexMode=FULL
+nondexSeed=1306174
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject/.nondex
+nondexJarDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/subjects-1/lang-hashtable/subject/.nondex/registry/99909dd5dea8dbe2
+nondexExecid=baeTtubDC7dTxakBY4LOXSU59bt9nlpuYoZdAjuPwzU=
+nondexLogging=INFO
+test=

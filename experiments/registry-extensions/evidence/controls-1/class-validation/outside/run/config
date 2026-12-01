@@ -1,0 +1,11 @@
+nondexFilter=java\.base/java\.lang\.Class\.getDeclaredMethods.*
+nondexMode=FULL
+nondexSeed=933178
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/controls-1/class-validation/outside
+nondexJarDir=.nondex
+nondexExecid=run
+nondexLogging=OFF
+test=

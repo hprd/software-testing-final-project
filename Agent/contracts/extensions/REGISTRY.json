@@ -1,0 +1,208 @@
+{
+  "schema_version": "nondex-registry-1",
+  "description": "External NonDex extension registry. NonDex composes enabled entries, plus entries named by nondexRegistryCandidates; per-API behavior stays here, not in NonDex.",
+  "compatibility": {
+    "jdk": "Temurin 11.0.33+10",
+    "modules_sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae",
+    "source_archive_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+  },
+  "entries": [
+    {
+      "id": "class-declared-methods-reversal-v1",
+      "enabled": false,
+      "validation_state": "integrated_controls_passed_requires_review",
+      "note": "Reconstruction of existing stock support, scoped to the orderfixture control package.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/lang/Class",
+        "name": "getDeclaredMethods",
+        "descriptor": "()[Ljava/lang/reflect/Method;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "receiver_name_prefix": "orderfixture.",
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/lang/ClassOrderingTransformation",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+        "sources": [
+          {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/class-declared-methods-reversal-v1.jar",
+          "sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970"
+        },
+        "provenance": "Unchanged initial Qwen transformation-only output (transformation-1); assistant source review"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "replace_exact_stock_hook"
+      },
+      "evidence": {
+        "standalone_execution": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+          "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+        },
+        "source_review": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/source-review.json",
+          "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+        },
+        "contract_review": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+          "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+        },
+        "companion_integration": {
+          "path": "../../../experiments/class-ordering/evidence/registry-1/verification.json"
+        }
+      }
+    },
+    {
+      "id": "class-declared-methods-reversal-commons-lang-v1",
+      "enabled": false,
+      "validation_state": "reconstruction_scope_variant_requires_review",
+      "note": "Same reviewed payload with the receiver guard widened to the Commons Lang subject package for the real-subject reconstruction run. Not new coverage.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/lang/Class",
+        "name": "getDeclaredMethods",
+        "descriptor": "()[Ljava/lang/reflect/Method;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "receiver_name_prefix": "org.apache.commons.lang3.",
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/lang/ClassOrderingTransformation",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+        "sources": [
+          {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/class-declared-methods-reversal-v1.jar",
+          "sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970"
+        },
+        "provenance": "Unchanged initial Qwen transformation-only output (transformation-1); assistant source review"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "replace_exact_stock_hook"
+      },
+      "evidence": {
+        "base_entry": "class-declared-methods-reversal-v1"
+      }
+    },
+    {
+      "id": "hashtable-keys-reversal-v1",
+      "enabled": false,
+      "validation_state": "proposed_requires_validation",
+      "note": "Uncovered by stock NonDex (see NonDex.wiki/SUPPORTED-APIS.md). Plain Hashtable only; subclasses keep the original enumeration.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Hashtable",
+        "name": "keys",
+        "descriptor": "()Ljava/util/Enumeration;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_exact_class": "java.util.Hashtable",
+        "context_minimum_size": 2
+      },
+      "behavior": {
+        "owner": "java/util/HashtableKeysOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/Enumeration;)Ljava/util/Enumeration;",
+        "sources": [
+          {
+            "path": "payloads/src/hashtable-keys-reversal-v1/java/util/HashtableKeysOrder.java",
+            "sha256": "21aa888f78af9fe74dfbbc259bdcfbe47065d8877c3bd885223d5df7ff247e6e"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/hashtable-keys-reversal-v1.jar",
+          "sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52"
+        },
+        "provenance": "Coding-assistant authored from the manual Hashtable witness; not model-generated"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "manual_witness": "../../../experiments/manual-perturbations/hashtable/README.md"
+      }
+    },
+    {
+      "id": "files-list-first-pair-swap-v1",
+      "enabled": false,
+      "validation_state": "proposed_requires_validation",
+      "note": "Uncovered by stock NonDex. Default filesystem only; each call is an independent seeded choice.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/nio/file/Files",
+        "name": "list",
+        "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+        "invocation": "static"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "behavior": {
+        "owner": "java/nio/file/FilesListOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/stream/Stream;)Ljava/util/stream/Stream;",
+        "sources": [
+          {
+            "path": "payloads/src/files-list-first-pair-swap-v1/java/nio/file/FilesListOrder.java",
+            "sha256": "827aa71f56a7e21d8642295d7ad8f9f05d3f85ebd8d2e7cdbd4fc6ecc91d0d0a"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/files-list-first-pair-swap-v1.jar",
+          "sha256": "b162473eb98fcf20eea81280c79deda9663dc440a8943bdd95baefd48c204a87"
+        },
+        "provenance": "Coding-assistant authored from the manual Files.list witness; not model-generated"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "manual_witness": "../../../experiments/manual-perturbations/files-list/README.md"
+      }
+    }
+  ]
+}
