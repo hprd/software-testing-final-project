@@ -1,0 +1,17 @@
+{
+  "status": "implementation_context_prepared",
+  "api": {
+    "id": "2d552bacb316ea40a288",
+    "owner": "java.io.File",
+    "signature": "list()",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": []
+  },
+  "classification_sha256": "d02beaf420691681c8c6b44d086b5bb0487fee0f14dd3146ca303933acd24de4",
+  "documentation_sha256": "4103c453f94b97d667e5bbd1c18832e63dbad4c53e856926128a72f2e5846352",
+  "implementation_sha256": "927036129b2eee5507f569c3ee71cc48aa02968add79571cd7a4583ff6d1cddd",
+  "implementation_excerpts": 10,
+  "gaps": 15,
+  "llm_requests": 0
+}

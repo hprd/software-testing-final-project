@@ -1,0 +1,118 @@
+{
+  "passages": [
+    {
+      "source": "doc1.p1",
+      "reason": "This passage states the primary behavior of the method: returning an array of strings naming files and directories in the directory denoted by this abstract pathname.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p2",
+      "reason": "This passage describes conditions under which the method returns null or an array of strings, and specifies what is included in the result.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "If this abstract pathname does not denote a directory, then this method returns null",
+          "conditions": "This abstract pathname does not denote a directory",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Otherwise an array of strings is returned, one for each file or directory in the directory",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "2"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Names denoting the directory itself and the directory's parent directory are not included in the result",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "3"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Each string is a file name rather than a complete path",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "4"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p3",
+      "reason": "This passage explicitly states that there is no guarantee about the order of names in the resulting array.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "There is no guarantee that the name strings in the resulting array will appear in any specific order",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p4",
+      "reason": "This passage provides background information about an alternative method and its potential advantages, but does not make any guarantees or permissions about the behavior of list().",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "Note that the java.nio.file.Files class defines the newDirectoryStream method to open a directory and iterate over the names of the files in the directory",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "permission",
+          "promise": "This may use less resources when working with very large directories, and may be more responsive when working with remote directories",
+          "conditions": "None",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p5",
+      "reason": "This passage provides the complete return value specification including empty cases and error conditions.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "@return An array of strings naming the files and directories in the directory denoted by this abstract pathname",
+          "conditions": "This abstract pathname denotes a directory",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "The array will be empty if the directory is empty",
+          "conditions": "This abstract pathname denotes a directory and the directory is empty",
+          "quote": "2"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Returns null if this abstract pathname does not denote a directory, or if an I/O error occurs",
+          "conditions": "This abstract pathname does not denote a directory or an I/O error occurs",
+          "quote": "3"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p6",
+      "reason": "This passage specifies the exception that may be thrown by the method.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "@throws SecurityException If a security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+          "conditions": "A security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+          "quote": "1"
+        }
+      ]
+    }
+  ]
+}

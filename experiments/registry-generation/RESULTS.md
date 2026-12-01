@@ -5,7 +5,7 @@ December 1, 2026. The initial runs used Qwen3-Coder-30B-A3B Q4_K_M (`local-coder
 ## Summary
 
 - **`Hashtable.keys()` demonstrates the path from reviewed contract to unchanged subject failure.** The earlier `hashtable-keys-generated-v1` and the later `hashtable-orchestrated-v1` used assistant-reviewed contract inputs after Call 1 fell short. Each passed 19 controls and reproduced the expected Commons Lang ordering assertion in 12/20 executions in both registry modes, with 0/20 under stock NonDex and passing plain baselines and rechecks. The earlier entry is recorded in the project registry as disabled. The later entry is staged in its run directory. [Review-gated pipeline](#review-gated-pipeline-and-fileslist-primitive) · [Latest subject run](#lonestar6-resume)
-- **`Files.list(Path)` reached the generation review gate.** The v19 extraction passed all 11 development evidence checks and completed Call 2. Earlier generation attempts produced no usable payload. The current ordering candidate needs review of its source rationale, read-ahead I/O timing, and thread-safety scope before Call 3. [Earlier generation attempts](#generation) · [Latest feasibility run](#lonestar6-resume)
+- **`Files.list(Path)` produced a working model-written payload with explicit implementation guidance.** The final branch reused the corrected contract and feasibility evidence. The model source compiled, composed through NonDex, and passed all 19 controls. [Assisted generation and subject comparison](#assisted-fileslist-generation-and-subject-comparison).
 
 ## Files.list GPU retry
 
@@ -62,7 +62,53 @@ The initial Call 2 preflight used 18,685 prompt tokens plus a 1,200-token output
 
 Both Call 3 responses used the correct filesystem guard but declared a package-private `FilesListGeneratedOrder`. The source gate required a public payload class. The repair repeated the error. Source inspection also found missing close propagation and delegation of `trySplit()` in both attempts. Neither compiled or reached NonDex composition. The hand-written reference separately passed all **19** controls, including tightened assertions for at most two reads on `findFirst()` and `context_default_filesystem=true`. Its second-read I/O timing shift was reproduced. [Generation record](evidence/files-list-generation-1/generation/result.json) · [Reference validation](evidence/files-list-generation-1/hand-written-reference-validation/result.json) · [Checksums](evidence/files-list-generation-1/SHA256SUMS).
 
-The next trial is `java.io.File.list()` as a stock NonDex reconstruction control. The expectation was frozen before any model request. The model should identify a permutation of the same base names, preserve null/empty/security behavior, and locate the successful array return that stock NonDex already perturbs. [Frozen expectation](evidence/file-list-stock-reconstruction-1/expected-before-model.json) · [Run commands](README.md#run-the-untuned-filelist-stock-control).
+The checkpoint queued `java.io.File.list()` as a stock NonDex reconstruction control. The expectation was frozen before any model request. The model should identify a permutation of the same base names, preserve null/empty/security behavior, and locate the successful array return that stock NonDex already perturbs. [Frozen expectation](evidence/file-list-stock-reconstruction-1/expected-before-model.json) · [Run commands](README.md#run-the-untuned-filelist-stock-control).
+
+## Assisted Files.list generation and subject comparison
+
+Three A100 generation branches reused the same assistant-corrected `Files.list(Path)` contract and existing Call 2 feasibility result. Each branch retained the seven upstream requests and bound its approval to the exact candidate and evidence. The reference implementation stayed out of the requests. The assistant incorporated concrete source-review findings in each new approval, including Java types and traversal steps in the final branch.
+
+| Branch | New requests | Outcome |
+| --- | ---: | --- |
+| `files-list-assisted-v1` | 2 | The model fixed public class visibility. Both outputs failed compilation at the raw stream close expression and inaccessible local flag. Source review also found that each would discard entries after the first pair. [Evidence](evidence/files-list-assisted-1/) |
+| `files-list-assisted-v2` | 2 | The prompt supplied the typed wrapper and the traversal state transitions. Both outputs failed the source policy because they imported a filesystem provider. Source review found assignment to captured local variables that would also fail compilation. [Evidence](evidence/files-list-assisted-2/) |
+| `files-list-assisted-v3` | 1 | The prompt restricted imports and specified one-element holders for lambda capture. The unedited model source passed compilation and NonDex composition. [Evidence](evidence/files-list-assisted-3/) |
+
+The final payload reads at most two entries on the first advance. It emits the second entry, emits the buffered first entry next, then delegates the remainder. It delegates close and returns an unsplittable sequential stream. The successful-return hook has a default-filesystem guard. The instrumented suite passed **19/19**, and a separate probe verified the exact swap, sequential construction, no split, and close-exception identity. The synthetic traversal control again observed the second-read exception during the first `findFirst()`. The scope is a stable directory and one sequential consumer. Thread safety, concurrent close or mutation, and parallel use remain outside the validated scope. The candidate is staged disabled in the project registry. [Source](../../Agent/contracts/extensions/payloads/src/files-list-assisted-v3/java/nio/file/FilesListGeneratedOrder.java) · [Controls](evidence/files-list-assisted-3/generation/attempt-1/validation/result.json).
+
+The unchanged Commons IO `IOBinaryOperatorStreamTest#testReduce` ran on the pinned revision through the NonDex Maven goal. Each NonDex stage ran ten seeds.
+
+| Stage | Expected ordering failures |
+| --- | ---: |
+| Plain baseline | 0/1 |
+| Stock NonDex | 0/10 |
+| Generated perturbation isolated | 3/10 |
+| Generated perturbation with stock perturbations active | 3/10 |
+| Plain recheck | 0/1 |
+
+Every extension execution recorded two eligible `Files.list` calls. All six failures matched the assertion at `IOBinaryOperatorStreamTest.java:102`, each with exactly one of the two listings taking the alternate. Every execution with zero or two alternates passed. The staged-registry replay also passed all 19 controls. [Subject result and Maven logs](evidence/files-list-assisted-3/subject-comparison/) · [Attribution](evidence/files-list-assisted-3/subject-score.json) · [Reproduction](README.md#replay-the-assisted-fileslist-subject-comparison).
+
+## Untuned File.list stock reconstruction
+
+The fixture baseline passed on the pinned Temurin 11.0.33+10 toolchain. On one Lonestar6 A100, v19 Call 1 used two requests and recovered all five frozen contract groups: base names and membership, the special-link exclusions, the empty result, both null cases, and conditional `SecurityException`. It proposed a permutation of the same file names. It also proposed changing the number of duplicates, which conflicts with its own one-name-per-entry fact. The structural gate passed both alternatives. Two informational sentences about `Files.newDirectoryStream` were also labeled as permissions for the target.
+
+Call 2 used one request with an 8,807-token prompt. It found a compatible change point for ordering at the original method's successful array return. Its proposed tests omitted explicit empty, singleton, null, and security-denial controls. It also marked duplicate removal eligible for external review. The first run therefore reconstructed the stock ordering behavior and compatible hook while admitting a false positive at both stages. The saved Java 11 audit confirms the exact no-argument stock hook, with 24 choices and zero membership violations per seed across three patched seeds. No generation was performed.
+
+The first implementation expansion rejected neighboring Java fixtures in the source root. Expansion then used a byte-identical fixture in an isolated source root and the original documentation bundle and classification. No inference call was retried and neither model output was corrected. The reproduction command now stages the fixture before preparation. [Scored result](evidence/file-list-stock-reconstruction-1/score.json) · [Model and tooling evidence](evidence/file-list-stock-reconstruction-1/) · [Stock audit](../../NonDex.wiki/verification/COVERAGE-MATRIX.md).
+
+An offline regression replayed the archived Call 1 responses through the current runners. The source-backed outcome check accepted the permutation and flagged the changed duplicate count. The full proposal stops before feasibility, including when its historical success record is supplied directly to Call 2. A test containing only the valid ordering proposal passes. The replay makes no model requests and preserves the original live trial. Run `python3.11 -m unittest Agent.tests.test_outcome_consistency -v`. [Regression](../../Agent/tests/test_outcome_consistency.py).
+
+## Files.list primitive selection
+
+Two one-request A100 runs evaluated a fixed menu against the assistant-reviewed `Files.list(Path)` contract. Both selected the existing first-pair swap. The first run included the prior approval text, which explicitly named the swap, and omitted the shift in when `findFirst()` may fail from its response. The second run withheld that approval text and gave the behavioral constraints and same menu with a different option order. It justified membership, laziness, close delegation and bounded read-ahead, and acknowledged a possible I/O timing change without identifying the specific second-read failure. It listed the documented thread-safety property as preserved, although the stated scope and evidence cover one sequential consumer. This evaluates selection from supplied options using a reviewed contract. [Assisted response](evidence/files-list-primitive-selection-1/selection/parsed.json) · [Second response](evidence/files-list-primitive-selection-2/selection/parsed.json).
+
+The selected hand-written payload was freshly composed and passed **19/19** controls on Temurin 11.0.33+10. In the synthetic probe, its first `findFirst()` read two entries and surfaced an injected second-read failure. The original stream's first `findFirst()` returned before that failure. The registry guard checks the default filesystem, while single sequential consumption is an experimental scope condition. The entry stays disabled. The earlier generated responses are preserved, and this selection experiment used the existing payload without a new subject run. [Composition and controls](evidence/files-list-primitive-selection-1/validation/result.json) · [Read-ahead log](evidence/files-list-primitive-selection-1/validation/contracts.log).
+
+## Staged Hashtable admission review
+
+The generated `hashtable-orchestrated-v1` payload eagerly consumes the original enumeration and builds a reversed snapshot. The pinned JDK's contract leaves enumeration results undefined after structural modification, and the previous controls and subject comparison exercise stable tables. The size-only guard still introduces a separate observable behavior on stable subclasses. It calls the receiver's virtual `Map.size()` before choosing original or alternate behavior.
+
+A new two-key probe on Temurin 11.0.33+10 subclasses `Hashtable`, inherits `keys()`, and overrides `size()` to throw a sentinel exception. Plain `keys()` returned a nonempty enumeration. The existing composed artifact propagated the sentinel from `keys()`. Both processes returned success because the probe reported the observed branch. Keep this entry staged. Any revised entry should check the exact receiver class before calling `size()`, rerun the subclass probe, and revalidate the bounded eager-snapshot behavior before admission. [Probe and recorded commands](evidence/hashtable-admission-review-1/) · [Guard implementation](../../NonDex/nondex-common/src/main/java/edu/illinois/nondex/extensions/ExtensionRuntime.java).
 
 ## Call 1 (contract analysis)
 

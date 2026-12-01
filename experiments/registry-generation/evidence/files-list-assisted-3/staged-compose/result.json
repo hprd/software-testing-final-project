@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/staged-compose/registry/93bd8f676e0ec0a3/nondex-instr.jar",
+    "sha256": "b5f6e07e2867f7e1b479a2219b62bb845583314ed0c06f72a804e312344042bd"
+  },
+  "candidates": [
+    "files-list-assisted-v3"
+  ],
+  "driver": "nondex-registry-driver-1",
+  "instrumenter": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "0be8170779c51fbbd558e245dc95d398cf9812f5c16835e08666cde6da34e6fc"
+  },
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "manifest": {
+    "composer": "nondex-registry-composer-1",
+    "entries": [
+      {
+        "generated_entry": "edu/illinois/nondex/extensions/generated/E9a3a572917e2b728",
+        "id": "files-list-assisted-v3",
+        "inspection": {
+          "extension_hooks": 1,
+          "nondex_calls_before": 0,
+          "remaining_stock_hooks": 0,
+          "returns": 1,
+          "stock_hooks_before": 0,
+          "unrelated_methods_verified": 82
+        },
+        "original_class_sha256": "136634f7cff681551bcb1ddd62de3bd555f852be83ae0bf698740c169be6ce2e",
+        "payload_sha256": "10f7ce305ff81ea9ddfe0dbdc62f9f178827ba8871089a85e662412343a6e86b",
+        "policy": "add_uncovered",
+        "target": "java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+        "transformed_class_sha256": "7fa4c98b4c4f241940c7ac8f2ecda09a3bac7406eff334c82f4b836e37b272e7"
+      }
+    ],
+    "input_digest": "93bd8f676e0ec0a3f6db08ad663c3a07049b78cec59ffc21412323af3517d920",
+    "jar_sha256": "b5f6e07e2867f7e1b479a2219b62bb845583314ed0c06f72a804e312344042bd",
+    "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "registry_sha256": "eac543f5594453926009e6c833ceda87345a297127580bfb2c8361e089f51315",
+    "stock_entries": 31,
+    "untouched_stock_entries": 31
+  },
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "8fe84eaa923eadc722f054653b0ea210906672f2",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "production_admission": false,
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "sha256": "eac543f5594453926009e6c833ceda87345a297127580bfb2c8361e089f51315"
+  },
+  "runtime": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d"
+  },
+  "status": "composed_requires_validation",
+  "stock": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/staged-compose/stock/nondex-instr.jar",
+    "sha256": "d64632da26d361da3a342a1e6638832f936d3eca950a86603f4b8d52d312c641"
+  }
+}

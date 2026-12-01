@@ -91,7 +91,7 @@ with tempfile.TemporaryDirectory() as temporary:
         else:
             body = json.loads(request.data)
             payload = json.loads(body['messages'][1]['content'].split('INPUT JSON:\n')[1])
-            assert payload['original_model_classification']['status'] == 'none_found'
+            assert 'original_model_classification' not in payload
             assert payload['development_review']['corrections'] == record['development_review']['corrections']
             assert payload['required_guarantees'] == parsed['facts']
             answer = {'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(dict(
@@ -105,6 +105,7 @@ with tempfile.TemporaryDirectory() as temporary:
         m.main()
     saved = json.loads((root/'assessment/result.json').read_text())
     assert saved['candidate_origin'] == 'reviewed_development_input'
+    assert saved['original_classification_sha256'] == m.sha(original)
     assert saved['status'] == 'implementation_assessment_requires_review'
 
 print('PASS: explicit reviewed routing, unchanged quotation/coverage gates, original-answer integrity and full assessment attribution')

@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "expected_failures": 0,
+    "executions": 1,
+    "seconds": 76.39
+  },
+  "stock": {
+    "expected_failures": 0,
+    "executions": 10,
+    "seconds": 64.64,
+    "failures": []
+  },
+  "registry-isolated": {
+    "expected_failures": 3,
+    "executions": 10,
+    "seconds": 61.18,
+    "failures": [
+      {
+        "seed": 1264730,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>"
+      },
+      {
+        "seed": 1306174,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>"
+      },
+      {
+        "seed": 1016066,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>"
+      }
+    ]
+  },
+  "registry-combined": {
+    "expected_failures": 3,
+    "executions": 10,
+    "seconds": 60.83,
+    "failures": [
+      {
+        "seed": 1181842,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>"
+      },
+      {
+        "seed": 1306174,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>"
+      },
+      {
+        "seed": 1057510,
+        "alternates": 1,
+        "message": "expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>"
+      }
+    ]
+  },
+  "recheck": {
+    "expected_failures": 0,
+    "executions": 1,
+    "seconds": 26.15
+  }
+}

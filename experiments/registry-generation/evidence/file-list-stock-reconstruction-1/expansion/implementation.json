@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "api": {
+    "id": "2d552bacb316ea40a288",
+    "owner": "java.io.File",
+    "signature": "list()",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": []
+  },
+  "status": "extracted_with_gaps",
+  "documentation": [
+    {
+      "id": "5572b52a82d66395453685a4",
+      "kind": "javadoc",
+      "symbol": "public String[] list()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1105,
+      "end_line": 1136,
+      "sha256": "73334f111907cdefcf3854544c17551fa88b4f39a80285e82c66ac13f4d2b299",
+      "text": "    /**\n     * Returns an array of strings naming the files and directories in the\n     * directory denoted by this abstract pathname.\n     *\n     * <p> If this abstract pathname does not denote a directory, then this\n     * method returns {@code null}.  Otherwise an array of strings is\n     * returned, one for each file or directory in the directory.  Names\n     * denoting the directory itself and the directory's parent directory are\n     * not included in the result.  Each string is a file name rather than a\n     * complete path.\n     *\n     * <p> There is no guarantee that the name strings in the resulting array\n     * will appear in any specific order; they are not, in particular,\n     * guaranteed to appear in alphabetical order.\n     *\n     * <p> Note that the {@link java.nio.file.Files} class defines the {@link\n     * java.nio.file.Files#newDirectoryStream(Path) newDirectoryStream} method to\n     * open a directory and iterate over the names of the files in the directory.\n     * This may use less resources when working with very large directories, and\n     * may be more responsive when working with remote directories.\n     *\n     * @return  An array of strings naming the files and directories in the\n     *          directory denoted by this abstract pathname.  The array will be\n     *          empty if the directory is empty.  Returns {@code null} if\n     *          this abstract pathname does not denote a directory, or if an\n     *          I/O error occurs.\n     *\n     * @throws  SecurityException\n     *          If a security manager exists and its {@link\n     *          SecurityManager#checkRead(String)} method denies read access to\n     *          the directory\n     */"
+    },
+    {
+      "id": "f4e1db2cec46fcd6f1032db4",
+      "kind": "javadoc",
+      "symbol": "private final String[] normalizedList()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1141,
+      "end_line": 1156,
+      "sha256": "d217ca24f5a5e4f48ff16893a37ea114c148bcc22ccf5124d0f5f65bb5ebebf9",
+      "text": "    /**\n     * Returns an array of strings naming the files and directories in the\n     * directory denoted by this abstract pathname.  The strings are\n     * ensured to represent normalized paths.\n     *\n     * @return  An array of strings naming the files and directories in the\n     *          directory denoted by this abstract pathname.  The array will be\n     *          empty if the directory is empty.  Returns {@code null} if\n     *          this abstract pathname does not denote a directory, or if an\n     *          I/O error occurs.\n     *\n     * @throws  SecurityException\n     *          If a security manager exists and its {@link\n     *          SecurityManager#checkRead(String)} method denies read access to\n     *          the directory\n     */"
+    },
+    {
+      "id": "fe48508ad95ed6bdf458b2b5",
+      "kind": "javadoc",
+      "symbol": "public static SecurityManager getSecurityManager()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/System.java",
+      "start_line": 367,
+      "end_line": 374,
+      "sha256": "3f7d9d8d84ed9ed72ccf63aeb4dcfb461fc3d67dc69967c41bb430788cc80252",
+      "text": "    /**\n     * Gets the system security interface.\n     *\n     * @return  if a security manager has already been established for the\n     *          current application, then that security manager is returned;\n     *          otherwise, {@code null} is returned.\n     * @see     #setSecurityManager\n     */"
+    },
+    {
+      "id": "7a1ee85b0e714b29418f17e5",
+      "kind": "javadoc",
+      "symbol": "java.lang.System",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/System.java",
+      "start_line": 81,
+      "end_line": 92,
+      "sha256": "7aad705564ca121d9670b92cf6a00ed568cf625cba9ab6bbcd2170d15c247a57",
+      "text": "/**\n * The {@code System} class contains several useful class fields\n * and methods. It cannot be instantiated.\n *\n * Among the facilities provided by the {@code System} class\n * are standard input, standard output, and error output streams;\n * access to externally defined properties and environment\n * variables; a means of loading files and libraries; and a utility\n * method for quickly copying a portion of an array.\n *\n * @since   1.0\n */"
+    },
+    {
+      "id": "9db186e9186fa8d0d3ed22e1",
+      "kind": "javadoc",
+      "symbol": "public void checkRead(String file)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 640,
+      "end_line": 659,
+      "sha256": "e55e732e29a9f4d0f03b627277f97cb13ed561a2866da0ce1aff5fddef1e2d5a",
+      "text": "    /**\n     * Throws a <code>SecurityException</code> if the\n     * calling thread is not allowed to read the file specified by the\n     * string argument.\n     * <p>\n     * This method calls <code>checkPermission</code> with the\n     * <code>FilePermission(file,\"read\")</code> permission.\n     * <p>\n     * If you override this method, then you should make a call to\n     * <code>super.checkRead</code>\n     * at the point the overridden method would normally throw an\n     * exception.\n     *\n     * @param      file   the system-dependent file name.\n     * @exception  SecurityException if the calling thread does not have\n     *             permission to access the specified file.\n     * @exception  NullPointerException if the <code>file</code> argument is\n     *             <code>null</code>.\n     * @see        #checkPermission(java.security.Permission) checkPermission\n     */"
+    },
+    {
+      "id": "e485afa00e9362859c12e208",
+      "kind": "javadoc",
+      "symbol": "java.lang.SecurityManager",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 57,
+      "end_line": 230,
+      "sha256": "7ce6070dde518e599ccc1f5ea63eb20f7aed30802c6aa787f0b6206ec5b6f3db",
+      "text": "/**\n * The security manager is a class that allows\n * applications to implement a security policy. It allows an\n * application to determine, before performing a possibly unsafe or\n * sensitive operation, what the operation is and whether\n * it is being attempted in a security context that allows the\n * operation to be performed. The\n * application can allow or disallow the operation.\n * <p>\n * The <code>SecurityManager</code> class contains many methods with\n * names that begin with the word <code>check</code>. These methods\n * are called by various methods in the Java libraries before those\n * methods perform certain potentially sensitive operations. The\n * invocation of such a <code>check</code> method typically looks like this:\n * <blockquote><pre>\n *     SecurityManager security = System.getSecurityManager();\n *     if (security != null) {\n *         security.check<i>XXX</i>(argument, &nbsp;.&nbsp;.&nbsp;.&nbsp;);\n *     }\n * </pre></blockquote>\n * <p>\n * The security manager is thereby given an opportunity to prevent\n * completion of the operation by throwing an exception. A security\n * manager routine simply returns if the operation is permitted, but\n * throws a <code>SecurityException</code> if the operation is not\n * permitted.\n * <p>\n * The current security manager is set by the\n * <code>setSecurityManager</code> method in class\n * <code>System</code>. The current security manager is obtained\n * by the <code>getSecurityManager</code> method.\n * <p>\n * The special method\n * {@link SecurityManager#checkPermission(java.security.Permission)}\n * determines whether an access request indicated by a specified\n * permission should be granted or denied. The\n * default implementation calls\n *\n * <pre>\n *   AccessController.checkPermission(perm);\n * </pre>\n *\n * <p>\n * If a requested access is allowed,\n * <code>checkPermission</code> returns quietly. If denied, a\n * <code>SecurityException</code> is thrown.\n * <p>\n * The default implementation of each of the other\n * <code>check</code> methods in <code>SecurityManager</code> is to\n * call the <code>SecurityManager checkPermission</code> method\n * to determine if the calling thread has permission to perform the requested\n * operation.\n * <p>\n * Note that the <code>checkPermission</code> method with\n * just a single permission argument always performs security checks\n * within the context of the currently executing thread.\n * Sometimes a security check that should be made within a given context\n * will actually need to be done from within a\n * <i>different</i> context (for example, from within a worker thread).\n * The {@link SecurityManager#getSecurityContext getSecurityContext} method\n * and the {@link SecurityManager#checkPermission(java.security.Permission,\n * java.lang.Object) checkPermission}\n * method that includes a context argument are provided\n * for this situation. The\n * <code>getSecurityContext</code> method returns a \"snapshot\"\n * of the current calling context. (The default implementation\n * returns an AccessControlContext object.) A sample call is\n * the following:\n *\n * <pre>\n *   Object context = null;\n *   SecurityManager sm = System.getSecurityManager();\n *   if (sm != null) context = sm.getSecurityContext();\n * </pre>\n *\n * <p>\n * The <code>checkPermission</code> method\n * that takes a context object in addition to a permission\n * makes access decisions based on that context,\n * rather than on that of the current execution thread.\n * Code within a different context can thus call that method,\n * passing the permission and the\n * previously-saved context object. A sample call, using the\n * SecurityManager <code>sm</code> obtained as in the previous example,\n * is the following:\n *\n * <pre>\n *   if (sm != null) sm.checkPermission(permission, context);\n * </pre>\n *\n * <p>Permissions fall into these categories: File, Socket, Net,\n * Security, Runtime, Property, AWT, Reflect, and Serializable.\n * The classes managing these various\n * permission categories are <code>java.io.FilePermission</code>,\n * <code>java.net.SocketPermission</code>,\n * <code>java.net.NetPermission</code>,\n * <code>java.security.SecurityPermission</code>,\n * <code>java.lang.RuntimePermission</code>,\n * <code>java.util.PropertyPermission</code>,\n * <code>java.awt.AWTPermission</code>,\n * <code>java.lang.reflect.ReflectPermission</code>, and\n * <code>java.io.SerializablePermission</code>.\n *\n * <p>All but the first two (FilePermission and SocketPermission) are\n * subclasses of <code>java.security.BasicPermission</code>, which itself\n * is an abstract subclass of the\n * top-level class for permissions, which is\n * <code>java.security.Permission</code>. BasicPermission defines the\n * functionality needed for all permissions that contain a name\n * that follows the hierarchical property naming convention\n * (for example, \"exitVM\", \"setFactory\", \"queuePrintJob\", etc).\n * An asterisk\n * may appear at the end of the name, following a \".\", or by itself, to\n * signify a wildcard match. For example: \"a.*\" or \"*\" is valid,\n * \"*a\" or \"a*b\" is not valid.\n *\n * <p>FilePermission and SocketPermission are subclasses of the\n * top-level class for permissions\n * (<code>java.security.Permission</code>). Classes like these\n * that have a more complicated name syntax than that used by\n * BasicPermission subclass directly from Permission rather than from\n * BasicPermission. For example,\n * for a <code>java.io.FilePermission</code> object, the permission name is\n * the path name of a file (or directory).\n *\n * <p>Some of the permission classes have an \"actions\" list that tells\n * the actions that are permitted for the object.  For example,\n * for a <code>java.io.FilePermission</code> object, the actions list\n * (such as \"read, write\") specifies which actions are granted for the\n * specified file (or for files in the specified directory).\n *\n * <p>Other permission classes are for \"named\" permissions -\n * ones that contain a name but no actions list; you either have the\n * named permission or you don't.\n *\n * <p>Note: There is also a <code>java.security.AllPermission</code>\n * permission that implies all permissions. It exists to simplify the work\n * of system administrators who might need to perform multiple\n * tasks that require all (or numerous) permissions.\n * <p>\n * See {@extLink security_guide_permissions\n * Permissions in the Java Development Kit (JDK)}\n * for permission-related information.\n * This document includes a table listing the various SecurityManager\n * <code>check</code> methods and the permission(s) the default\n * implementation of each such method requires.\n * It also contains a table of the methods\n * that require permissions, and for each such method tells\n * which permission it requires.\n *\n * @author  Arthur van Hoff\n * @author  Roland Schemers\n *\n * @see     java.lang.ClassLoader\n * @see     java.lang.SecurityException\n * @see     java.lang.System#getSecurityManager() getSecurityManager\n * @see     java.lang.System#setSecurityManager(java.lang.SecurityManager)\n *  setSecurityManager\n * @see     java.security.AccessController AccessController\n * @see     java.security.AccessControlContext AccessControlContext\n * @see     java.security.AccessControlException AccessControlException\n * @see     java.security.Permission\n * @see     java.security.BasicPermission\n * @see     java.io.FilePermission\n * @see     java.net.SocketPermission\n * @see     java.util.PropertyPermission\n * @see     java.lang.RuntimePermission\n * @see     java.awt.AWTPermission\n * @see     java.security.Policy Policy\n * @see     java.security.SecurityPermission SecurityPermission\n * @see     java.security.ProtectionDomain\n *\n * @since   1.0\n */"
+    },
+    {
+      "id": "b7f25ab5ce8f040437cb0fc1",
+      "kind": "javadoc",
+      "symbol": " final boolean isInvalid()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 176,
+      "end_line": 184,
+      "sha256": "b08dbb4150b7e5df2c5804e34ae9102aeadff91a3b1a7646ff24fe077d071d29",
+      "text": "    /**\n     * Check if the file has an invalid path. Currently, the inspection of\n     * a file path is very limited, and it only covers Nul character check\n     * unless further checking is explicitly enabled by a system property.\n     * Returning true means the path is definitely invalid/garbage, but\n     * returning false does not guarantee that the path is valid.\n     *\n     * @return true if the file path is invalid.\n     */"
+    },
+    {
+      "id": "3310ecdf5899dc5077909955",
+      "kind": "javadoc",
+      "symbol": "public abstract String[] list(File f)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/FileSystem.java",
+      "start_line": 169,
+      "end_line": 173,
+      "sha256": "cf3de80921f064b791e401a94abf4eb7617a36e15c0585e78aec7c438fc36d1b",
+      "text": "    /**\n     * List the elements of the directory denoted by the given abstract\n     * pathname.  Return an array of strings naming the elements of the\n     * directory if successful; otherwise, return <code>null</code>.\n     */"
+    },
+    {
+      "id": "48034a71bbb05aca5704d3ef",
+      "kind": "javadoc",
+      "symbol": "public final native Class<?> getClass()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/Object.java",
+      "start_line": 52,
+      "end_line": 70,
+      "sha256": "534c181bded7f150a381227a61fcfb0094c198f02299cb398a3628eb584b1078",
+      "text": "    /**\n     * Returns the runtime class of this {@code Object}. The returned\n     * {@code Class} object is the object that is locked by {@code\n     * static synchronized} methods of the represented class.\n     *\n     * <p><b>The actual result type is {@code Class<? extends |X|>}\n     * where {@code |X|} is the erasure of the static type of the\n     * expression on which {@code getClass} is called.</b> For\n     * example, no cast is required in this code fragment:</p>\n     *\n     * <p>\n     * {@code Number n = 0;                             }<br>\n     * {@code Class<? extends Number> c = n.getClass(); }\n     * </p>\n     *\n     * @return The {@code Class} object that represents the runtime\n     *         class of this object.\n     * @jls 15.8.2 Class Literals\n     */"
+    },
+    {
+      "id": "db6d5e2f60d4de3d5c2cb32c",
+      "kind": "javadoc",
+      "symbol": "java.lang.Object",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/Object.java",
+      "start_line": 30,
+      "end_line": 38,
+      "sha256": "5fde0331cbc3b9a6beb6c3b5e474608a72777d87f6acfe5533e84ada0a5dc426",
+      "text": "/**\n * Class {@code Object} is the root of the class hierarchy.\n * Every class has {@code Object} as a superclass. All objects,\n * including arrays, implement the methods of this class.\n *\n * @author  unascribed\n * @see     java.lang.Class\n * @since   1.0\n */"
+    },
+    {
+      "id": "e71010d2081e4ea9b3ea8225",
+      "kind": "javadoc",
+      "symbol": "public abstract String normalize(String path)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/FileSystem.java",
+      "start_line": 48,
+      "end_line": 51,
+      "sha256": "4ddc546300f945e7436fea0df433a8963ef429d171299e5120f51e812edffcca",
+      "text": "    /**\n     * Convert the given pathname string to normal form.  If the string is\n     * already in normal form then it is simply returned.\n     */"
+    },
+    {
+      "id": "ae97030ee2ca237a459e06b3",
+      "kind": "javadoc",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 164,col 5)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 157,
+      "end_line": 163,
+      "sha256": "5da7232115b6e00cd4beaef1a82e3916250a437659c600e6c85332a0d293a81e",
+      "text": "    /**\n     * This abstract pathname's normalized pathname string. A normalized\n     * pathname string uses the default name-separator character and does not\n     * contain any duplicate or redundant separators.\n     *\n     * @serial\n     */"
+    },
+    {
+      "id": "2b2fa7a60af9606b6f4e12da",
+      "kind": "javadoc",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 155,col 5)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 152,
+      "end_line": 154,
+      "sha256": "aada4848d96aad405def568caaa5646b33cddc05f8355ea18a45b387f397a63b",
+      "text": "    /**\n     * The FileSystem object representing the platform's local file system.\n     */"
+    }
+  ],
+  "implementation": [
+    {
+      "id": "274faed213661411b027f8ce",
+      "kind": "method",
+      "symbol": "public String[] list()",
+      "reason": "Selected entry or dependency at depth 0",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1137,
+      "end_line": 1139,
+      "sha256": "3d0ddcd18a8ea9f23cff1637b92e266027a2e9eb84ced0e1e33e607d5a112935",
+      "text": "    public String[] list() {\n        return normalizedList();\n    }"
+    },
+    {
+      "id": "74f23c795be46101ca76f7c8",
+      "kind": "method",
+      "symbol": "private final String[] normalizedList()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1157,
+      "end_line": 1174,
+      "sha256": "3d78fe6c8fa3e70530074a72c7e8c67c8df3f18534c973b0e6fc3c5cfadb1f7d",
+      "text": "    private final String[] normalizedList() {\n        SecurityManager security = System.getSecurityManager();\n        if (security != null) {\n            security.checkRead(path);\n        }\n        if (isInvalid()) {\n            return null;\n        }\n        String[] s = fs.list(this);\n        if (s != null && getClass() != File.class) {\n            String[] normalized = new String[s.length];\n            for (int i = 0; i < s.length; i++) {\n                normalized[i] = fs.normalize(s[i]);\n            }\n            s = normalized;\n        }\n        return s;\n    }"
+    },
+    {
+      "id": "388f8d1587cf8471cc746ee5",
+      "kind": "method",
+      "symbol": "public static SecurityManager getSecurityManager()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/System.java",
+      "start_line": 375,
+      "end_line": 377,
+      "sha256": "d8f98f9af0ccdd896bbaf78720b03a039bbe0fb15d9fc5ac4680505fd233b319",
+      "text": "    public static SecurityManager getSecurityManager() {\n        return security;\n    }"
+    },
+    {
+      "id": "598111788872755857f3fd7a",
+      "kind": "method",
+      "symbol": "public void checkRead(String file)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 660,
+      "end_line": 663,
+      "sha256": "0b9b29dae7ecce560eb90a20d914c7e69028d3fbed9e599fef8af5d41fe41c60",
+      "text": "    public void checkRead(String file) {\n        checkPermission(new FilePermission(file,\n            SecurityConstants.FILE_READ_ACTION));\n    }"
+    },
+    {
+      "id": "7a052777b2f8f7897bdc9c95",
+      "kind": "method",
+      "symbol": " final boolean isInvalid()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 185,
+      "end_line": 192,
+      "sha256": "8abcfcc244ee64a3d7d5146df581f67e4159c67c3e99fe6f6f38c81e455cb2e5",
+      "text": "    final boolean isInvalid() {\n        PathStatus s = status;\n        if (s == null) {\n            s = fs.isInvalid(this) ? PathStatus.INVALID : PathStatus.CHECKED;\n            status = s;\n        }\n        return s == PathStatus.INVALID;\n    }"
+    },
+    {
+      "id": "65d0db9532bf8c4cc6dc31bd",
+      "kind": "method",
+      "symbol": "public abstract String[] list(File f)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/FileSystem.java",
+      "start_line": 174,
+      "end_line": 174,
+      "sha256": "88389ca844e5f0a677f81f80cba6201b5f760b2468b3c30a41ba0793b98f7a9f",
+      "text": "    public abstract String[] list(File f);"
+    },
+    {
+      "id": "45a82f07874610f3cd71a1f5",
+      "kind": "method",
+      "symbol": "public final native Class<?> getClass()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/Object.java",
+      "start_line": 71,
+      "end_line": 72,
+      "sha256": "a170bf656f62fc0e8d46e89197a8fc804a44b7d6eb31cd75433c73be041db1ee",
+      "text": "    @HotSpotIntrinsicCandidate\n    public final native Class<?> getClass();"
+    },
+    {
+      "id": "ed6ce66ed928bd775411f6d0",
+      "kind": "method",
+      "symbol": "public abstract String normalize(String path)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/FileSystem.java",
+      "start_line": 52,
+      "end_line": 52,
+      "sha256": "fb37218b2185469df4c18ef54ef30cdd1a67c1895ecce0f6c60dfc27fa3f24de",
+      "text": "    public abstract String normalize(String path);"
+    },
+    {
+      "id": "e2c5f127bce70d860defced3",
+      "kind": "field",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 164,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 164,
+      "end_line": 164,
+      "sha256": "b2c159c5fd7d50f5a526e2520755c09b36048dbaa912091f65601cd9b0520044",
+      "text": "    private final String path;"
+    },
+    {
+      "id": "acd1a8756516ba7bf0d1412b",
+      "kind": "field",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 155,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 155,
+      "end_line": 155,
+      "sha256": "5f34752a0f63675ea3298d46a2c5c25bda815e9a543b1ee540806bbdd3c82f30",
+      "text": "    private static final FileSystem fs = DefaultFileSystem.getFileSystem();"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1137,col 5)",
+      "target": "java.io.File.normalizedList()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.lang.System.getSecurityManager()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.File.isInvalid()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.FileSystem.list(java.io.File)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.lang.Object.getClass()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.FileSystem.normalize(java.lang.String)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.File.path",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.File.fs",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 1157,col 5)",
+      "target": "java.io.File.fs",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/lang/System.java:(line 375,col 5)",
+      "target": "java.lang.System.security",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/lang/SecurityManager.java:(line 660,col 5)",
+      "target": "java.lang.SecurityManager.checkPermission(java.security.Permission)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/lang/SecurityManager.java:(line 660,col 5)",
+      "target": "java.io.FilePermission.FilePermission(java.lang.String, java.lang.String)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/lang/SecurityManager.java:(line 660,col 5)",
+      "target": "sun.security.util.SecurityConstants.FILE_READ_ACTION",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 185,col 5)",
+      "target": "java.io.FileSystem.isInvalid(java.io.File)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 185,col 5)",
+      "target": "java.io.File.status",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 185,col 5)",
+      "target": "java.io.File.fs",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 185,col 5)",
+      "target": "java.io.File.status",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base/java/io/File.java:(line 155,col 5)",
+      "target": "java.io.DefaultFileSystem.getFileSystem()",
+      "status": "source_resolved"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.System.security",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.SecurityManager.checkPermission(java.security.Permission)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.io.FilePermission.FilePermission(java.lang.String, java.lang.String)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.security.util.SecurityConstants.FILE_READ_ACTION",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.io.FileSystem.isInvalid(java.io.File)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.io.File.status",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.io.File.fs",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": "public abstract String[] list(File f)",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "native_boundary",
+      "symbol": "public final native Class<?> getClass()",
+      "reason": "Java source declares a native method; native implementation not collected"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": "public abstract String normalize(String path)",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.io.DefaultFileSystem.getFileSystem()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "contract_closure_unverified",
+      "symbol": "java.io.File.list()",
+      "reason": "Linked/inherited/interface contracts are not automatically expanded"
+    },
+    {
+      "kind": "runtime_dispatch_unverified",
+      "symbol": "java.io.File.list()",
+      "reason": "Static resolution does not establish every receiver/provider implementation"
+    },
+    {
+      "kind": "returned_object_behavior_unverified",
+      "symbol": "java.io.File.list()",
+      "reason": "Returned-object and callback methods are not automatically selected"
+    },
+    {
+      "kind": "field_resolution_best_effort",
+      "symbol": "java.io.File.list()",
+      "reason": "Only source-resolvable field references collected; declarations and initializers may be incomplete"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 80000,
+    "nodes": 10,
+    "included_chars": 15360
+  },
+  "selection_policy": "root_return_path",
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "implementation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "provenance": {
+    "documentation_sha256": "4103c453f94b97d667e5bbd1c18832e63dbad4c53e856926128a72f2e5846352",
+    "classification_sha256": "d02beaf420691681c8c6b44d086b5bb0487fee0f14dd3146ca303933acd24de4",
+    "backend_sources": {
+      "ApiDocumentation.java": "0f8333b3089f9d271efeef78f8429815a06b7020c423b4dddbb2e7c47320b153",
+      "ApiContext.java": "5c9e7ad37b191669ed1ca9bcae0fd6dbf3b91502f21c4a5594ebb2592442c830"
+    },
+    "scope": "Research expansion after provisional classification; not external contract approval"
+  },
+  "required_guarantees": [
+    {
+      "kind": "guarantee",
+      "promise": "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p1",
+      "quote": "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "If this abstract pathname does not denote a directory, then this method returns null",
+      "conditions": "This abstract pathname does not denote a directory",
+      "source": "doc1.p2",
+      "quote": "If this abstract pathname does not denote a directory, then this method returns null."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Otherwise an array of strings is returned, one for each file or directory in the directory",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p2",
+      "quote": "Otherwise an array of strings is returned, one for each file or directory in the directory."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Names denoting the directory itself and the directory's parent directory are not included in the result",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p2",
+      "quote": "Names denoting the directory itself and the directory's parent directory are not included in the result."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Each string is a file name rather than a complete path",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p2",
+      "quote": "Each string is a file name rather than a complete path."
+    },
+    {
+      "kind": "permission",
+      "promise": "There is no guarantee that the name strings in the resulting array will appear in any specific order",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p3",
+      "quote": "There is no guarantee that the name strings in the resulting array will appear in any specific order; they are not, in particular, guaranteed to appear in alphabetical order."
+    },
+    {
+      "kind": "permission",
+      "promise": "Note that the java.nio.file.Files class defines the newDirectoryStream method to open a directory and iterate over the names of the files in the directory",
+      "conditions": "None",
+      "source": "doc1.p4",
+      "quote": "Note that the java.nio.file.Files class defines the newDirectoryStream method to open a directory and iterate over the names of the files in the directory."
+    },
+    {
+      "kind": "permission",
+      "promise": "This may use less resources when working with very large directories, and may be more responsive when working with remote directories",
+      "conditions": "None",
+      "source": "doc1.p4",
+      "quote": "This may use less resources when working with very large directories, and may be more responsive when working with remote directories."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "@return An array of strings naming the files and directories in the directory denoted by this abstract pathname",
+      "conditions": "This abstract pathname denotes a directory",
+      "source": "doc1.p5",
+      "quote": "@return An array of strings naming the files and directories in the directory denoted by this abstract pathname."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The array will be empty if the directory is empty",
+      "conditions": "This abstract pathname denotes a directory and the directory is empty",
+      "source": "doc1.p5",
+      "quote": "The array will be empty if the directory is empty."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Returns null if this abstract pathname does not denote a directory, or if an I/O error occurs",
+      "conditions": "This abstract pathname does not denote a directory or an I/O error occurs",
+      "source": "doc1.p5",
+      "quote": "Returns null if this abstract pathname does not denote a directory, or if an I/O error occurs."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "@throws SecurityException If a security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+      "conditions": "A security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+      "source": "doc1.p6",
+      "quote": "@throws SecurityException If a security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory"
+    }
+  ]
+}

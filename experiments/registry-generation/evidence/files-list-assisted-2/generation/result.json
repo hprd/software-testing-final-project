@@ -1,0 +1,128 @@
+{
+  "attempts": [
+    {
+      "alternative": "The first two entries in the stream are swapped while all other entries maintain their original order.",
+      "attempt": 1,
+      "diagnostics": "Deterministic gates rejected the response:\n- source policy: IO or processes",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the generation review."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "source policy: IO or processes"
+      ],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "8b950c06f04aa66fc8dee84c0544155d73b5d6a749337ed937fdf32e899448b0",
+        "model": "local-coder",
+        "prompt_tokens": 7119,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 7061.615,
+          "predicted_n": 878,
+          "predicted_per_second": 124.19255368637344,
+          "predicted_per_token_ms": 8.052012542759407,
+          "prompt_ms": 2333.783,
+          "prompt_n": 7119,
+          "prompt_per_second": 3050.4121420029196,
+          "prompt_per_token_ms": 0.32782455401039473
+        },
+        "usage": {
+          "completion_tokens": 878,
+          "prompt_tokens": 7119,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 7997
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The first two entries in the directory listing are swapped while all other entries maintain their original order.",
+      "attempt": 2,
+      "diagnostics": "Deterministic gates rejected the response:\n- source policy: IO or processes",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the conditions."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "source policy: IO or processes"
+      ],
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "3ca1fe54e4259421873441f5c89a28910c2e0ce7f68115a85f08a978ebabe05c",
+        "model": "local-coder",
+        "prompt_tokens": 7859,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5954,
+          "predicted_ms": 7055.353,
+          "predicted_n": 878,
+          "predicted_per_second": 124.30278116488289,
+          "predicted_per_token_ms": 8.04487229190422,
+          "prompt_ms": 896.718,
+          "prompt_n": 1905,
+          "prompt_per_second": 2124.4136952754375,
+          "prompt_per_token_ms": 0.47071811023622046
+        },
+        "usage": {
+          "completion_tokens": 878,
+          "prompt_tokens": 7859,
+          "prompt_tokens_details": {
+            "cached_tokens": 5954
+          },
+          "total_tokens": 8737
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-2/generation-input.json",
+    "sha256": "3132f262d0bea2febc8d06f0855d7bb4dff6c48df3703b700773526d57578277"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b"
+  },
+  "entry_id": "files-list-assisted-v2",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "8fe84eaa923eadc722f054653b0ea210906672f2",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

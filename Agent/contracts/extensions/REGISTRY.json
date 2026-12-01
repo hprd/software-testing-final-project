@@ -255,6 +255,58 @@
       "evidence": {
         "generation": "../../../experiments/registry-generation/evidence/generate/hashtable"
       }
+    },
+    {
+      "id": "files-list-assisted-v3",
+      "enabled": false,
+      "validation_state": "generated_controls_passed_requires_review",
+      "note": "Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/nio/file/Files",
+        "name": "list",
+        "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+        "invocation": "static"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "behavior": {
+        "owner": "java/nio/file/FilesListGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/stream/Stream;)Ljava/util/stream/Stream;",
+        "sources": [
+          {
+            "path": "payloads/src/files-list-assisted-v3/java/nio/file/FilesListGeneratedOrder.java",
+            "sha256": "e9a3c07f1adfb873c009b4f931ba9b24c5a8e3d509e8abc2062b9ec5d8791e31"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/files-list-assisted-v3.jar",
+          "sha256": "10f7ce305ff81ea9ddfe0dbdc62f9f178827ba8871089a85e662412343a6e86b"
+        },
+        "provenance": {
+          "author": "local model",
+          "model": "local-coder",
+          "protocol": "registry-entry-generation-4",
+          "attempt": 1,
+          "request_sha256": "3a44a17fc137e750c75afc656be4ccb2cecf284ee7d94c3052824895778a78af",
+          "response_sha256": "4d9d43ac38fa06bb4f5fdd56620d8a7d0c7848d4f9f3c7c973721d8e095eecb3"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "generation": "../../../experiments/registry-generation/evidence/files-list-assisted-3"
+      }
     }
   ]
 }

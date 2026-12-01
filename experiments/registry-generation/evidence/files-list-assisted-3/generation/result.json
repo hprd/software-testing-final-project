@@ -1,0 +1,96 @@
+{
+  "accepted_attempt": 1,
+  "attempts": [
+    {
+      "alternative": "The first two entries in the stream are swapped while all other entries remain in their original order.",
+      "attempt": 1,
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the generation review."
+      },
+      "outcome": "controls_passed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/generation/attempt-1/REGISTRY.generated.json",
+        "sha256": "92251d3de0f90c789fe0c6cee2110f456ed7b02a20a2a80d00eebb0862e32b86"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "995be43ae2094d568fc45272b4f220c6c2654b2f32fedc522e9cd17607d74117",
+        "model": "local-coder",
+        "prompt_tokens": 7432,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 5170.872,
+          "predicted_n": 643,
+          "predicted_per_second": 124.1570087211596,
+          "predicted_per_token_ms": 8.054317757009347,
+          "prompt_ms": 2476.54,
+          "prompt_n": 7432,
+          "prompt_per_second": 3000.961018194739,
+          "prompt_per_token_ms": 0.3332265877287406
+        },
+        "usage": {
+          "completion_tokens": 643,
+          "prompt_tokens": 7432,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 8075
+        }
+      },
+      "unresolved": [],
+      "validation": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/generation/attempt-1/validation/result.json",
+        "sha256": "166b89ce8150773a6a447cf21a880330743e588226a1ca2bb23ffef4d12655f7"
+      }
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/generation-input.json",
+    "sha256": "cf09cf071f805765b71d4e3e2120493305f2585328ef8f77ebf6d1e620575cdd"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b"
+  },
+  "entry_id": "files-list-assisted-v3",
+  "generated_registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/generation/attempt-1/REGISTRY.generated.json",
+    "sha256": "92251d3de0f90c789fe0c6cee2110f456ed7b02a20a2a80d00eebb0862e32b86"
+  },
+  "hand_written_payload_supplied": false,
+  "model_requests": 1,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "8fe84eaa923eadc722f054653b0ea210906672f2",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload_source": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/generation/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java",
+    "sha256": "e9a3c07f1adfb873c009b4f931ba9b24c5a8e3d509e8abc2062b9ec5d8791e31"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generated_controls_passed_requires_review",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

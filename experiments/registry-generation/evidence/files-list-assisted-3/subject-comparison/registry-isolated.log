@@ -1,0 +1,356 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< commons-io:commons-io >------------------------
+[INFO] Building Apache Commons IO 2.23.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> nondex:2.2.5-registry-SNAPSHOT:nondex (default-cli) > test-compile @ commons-io >>>
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-maven-version) @ commons-io ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-java-version) @ commons-io ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- apache-rat:0.17:check (rat-check) @ commons-io ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- artifact:3.7.0:check-buildplan (check-buildplan) @ commons-io ---
+[INFO] No known issue in 20 plugins
+[INFO] 
+[INFO] --- build-helper:3.6.2:parse-version (parse-version) @ commons-io ---
+[INFO] 
+[INFO] --- antrun:3.2.0:run (javadoc.resources) @ commons-io ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ commons-io ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ commons-io ---
+[INFO] skip non existing resourceDirectory /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/src/main/resources
+[INFO] Copying 2 resources from . to target/classes/META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ commons-io ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bundle:5.1.9:manifest (bundle-manifest) @ commons-io ---
+[INFO] Writing manifest: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/target/osgi/MANIFEST.MF
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ commons-io ---
+[INFO] Copying 68 resources from src/test/resources to target/test-classes
+[INFO] Copying 2 resources from . to target/test-classes/META-INF
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ commons-io ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< nondex:2.2.5-registry-SNAPSHOT:nondex (default-cli) < test-compile @ commons-io <<<
+[INFO] 
+[INFO] 
+[INFO] --- nondex:2.2.5-registry-SNAPSHOT:nondex (default-cli) @ commons-io ---
+INFO: Composed 1 registry extension(s) into /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107/nondex-instr.jar
+[INFO] [NonDex] Using registry instrumentation /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107
+INFO: The original argline is: 
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.239 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.256 s <<< FAILURE! -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce -- Time elapsed: 0.182 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce(IOBinaryOperatorStreamTest.java:102)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IOBinaryOperatorStreamTest.testReduce:102 expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Surefire failed when running tests for r5jWeT4sYPjD3k8cNNN8+s9OAnh8Htv9YoEsWNYPVKI=
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.231 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.235 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.228 s -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.254 s <<< FAILURE! -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce -- Time elapsed: 0.178 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce(IOBinaryOperatorStreamTest.java:102)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IOBinaryOperatorStreamTest.testReduce:102 expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Surefire failed when running tests for S2OdV757O1Sj71TpuIj7fMhN+YrydJxF157ekvqyLo=
+INFO: Adding excluded groups to newly created one
+INFO: Adding NonDex argLine to existing argLine specified by the project
+[WARNING]  Parameter 'disableXmlReport' (user property 'disableXmlReport') is deprecated: instead use disable within statelessTestsetReporter since of 3.0.0-M6
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] The system property nondexLogging is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[WARNING] The system property nondexFilter is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.265 s <<< FAILURE! -- in org.apache.commons.io.function.IOBinaryOperatorStreamTest
+[ERROR] org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce -- Time elapsed: 0.186 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at org.apache.commons.io.function.IOBinaryOperatorStreamTest.testReduce(IOBinaryOperatorStreamTest.java:102)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IOBinaryOperatorStreamTest.testReduce:102 expected: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/SECURITY.md> but was: </work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.gitattributes>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+INFO: Surefire failed when running tests for ceBfMOycIJq05yIrUvzAS2JtZO1dBqxsWiv7xGqnRok=
+[INFO] NonDex SUMMARY:
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=933178 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=Xvq+eBicTHSRNEpOI0F+lMGXH7EN4qHQY0L5WAQFk= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=974622 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=FlwK44SHs9o6i6kAJTCgYJSOSAV4cc498oPXtBt28g= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1016066 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=r5jWeT4sYPjD3k8cNNN8+s9OAnh8Htv9YoEsWNYPVKI= -DnondexLogging=INFO
+[WARNING] org.apache.commons.io.function.IOBinaryOperatorStreamTest#testReduce
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1057510 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=QQpUHxBkMPGykJvuAnVHnwaVNxcM7ApNhMpKn1JMPG8= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1098954 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=5PrqTxuWBiifh4L7c30CCHwb2a63S46ykGH6whRAg= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1140398 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=1sUBu2qFg1fd1RBhobtKewYw4G3IIaSMlclgTet7U= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1181842 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=oZ1p9jVt+oIK6sNG6MDpchmEN0IDkFNYcMR3jPtNvA= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1223286 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=6zVMUlJlXl47UFcrzk8ivr5UjT68Jz3gPTpHd6g0= -DnondexLogging=INFO
+[INFO] No Test Failed with this configuration.
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1264730 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=S2OdV757O1Sj71TpuIj7fMhN+YrydJxF157ekvqyLo= -DnondexLogging=INFO
+[WARNING] org.apache.commons.io.function.IOBinaryOperatorStreamTest#testReduce
+[INFO] *********
+[INFO] *********
+[INFO] mvn nondex:nondex  -DnondexFilter='java.base/java.nio.file.Files.list.*' -DnondexMode=FULL -DnondexSeed=1306174 -DnondexStart=0 -DnondexEnd=9223372036854775807 -DnondexPrintstack=false -DnondexDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex" -DnondexJarDir="/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/registry/c96e06ffe6e33107" -DnondexExecid=ceBfMOycIJq05yIrUvzAS2JtZO1dBqxsWiv7xGqnRok= -DnondexLogging=INFO
+[WARNING] org.apache.commons.io.function.IOBinaryOperatorStreamTest#testReduce
+[INFO] *********
+[INFO] All tests pass without NonDex shuffling
+[INFO] ####################
+[INFO] Across all seeds:
+[INFO] org.apache.commons.io.function.IOBinaryOperatorStreamTest#testReduce
+[INFO] Test results can be found at: 
+[INFO] file:///work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/Xvq+eBicTHSRNEpOI0F+lMGXH7EN4qHQY0L5WAQFk=/test_results.html
+[INFO] [NonDex] The id of this run is: Xvq+eBicTHSRNEpOI0F+lMGXH7EN4qHQY0L5WAQFk=
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  57.578 s
+[INFO] Finished at: 2026-12-01T12:35:48-06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex (default-cli) on project commons-io: Unable to execute mojo: There are test failures.
+[ERROR] 
+[ERROR] See /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-3/subject-comparison/subject/.nondex/r5jWeT4sYPjD3k8cNNN8+s9OAnh8Htv9YoEsWNYPVKI= for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

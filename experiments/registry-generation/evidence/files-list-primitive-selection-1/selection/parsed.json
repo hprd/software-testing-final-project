@@ -1,0 +1,24 @@
+{
+  "choice": "first_pair",
+  "reason": "The 'first_pair' option aligns with the approved scope and experimental constraints. It realizes the allowed ordering variation by swapping the first pair of Path values when present, while adhering to all specified limits and behaviors.",
+  "preserved_guarantees": [
+    "Return a lazily populated Stream",
+    "The listing is not recursive",
+    "The elements are Path objects resolved against dir",
+    "Special entries for directory itself and parent are excluded",
+    "The stream is weakly consistent",
+    "Thread safety without freezing directory contents",
+    "The returned stream contains a reference to an open directory",
+    "Directory is closed by closing the stream",
+    "Stream lifecycle ends with close, subsequent operations fail with IllegalStateException",
+    "Security checks and exceptions propagate as documented"
+  ],
+  "limitations": [
+    "Only swaps the first pair of entries; no further reordering or sorting",
+    "Reads at most two entries during first advance to enable the swap",
+    "Does not copy or traverse the entire directory",
+    "Does not introduce split traversal",
+    "Preserves original sequential mode and does not claim coverage for concurrent use",
+    "Propagates original UncheckedIOException from read operations without deferral or recasting"
+  ]
+}

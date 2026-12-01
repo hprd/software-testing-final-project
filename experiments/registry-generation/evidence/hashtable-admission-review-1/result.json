@@ -1,0 +1,32 @@
+{
+  "plain": {
+    "argv": [
+      "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/hashtable-admission-review-1",
+      "HashtableSubclassProbe"
+    ],
+    "output": "keys returned a nonempty enumeration\n",
+    "exit_code": 0
+  },
+  "registry": {
+    "argv": [
+      "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+      "-Xverify:all",
+      "--patch-module",
+      "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/generation/attempt-1/compose/registry/6c34e97786d4a7c9/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+      "-DnondexLogging=OFF",
+      "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/hashtable-admission-review-1",
+      "-DnondexExecid=subclass",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/hashtable-admission-review-1",
+      "HashtableSubclassProbe"
+    ],
+    "output": "keys propagated the size override exception\n",
+    "exit_code": 0
+  },
+  "artifact_sha256": {
+    "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/generation/attempt-1/compose/registry/6c34e97786d4a7c9/nondex-instr.jar": "e7878a38cb67c43f06452edce6def88dba7b8e1f852f230fa4d115fa19b8428f",
+    "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d"
+  }
+}

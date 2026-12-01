@@ -1,0 +1,124 @@
+{
+  "attempts": [
+    {
+      "alternative": "The first two entries in the stream are swapped while all other entries remain in their original order.",
+      "attempt": 1,
+      "diagnostics": "javac failed:\n/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java:102: error: cannot find symbol\n            if (closed.compareAndSet(false, true)) {\n                ^\n  symbol:   variable closed\n  location: class FilesListGeneratedOrder\n/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java:101: error: incompatible types: BaseStream cannot be converted to Stream\n        .onClose(() -> {\n                ^\nNote: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the review."
+      },
+      "outcome": "compile_failed",
+      "problems": [],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "bb07358ae964b53db71c24960e04eccb31fcef2e53768febbb210a434fce7af1",
+        "model": "local-coder",
+        "prompt_tokens": 6861,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 7783.816,
+          "predicted_n": 970,
+          "predicted_per_second": 124.48906808691265,
+          "predicted_per_token_ms": 8.032833849329204,
+          "prompt_ms": 2337.542,
+          "prompt_n": 6861,
+          "prompt_per_second": 2935.134427531142,
+          "prompt_per_token_ms": 0.34069989797405625
+        },
+        "usage": {
+          "completion_tokens": 970,
+          "prompt_tokens": 6861,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 7831
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The first two entries in the directory listing are swapped in encounter order while all subsequent entries maintain their original order.",
+      "attempt": 2,
+      "diagnostics": "javac failed:\n/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java:100: error: cannot find symbol\n            if (closed.compareAndSet(false, true)) {\n                ^\n  symbol:   variable closed\n  location: class FilesListGeneratedOrder\n/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java:99: error: incompatible types: BaseStream cannot be converted to Stream\n        .onClose(() -> {\n                ^\nNote: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the conditions."
+      },
+      "outcome": "compile_failed",
+      "problems": [],
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "71dcd2a9cb958a57d54c66ae19a168504ce5040db277aa9bfa7059cee022ea1b",
+        "model": "local-coder",
+        "prompt_tokens": 7929,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5954,
+          "predicted_ms": 7604.005,
+          "predicted_n": 943,
+          "predicted_per_second": 123.88208582187939,
+          "predicted_per_token_ms": 8.072192144373673,
+          "prompt_ms": 921.65,
+          "prompt_n": 1975,
+          "prompt_per_second": 2142.895893234959,
+          "prompt_per_token_ms": 0.46665822784810124
+        },
+        "usage": {
+          "completion_tokens": 943,
+          "prompt_tokens": 7929,
+          "prompt_tokens_details": {
+            "cached_tokens": 5954
+          },
+          "total_tokens": 8872
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation-input.json",
+    "sha256": "3633ed7760ef93a298724b240f0cc76fba47f8f0dbfa0b2f46c3a66259db0830"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b"
+  },
+  "entry_id": "files-list-assisted-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "8fe84eaa923eadc722f054653b0ea210906672f2",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

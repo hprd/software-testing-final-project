@@ -1,0 +1,56 @@
+{
+  "target": "java.nio.file.Files.list(java.nio.file.Path)",
+  "entry_id": "files-list-assisted-v1",
+  "alternative_number": 1,
+  "selected_alternative": {
+    "behavior": "Change the encounter order by swapping the first two entries and forwarding later entries unchanged.",
+    "conditions": "The same unchanged, readable directory on the default filesystem, with at least two distinct entries and a single sequential stream consumer.",
+    "outcomes": [
+      "The consumer sees a, b, c.",
+      "The consumer sees b, a, c."
+    ],
+    "preserves": [
+      "Same paths and entry multiplicity, nonrecursive traversal, special-link exclusion, lazy acquisition, and propagated close and I/O errors."
+    ],
+    "why_allowed": "Files.list Javadoc specifies the listing contents without specifying encounter order. Separate pinned implementation evidence: Files.java:3698–3726 sources the stream from DirectoryStream.iterator(), and DirectoryStream.java:86–89 explicitly leaves iterator order unspecified.",
+    "source": "",
+    "quote": ""
+  },
+  "feasibility": {
+    "alternative_number": 1,
+    "decision": "eligible_for_external_review",
+    "reason": "The alternative behavior of swapping the first two entries in the stream while keeping all other entries unchanged is permitted by the documentation. The Javadoc for Files.list does not specify encounter order, and the implementation delegates to DirectoryStream.iterator() which also does not specify order. This change would still preserve all required guarantees including same paths, nonrecursive traversal, special-link exclusion, lazy acquisition, and propagated close and I/O errors. The change point is in the iterator wrapper where entries are fetched from the delegate iterator.",
+    "change_point": "The change would occur in the Iterator implementation within Files.list() method, specifically in how elements are retrieved from the delegate iterator. Currently, the iterator directly forwards calls to delegate.hasNext() and delegate.next(). To implement this alternative, we would need to modify the order of the first two elements returned by next(), while preserving all other elements in their original sequence.",
+    "conditions": [
+      "The directory is unchanged and readable on the default filesystem",
+      "The directory contains at least two distinct entries",
+      "A single sequential stream consumer is used",
+      "The directory stream iterator order is not specified (as per DirectoryStream.java:86–89)"
+    ],
+    "tests": [
+      "Verify that all paths in the original directory are present in the modified stream",
+      "Confirm that the multiplicity of entries is preserved (no duplicates or missing entries)",
+      "Ensure that special links to parent and current directory are excluded as required",
+      "Validate that the stream remains lazily populated and non-recursive",
+      "Test that closing the stream properly closes the underlying directory",
+      "Check that IOExceptions during directory access are wrapped in UncheckedIOException",
+      "Verify that the thread-safety and weak consistency properties are maintained"
+    ]
+  },
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b"
+  },
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/reviewed-classification.json",
+    "sha256": "a1e2c6c05c266c37d38a740fd2c28b908d878724f499d3b59886e81aa70f6f08"
+  },
+  "implementation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/expansion/implementation.json",
+    "sha256": "9e7c19f12a7d2c757f91664e61d69cd6b8cfcbd3df2491960a3a2daedc6b0f23"
+  },
+  "assessment": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/assessment/result.json",
+    "sha256": "025902c7e66e479436b5f3356cbbf776a47579ea882ae2397b3a41939de8b0f5"
+  }
+}

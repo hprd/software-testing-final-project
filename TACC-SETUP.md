@@ -6,7 +6,7 @@ Check TACC's current user guides for exact queue names, module names and storage
 
 ## Restart on a new A100 allocation
 
-Reuse the existing checkout on `$WORK`. Start with the [handoff checklist](HANDOFF.md#resume-after-restarting-lonestar6). For model work, run the following from the repository root on the new GPU compute node:
+Reuse the existing checkout on `$WORK`. Start with the [current handoff checkpoint](HANDOFF.md#current-checkpoint). For model work, run the following from the repository root on the new GPU compute node:
 
 ```sh
 python3.11 Agent/project_paths.py
@@ -128,8 +128,4 @@ BUILD_DIR=build-cuda GPU_LAYERS=99 python3.11 experiments/call1-batching/run_mat
 
 ## Next steps
 
-The latest A100 run completed the staged Hashtable subject comparison and brought Files.list through Call 1 and Call 2 using one slot. The first GPU matrix measured a speedup with four slots for batched Call 1. [Resume results](experiments/registry-generation/RESULTS.md#lonestar6-resume), [matrix results](experiments/call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026).
-
-1. **Review the staged Hashtable payload** and its size guard independently before enabling it. [Handoff](HANDOFF.md#resume-after-restarting-lonestar6).
-2. **Review Files.list ordering before generation.** On a 16K server, launch the source-span profile with `--batched --grounded-quotes --assessment-max-output-tokens 1200`. Check the feasibility result and source against the resource, exception and thread-safety guarantees before approving Call 3. [Pipeline command](experiments/registry-generation/README.md#run-the-review-gated-pipeline).
-3. **Evaluate contract extraction beyond the two development targets.** Keep the tuned references separate from held-out evaluation. Repeat the latency measurements before choosing a default slot count. New targets need a control probe under `Agent/extensions/probes/` and a `TARGET_SUITES` entry in `Agent/nondex_registry.py` for registry validation.
+Use the [current handoff checkpoint](HANDOFF.md#current-checkpoint) for the active work order. The first GPU matrix measured a speedup with four slots for batched Call 1. Repeat the latency measurements before choosing a default slot count. New registry targets need a control probe under `Agent/extensions/probes/` and a `TARGET_SUITES` entry in `Agent/nondex_registry.py` for registry validation. [GPU matrix](experiments/call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026).

@@ -1,0 +1,20 @@
+{
+  "return_path_only": true,
+  "stage": "implementation",
+  "target": {
+    "id": "2d552bacb316ea40a288",
+    "owner": "java.io.File",
+    "signature": "list()",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": []
+  },
+  "source_roots": [
+    "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation-isolated/fixture",
+    "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base"
+  ],
+  "classpath": [],
+  "max_depth": 2,
+  "max_nodes": 24,
+  "max_chars": 80000
+}

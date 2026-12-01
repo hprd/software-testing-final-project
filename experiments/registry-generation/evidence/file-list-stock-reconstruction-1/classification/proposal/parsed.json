@@ -1,0 +1,44 @@
+{
+  "status": "alternatives_found",
+  "alternatives": [
+    {
+      "behavior": "The order of strings in the returned array",
+      "conditions": "Same valid input (a directory with multiple files/directories), same receiver (File object), same state (no I/O errors, no security issues)",
+      "outcomes": [
+        "[\"file1.txt\", \"file2.txt\", \"subdir\"]",
+        "[\"subdir\", \"file1.txt\", \"file2.txt\"]"
+      ],
+      "preserves": [
+        "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+        "Otherwise an array of strings is returned, one for each file or directory in the directory",
+        "Names denoting the directory itself and the directory's parent directory are not included in the result",
+        "Each string is a file name rather than a complete path",
+        "The array will be empty if the directory is empty"
+      ],
+      "why_allowed": "The documentation explicitly states there is no guarantee that the name strings in the resulting array will appear in any specific order.",
+      "source": "doc1.p3",
+      "quote": "There is no guarantee that the name strings in the resulting array will appear in any specific order; they are not, in particular, guaranteed to appear in alphabetical order."
+    },
+    {
+      "behavior": "Whether the returned array contains duplicate entries (if any exist)",
+      "conditions": "Same valid input (a directory with potentially duplicate file names), same receiver (File object), same state (no I/O errors, no security issues)",
+      "outcomes": [
+        "[\"file.txt\", \"file.txt\"]",
+        "[\"file.txt\"]"
+      ],
+      "preserves": [
+        "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+        "Otherwise an array of strings is returned, one for each file or directory in the directory",
+        "Names denoting the directory itself and the directory's parent directory are not included in the result",
+        "Each string is a file name rather than a complete path"
+      ],
+      "why_allowed": "The documentation does not specify whether duplicate entries are allowed in the returned array, only that it contains one entry per file or directory. This leaves room for implementation-specific behavior.",
+      "source": "",
+      "quote": ""
+    }
+  ],
+  "missing_information": [
+    "Whether the API guarantees uniqueness of elements in the returned array",
+    "Whether the API allows for empty arrays to be returned when a directory is not empty"
+  ]
+}

@@ -1,0 +1,21 @@
+15 minute presentation including questions. Let's aim for 12 minute presentation 3 min questions.
+
+Intro:
+Brief introduction, explain we're trying to automate the discovery and implementation of new perturbations of Java APIs that have nondeterministic specifications, basically a NonDex extension. The way we're doing automation is generating these perturbations with LLMs.
+
+Motivation: 
+Explain that there are reasonable amounts of APIs not perturbed by NonDex right now. For example, 2 cases specifically are Files.list(Path) and Hashtable.keys. If you put these through NonDex now - they won't be perturbed (fact check). Explain how we did our API search in the search directory, what projects we looked at, how did we determine our candidate APIs as possibly nondeterministic specification. 
+
+Implementation:
+Talk about the pipeline stages we have at a high level, explaining each call, the purpose, general information about checkers and bounded loop. Design decisions like model choice, how we're doing documentation gathering, how we're doing perturbation generation, how we're validating, how we're extending nondex. What are we leaving to the LLM vs what we're doing in deterministic code. 
+
+Experiments we've done:
+Examples of the pipeline running through with some manual help, example Files.list and Hashtable.keys. Explain at what stages manual assistance was required, briefly explain what is going wrong, are the facts being extracted incorrectly, is generation invalid even after bounded loop, etc. It would be good to have a timeline showing what stages are doing fine vs where manual intervention is required in the pipeline. Explain that with the perturbations what was the rate nondex was able to detect the flakiness and what settings for nondex that required.
+
+Some metrics:
+Timing metrics on how long everything runs + gpu time matrix. How many APIs have we tried out with our pipeline. How many APIs we have left over to try. How much manual effort was needed currently to get the pipeline running.
+
+Next steps:
+Refining pipeline, specifically how can we get it as automated as possible. Some ideas are giving some basic perturbation templates to the LLM to see if they fit in an API's implementation + changing the model for a reasoning model. Also explain what stages of the pipeline need most attention.
+
+

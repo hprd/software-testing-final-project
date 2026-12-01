@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "2d552bacb316ea40a288",
+    "owner": "java.io.File",
+    "signature": "list()",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": []
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "5572b52a82d66395453685a4",
+      "kind": "javadoc",
+      "symbol": "java.io.File.list()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1105,
+      "end_line": 1136,
+      "sha256": "73334f111907cdefcf3854544c17551fa88b4f39a80285e82c66ac13f4d2b299",
+      "text": "    /**\n     * Returns an array of strings naming the files and directories in the\n     * directory denoted by this abstract pathname.\n     *\n     * <p> If this abstract pathname does not denote a directory, then this\n     * method returns {@code null}.  Otherwise an array of strings is\n     * returned, one for each file or directory in the directory.  Names\n     * denoting the directory itself and the directory's parent directory are\n     * not included in the result.  Each string is a file name rather than a\n     * complete path.\n     *\n     * <p> There is no guarantee that the name strings in the resulting array\n     * will appear in any specific order; they are not, in particular,\n     * guaranteed to appear in alphabetical order.\n     *\n     * <p> Note that the {@link java.nio.file.Files} class defines the {@link\n     * java.nio.file.Files#newDirectoryStream(Path) newDirectoryStream} method to\n     * open a directory and iterate over the names of the files in the directory.\n     * This may use less resources when working with very large directories, and\n     * may be more responsive when working with remote directories.\n     *\n     * @return  An array of strings naming the files and directories in the\n     *          directory denoted by this abstract pathname.  The array will be\n     *          empty if the directory is empty.  Returns {@code null} if\n     *          this abstract pathname does not denote a directory, or if an\n     *          I/O error occurs.\n     *\n     * @throws  SecurityException\n     *          If a security manager exists and its {@link\n     *          SecurityManager#checkRead(String)} method denies read access to\n     *          the directory\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "5572b52a82d66395453685a4"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.io.File.list()",
+      "reference": "java.nio.file.Files",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.io.File.list()",
+      "reference": "*",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.io.File.list()",
+      "reference": "*",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.io.File.list()",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "5572b52a82d66395453685a4",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "candidate_id": "5572b52a82d66395453685a4",
+      "category": "target_contract",
+      "start_line": 1105,
+      "end_line": 1136,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "5572b52a82d66395453685a4"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "documentation_comment_absent",
+      "symbol": "java.io.File",
+      "reason": "No direct comment; applicable inherited documentation may still exist"
+    },
+    {
+      "kind": "documentation_comment_absent",
+      "symbol": "java.nio.file.Files",
+      "reason": "No direct comment; applicable inherited documentation may still exist"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "*",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.io.File.list()",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 3,
+    "included_chars": 1709,
+    "candidate_chars": 1709
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 2
+  },
+  "documentation_candidates": [
+    {
+      "id": "5572b52a82d66395453685a4",
+      "kind": "javadoc",
+      "symbol": "java.io.File.list()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/file-list-stock-reconstruction-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/File.java",
+      "start_line": 1105,
+      "end_line": 1136,
+      "sha256": "73334f111907cdefcf3854544c17551fa88b4f39a80285e82c66ac13f4d2b299",
+      "text": "    /**\n     * Returns an array of strings naming the files and directories in the\n     * directory denoted by this abstract pathname.\n     *\n     * <p> If this abstract pathname does not denote a directory, then this\n     * method returns {@code null}.  Otherwise an array of strings is\n     * returned, one for each file or directory in the directory.  Names\n     * denoting the directory itself and the directory's parent directory are\n     * not included in the result.  Each string is a file name rather than a\n     * complete path.\n     *\n     * <p> There is no guarantee that the name strings in the resulting array\n     * will appear in any specific order; they are not, in particular,\n     * guaranteed to appear in alphabetical order.\n     *\n     * <p> Note that the {@link java.nio.file.Files} class defines the {@link\n     * java.nio.file.Files#newDirectoryStream(Path) newDirectoryStream} method to\n     * open a directory and iterate over the names of the files in the directory.\n     * This may use less resources when working with very large directories, and\n     * may be more responsive when working with remote directories.\n     *\n     * @return  An array of strings naming the files and directories in the\n     *          directory denoted by this abstract pathname.  The array will be\n     *          empty if the directory is empty.  Returns {@code null} if\n     *          this abstract pathname does not denote a directory, or if an\n     *          I/O error occurs.\n     *\n     * @throws  SecurityException\n     *          If a security manager exists and its {@link\n     *          SecurityManager#checkRead(String)} method denies read access to\n     *          the directory\n     */",
+      "contract_role": "method"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "disabled"
+  },
+  "provenance": {
+    "java_version": "openjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/fixtures/FileListFixture.java",
+        "sha256": "370409e80eabc757ad07dcef0f60d540ec3eb8196b762137e0d4f1c9f79b1fe1"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "8cf227f130653d4fec050d78a314636949f2aa5fa19bdd10484a4a65fe113eeb",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

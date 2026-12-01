@@ -1,0 +1,288 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-19-batched-source-spans",
+  "status": "classification_proposal_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "4103c453f94b97d667e5bbd1c18832e63dbad4c53e856926128a72f2e5846352",
+  "runner_sha256": "30f7a6cff3db7502e9189e3b6b7058480456fefe0bd5de1d4fc7e0b8fb33f11e",
+  "analyzer_sha256": "bd32953c9641f6b8fe16c5d887f2363eb030f72b01a0cc48faa803224f2368cc",
+  "batch_size": 8,
+  "batches": 1,
+  "workers": 1,
+  "server_slots": 1,
+  "passages": 6,
+  "deterministic_background": [],
+  "forced_contract_tags": [
+    "doc1.p5",
+    "doc1.p6"
+  ],
+  "loadavg_start": [
+    1.58,
+    1.1,
+    1.6
+  ],
+  "semantic_validation": "not_established",
+  "started_utc": "2026-12-01T17:58:18.566731+00:00",
+  "forced_contract_prose": [
+    "doc1.p1",
+    "doc1.p2",
+    "doc1.p3",
+    "doc1.p4"
+  ],
+  "batch_phase_seconds": 12.82,
+  "merged_exact_duplicates": [],
+  "same_statement_across_passages": {},
+  "proposal_seconds": 4.91,
+  "total_seconds": 17.73,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p1",
+        "quote": "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "If this abstract pathname does not denote a directory, then this method returns null",
+        "conditions": "This abstract pathname does not denote a directory",
+        "source": "doc1.p2",
+        "quote": "If this abstract pathname does not denote a directory, then this method returns null."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Otherwise an array of strings is returned, one for each file or directory in the directory",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p2",
+        "quote": "Otherwise an array of strings is returned, one for each file or directory in the directory."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Names denoting the directory itself and the directory's parent directory are not included in the result",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p2",
+        "quote": "Names denoting the directory itself and the directory's parent directory are not included in the result."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Each string is a file name rather than a complete path",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p2",
+        "quote": "Each string is a file name rather than a complete path."
+      },
+      {
+        "kind": "permission",
+        "promise": "There is no guarantee that the name strings in the resulting array will appear in any specific order",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p3",
+        "quote": "There is no guarantee that the name strings in the resulting array will appear in any specific order; they are not, in particular, guaranteed to appear in alphabetical order."
+      },
+      {
+        "kind": "permission",
+        "promise": "Note that the java.nio.file.Files class defines the newDirectoryStream method to open a directory and iterate over the names of the files in the directory",
+        "conditions": "None",
+        "source": "doc1.p4",
+        "quote": "Note that the java.nio.file.Files class defines the newDirectoryStream method to open a directory and iterate over the names of the files in the directory."
+      },
+      {
+        "kind": "permission",
+        "promise": "This may use less resources when working with very large directories, and may be more responsive when working with remote directories",
+        "conditions": "None",
+        "source": "doc1.p4",
+        "quote": "This may use less resources when working with very large directories, and may be more responsive when working with remote directories."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "@return An array of strings naming the files and directories in the directory denoted by this abstract pathname",
+        "conditions": "This abstract pathname denotes a directory",
+        "source": "doc1.p5",
+        "quote": "@return An array of strings naming the files and directories in the directory denoted by this abstract pathname."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The array will be empty if the directory is empty",
+        "conditions": "This abstract pathname denotes a directory and the directory is empty",
+        "source": "doc1.p5",
+        "quote": "The array will be empty if the directory is empty."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Returns null if this abstract pathname does not denote a directory, or if an I/O error occurs",
+        "conditions": "This abstract pathname does not denote a directory or an I/O error occurs",
+        "source": "doc1.p5",
+        "quote": "Returns null if this abstract pathname does not denote a directory, or if an I/O error occurs."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "@throws SecurityException If a security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+        "conditions": "A security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory",
+        "source": "doc1.p6",
+        "quote": "@throws SecurityException If a security manager exists and its SecurityManager#checkRead(String) method denies read access to the directory"
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of strings in the returned array",
+        "conditions": "Same valid input (a directory with multiple files/directories), same receiver (File object), same state (no I/O errors, no security issues)",
+        "outcomes": [
+          "[\"file1.txt\", \"file2.txt\", \"subdir\"]",
+          "[\"subdir\", \"file1.txt\", \"file2.txt\"]"
+        ],
+        "preserves": [
+          "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+          "Otherwise an array of strings is returned, one for each file or directory in the directory",
+          "Names denoting the directory itself and the directory's parent directory are not included in the result",
+          "Each string is a file name rather than a complete path",
+          "The array will be empty if the directory is empty"
+        ],
+        "why_allowed": "The documentation explicitly states there is no guarantee that the name strings in the resulting array will appear in any specific order.",
+        "source": "doc1.p3",
+        "quote": "There is no guarantee that the name strings in the resulting array will appear in any specific order; they are not, in particular, guaranteed to appear in alphabetical order."
+      },
+      {
+        "behavior": "Whether the returned array contains duplicate entries (if any exist)",
+        "conditions": "Same valid input (a directory with potentially duplicate file names), same receiver (File object), same state (no I/O errors, no security issues)",
+        "outcomes": [
+          "[\"file.txt\", \"file.txt\"]",
+          "[\"file.txt\"]"
+        ],
+        "preserves": [
+          "Returns an array of strings naming the files and directories in the directory denoted by this abstract pathname",
+          "Otherwise an array of strings is returned, one for each file or directory in the directory",
+          "Names denoting the directory itself and the directory's parent directory are not included in the result",
+          "Each string is a file name rather than a complete path"
+        ],
+        "why_allowed": "The documentation does not specify whether duplicate entries are allowed in the returned array, only that it contains one entry per file or directory. This leaves room for implementation-specific behavior.",
+        "source": "",
+        "quote": ""
+      }
+    ],
+    "missing_information": [
+      "Whether the API guarantees uniqueness of elements in the returned array",
+      "Whether the API allows for empty arrays to be returned when a directory is not empty"
+    ],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1
+        ],
+        "reason": "This passage states the primary behavior of the method: returning an array of strings naming files and directories in the directory denoted by this abstract pathname."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "reason": "This passage describes conditions under which the method returns null or an array of strings, and specifies what is included in the result."
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "permission",
+        "facts": [
+          6
+        ],
+        "reason": "This passage explicitly states that there is no guarantee about the order of names in the resulting array."
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "permission",
+        "facts": [
+          7,
+          8
+        ],
+        "reason": "This passage provides background information about an alternative method and its potential advantages, but does not make any guarantees or permissions about the behavior of list()."
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "promise",
+        "facts": [
+          9,
+          10,
+          11
+        ],
+        "reason": "This passage provides the complete return value specification including empty cases and error conditions."
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "promise",
+        "facts": [
+          12
+        ],
+        "reason": "This passage specifies the exception that may be thrown by the method."
+      }
+    ]
+  },
+  "schema_and_evidence_checks": "passed",
+  "loadavg_end": [
+    1.49,
+    1.11,
+    1.6
+  ],
+  "requests": [
+    {
+      "label": "batch-01",
+      "max_tokens": 2048,
+      "prompt_tokens": 1741,
+      "start": 1796147898.7720206,
+      "end": 1796147911.4139643,
+      "wall_seconds": 12.64,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1029,
+        "prompt_tokens": 1741,
+        "total_tokens": 2770,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1741,
+        "prompt_ms": 3657.143,
+        "prompt_per_token_ms": 2.100599080987938,
+        "prompt_per_second": 476.0546689041145,
+        "predicted_n": 1029,
+        "predicted_ms": 8123.398,
+        "predicted_per_token_ms": 7.90213813229572,
+        "predicted_per_second": 126.5480283004723
+      }
+    },
+    {
+      "label": "proposal",
+      "max_tokens": 2048,
+      "prompt_tokens": 2343,
+      "start": 1796147911.4391322,
+      "end": 1796147916.3247607,
+      "wall_seconds": 4.89,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 549,
+        "prompt_tokens": 2343,
+        "total_tokens": 2892,
+        "prompt_tokens_details": {
+          "cached_tokens": 202
+        }
+      },
+      "timings": {
+        "cache_n": 202,
+        "prompt_n": 2141,
+        "prompt_ms": 688.25,
+        "prompt_per_token_ms": 0.3214619336758524,
+        "prompt_per_second": 3110.7882310207046,
+        "predicted_n": 549,
+        "predicted_ms": 4109.616,
+        "predicted_per_token_ms": 7.499299270072993,
+        "predicted_per_second": 133.3457919182717
+      }
+    }
+  ],
+  "model_requests": 2
+}

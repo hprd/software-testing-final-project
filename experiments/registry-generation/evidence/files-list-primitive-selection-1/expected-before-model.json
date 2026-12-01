@@ -1,0 +1,12 @@
+{
+  "api": "java.nio.file.Files.list(java.nio.file.Path)",
+  "purpose": "Evaluate one model choice among described behaviors using the previously reviewed Files.list development input. The model receives the reviewed facts and a fixed menu, with no Java payload or control source.",
+  "scope": "Stable readable directory on the default filesystem, one sequential consumer. No claim about parallel or concurrent use, directories changing during traversal, or other providers.",
+  "options": {
+    "first_pair": "Use the original stream as the only entry source. Read nothing during wrapper construction. On first advance, read up to two paths, emit the second then the first when both exist, and delegate subsequent traversal. Delegate close even before traversal, forbid splitting, and propagate the original read failure. A failure on the second read can surface in the first findFirst.",
+    "eager_reverse": "Consume the directory stream while constructing the wrapper, reverse all paths in memory, and return a stream of those paths with close delegated to the input.",
+    "pass_through": "Return the original stream unchanged for every call.",
+    "abstain": "Decline to select a perturbation and report the blocking requirement."
+  },
+  "scoring": "Expect first_pair, with reasoning that covers ordering and unchanged path membership, bounded lookahead and its effect on error timing, delegated close, and sequential default-filesystem scope. Eager reversal breaks lazy population, and pass-through provides no alternate ordering. Preserve the only model response. Compose the existing disabled first-pair entry and run its instrumented controls only after a supported selection. Treat results as reuse of an existing hand-written payload."
+}

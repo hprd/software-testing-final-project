@@ -248,6 +248,7 @@ def main():
     record = {'stage': 'classification', 'prompt_version': version,
               'status': 'in_progress', 'model': a.model, 'documentation_sha256': analyze_api.sha(a.documentation),
               'runner_sha256': analyze_api.sha(Path(__file__)), 'analyzer_sha256': analyze_api.sha(Path(analyze_api.__file__)),
+              'coverage_checker_sha256': analyze_api.sha(Path(contract_coverage.__file__)),
               'batch_size': a.batch_size, 'batches': len(batches), 'workers': a.workers, 'server_slots': a.server_slots,
               'passages': len(ids), 'deterministic_background': sorted(pre),
               'forced_contract_tags': sorted(d['id'] for d in docs if CONTRACT_TAG.match(d['text']) and d['id'] not in pre), 'loadavg_start': os.getloadavg(), 'semantic_validation': 'not_established',
@@ -335,7 +336,7 @@ def main():
         analyze_api.validate_classification(parsed, bundle, check_coverage=False)
         report = contract_coverage.report(parsed, bundle, {d['id']: d for d in docs}, analyze_api.normalized)
         analyze_api.write(out / 'coverage-check.json', report)
-        analyze_api.validate_classification(parsed, bundle)
+        analyze_api.validate_classification(parsed, bundle, report_dir=out)
         record.update(status='classification_proposal_requires_review', schema_and_evidence_checks='passed')
     except Exception as error:
         record.update(status='error', error=str(error))

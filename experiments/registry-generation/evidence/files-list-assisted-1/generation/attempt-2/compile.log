@@ -1,0 +1,11 @@
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java:100: error: cannot find symbol
+            if (closed.compareAndSet(false, true)) {
+                ^
+  symbol:   variable closed
+  location: class FilesListGeneratedOrder
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java:99: error: incompatible types: BaseStream cannot be converted to Stream
+        .onClose(() -> {
+                ^
+Note: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-assisted-1/generation/attempt-2/src/java/nio/file/FilesListGeneratedOrder.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+2 errors

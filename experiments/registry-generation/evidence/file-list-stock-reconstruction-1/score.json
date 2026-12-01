@@ -1,0 +1,84 @@
+{
+  "outcome": "stock_ordering_and_compatible_hook_reconstructed_with_false_positive",
+  "baseline_fixture_exit_code": 0,
+  "classification_requests": 2,
+  "assessment_requests": 1,
+  "contract_groups_found": {
+    "names_and_contents": [
+      3,
+      5
+    ],
+    "special_link_exclusions": [
+      4
+    ],
+    "empty_directory": [
+      10
+    ],
+    "not_directory": [
+      2,
+      11
+    ],
+    "io_error": [
+      11
+    ],
+    "security_denied": [
+      12
+    ]
+  },
+  "valid_alternative": {
+    "number": 1,
+    "ordering": "Permutes the same names for the unchanged directory.",
+    "hook": "A permutation of the original successful return is compatible with the exact no-argument stock hook.",
+    "omissions": "The feasibility tests did not explicitly check null, empty/singleton, or SecurityException bypasses."
+  },
+  "invalid_alternative": {
+    "number": 2,
+    "reason": "Removing duplicates would change multiplicity and contradict the one-name-per-entry guarantee. The proposed fixed directory with duplicate names does not support two contract-preserving outputs.",
+    "assessment_decision": "eligible_for_external_review"
+  },
+  "other_classification_issues": "Two informational statements about Files.newDirectoryStream were typed as permissions for File.list.",
+  "stock_audit": {
+    "source": "NonDex.wiki/verification/java11-results.json",
+    "sha256": "5430befe596bc746d587c87cd877cc1c947d2c736431775435daff04eb5e824c",
+    "selector": "java/io/File.list()[Ljava/lang/String;",
+    "runs": {
+      "plain-933178": {
+        "choices": 0,
+        "distinct_outputs": 1,
+        "membership_violations": 0,
+        "first_violation": ""
+      },
+      "plain-974622": {
+        "choices": 0,
+        "distinct_outputs": 1,
+        "membership_violations": 0,
+        "first_violation": ""
+      },
+      "plain-1016066": {
+        "choices": 0,
+        "distinct_outputs": 1,
+        "membership_violations": 0,
+        "first_violation": ""
+      },
+      "patched-933178": {
+        "choices": 24,
+        "distinct_outputs": 20,
+        "membership_violations": 0,
+        "first_violation": ""
+      },
+      "patched-974622": {
+        "choices": 24,
+        "distinct_outputs": 22,
+        "membership_violations": 0,
+        "first_violation": ""
+      },
+      "patched-1016066": {
+        "choices": 24,
+        "distinct_outputs": 18,
+        "membership_violations": 0,
+        "first_violation": ""
+      }
+    }
+  },
+  "tooling_recovery": "The original expansion rejected neighboring unpinned fixtures. Expansion used an identical copy in an isolated source root with the original documentation bundle and Call 1 result. No model retry or correction was used."
+}

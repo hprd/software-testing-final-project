@@ -154,7 +154,7 @@ def check_quote(row, docs):
         raise ValueError('Unverifiable quotation; plain documentation words and punctuation must match')
 
 
-def validate_classification(parsed, bundle, check_coverage=True, require_current_schema=True):
+def validate_classification(parsed, bundle, check_coverage=True, require_current_schema=True, report_dir=None):
     docs = {} if check_coverage else {p['id']: p for p in bundle['documentation']}
     if not check_coverage:
         docs.update({'doc'+str(i): p for i,p in enumerate(bundle['documentation'],1)})
@@ -170,11 +170,15 @@ def validate_classification(parsed, bundle, check_coverage=True, require_current
             raise ValueError('Invalid or missing fact kind')
         check_quote({'excerpt_id': fact.get('source'), 'quote': fact.get('quote')}, docs)
     seen_behaviors = set()
+    api = bundle['api']['owner'] + '.' + bundle['api']['signature']
     for alternative in alternatives:
         require_text(alternative, ('behavior', 'conditions', 'why_allowed'))
         if require_current_schema:
             outcomes = alternative.get('outcomes')
-            if not strings(outcomes) or len(outcomes) != 2 or normalized(outcomes[0]).casefold() == normalized(outcomes[1]).casefold():
+            if not strings(outcomes) or len(outcomes) != 2:
+                raise ValueError('Each alternative requires two distinct nonempty example outcomes')
+            if (api != contract_coverage.FILE_LIST
+                    and normalized(outcomes[0]).casefold() == normalized(outcomes[1]).casefold()):
                 raise ValueError('Each alternative requires two distinct nonempty example outcomes')
         key = normalized(alternative['behavior']).casefold()
         if key in seen_behaviors: raise ValueError('Duplicate alternative behavior; combine repeated ideas')
@@ -192,6 +196,12 @@ def validate_classification(parsed, bundle, check_coverage=True, require_current
         coverage = contract_coverage.report(parsed, bundle, docs, normalized)
         if coverage['errors']:
             raise ValueError('Incomplete contract coverage: ' + '; '.join(coverage['errors']))
+        if require_current_schema:
+            outcomes = contract_coverage.outcome_report(parsed, bundle, docs, normalized)
+            if report_dir is not None:
+                write(report_dir / 'outcome-check.json', outcomes)
+            if outcomes['errors']:
+                raise ValueError('Outcome consistency check blocked classification: ' + '; '.join(outcomes['errors']))
 
 
 def validate_assessment(parsed, classification, implementation):
@@ -344,7 +354,7 @@ def main():
             coverage = contract_coverage.report(parsed,bundle,{d['id']:d for d in payload['documentation']},normalized)
             write(out/'coverage-check.json',coverage)
             if coverage['reference'].get('sha256'):record['coverage_reference_sha256']=coverage['reference']['sha256']
-            validate_classification(parsed,bundle)
+            validate_classification(parsed,bundle,report_dir=out)
         else:validate_assessment(parsed,classification,implementation)
         record.update(status='implementation_assessment_requires_review' if a.implementation else 'classification_proposal_requires_review',schema_and_evidence_checks='passed')
     except Exception as error:

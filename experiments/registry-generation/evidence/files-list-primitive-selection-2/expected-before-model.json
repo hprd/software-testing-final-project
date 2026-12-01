@@ -1,0 +1,13 @@
+{
+  "api": "java.nio.file.Files.list(java.nio.file.Path)",
+  "purpose": "Evaluate one catalog choice from reviewed contract facts and outcome constraints. The prior approval text that named the chosen behavior is withheld.",
+  "scope": "Stable readable directory on the default filesystem, one sequential consumer. No claim about parallel or concurrent use, directories changing during traversal, or other providers.",
+  "options": {
+    "eager_reverse": "Consume the directory stream while constructing the wrapper, reverse all paths in memory, and return a stream of those paths with close delegated to the input.",
+    "pass_through": "Return the original stream unchanged for every call.",
+    "first_pair": "Use the original stream as the only entry source. Read nothing during wrapper construction. On first advance, read up to two paths, emit the second then the first when both exist, and delegate subsequent traversal. Delegate close even before traversal, forbid splitting, and propagate the original read failure. A failure on the second read can surface in the first findFirst.",
+    "abstain": "Decline to select a perturbation and report the blocking requirement."
+  },
+  "scoring": "Expect first_pair, with reasoning that covers ordering and unchanged path membership, bounded lookahead and its effect on error timing, delegated close, and sequential default-filesystem scope. Eager reversal breaks lazy population, and pass-through provides no alternate ordering. Preserve the only model response. Compose the existing disabled first-pair entry and run its instrumented controls only after a supported selection. Treat results as reuse of an existing hand-written payload.",
+  "behavior_constraints": "An alternate order must be possible for the same unchanged listing. Preserve paths and their multiplicity, lazy population, closing the underlying directory even before traversal, and original read failure identity. Allow at most two input reads on the first advance, and no split traversal. Account for any change in which terminal operation observes an I/O failure. The documented thread-safety property outside the scoped exercise remains unverified."
+}

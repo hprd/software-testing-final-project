@@ -85,16 +85,27 @@ python3.11 experiments/registry-extensions/run_subjects.py \
 
 [Resume results](RESULTS.md#lonestar6-resume).
 
+## Replay the assisted Files.list subject comparison
+
+The staged `files-list-assisted-v3` entry uses the model's Java source unchanged. The local model received a reviewed contract and explicit implementation guidance after earlier failures. The existing registry payload can be exercised with Java and Maven using a fresh output directory. [Generation evidence](RESULTS.md#assisted-fileslist-generation-and-subject-comparison).
+
+```sh
+python3.11 experiments/registry-extensions/run_subjects.py \
+  --case io-files --runs 10 --candidate files-list-assisted-v3 \
+  --output experiments/registry-generation/build/files-list-assisted-subject-replay
+```
+
 ## Run the untuned File.list stock control
 
 The [frozen expectation](evidence/file-list-stock-reconstruction-1/expected-before-model.json) records the exact method, expected ordering variation, and contract checks before any model output. This trial deliberately overrides the existing-support routing to reconstruct a stock behavior. Use the pinned A100 server and Java toolchain. [Server restart](../../TACC-SETUP.md#restart-on-a-new-a100-allocation).
 
 ```sh
 out=experiments/registry-generation/build/file-list-stock-reconstruction-1
-mkdir -p "$out"
+mkdir -p "$out/fixture"
+cp experiments/registry-generation/fixtures/FileListFixture.java "$out/fixture/"
 mapfile -t project_paths < <(PYTHONPATH=Agent python3.11 -c \
   'import project_paths as p; print(p.JAVA_HOME, p.MAVEN, p.MAVEN_REPO, sep="\n")')
-python3.11 Agent/prepare_context.py --source experiments/registry-generation/fixtures/FileListFixture.java \
+python3.11 Agent/prepare_context.py --source "$out/fixture/FileListFixture.java" \
   --select 'java.io.File.list()' --main-class FileListFixture --no-check-existing-support --offline \
   --java-home "${project_paths[0]}" --maven "${project_paths[1]}" --maven-repo "${project_paths[2]}" \
   --output "$out/preparation"
@@ -102,6 +113,8 @@ docs=("$out"/preparation/bundles/*.json)
 python3.11 Agent/batched_call1.py --grounded-quotes --server-slots 1 \
   --documentation "${docs[0]}" --output "$out/classification"
 ```
+
+Use a fresh output directory for a replay. The isolated fixture directory keeps implementation expansion's source-integrity check scoped to the fixture supplied at preparation.
 
 If classification reports `classification_proposal_requires_review` and `alternatives_found`, run feasibility against the same artifacts.
 
@@ -115,3 +128,25 @@ python3.11 Agent/analyze_api.py --documentation "${docs[0]}" --classification "$
 ```
 
 Score the first run against the frozen expectations for permitted ordering, base-name membership, special-link exclusions, empty and null results, and the security exception. Compare any proposed interception with the exact `File.list()` array-return hook and its three Java 11 stock audit seeds. Preserve rejected outputs and incomplete runs. The current generator rejects stock-instrumented targets, so the run ends at analysis or feasibility. [Stock hook and runtime audit](../../NonDex.wiki/verification/COVERAGE-MATRIX.md).
+
+## Replay the Files.list primitive selection
+
+Start the pinned A100 server. Submit either archived request once to replay that condition. The second request supplies the behavioral constraints and omits the earlier approval text that named the swap. Inspect the choice and rationale before composing the selected entry. [Scoring and scope](RESULTS.md#fileslist-primitive-selection).
+
+```sh
+request=experiments/registry-generation/evidence/files-list-primitive-selection-2/selection/request.json
+out=experiments/registry-generation/build/files-list-primitive-selection-replay
+mkdir "$out"
+curl -fsS http://127.0.0.1:18080/v1/chat/completions -H 'Content-Type: application/json' \
+  --data-binary "@$request" --output "$out/response.json"
+```
+
+For a supported first-pair selection, run the existing disabled entry's controls.
+
+```sh
+entry=files-list-first-pair-swap-v1
+python3.11 Agent/nondex_registry.py compose --registry Agent/contracts/extensions/REGISTRY.json \
+  --candidate "$entry" --output "$out/compose"
+python3.11 Agent/nondex_registry.py validate-entry --compose "$out/compose/result.json" \
+  --entry "$entry" --output "$out/validation"
+```
