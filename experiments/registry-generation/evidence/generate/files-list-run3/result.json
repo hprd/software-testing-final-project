@@ -1,0 +1,129 @@
+{
+  "attempts": [
+    {
+      "alternative": "The entries in the directory listing are returned in a different order than the original stream.",
+      "attempt": 1,
+      "diagnostics": "javac failed:\n/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java:23: error: incompatible types: invalid method reference\n        original.forEach(elements::add);\n                         ^\n    incompatible types: Object cannot be converted to Path\nNote: /misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n1 error\n",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The behavior change is specific to how the default filesystem handles directory listings; other filesystems may have different ordering guarantees or constraints."
+      },
+      "outcome": "compile_failed",
+      "problems": [],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "b002e5777dfcade2fcda89caf4eb6f960a2c8dc0546bc7fbe7f70d18fa68d4d5",
+        "model": "local-coder",
+        "prompt_tokens": 5263,
+        "protocol": "registry-entry-generation-3",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 4994,
+          "predicted_ms": 74585.503,
+          "predicted_n": 538,
+          "predicted_per_second": 7.199790554472764,
+          "predicted_per_token_ms": 138.89292923649907,
+          "prompt_ms": 7422.018,
+          "prompt_n": 269,
+          "prompt_per_second": 36.24351220921318,
+          "prompt_per_token_ms": 27.59114498141264
+        },
+        "usage": {
+          "completion_tokens": 538,
+          "prompt_tokens": 5263,
+          "prompt_tokens_details": {
+            "cached_tokens": 4994
+          },
+          "total_tokens": 5801
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The perturbed result returns the same directory entries in a different order than the original, while preserving all other guarantees.",
+      "attempt": 2,
+      "diagnostics": "Independent control case \"contracts\" failed through the real NonDex hook:\nException in thread \"main\" java.lang.AssertionError: payload must produce a different order: [a, b, c]\n\tat registryprobe.FilesListProbe.check(FilesListProbe.java:30)\n\tat registryprobe.FilesListProbe.contracts(FilesListProbe.java:59)\n\tat registryprobe.FilesListProbe.main(FilesListProbe.java:161)",
+      "failed_case": "contracts",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The behavior change is specific to how the default filesystem handles directory listings; other filesystems may have different ordering semantics or constraints."
+      },
+      "outcome": "controls_failed",
+      "problems": [],
+      "registry": {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/REGISTRY.generated.json",
+        "sha256": "99de2f062ee216ad4de02b7154d6eb70c4c0dd46bb2f694a84897d516ca39439"
+      },
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "a3fe359bcd6ca2d5dd855e70356d7fa2812f8157538a382fe61ced87b8855264",
+        "model": "local-coder",
+        "prompt_tokens": 5816,
+        "protocol": "registry-entry-generation-3",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5257,
+          "predicted_ms": 61036.441,
+          "predicted_n": 420,
+          "predicted_per_second": 6.864751501484171,
+          "predicted_per_token_ms": 145.6716968973747,
+          "prompt_ms": 12905.026,
+          "prompt_n": 559,
+          "prompt_per_second": 43.316456704542865,
+          "prompt_per_token_ms": 23.085914132379248
+        },
+        "usage": {
+          "completion_tokens": 420,
+          "prompt_tokens": 5816,
+          "prompt_tokens_details": {
+            "cached_tokens": 5257
+          },
+          "total_tokens": 6236
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/reviewed/files-list.json",
+    "sha256": "cef601867ab9d7faed59dbc8fc066ff5c71c5d9d879251e47f1a572c8f3d35b5"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/files-list/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "a26ff04ccf306362674096b1c867ccb95c95ad3e3ed056fd7a9a52713aaa0218"
+  },
+  "entry_id": "files-list-generated-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "c6fe7787d6163a76402c95bc520dd16c0f1c47e1",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-3",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

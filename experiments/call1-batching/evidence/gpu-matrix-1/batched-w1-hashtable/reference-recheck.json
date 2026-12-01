@@ -1,0 +1,67 @@
+{
+  "status": "incomplete",
+  "errors": [
+    "Required guarantee/condition evidence omitted: all_dictionary_keys",
+    "Required guarantee/condition evidence omitted: structural_modification_undefined",
+    "Required guarantee/condition evidence omitted: non_fail_fast",
+    "Required guarantee/condition evidence omitted: successive_elements",
+    "Required guarantee/condition evidence omitted: has_more_elements",
+    "Required guarantee/condition evidence omitted: exhaustion_exception"
+  ],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "matched",
+    "name": "HASHTABLE-KEYS.json",
+    "sha256": "01be156ef4f9a91c2431a69376c05ff9c9e1ab35c961c96b8a451e01c1f2c908",
+    "review": "Coding-assistant development reference based on experiments/registry-generation/reviewed/hashtable.json and its pinned Javadoc bundle. Independent human review pending. Checks evidence and fact kinds; does not establish semantic entailment."
+  },
+  "requirements": [
+    {
+      "requirement": "enumeration_of_keys",
+      "expected": "keys() returns an enumeration of the keys in this hashtable",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "all_dictionary_keys",
+      "expected": "The enumeration generates all the keys for which the table contains entries",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "structural_modification_undefined",
+      "expected": "If the table is structurally modified while enumerating, the results of enumerating are undefined",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "non_fail_fast",
+      "expected": "The key enumeration is not fail-fast",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "successive_elements",
+      "expected": "Successive nextElement calls return successive elements of the series",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "has_more_elements",
+      "expected": "hasMoreElements returns true if and only if at least one more element remains",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "exhaustion_exception",
+      "expected": "nextElement throws NoSuchElementException if no more elements exist",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    }
+  ],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review",
+  "replay_note": "Post-run reference replay. Original schema and quotation dispositions are preserved in result.json."
+}

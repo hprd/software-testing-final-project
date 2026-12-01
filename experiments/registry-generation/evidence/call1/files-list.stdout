@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 314, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 295, in main
+    if raw['choices'][0].get('finish_reason')!='stop':raise ValueError('Incomplete/truncated model response')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Incomplete/truncated model response

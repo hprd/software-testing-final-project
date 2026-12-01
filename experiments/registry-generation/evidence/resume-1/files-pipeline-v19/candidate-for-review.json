@@ -1,0 +1,58 @@
+{
+  "target": "java.nio.file.Files.list(java.nio.file.Path)",
+  "entry_id": "files-list-source-spans-v19",
+  "alternative_number": 1,
+  "selected_alternative": {
+    "behavior": "The order of elements in the returned Stream",
+    "conditions": "Same valid directory path input, with same directory contents and state",
+    "outcomes": [
+      "Stream containing entries in the order: file1.txt, file2.txt, subdir1",
+      "Stream containing entries in the order: subdir1, file2.txt, file1.txt"
+    ],
+    "preserves": [
+      "The stream is lazily populated",
+      "The listing is not recursive",
+      "The elements of the stream are Path objects obtained by resolving directory entry names against the directory",
+      "Entries representing special links to the directory itself and its parent are not included",
+      "The stream is weakly consistent",
+      "It is thread safe but does not freeze the directory while iterating"
+    ],
+    "why_allowed": "The documentation for Files.list() does not specify an order for the elements in the returned Stream. The Stream interface allows for lazy evaluation and does not mandate a specific traversal order, which means different implementations or even the same implementation at different times could return elements in different orders as long as all valid directory entries are present.",
+    "source": "doc1.p1",
+    "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory."
+  },
+  "feasibility": {
+    "alternative_number": 1,
+    "decision": "eligible_for_external_review",
+    "reason": "The order of elements in the returned Stream is not specified by the documentation, allowing for different valid orders. The implementation uses DirectoryStream.iterator() which may return entries in varying orders depending on the file system and implementation details. This behavior is explicitly permitted by doc1.p1 and doc1.p3.",
+    "change_point": "The order of elements in the returned Stream can be changed after the original method runs by modifying how the DirectoryStream iterator is consumed or by changing the underlying directory stream implementation.",
+    "conditions": [
+      "Same valid directory path input",
+      "Same directory contents and state",
+      "No interference with the directory during iteration"
+    ],
+    "tests": [
+      "Verify that all valid directory entries are present in the returned Stream regardless of order",
+      "Confirm that the Stream is lazily populated and does not pre-fetch all entries",
+      "Ensure that the elements are Path objects obtained by resolving directory entry names against the directory",
+      "Validate that special links to the directory itself and its parent are not included",
+      "Check that the stream remains weakly consistent and thread-safe"
+    ]
+  },
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "81fbca496a7fa682bd5fc47c02ce3ce4e6fcb16813e5dfa62e5eb45d7adff3ea"
+  },
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/classification/result.json",
+    "sha256": "c2bc3845a0ed30ed7b046875d699ea7d8e1c2f0d9f12e0ea8d116f75735fe58f"
+  },
+  "implementation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/expansion/implementation.json",
+    "sha256": "c0ab6a8d8acce0ff6295ff1eed228f2e93150d383ba2f4490c785bbc13831ab5"
+  },
+  "assessment": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/assessment/result.json",
+    "sha256": "f84d42135bc23e6dae598d544f95e4bc3248f27acf3e6bd3c6bb7416377172db"
+  }
+}

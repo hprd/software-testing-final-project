@@ -1,0 +1,93 @@
+{
+  "api": "java.util.Hashtable.keys()",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "review": "Coding-assistant development reference based on experiments/registry-generation/reviewed/hashtable.json and its pinned Javadoc bundle. Independent human review pending. Checks evidence and fact kinds; does not establish semantic entailment.",
+  "requirements": [
+    {
+      "name": "enumeration_of_keys",
+      "promise": "keys() returns an enumeration of the keys in this hashtable",
+      "evidence": [
+        "an enumeration of the keys in this hashtable."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "all_dictionary_keys",
+      "promise": "The enumeration generates all the keys for which the table contains entries",
+      "evidence": [
+        "an Enumeration object is returned that will generate all the keys for which this dictionary contains entries"
+      ],
+      "source_symbol": "java.util.Dictionary.keys()",
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "structural_modification_undefined",
+      "promise": "If the table is structurally modified while enumerating, the results of enumerating are undefined",
+      "evidence": [
+        "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+      ],
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ],
+      "fact_kinds": [
+        "undefined_condition"
+      ]
+    },
+    {
+      "name": "non_fail_fast",
+      "promise": "The key enumeration is not fail-fast",
+      "evidence": [
+        "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast"
+      ],
+      "source_symbol": "java.util.Hashtable",
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ],
+      "fact_kinds": [
+        "no_guarantee"
+      ]
+    },
+    {
+      "name": "successive_elements",
+      "promise": "Successive nextElement calls return successive elements of the series",
+      "evidence": [
+        "Successive calls to the nextElement method return successive elements of the series."
+      ],
+      "source_symbol": "java.util.Enumeration",
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "has_more_elements",
+      "promise": "hasMoreElements returns true if and only if at least one more element remains",
+      "evidence": [
+        "true if and only if this enumeration object contains at least one more element to provide; false otherwise."
+      ],
+      "source_symbol": "java.util.Enumeration.hasMoreElements()",
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "exhaustion_exception",
+      "promise": "nextElement throws NoSuchElementException if no more elements exist",
+      "evidence": [
+        "NoSuchElementException if no more elements exist."
+      ],
+      "source_symbol": "java.util.Enumeration.nextElement()",
+      "fact_kinds": [
+        "guarantee"
+      ],
+      "required_identifiers": [
+        "NoSuchElementException"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "target": "java.util.Hashtable.keys()",
+  "entry_id": "hashtable-orchestrated-v1",
+  "alternative_number": 1,
+  "selected_alternative": {
+    "behavior": "The keys of the same unmodified table are enumerated in a different order",
+    "conditions": "The same unmodified plain Hashtable with two or more keys",
+    "outcomes": [
+      "keys() enumerates One then Two",
+      "keys() enumerates Two then One"
+    ],
+    "preserves": [
+      "every key for which the table has an entry is enumerated exactly once",
+      "no other objects are enumerated",
+      "hasMoreElements and nextElement keep their Enumeration contract, including NoSuchElementException after the last key"
+    ],
+    "why_allowed": "Inference from absence: neither Hashtable.keys() nor the inherited Dictionary.keys() contract promises any order; they require only that all keys are generated.",
+    "source": "",
+    "quote": ""
+  },
+  "feasibility": {
+    "alternative_number": 1,
+    "decision": "eligible_for_external_review",
+    "reason": "The alternative behavior - enumerating keys in a different order - is permitted by the documentation. The Hashtable.keys() method does not specify key ordering, only that all keys present at the time of the call will be enumerated. This aligns with doc1.p1 and doc9.p1 which state that an enumeration is returned containing all keys, without specifying their order. The implementation uses a hash table structure where entries are stored in buckets based on hash codes, and the Enumerator class iterates through these buckets, which can result in different orders depending on internal implementation details like bucket layout or traversal order. This behavior is consistent with the lack of ordering guarantees.",
+    "change_point": "The returned Enumeration object's iteration order can be changed by modifying how the Enumerator traverses the internal hash table structure. Specifically, changes to the traversal logic within the Enumerator class (which is instantiated in getEnumeration) would affect the order of keys returned by nextElement().",
+    "conditions": [
+      "The Hashtable instance must have two or more keys",
+      "The Hashtable must not be structurally modified during enumeration",
+      "The keys() method is called on an unmodified Hashtable"
+    ],
+    "tests": [
+      "Verify that all keys present in the Hashtable at the time of calling keys() are enumerated exactly once by the returned Enumeration",
+      "Confirm that no additional or missing keys appear in the enumeration sequence",
+      "Ensure that hasMoreElements() and nextElement() maintain their expected behavior (true until last element, throws NoSuchElementException after last element)",
+      "Validate that the enumeration is not fail-fast as per doc4 - modifications during enumeration do not cause exceptions but have undefined results"
+    ]
+  },
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/bundles/0c02b6f6f84325ac3625.json",
+    "sha256": "ebed895240335dea8f63ad5b67866ffad6e489728b63aa6ab6b81591a226586f"
+  },
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/reviewed-classification.json",
+    "sha256": "75c676290f2f6d3b67b940b1a419ddaf452a5c2f6da59c7c4ed1d6f0c40c2418"
+  },
+  "implementation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/expansion/implementation.json",
+    "sha256": "87f31fe70d6f21e7c86cd49e50715d7d44b1882c0af4423aebd3ba24ec14c0c2"
+  },
+  "assessment": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/assessment/result.json",
+    "sha256": "a7c5c98eea2540faf7ab8ed314f9c586ff465444543867b23e295309eb5dca2d"
+  }
+}

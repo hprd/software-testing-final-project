@@ -1,0 +1,22 @@
+{
+  "status": "incomplete",
+  "errors": [
+    "Fact does not cite this passage: doc1.p2",
+    "Fact does not cite this passage: doc1.p6",
+    "Promise passage has no extracted fact: doc1.p8",
+    "Promise passage has no extracted fact: doc1.p9",
+    "Promise passage has no extracted fact: doc1.p10",
+    "Promise passage has no extracted fact: doc1.p11",
+    "Promise passage has no extracted fact: doc1.p12"
+  ],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "no_reference",
+    "api": "java.nio.file.Files.list(java.nio.file.Path)"
+  },
+  "requirements": [],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review"
+}

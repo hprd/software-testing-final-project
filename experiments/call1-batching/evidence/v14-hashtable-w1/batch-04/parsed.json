@@ -1,0 +1,117 @@
+{
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "Tests if this enumeration contains more elements",
+      "conditions": "When calling hasMoreElements on an Enumeration returned by Hashtable.keys()",
+      "source": "doc17.p1",
+      "quote": "Tests if this enumeration contains more elements."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Returns true if and only if this enumeration object contains at least one more element to provide; false otherwise",
+      "conditions": "When calling hasMoreElements on an Enumeration returned by Hashtable.keys()",
+      "source": "doc17.p2",
+      "quote": "@return  true if and only if this enumeration object\n          contains at least one more element to provide;\n         false otherwise."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Returns the next element of this enumeration if this enumeration object has at least one more element to provide",
+      "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys()",
+      "source": "doc18.p1",
+      "quote": "Returns the next element of this enumeration if this enumeration\nobject has at least one more element to provide."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Returns the next element of this enumeration",
+      "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys() and there is a next element",
+      "source": "doc18.p2",
+      "quote": "@return     the next element of this enumeration."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Throws NoSuchElementException if no more elements exist",
+      "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys() and there are no more elements",
+      "source": "doc18.p3",
+      "quote": "@exception  NoSuchElementException  if no more elements exist."
+    },
+    {
+      "kind": "permission",
+      "promise": "Returns an Iterator that traverses the remaining elements covered by this enumeration",
+      "conditions": "When calling asIterator on an Enumeration returned by Hashtable.keys()",
+      "source": "doc19.p1",
+      "quote": "Returns an Iterator that traverses the remaining elements\ncovered by this enumeration. Traversal is undefined if any methods\nare called on this enumeration after the call to asIterator."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The default implementation returns an Iterator whose hasNext method calls this Enumeration's hasMoreElements method, whose next method calls this Enumeration's nextElement method, and whose remove method throws UnsupportedOperationException",
+      "conditions": "When calling asIterator on an Enumeration returned by Hashtable.keys()",
+      "source": "doc19.p3",
+      "quote": "@implSpec\nThe default implementation returns an Iterator whose\nhasNext method calls this Enumeration's\nhasMoreElements method, whose next\nmethod calls this Enumeration's nextElement method, and\nwhose remove method throws\nUnsupportedOperationException."
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc17.p1",
+      "kind": "background",
+      "facts": [
+        1
+      ],
+      "reason": "This passage provides background information about the hasMoreElements method's purpose but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()"
+    },
+    {
+      "source": "doc17.p2",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "This passage guarantees the return value of hasMoreElements for an Enumeration returned by Hashtable.keys()"
+    },
+    {
+      "source": "doc18.p1",
+      "kind": "background",
+      "facts": [
+        3
+      ],
+      "reason": "This passage provides background information about nextElement's behavior but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()"
+    },
+    {
+      "source": "doc18.p2",
+      "kind": "promise",
+      "facts": [
+        4
+      ],
+      "reason": "This passage guarantees what nextElement returns for an Enumeration returned by Hashtable.keys()"
+    },
+    {
+      "source": "doc18.p3",
+      "kind": "promise",
+      "facts": [
+        5
+      ],
+      "reason": "This passage guarantees the exception thrown when calling nextElement on an Enumeration returned by Hashtable.keys() with no more elements"
+    },
+    {
+      "source": "doc19.p1",
+      "kind": "permission",
+      "facts": [
+        6
+      ],
+      "reason": "This passage allows returning an Iterator that traverses remaining elements, which is a behavior permitted for the Enumeration returned by Hashtable.keys()"
+    },
+    {
+      "source": "doc19.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage provides an API note with example usage but does not contribute to a promise or permission regarding the result of Hashtable.keys()"
+    },
+    {
+      "source": "doc19.p3",
+      "kind": "background",
+      "facts": [
+        7
+      ],
+      "reason": "This passage describes implementation details that are not part of the API contract for Hashtable.keys() but provides background on how asIterator is implemented"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "budget": 7,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/batch-01/request.json",
+      "sha256": "db2c51dec3c2cf429f2370b8cebf92cfc410a795dd3e83ff5e3f6e55e915a8c2"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/batch-02/request.json",
+      "sha256": "3072b24c145de867419df4d4cf3a8ec5b03a8451636fccbc54193cac51ff6c6a"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/batch-03/request.json",
+      "sha256": "54941efe971840f92205015e0f2f4a18730417d7b4a070824d541a7f3c0044ae"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/batch-04/request.json",
+      "sha256": "b29e725d2be8c4e73d36688989e25e00c2a757a888e181cee8a5b4015dcde265"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/batch-05/request.json",
+      "sha256": "14fc4cca1f1e4bf820a4ec18f04c7c09362ec4b9b080a3a0d9d22a62b6cf986b"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/classification/proposal/request.json",
+      "sha256": "62bfd9ad7c1461e0427aa546566efc233707b22ab46db31a9139b2cbe2a6a608"
+    },
+    {
+      "stage": "implementation_assessment",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19/assessment-1200/request.json",
+      "sha256": "178eea1469ed82a7976fd29a43c1fe8d512d4a035c225fb26e9a42544251479b"
+    }
+  ]
+}

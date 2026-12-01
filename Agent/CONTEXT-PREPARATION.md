@@ -32,7 +32,7 @@ python3.11 Agent/prepare_context.py \
   --main-class DeclaredMethodsFixture
 ```
 
-`documentation` is the default stage. The tested JDK is locally available at `/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10`. The command requires Python 3.11 and Java 11. `--offline` requires the JavaParser 3.28.2/Gson dependencies to be populated in the selected Maven repository. Build with Maven against `Agent/context-extractor/pom.xml` using `compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`.
+`documentation` is the default stage. The tested JDK is expected at `../testing-tools/source-context-comparison/jdk-11.0.33+10`, relative to the repository root (override with `PROJECT_TOOLS` or `PROJECT_JAVA_HOME`; see `Agent/project_paths.py`). The command requires Python 3.11 and Java 11. `--offline` requires the JavaParser 3.28.2/Gson dependencies to be populated in the selected Maven repository. Build with Maven against `Agent/context-extractor/pom.xml` using `compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`.
 
 `--check-existing-support` defaults **on**. Reconstruction uses `--no-check-existing-support`; compiler inventory still runs. The initial matcher skips only recorded, directly instrumented, zero-argument `java.lang.Class` array methods on the exact audited JDK/source scope after checking the NonDex revision, source hashes and probe evidence. It reads [wiki verification evidence](../NonDex.wiki/SUPPORTED-APIS.md). Other methods, paths, dimensions and mismatched runtimes remain `coverage_unknown`. General coverage matching and reuse of validated extensions remain future work.
 
@@ -50,7 +50,7 @@ Outputs include `calls.jsonl`, `groups.json`, `bundles/<api-id>.json`, backend r
 
 `ApiDocumentation.java` resolves the exact method, prioritizes its raw comment and declaring-type comment, and collects matching ancestor contracts with generic parameter substitution. It preserves original `inheritDoc` passages instead of fabricating a merged quotation. Inline method links are resolved conservatively; missing and ambiguous references remain explicit. Navigation (`@see`) and type-wide links are recorded without recursively crawling all of them.
 
-The initial policy includes local `package-info.java` sections for selected HTML anchors, plus an explicit stream terminology rule for the Ordering section when a stream method mentions encounter order. Returned interface contracts are considered; at most eight declared interface methods are included automatically. These are initial relevance rules, not a general doclet or proven complete contract closure. External specifications, unsupported links, larger protocols and budgets remain visible in reference/selection records or gaps.
+The initial policy includes local `package-info.java` sections for selected HTML anchors, plus an explicit stream terminology rule for the Ordering section when a stream method mentions encounter order. Returned interface contracts are considered; at most eight declared interface methods are included automatically. Since relevance policy v2 (December 1, 2026), links found *inside* the returned type's documentation (its type comment and member comments) are recorded with the reason "Link inside returned-type documentation" but not expanded. Links in the target method's own or inherited contract are still followed. On the Hashtable.keys() and Files.list(Path) fixtures this removed out-of-scope members such as `JarFile.entries()`, `Iterator.remove()`, `Collection.stream()` and the primitive streams, reducing model passages from 56 to 34 and from 87 to 44. These are initial relevance rules, not a general doclet or proven complete contract closure. External specifications, unsupported links, larger protocols and budgets remain visible in reference/selection records or gaps.
 
 Documentation bundles contain `implementation: []`. JavaParser necessarily parses source files to locate comments; this stage does not traverse implementation dependencies or put method bodies in Call 1. Native implementation gaps arise later, during source expansion.
 
@@ -83,6 +83,27 @@ The current prompt (`extension-v2-docs-first-14-focused-review` in `analyze_api.
 The runner persists exact requests, responses, server metadata, actual templated prompt/token counts and checks. It checks the 16K context budget before inference, rejects truncation, and checks IDs/shape and quotations against raw Javadoc after rendering documentation and quotes as plain text with the same renderer. HTML formatting tags, comment decoration, code/literal wrappers and whitespace are ignored; HTML entities are decoded and Javadoc links use their visible label (or target if unlabeled). The model is given this rendered text to copy. Words, case, punctuation and meaningful literal symbols such as `<clinit>`, `List<T>` and multiplication stars must still match a continuous plain-text passage. Paraphrases, omitted words and inserted ellipses fail. Original excerpts and hashes are never changed. The saved third response now passes six fact quotes and both ordering quotes, but its abbreviated security quote still fails; this revalidation made no model request and did not replace the historical result. Successful structure/evidence checks still leave `semantic_validation: not_established` and require review. A negative classification is not proof of determinism.
 
 See the [recorded reconstruction attempts](../experiments/documentation-first/RESULTS.md). An earlier live first pass (attempt 5, prompt v9) returned `alternatives_found` and passed JSON/source/plain-text quotation checks. It still produced two overlapping ordering proposals, omitted supplied security and empty-result guarantees, and gave no concrete pair of example outcomes. Status remains `classification_proposal_requires_review`; that uncorrected answer is not eligible for current expansion. A separately attributed reviewed development input subsequently exercised Call 2; see the Class experiment. Earlier failed attempts and subsequent revalidations are preserved.
+
+### Prefilled passage table and constrained output (prompt v13)
+
+Prompt `extension-v2-docs-first-13-prefilled-coverage` adds `passage_table`, the ordered list of every model passage ID. It also sends a JSON schema through the server's `response_format`; llama.cpp compiles it into a decoding grammar. The schema:
+- requires every response field;
+- limits fact sources to real passage IDs and fact kinds to the five allowed values;
+- requires exactly two outcomes per alternative;
+- forces `coverage` to contain exactly one row per passage, in table order, with that ID fixed.
+
+A passage can no longer be silently skipped. The schema cannot make labels correct, tie facts to the right passages, or validate quotations; the quotation and coverage gates below still decide acceptance. `--unconstrained-output` sends the same prompt without the schema, for comparison. This llama.cpp build rejects `"items": false`, so the tuple length is fixed with `minItems`/`maxItems` instead.
+
+### Batched Call 1 (prompt v16)
+
+`batched_call1.py` keeps the bundle and gates but changes how the answer is produced:
+- **Deterministic accounting:** passages that are only a navigation or version tag (`@see`, `@since`, `@author`, `@version`, `@serial*`) are marked background, with a recorded reason.
+- **Batches:** the rest go to the model in batches of about 8. The target method's own contract is supplied as read-only context.
+- **Schema rules:** each row's facts are nested inside it. Background and unclear rows must be empty, and promise and permission rows must carry at least one fact. `@return`, `@throws` and `@exception` rows can only be promise or permission.
+- **Merge:** each fact's source is set to its row's passage. Exact duplicates within a passage are merged and recorded; the same statement from different passages is kept and counted for review.
+- **Proposal:** a final request proposes alternatives from the merged facts.
+
+This removes self-contradictory rows by construction. It cannot detect requirements labeled background; that needs a reference record.
 
 ## Guarantee coverage and duplicate proposals
 
@@ -136,9 +157,13 @@ Both expansion and assessment accept `--reviewed-input` for a record with status
 
 For standalone extraction research, `prepare_context.py --stage implementation` retains the earlier eager mode. Add `--return-path-only` to use the new heuristic. This explicit mode bypasses classification and must not be described as a model-approved expansion.
 
+## Default generation and validation
+
+After feasibility assessment and review of the selected contract, the default design uses Call 3 to generate a payload and guard. Tooling checks, compiles, composes and exercises the candidate. Actionable failure diagnostics can trigger one repair, with the same checks rerun on the revised payload. Independent review gates enabling a passing entry. The standalone registry generator implements this loop and currently takes the documentation, classification and selected alternative as explicit inputs. The scoped extension entry point connects Call 2 to generation through a candidate-bound approval. [Registry commands](README.md#model-written-registry-entries), [default design](../PROJECT_OVERVIEW.md#model-calls-and-execution).
+
 ## Calls 3 and 4 for the scoped Class experiment
 
-`code_perturbation.py` adds separate code-generation and code-review requests for the reviewed Class ordering case. It is a constrained synthesis experiment with specified helper/transformer interfaces, not a general API-code generator. It verifies the documentation/classification/implementation/assessment identity chain and supplies original documentation, every retained guarantee, the selected proposal, source excerpts, gaps, provisional Call 2 result and interface requirements. The reference helper, reference transformer and control sources are withheld.
+These are historical replay commands. `code_perturbation.py` uses separate code-generation and model-review requests for the reviewed Class ordering case and fixed helper/transformer interfaces. It verifies the documentation/classification/implementation/assessment identity chain and supplies original documentation, every retained guarantee, the selected proposal, source excerpts, gaps, provisional Call 2 result and interface requirements. The reference helper, reference transformer and control sources are withheld.
 
 Using the retained Class inputs from the project root:
 
@@ -163,8 +188,8 @@ After reviewing the actual files, run the independent controls with the candidat
 
 ```sh
 python3.11 experiments/class-ordering/run.py \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
-  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm ../testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
   --generation experiments/class-ordering/build/new-generation \
   --code-review experiments/class-ordering/build/new-review/result.json \
   --output experiments/class-ordering/build/new-generated-execution
@@ -193,6 +218,4 @@ python3.11 Agent/tests/test_contract_coverage.py
 
 The checks cover grouping, support defaults/bypass, source integrity, helper/native boundaries, docs/body isolation, inherited generic contracts, exact overloads, linked/package definitions, cache hit/rebasing/invalidation/corruption, conditional expansion, request separation, provenance/quotation gates and token-budget rejection. Model responses in interface tests are deterministic fakes, not evidence of classification accuracy.
 
-The legacy coordinator is unchanged by these standalone stages. Automated context-request fulfillment, a shared enforced multi-request budget, externally reviewed reference suites, code generation/verification, validated implementation caching and NonDex integration remain unfinished. Preserve all attempts and apply the [design's request budget](../PROJECT_OVERVIEW.md#6-control-request-counts-and-retries) manually until a coordinator enforces it.
-
-The next implementation milestone is [helper-only generation with bounded execution feedback](../PROJECT_OVERVIEW.md#immediate-next-steps-generated-helper-with-bounded-feedback). The two-file commands above retain the original experiment interface. The separate [helper feedback runner](../experiments/class-ordering/README.md#helper-only-bounded-feedback-experiment) implements the smaller loop, using a frozen assistant-reviewed contract, unchanged generated helper and deterministic interception.
+The legacy coordinator remains separate from these stages. Automated context-request fulfillment, independently reviewed reference suites and validated implementation caching remain open. The registry generator enforces one initial generation request and at most one repair. The [scoped extension entry point](../experiments/registry-generation/README.md#run-the-review-gated-pipeline) supplies the shared pipeline ledger.

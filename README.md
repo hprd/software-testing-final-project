@@ -2,11 +2,11 @@
 
 This project explores using LLMs to automate adding Java API perturbation support to **NonDex**, with **ChaosAPI** as future work. The intended workflow identifies API usage, analyzes documentation for specification-permitted variations, generates and validates perturbations, and runs existing tests with expanded tool coverage. The aim is to reduce manual effort and expose assumptions that can cause flaky tests.
 
-- [Experiments](experiments/README.md): manual perturbations and live specification-classification pilots.
-- [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md): purpose, terminology, intended workflow, design considerations, and general roadmap.
-- [Immediate working milestone](PROJECT_OVERVIEW.md#immediate-working-milestone): shortest path to a working perturbation, with [pipeline suggestions and tool alternatives](PROJECT_OVERVIEW.md#pipeline-assessment-and-alternatives).
-- [HANDOFF.md](HANDOFF.md): current progress, latest work, limitations, directory guide, next steps, and reproduction details.
+- [Project overview](PROJECT_OVERVIEW.md) covers the research goal, pipeline design, and roadmap.
+- [Current progress and handoff](HANDOFF.md#project-standing) records what the prototype has demonstrated and what remains.
+- [Experiments](experiments/README.md) indexes the manual witnesses, reconstruction controls, and model-generated registry work.
 - [Agent/README.md](Agent/README.md): commands for the research prototype.
+- [TACC-SETUP.md](TACC-SETUP.md): running on a TACC GPU node, plus the current next steps.
 - [NonDex API support](NonDex.wiki/SUPPORTED-APIS.md): audited coverage of the pinned tool.
 
 ## Clone the project
@@ -27,6 +27,25 @@ this from the project root:
 ```bash
 git submodule update --init --recursive
 ```
+
+## Tool locations
+
+Paths inside the repository are relative to its root. External tools are expected in one folder,
+`testing-tools/`, next to the checkout:
+
+```text
+<parent>/software-testing-final-project/      this repository
+<parent>/testing-tools/
+    source-context-comparison/jdk-11.0.33+10/  pinned Temurin JDK 11
+    apache-maven-3.9.9/                         Maven
+    maven-repository/                           offline Maven repository
+    nondex-stock-f1f407c/                       pinned stock NonDex JARs (v1 companion only)
+```
+
+To use other locations, set `PROJECT_TOOLS` (the whole folder) or individual variables
+(`PROJECT_JAVA_HOME`, `PROJECT_MAVEN`, `PROJECT_MAVEN_REPO`, `PROJECT_STOCK_NONDEX_JARS`,
+`PROJECT_JAVA21_HOME`). `python3.11 Agent/project_paths.py` prints the resolved paths and whether
+each exists. The local model's weights and build live under `local-llm/` (see its README).
 
 ## Pull project updates
 

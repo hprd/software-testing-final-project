@@ -1,0 +1,4 @@
+Exception in thread "main" java.lang.AssertionError: payload must produce a different order: [a, b, c]
+	at registryprobe.FilesListProbe.check(FilesListProbe.java:30)
+	at registryprobe.FilesListProbe.contracts(FilesListProbe.java:59)
+	at registryprobe.FilesListProbe.main(FilesListProbe.java:161)

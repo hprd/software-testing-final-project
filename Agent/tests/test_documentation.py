@@ -1,4 +1,5 @@
 """Integration checks for docs-only extraction, inheritance, references and cache validity."""
+import sys as _sys, pathlib as _pathlib; _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1])); import project_paths  # noqa: E402
 import hashlib
 import json
 import os
@@ -7,10 +8,10 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = os.environ['CONTEXT_TEST_JAVA_HOME']
+JAVA = os.environ.get('CONTEXT_TEST_JAVA_HOME', str(project_paths.JAVA_HOME))
 common = ['python3.11', str(ROOT/'prepare_context.py'), '--java-home', JAVA, '--offline', '--no-check-existing-support',
-          '--maven', os.environ.get('CONTEXT_TEST_MAVEN', 'mvn')]
-if os.environ.get('CONTEXT_TEST_MAVEN_REPO'): common += ['--maven-repo', os.environ['CONTEXT_TEST_MAVEN_REPO']]
+          '--maven', os.environ.get('CONTEXT_TEST_MAVEN', str(project_paths.MAVEN))]
+common += ['--maven-repo', os.environ.get('CONTEXT_TEST_MAVEN_REPO', str(project_paths.MAVEN_REPO))]
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp);cache = tmp/'cache'
     def run(name, source, selected, *extra):

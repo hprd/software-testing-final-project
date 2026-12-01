@@ -10,8 +10,9 @@ import datetime
 import documentation_text
 import documentation_selection
 import contract_coverage
+import model_request_budget
 
-VERSION = 'extension-v2-docs-first-14-focused-review'
+VERSION = 'extension-v2-docs-first-14-focused-review-prefilled'
 QUOTATION_RULES = '''Quote plain documentation text. Leave out HTML tags, Javadoc comment asterisks, comment markers and formatting wrappers such as {@code ...}; keep the words inside them. For a link, use its visible label. Write decoded characters, such as & instead of &amp;. Line breaks, indentation and spacing do not matter. Copy a short continuous passage, keeping its words, capitalization and punctuation. Do not paraphrase, skip words or insert ellipses. Keep literal symbols that are part of the text, such as <clinit>, List<T> and multiplication asterisks. The documentation supplied below is already rendered as plain text.'''
 SYSTEM = '''Your role is to read the provided Java API documentation, source implementation when supplied, and related context.
 Look for alternative behaviors allowed by the documentation. We call this a nondeterministic specification: the same input can have more than one valid result. For example, an API may return an array whose element order is unspecified. Different orders can then be valid, provided the required elements are preserved.
@@ -25,7 +26,7 @@ Work systematically through the supplied documentation for the exact API, its re
 - A required outcome remains a guarantee when it applies only under an if-condition; state the condition precisely. An explicitly allowed choice is a permission only under its stated conditions. No guarantee about one property does not remove guarantees about other properties.
 - alternatives: possible different observable return behaviors. Describe the behavior and the same valid input, receiver and state in conditions; supply exactly two distinct concrete example outcomes in outcomes. List preserved guarantees and explain why both outcomes are allowed. If two distinct outcomes or their shared context cannot be supported, omit that proposal and describe the missing information.
 - missing_information: for each unresolved material issue, identify the relevant passage ID or missing source, its affected condition or receiver, and a specific question or fact a reviewer must resolve. Do not present an unresolved claim as a verified guarantee or permission. Use an empty list if nothing is missing.
-- coverage: account for EVERY supplied passage once. Use promise for a requirement, permission for an allowed choice, background for explanatory material, or unclear if you cannot decide. Give the numbers of facts extracted from that passage (counting from 1) and explain your choice. Do not label a requirement as background to avoid extracting it.
+- coverage: passage_table lists every supplied passage ID in order. Return exactly one coverage row per passage_table entry, in the same order, with that ID as source; the output format enforces this. Use promise for a requirement, permission for an allowed choice, background for explanatory material, or unclear if you cannot decide. Give the numbers of facts extracted from that passage (counting from 1) and explain your choice. Do not label a requirement as background to avoid extracting it.
 Before proposing alternatives, use guarantee_checklist to extract returned contents/exclusions and multiplicity; order and relationships to inputs or state; empty and special-input rules; every exception and each distinct condition branch; and other applicable guarantees. Separate conditional branches into atomic facts, keeping each trigger, exception and scope together. Quote enough to support the complete claim. A checklist item absent from the supplied text is not a guarantee; note material missing sources or applicability as unknown. Unclear passages must go in missing_information and need review.
 For each fact and alternative, give the source documentation ID and a short exact quote. If an alternative is only an inference, explain that in why_allowed and leave source and quote empty. Missing documentation alone does not establish permission.
 Include all required promises; do not omit them to keep the list short. List at most 3 distinct alternative behaviors. Zero, one or two alternatives is completely fine; do not try to fill three entries. One proposal describes one thing that may change. Ordering across calls, JVMs, class loaders or particular method types is ONE ordering proposal; combine its situations in conditions/examples. Before answering, merge entries about the same idea. Only propose observable changes for the same valid input/context, not different internal storage with identical behavior. Every alternative must comply with every applicable guarantee, even if its preserves list does not repeat it; a permission or lack of guarantee is not an obligation to exhibit a particular behavior. In preserves, write guarantees in plain language.''' + '\n' + QUOTATION_RULES
@@ -105,10 +106,46 @@ def recorded_java_version(bundle, path):
 
 
 def classification_input(bundle, version):
+    documents = model_documents(bundle['documentation'])
     return {'api': bundle['api']['owner'] + '.' + bundle['api']['signature'],
-            'java_version': version, 'documentation': model_documents(bundle['documentation']),
+            'java_version': version, 'documentation': documents,
+            'passage_table': [d['id'] for d in documents],
             'limitations': model_limitations(bundle['gaps']), 'guarantee_checklist': contract_coverage.CHECKLIST,
             'output_structure': CLASSIFY_SHAPE}
+
+
+def classification_schema(passage_ids):
+    """JSON schema for server-side constrained decoding of Call 1 (prompt v13).
+
+    It forces the response shape and one coverage row per passage, in passage_table
+    order, so a passage cannot be silently skipped. It cannot force correct labels,
+    fact/passage cross-references or quotations; the existing gates still check those.
+    """
+    text = {'type': 'string'}
+    strings = {'type': 'array', 'items': text}
+    fact = {'type': 'object', 'additionalProperties': False,
+            'required': ['kind', 'promise', 'conditions', 'source', 'quote'],
+            'properties': {'kind': {'enum': ['guarantee', 'permission', 'no_guarantee', 'undefined_condition', 'unspecified_condition']},
+                           'promise': text, 'conditions': text, 'source': {'enum': list(passage_ids)}, 'quote': text}}
+    alternative = {'type': 'object', 'additionalProperties': False,
+                   'required': ['behavior', 'conditions', 'outcomes', 'preserves', 'why_allowed', 'source', 'quote'],
+                   'properties': {'behavior': text, 'conditions': text,
+                                  'outcomes': {'type': 'array', 'items': text, 'minItems': 2, 'maxItems': 2},
+                                  'preserves': {'type': 'array', 'items': text, 'minItems': 1},
+                                  'why_allowed': text, 'source': {'enum': list(passage_ids) + ['']}, 'quote': text}}
+    row = lambda ident: {'type': 'object', 'additionalProperties': False, 'required': ['source', 'kind', 'facts', 'reason'],
+                         'properties': {'source': {'const': ident},
+                                        'kind': {'enum': ['promise', 'permission', 'background', 'unclear']},
+                                        'facts': {'type': 'array', 'items': {'type': 'integer', 'minimum': 1}},
+                                        'reason': text}}
+    return {'type': 'object', 'additionalProperties': False,
+            'required': ['status', 'facts', 'alternatives', 'missing_information', 'coverage'],
+            'properties': {'status': {'enum': ['alternatives_found', 'none_found', 'unclear']},
+                           'facts': {'type': 'array', 'items': fact, 'maxItems': 64},
+                           'alternatives': {'type': 'array', 'items': alternative, 'maxItems': 3},
+                           'missing_information': strings,
+                           'coverage': {'type': 'array', 'prefixItems': [row(i) for i in passage_ids],
+                                        'minItems': len(passage_ids), 'maxItems': len(passage_ids)}}}
 
 
 def check_quote(row, docs):
@@ -230,6 +267,8 @@ def main():
     p.add_argument('--timeout', type=int, default=900)
     p.add_argument('--context-window', type=int, default=16384)
     p.add_argument('--max-output-tokens', type=int, default=4096)
+    p.add_argument('--request-ledger', type=Path)
+    p.add_argument('--unconstrained-output', action='store_true', help='Call 1 without the v13 response schema (for comparison)')
     a = p.parse_args()
     if bool(a.implementation) != bool(a.classification): p.error('Implementation and classification must be supplied together')
     if a.legacy_reviewed_schema and not a.reviewed_input: p.error('--legacy-reviewed-schema requires --reviewed-input')
@@ -258,8 +297,6 @@ def main():
         if a.reviewed_input:
             review = previous['development_review']
             payload['development_review'] = {k: review[k] for k in ('reviewer', 'scope', 'corrections')}
-            payload['original_model_classification'] = json.loads(
-                (a.classification.parent / review['original_classification']).read_text())['parsed']
     out = a.output;out.mkdir(parents=True, exist_ok=False)
     record = {'stage':stage, 'prompt_version':VERSION, 'status':'in_progress', 'model':a.model,
               'documentation_sha256':sha(a.documentation),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -271,6 +308,7 @@ def main():
     if a.reviewed_input:
         record['candidate_origin'] = 'reviewed_development_input'
         record['candidate_schema'] = 'legacy_reviewed_replay' if a.legacy_reviewed_schema else 'typed_facts_two_outcomes'
+        record['original_classification_sha256'] = review['original_classification_sha256']
     write(out/'result.json', record)
     source_map = {model['id']: original for model, original in model_entries(bundle['documentation'])}
     if implementation:
@@ -284,6 +322,9 @@ def main():
         with urllib.request.urlopen(req,timeout=a.timeout) as response:return json.load(response)
     messages=[{'role':'system','content':SYSTEM},{'role':'user','content':(ASSESS if a.implementation else CLASSIFY)+'\nINPUT JSON:\n'+json.dumps(payload,ensure_ascii=False)}]
     body={'model':a.model,'temperature':0,'max_tokens':a.max_output_tokens,'messages':messages}
+    if not a.implementation and not a.unconstrained_output:
+        body['response_format']={'type':'json_schema','json_schema':{'name':'call1_classification','schema':classification_schema(payload['passage_table'])}}
+    record['constrained_output']='response_format' in body
     write(out/'request.json',body)
     try:
         write(out/'server-models.json',request('/v1/models'))
@@ -291,6 +332,7 @@ def main():
         tokens=request('/tokenize',{'content':rendered['prompt'],'parse_special':True,'add_special':False})
         record['prompt_tokens']=len(tokens['tokens']);record['max_output_tokens']=a.max_output_tokens
         if record['prompt_tokens']+a.max_output_tokens+64>a.context_window:raise ValueError('Request exceeds configured context budget')
+        model_request_budget.reserve(a.request_ledger, stage, out/'request.json')
         record['model_requests']=1;write(out/'result.json',record)
         raw=request('/v1/chat/completions',body);write(out/'response.json',raw)
         if raw['choices'][0].get('finish_reason')!='stop':raise ValueError('Incomplete/truncated model response')

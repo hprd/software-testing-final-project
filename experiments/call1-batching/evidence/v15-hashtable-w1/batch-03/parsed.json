@@ -1,0 +1,52 @@
+{
+  "passages": [
+    {
+      "source": "doc15",
+      "reason": "This passage describes the general use of Enumeration in various contexts but does not specify any behavior for Hashtable.keys(). It explains what enumerations are used for, which is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16",
+      "reason": "This passage provides an API note about Enumeration being duplicated by Iterator and suggests using Iterator instead. This is background information about the interface's evolution and usage, not a specification of Hashtable.keys() behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc17.p1",
+      "reason": "This passage describes the hasMoreElements method of Enumeration, which is related to how keys are accessed but does not specify anything about the keys() method's behavior directly.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc17.p2",
+      "reason": "This passage describes what hasMoreElements returns, which is part of the Enumeration interface contract but not specific to Hashtable.keys().",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc18.p1",
+      "reason": "This passage describes the nextElement method of Enumeration, which is used to fetch keys sequentially from the enumeration returned by keys(), but it's not a specification of keys() itself.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc18.p2",
+      "reason": "This passage describes what nextElement returns, which is part of the Enumeration interface contract and not specific to Hashtable.keys().",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc18.p3",
+      "reason": "This passage specifies an exception that can be thrown by nextElement, which is related to Enumeration usage but not directly about the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc19.p1",
+      "reason": "This passage describes a method that adapts an Enumeration to an Iterator, which is background information about Enumeration's capabilities and not part of the keys() method specification.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

@@ -7,13 +7,13 @@ Requirements: Python 3.8+, a JDK with `javac` (tested on 21), and a Maven cache 
 Example (the baseline command must be last):
 
 ```bash
-cd /misc/scratch/aab5473/software-testing-final-project
+cd software-testing-final-project   # the repository root
 python3.11 Agent/run.py search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/commons-lang \
-  --baseline /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  -o -B -Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository \
+  --baseline ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  -o -B -Dmaven.repo.local=../testing-tools/maven-repository \
   '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
@@ -31,7 +31,7 @@ Use [CONTEXT-PREPARATION.md](CONTEXT-PREPARATION.md) for the standalone document
 
 The [Class working milestone](../experiments/class-ordering/README.md) adds an explicit assistant-reviewed development input, one live implementation assessment and an assistant-authored standalone return hook with passing scoped contract/security controls. Use its one-command runner to replay the executable witness. `--reviewed-input` preserves the original model answer and corrections while retaining all current evidence gates. Local Qwen did not generate the patch, and it is not integrated into NonDex.
 
-`code_perturbation.py` adds recorded Call 3 generation, Call 4 review and one bounded repair for the scoped Class case. It preserves exact Qwen files, excludes reference/control source from model input and shares a ten-request experiment ledger. [Commands](CONTEXT-PREPARATION.md#calls-3-and-4-for-the-scoped-class-experiment) describe separate generation, review and candidate compilation/execution. The [Qwen experiment](../experiments/class-ordering/QWEN-RESULTS.md) records an incomplete first attempt, a false acceptance by the critic and a repaired candidate whose transformer still fails. These are separate from the passing reference implementation.
+The historical Class experiment used `code_perturbation.py` for generation, a separate model review labeled Call 4, and one repair. Its commands remain available for replay. The default design now uses deterministic validation and one diagnostic-driven repair through the registry generator. [Historical Class commands](CONTEXT-PREPARATION.md#calls-3-and-4-for-the-scoped-class-experiment), [registry generation](#model-written-registry-entries).
 
 ## Documentation and perturbation review queue
 
@@ -40,7 +40,7 @@ Run the contract-preparation stage after an inventory:
 ```bash
 python3.11 Agent/contracts_deep_dive.py \
   --inventory Agent/results/commons-lang/calls.jsonl \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
+  --java-home ../testing-tools/temurin-jdk21 \
   --output Agent/results/contracts
 ```
 
@@ -82,11 +82,11 @@ This may make three model calls. Successful results are retained and skipped on 
 ```sh
 python3.11 Agent/pipeline.py \
   --project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/full-pipeline \
-  --baseline /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  -o -B -Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository \
+  --baseline ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  -o -B -Dmaven.repo.local=../testing-tools/maven-repository \
   '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
@@ -144,9 +144,9 @@ The scorer reports the confusion matrix and missing cases; failed or unavailable
 ```sh
 python3.11 Agent/experiment.py --proposal hashtable-keys-two-key-reversal \
   --project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/my-hashtable-experiment --timeout 900
 python3.11 Agent/tests/test_experiment.py
 ```
@@ -166,9 +166,9 @@ python3.11 Agent/pipeline.py \
   --select 'java.util.Hashtable.keys()' --limit 1 \
   --experiment hashtable-keys-two-key-reversal \
   --experiment-project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  --maven-repo ../testing-tools/maven-repository \
   --experiment-timeout 900
 ```
 
@@ -269,11 +269,59 @@ Subject runs through `mvn nondex:nondex` are in
 [experiments/registry-extensions](../experiments/registry-extensions/README.md).
 Entries stay `"enabled": false` and are staged with `-DnondexRegistryCandidates`.
 
+## Batched Call 1
+
+`batched_call1.py` (prompt v16) runs Call 1 as independent extraction batches plus one proposal request. The merged result goes through the same quotation and coverage gates as `analyze_api.py`.
+
+```sh
+python3.11 Agent/batched_call1.py --documentation DOCS/bundles/ID.json --output OUT \
+  --batch-size 8 --workers N --server-slots N     # N concurrent batches; start the server with PARALLEL=N
+python3.11 experiments/call1-batching/run_matrix.py --output OUT   # single v13 vs batched on 1, 2, 4 slots
+python3.11 -m unittest Agent.tests.test_batched_call1               # fake endpoint, real gate
+```
+
+Each run records per-request and end-to-end timings, machine load, slot and worker counts, deterministically accounted tags and merged duplicates. Results: [experiments/call1-batching](../experiments/call1-batching/README.md).
+
+## Model-written registry entries
+
+For the two APIs with existing controls, start with the [review-gated extension command](../experiments/registry-generation/README.md#run-the-review-gated-pipeline). It connects documentation preparation, classification, source expansion, feasibility assessment and registry generation. The run records one request ledger and pauses for approval of the exact candidate before generation.
+
+`generate_registry_entry.py` has the local model write a registry entry's alternate
+behavior for an API that stock NonDex does not cover. The model receives the
+original documentation, the Call 1 facts and one selected alternative. It returns only:
+- the payload source, with a fixed class and `public static R perturb(R original)` signature;
+- guard predicates chosen from NonDex's fixed vocabulary.
+
+Deterministic tooling owns everything else:
+- the target's exact descriptor, invocation kind and return count, read from JDK bytecode;
+- the stock-overlap check, hook template and seeded choice;
+- the gates: JSON shape, guard applicability, and a source policy rejecting randomness, clocks, IO, reflection, threads, NonDex internals and recursive target calls;
+- compilation, packaging, NonDex composition and the target's control suite.
+
+One repair request is allowed, built from actionable gate, compiler, composition or control
+diagnostics. Hand-written payloads for the same API are never sent.
+
+```sh
+python3.11 Agent/generate_registry_entry.py run \
+  --target 'java/util/Hashtable.keys()Ljava/util/Enumeration;' \
+  --documentation DOCS/bundles/ID.json --classification CALL1/result.json \
+  --entry-id hashtable-keys-generated-v1 --output OUT
+python3.11 Agent/generate_registry_entry.py admit --result OUT/result.json --evidence EVIDENCE_DIR
+python3.11 -m unittest Agent.tests.test_generate_registry_entry   # fake endpoint, real controls
+```
+
+`--reviewed` marks an explicitly reviewed classification instead of raw Call 1
+output. `admit` copies a passing entry into `REGISTRY.json`, still disabled,
+with state `generated_controls_passed_requires_review`. Control suites are keyed by
+target in `nondex_registry.TARGET_SUITES`. A new target still needs a hand-written,
+contract-level probe in `extensions/probes/` before generated entries for it can
+be validated. Results: [experiments/registry-generation](../experiments/registry-generation/README.md).
+
 ## External registry planner and composer (v1, pinned NonDex)
 
 This earlier route uses the pinned stock NonDex `f1f407c` JARs, verified by hash
 (`extension_registry.PINNED_STOCK_SHA256`). They are kept outside `NonDex/` in
-`/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c/`; pass `--instrumenter`
+`../testing-tools/nondex-stock-f1f407c/` (`PROJECT_STOCK_NONDEX_JARS`); pass `--instrumenter`
 and `--runtime` elsewhere. Its tests skip when those JARs are absent.
 
 

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 314, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 305, in main
+    validate_classification(parsed,bundle)
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 157, in validate_classification
+    raise ValueError('Incomplete contract coverage: ' + '; '.join(coverage['errors']))
+ValueError: Incomplete contract coverage: Fact does not cite this passage: doc1.p1; Fact does not cite this passage: doc1.p2; Fact does not cite this passage: doc9.p1; Fact does not cite this passage: doc9.p2; Unaccounted passages: doc1.p3, doc1.p4, doc1.p5, doc1.p6, doc9.p3, doc9.p4

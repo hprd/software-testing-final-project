@@ -1,4 +1,5 @@
 """Generated transformation failure/repair with real deterministic adapter/API controls."""
+import sys as _sys, pathlib as _pathlib; _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1])); import project_paths  # noqa: E402
 import io
 import json
 import os
@@ -11,8 +12,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'Agent'))
 import helper_feedback as m
 
-JAVA=Path(os.environ.get('CONTEXT_TEST_JAVA_HOME','/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10'))
-ASM=Path(os.environ.get('CONTEXT_TEST_ASM','/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar'))
+JAVA=project_paths.JAVA_HOME
+ASM=project_paths.ASM_JAR
 REVIEW=ROOT/'experiments/class-ordering/evidence/transformation-1/paired-contract-review.json'
 VALID='''package java.lang;
 import java.lang.reflect.Method;

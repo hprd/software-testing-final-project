@@ -20,7 +20,7 @@ For the six project/JUnit documentation gaps in the original classification pilo
 
 ## Reproduce
 
-Use Python 3.11, Maven 3.9.9, and the original Temurin JDK. The installed Java 11 path had been updated to 11.0.33.1+1, so the recorded build was recovered into `/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10`. `prepare.py` refuses a mismatched source archive. On another machine, obtain that build from [the Temurin release](https://github.com/adoptium/temurin11-binaries/releases/tag/jdk-11.0.33%2B10), then set `JAVA_HOME` to its location.
+Use Python 3.11, Maven 3.9.9, and the original Temurin JDK. The installed Java 11 path had been updated to 11.0.33.1+1, so the recorded build was recovered into `../testing-tools/source-context-comparison/jdk-11.0.33+10`. `prepare.py` refuses a mismatched source archive. On another machine, obtain that build from [the Temurin release](https://github.com/adoptium/temurin11-binaries/releases/tag/jdk-11.0.33%2B10), then set `JAVA_HOME` to its location.
 
 From this experiment directory:
 
@@ -32,7 +32,7 @@ python3.11 run.py --java-home "$JAVA_HOME" --output build/new-run
 python3.11 analyze.py build/new-run
 ```
 
-Use a fresh output directory. Dependencies require network access on the first build; an appropriate populated Maven cache supports offline use. The local run used `-Dmaven.repo.local=/misc/scratch/hkp423/testing-tools/maven-repository`.
+Use a fresh output directory. Dependencies require network access on the first build; an appropriate populated Maven cache supports offline use. The local run used `-Dmaven.repo.local=../testing-tools/maven-repository`.
 
 `run.py` records commands, runtime, library JAR hashes, and harness hash. `analyze.py` checks the observed chains, documentation, field initialization, explicit ordering branch, and absence of diagnostics; it writes `summary.json` and `EXCERPTS.md`. These checks validate this extraction experiment, not all symbol resolution or contract interpretation.
 

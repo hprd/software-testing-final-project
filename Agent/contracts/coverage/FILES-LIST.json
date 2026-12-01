@@ -1,0 +1,141 @@
+{
+  "api": "java.nio.file.Files.list(java.nio.file.Path)",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "review": "Coding-assistant development reference based on experiments/registry-generation/reviewed/files-list.json and its pinned Javadoc bundle. Independent human review pending. Checks evidence and fact kinds; does not establish semantic entailment.",
+  "requirements": [
+    {
+      "name": "lazy_nonrecursive_entries",
+      "promise": "Returns a lazily populated stream whose elements are the entries in the directory; the listing is not recursive",
+      "evidence": [
+        "Return a lazily populated Stream, the elements of which are the entries in the directory.",
+        "The listing is not recursive."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "paths_resolved_against_directory",
+      "promise": "Each element is the entry name resolved against dir",
+      "evidence": [
+        "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "special_links_excluded",
+      "promise": "Special links to the directory itself and its parent are not included",
+      "evidence": [
+        "Entries representing these links are not included."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "weak_consistency",
+      "promise": "The stream is weakly consistent and may or may not reflect directory updates made after the call",
+      "evidence": [
+        "so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      ],
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ],
+      "fact_kinds": [
+        "permission"
+      ]
+    },
+    {
+      "name": "close_propagation",
+      "promise": "The stream holds an open directory, which is closed by closing the stream",
+      "evidence": [
+        "The returned stream contains a reference to an open directory.",
+        "The directory is closed by closing the stream."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "closed_stream_end",
+      "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+      "evidence": [
+        "Operating on a closed stream behaves as if the end of stream has been reached."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "read_ahead_after_close",
+      "promise": "Because of read-ahead, one or more elements may be returned after the stream is closed",
+      "evidence": [
+        "Due to read-ahead, one or more elements may be returned after the stream has been closed."
+      ],
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ],
+      "fact_kinds": [
+        "permission"
+      ]
+    },
+    {
+      "name": "traversal_io_exception",
+      "promise": "An IOException when accessing the directory after the call returns is wrapped in UncheckedIOException, thrown by the accessing method",
+      "evidence": [
+        "it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ]
+    },
+    {
+      "name": "optional_not_directory_exception",
+      "promise": "NotDirectoryException (optional specific exception) if the file could not be opened because it is not a directory",
+      "evidence": [
+        "if the file could not otherwise be opened because it is not a directory (optional specific exception)"
+      ],
+      "allowed_kinds": [
+        "promise",
+        "permission"
+      ],
+      "fact_kinds": [
+        "permission"
+      ],
+      "required_identifiers": [
+        "NotDirectoryException",
+        "optional"
+      ]
+    },
+    {
+      "name": "opening_io_exception",
+      "promise": "IOException if an I/O error occurs when opening the directory",
+      "evidence": [
+        "if an I/O error occurs when opening the directory"
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ],
+      "required_identifiers": [
+        "IOException"
+      ]
+    },
+    {
+      "name": "security_check_read",
+      "promise": "SecurityException via checkRead when the default provider is used with a security manager that denies read access",
+      "evidence": [
+        "the checkRead method is invoked to check read access to the directory."
+      ],
+      "fact_kinds": [
+        "guarantee"
+      ],
+      "required_identifiers": [
+        "SecurityException"
+      ]
+    }
+  ]
+}

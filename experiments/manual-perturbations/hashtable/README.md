@@ -37,16 +37,18 @@ These are historical recorded outcomes, not a fresh rerun. See the chronological
 
 ## Build and reproduction
 
-Run `./run-build.sh` to build the patch and check empty, singleton, membership, two-element ordering, and exhaustion. Defaults use the JDK and ASM in `/misc/scratch/aab5473/testing-tools`; override `JAVA_HOME` or `ASM` as needed. The baseline JDK order for this exact table must be `[One, Two]` for the control's expected reversed order to hold. The bytecode transformer depends on the JDK implementation and has only been checked on the recorded JDK.
+Run `./run-build.sh` to build the patch and check empty, singleton, membership, two-element ordering, and exhaustion. Defaults use the JDK and ASM in `../testing-tools` (relative to the repository root); override `JAVA_HOME` or `ASM` as needed. The baseline JDK order for this exact table must be `[One, Two]` for the control's expected reversed order to hold. The bytecode transformer depends on the JDK implementation and has only been checked on the recorded JDK.
 
 With Commons Lang at `d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8`, run the unchanged test with the patch:
 
 ```sh
-export JAVA_HOME=/misc/scratch/aab5473/testing-tools/temurin-jdk21
-export PATH="$JAVA_HOME/bin:/misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin:$PATH"
-export JDK_JAVA_OPTIONS='--patch-module=java.base=/misc/scratch/aab5473/software-testing-final-project/experiments/manual-perturbations/hashtable/build/patch'
-cd /misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang
-mvn -o -B -Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository '-Dtest=StreamsTest#testOfEnumeration' test
+# From the repository root. Tools default to ../testing-tools (see Agent/project_paths.py).
+TOOLS=${PROJECT_TOOLS:-$(cd .. && pwd)/testing-tools}
+export JAVA_HOME=${PROJECT_JAVA21_HOME:-$TOOLS/temurin-jdk21}
+export PATH="$JAVA_HOME/bin:$TOOLS/apache-maven-3.9.9/bin:$PATH"
+export JDK_JAVA_OPTIONS="--patch-module=java.base=$PWD/experiments/manual-perturbations/hashtable/build/patch"
+cd search/sources/commons-lang
+mvn -o -B -Dmaven.repo.local=$TOOLS/maven-repository '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
 Unset `JDK_JAVA_OPTIONS` before the baseline and unpatched recheck runs.

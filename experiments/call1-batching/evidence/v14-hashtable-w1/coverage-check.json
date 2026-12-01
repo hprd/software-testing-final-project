@@ -1,0 +1,22 @@
+{
+  "status": "incomplete",
+  "errors": [
+    "Background/unclear passages must not claim extracted facts: doc9.p4",
+    "Background/unclear passages must not claim extracted facts: doc12",
+    "Background/unclear passages must not claim extracted facts: doc16",
+    "Background/unclear passages must not claim extracted facts: doc17.p1",
+    "Background/unclear passages must not claim extracted facts: doc18.p1",
+    "Background/unclear passages must not claim extracted facts: doc19.p3",
+    "Every extracted fact must be linked in passage coverage"
+  ],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "no_reference",
+    "api": "java.util.Hashtable.keys()"
+  },
+  "requirements": [],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review"
+}

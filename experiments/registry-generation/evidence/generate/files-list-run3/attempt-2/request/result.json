@@ -1,0 +1,30 @@
+{
+  "attempt": "repair",
+  "endpoint": "http://127.0.0.1:18080",
+  "finish_reason": "stop",
+  "hand_written_payload_supplied": false,
+  "input_sha256": "a3fe359bcd6ca2d5dd855e70356d7fa2812f8157538a382fe61ced87b8855264",
+  "model": "local-coder",
+  "prompt_tokens": 5816,
+  "protocol": "registry-entry-generation-3",
+  "status": "response_received",
+  "timings": {
+    "cache_n": 5257,
+    "predicted_ms": 61036.441,
+    "predicted_n": 420,
+    "predicted_per_second": 6.864751501484171,
+    "predicted_per_token_ms": 145.6716968973747,
+    "prompt_ms": 12905.026,
+    "prompt_n": 559,
+    "prompt_per_second": 43.316456704542865,
+    "prompt_per_token_ms": 23.085914132379248
+  },
+  "usage": {
+    "completion_tokens": 420,
+    "prompt_tokens": 5816,
+    "prompt_tokens_details": {
+      "cached_tokens": 5257
+    },
+    "total_tokens": 6236
+  }
+}

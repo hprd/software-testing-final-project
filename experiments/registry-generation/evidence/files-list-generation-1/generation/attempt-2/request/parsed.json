@@ -1,0 +1,18 @@
+{
+  "alternative": "The first two entries in the directory listing are swapped while preserving all other entries in their original order.",
+  "guard": {
+    "context_default_filesystem": true
+  },
+  "guard_reasons": {
+    "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the conditions."
+  },
+  "java_source": "package java.nio.file;\n\nimport java.util.Spliterator;\nimport java.util.Spliterators;\nimport java.util.stream.Stream;\nimport java.util.stream.StreamSupport;\n\nclass FilesListGeneratedOrder {\n    public static Stream perturb(Stream original) {\n        return StreamSupport.stream(new SwappingSpliterator(original.spliterator()), false);\n    }\n\n    private static class SwappingSpliterator implements Spliterator {\n        private final Spliterator original;\n        private boolean swapped = false;\n        private Object first = null;\n        private Object second = null;\n        private boolean hasFirst = false;\n        private boolean hasSecond = false;\n\n        SwappingSpliterator(Spliterator original) {\n            this.original = original;\n        }\n\n        @Override\n        public boolean tryAdvance(java.util.function.Consumer action) {\n            if (!swapped) {\n                // Get first two elements\n                if (!hasFirst && original.tryAdvance(item -> {\n                    first = item;\n                    hasFirst = true;\n                })) {\n                    // If we got the first element, try to get the second\n                    if (!hasSecond && original.tryAdvance(item -> {\n                        second = item;\n                        hasSecond = true;\n                    })) {\n                        // Both elements are available, emit second first\n                        action.accept(second);\n                        swapped = true;\n                        return true;\n                    } else {\n                        // Only first element is available\n                        action.accept(first);\n                        swapped = true;\n                        return true;\n                    }\n                } else {\n                    // No elements at all\n                    return false;\n                }\n            } else if (hasSecond) {\n                // Emit the first element that was originally second\n                action.accept(first);\n                hasSecond = false; // Mark that we've used it\n                return true;\n            } else {\n                // Emit remaining elements in original order\n                return original.tryAdvance(action);\n            }\n        }\n\n        @Override\n        public Spliterator trySplit() {\n            return original.trySplit();\n        }\n\n        @Override\n        public long estimateSize() {\n            return original.estimateSize();\n        }\n\n        @Override\n        public int characteristics() {\n            return original.characteristics();\n        }\n    }\n}",
+  "preserved_guarantees": [
+    "Same paths and entry multiplicity (fact 1, 2, 3, 4)",
+    "Nonrecursive traversal (fact 1)",
+    "Special-link exclusion (fact 4)",
+    "Lazy acquisition (fact 1)",
+    "Propagated close and I/O errors (facts 8, 9, 10, 11, 12, 17)"
+  ],
+  "unresolved": []
+}

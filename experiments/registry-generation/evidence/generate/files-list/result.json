@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "request_failed",
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "error": "Incomplete or truncated model response",
+        "finish_reason": "length",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "d9a78e51ebd6ef700dbdf75278cd37224f80a2f66c33cab1a1b7486c893b7308",
+        "model": "local-coder",
+        "prompt_tokens": 5375,
+        "protocol": "registry-entry-generation-1",
+        "status": "error",
+        "timings": {
+          "cache_n": 454,
+          "predicted_ms": 448768.711,
+          "predicted_n": 3000,
+          "predicted_per_second": 6.6827297146391285,
+          "predicted_per_token_ms": 149.63945015005,
+          "prompt_ms": 88905.808,
+          "prompt_n": 4921,
+          "prompt_per_second": 55.35071454499351,
+          "prompt_per_token_ms": 18.06661410282463
+        },
+        "usage": {
+          "completion_tokens": 3000,
+          "prompt_tokens": 5375,
+          "prompt_tokens_details": {
+            "cached_tokens": 454
+          },
+          "total_tokens": 8375
+        }
+      }
+    }
+  ],
+  "classification": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/reviewed/files-list.json",
+    "sha256": "cef601867ab9d7faed59dbc8fc066ff5c71c5d9d879251e47f1a572c8f3d35b5"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/files-list/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "a26ff04ccf306362674096b1c867ccb95c95ad3e3ed056fd7a9a52713aaa0218"
+  },
+  "entry_id": "files-list-generated-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 1,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "c6fe7787d6163a76402c95bc520dd16c0f1c47e1",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-1",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

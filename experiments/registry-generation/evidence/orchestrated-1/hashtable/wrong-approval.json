@@ -1,0 +1,5 @@
+{
+  "reviewer": "coding assistant, development review",
+  "scope": "Stable Hashtable enumeration with two or more keys on pinned Java 11. Use only the fixed successful-return hook and a payload wrapping the original Enumeration. The provisional assessment suggested internal traversal edits, which are outside this scope. Mutation during enumeration remains undefined. This review authorizes a staged experiment.",
+  "candidate_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

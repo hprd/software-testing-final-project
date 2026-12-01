@@ -274,18 +274,35 @@ def validate_class(a):
     print(json.dumps(dict(status=result['status'], cases=len(result['commands']), model_requests=0)))
 
 
-ENTRY_SUITES = {
-    'hashtable-keys-reversal-v1': ('HashtableProbe', r'java\.base/java\.util\.Hashtable\.keys.*'),
-    'files-list-first-pair-swap-v1': ('FilesListProbe', r'java\.base/java\.nio\.file\.Files\.list.*'),
+# Control suites are keyed by target, not entry id, so a generated entry for the same
+# API runs the same contract-level controls as a hand-written one. The probes receive the
+# payload owner and the entry's declared guard; they assume no specific alternate order.
+TARGET_SUITES = {
+    ('java/util/Hashtable', 'keys', '()Ljava/util/Enumeration;'):
+        ('HashtableProbe', r'java\.base/java\.util\.Hashtable\.keys.*'),
+    ('java/nio/file/Files', 'list', '(Ljava/nio/file/Path;)Ljava/util/stream/Stream;'):
+        ('FilesListProbe', r'java\.base/java\.nio\.file\.Files\.list.*'),
 }
+
+
+def suite_for(entry):
+    t = entry['target']
+    key = (t['owner'], t['name'], t['descriptor'])
+    if key not in TARGET_SUITES:
+        raise ValueError('No control suite for target: ' + '.'.join(key[:2]))
+    return TARGET_SUITES[key]
 
 
 def validate_entry(a):
     record = load_record(a.compose)
     ids = [e['id'] for e in record['manifest']['entries']]
-    if a.entry not in ids or a.entry not in ENTRY_SUITES:
-        raise ValueError('Entry not composed or no control suite: ' + a.entry)
-    probe, flt = ENTRY_SUITES[a.entry]
+    if a.entry not in ids:
+        raise ValueError('Entry not composed: ' + a.entry)
+    entry = entry_of(read(record['registry']['path']), a.entry)
+    probe, flt = suite_for(entry)
+    entry_props = {'probe.entry': a.entry, 'probe.payload': entry['behavior']['owner'].replace('/', '.')}
+    for key, value in entry.get('guard', {}).items():
+        entry_props['probe.guard.' + key] = str(value).lower() if isinstance(value, bool) else value
     artifact, runtime = Path(record['artifact']['path']), Path(record['runtime']['path'])
     payload = payload_jar(record, a.entry)
     home = Path(record['java_home'])
@@ -317,7 +334,7 @@ def validate_entry(a):
             label, args, mode, seed, filter_value, start = case[:6]
             patch = [payload, runtime] if len(case) > 6 else [artifact, runtime]
             props = {'nondexMode': mode, 'nondexSeed': seed, 'nondexFilter': filter_value, 'nondexStart': start,
-                     'probe.entry': a.entry}
+                     **entry_props}
             result['commands'][label], output = java_case(out, home, patch, classes, label, [main, *args], props)
             if label.startswith(('FULL-', 'ONE-')):
                 match = re.search(r'decisions=([01]+)', output)

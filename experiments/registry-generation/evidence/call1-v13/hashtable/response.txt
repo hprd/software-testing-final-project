@@ -1,0 +1,266 @@
+{
+    "status": "alternatives_found",
+    "facts": [
+        {
+            "kind": "guarantee",
+            "promise": "The keys() method returns an enumeration of the keys in the hashtable",
+            "conditions": "When calling keys() on a Hashtable instance",
+            "source": "doc1.p2",
+            "quote": "@return  an enumeration of the keys in this hashtable."
+        },
+        {
+            "kind": "permission",
+            "promise": "The order of elements in the returned enumeration is not specified",
+            "conditions": "When enumerating over the keys of a Hashtable",
+            "source": "doc1.p1",
+            "quote": "Returns an enumeration of the keys in this hashtable. Use the Enumeration methods on the returned object to fetch the keys sequentially."
+        },
+        {
+            "kind": "no_guarantee",
+            "promise": "The returned enumeration does not guarantee fail-fast behavior",
+            "conditions": "When enumerating over the keys of a Hashtable",
+            "source": "doc4",
+            "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+        }
+    ],
+    "alternatives": [
+        {
+            "behavior": "The order in which keys are returned by the enumeration",
+            "conditions": "Same valid input (a Hashtable with the same set of keys) and state (no structural modification during enumeration)",
+            "outcomes": [
+                "Enumeration returns keys in insertion order",
+                "Enumeration returns keys in hash-based order"
+            ],
+            "preserves": [
+                "The enumeration will contain all keys from the hashtable",
+                "Each key appears exactly once in the enumeration",
+                "The enumeration is not fail-fast and does not throw ConcurrentModificationException"
+            ],
+            "why_allowed": "The documentation states that the keys are returned sequentially but does not specify an ordering. The order depends on internal hash table implementation details.",
+            "source": "doc1.p1",
+            "quote": "Returns an enumeration of the keys in this hashtable. Use the Enumeration methods on the returned object to fetch the keys sequentially."
+        },
+        {
+            "behavior": "Whether the enumeration throws NoSuchElementException when nextElement() is called after all elements are consumed",
+            "conditions": "Same valid input (a Hashtable with a known set of keys) and state (no structural modification during enumeration)",
+            "outcomes": [
+                "nextElement() throws NoSuchElementException",
+                "nextElement() behavior is undefined"
+            ],
+            "preserves": [
+                "The enumeration will contain all keys from the hashtable",
+                "Each key appears exactly once in the enumeration"
+            ],
+            "why_allowed": "The documentation explicitly states that if the hashtable is structurally modified while enumerating, results are undefined. This implies that behavior after exhausting elements may also be undefined.",
+            "source": "doc1.p1",
+            "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+        }
+    ],
+    "missing_information": [],
+    "coverage": [
+        {
+            "source": "doc1.p1",
+            "kind": "promise",
+            "facts": [1, 2],
+            "reason": "Describes the return value and behavior of keys() method including sequential access and undefined behavior under modification"
+        },
+        {
+            "source": "doc1.p2",
+            "kind": "promise",
+            "facts": [1],
+            "reason": "Explicitly states that keys() returns an enumeration of the keys in this hashtable"
+        },
+        {
+            "source": "doc1.p3",
+            "kind": "background",
+            "facts": [],
+            "reason": "Provides a reference to Enumeration class but does not add new guarantees"
+        },
+        {
+            "source": "doc1.p4",
+            "kind": "background",
+            "facts": [],
+            "reason": "References elements() method but does not add new guarantees"
+        },
+        {
+            "source": "doc1.p5",
+            "kind": "background",
+            "facts": [],
+            "reason": "References keySet() method but does not add new guarantees"
+        },
+        {
+            "source": "doc1.p6",
+            "kind": "background",
+            "facts": [],
+            "reason": "References Map interface but does not add new guarantees"
+        },
+        {
+            "source": "doc2",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes general Hashtable properties but does not affect keys() behavior directly"
+        },
+        {
+            "source": "doc3",
+            "kind": "background",
+            "facts": [],
+            "reason": "Provides example usage of get() method, not relevant to keys()"
+        },
+        {
+            "source": "doc4",
+            "kind": "promise",
+            "facts": [3],
+            "reason": "States that enumerations returned by keys() are not fail-fast and results are undefined if modified during enumeration"
+        },
+        {
+            "source": "doc5",
+            "kind": "background",
+            "facts": [],
+            "reason": "Explains fail-fast behavior limitations but does not affect keys() guarantees"
+        },
+        {
+            "source": "doc6",
+            "kind": "background",
+            "facts": [],
+            "reason": "Provides context about Hashtable's design and alternatives but does not affect keys() behavior"
+        },
+        {
+            "source": "doc7",
+            "kind": "background",
+            "facts": [],
+            "reason": "Generic type parameter documentation, not relevant to keys()"
+        },
+        {
+            "source": "doc8",
+            "kind": "background",
+            "facts": [],
+            "reason": "Generic type parameter documentation, not relevant to keys()"
+        },
+        {
+            "source": "doc9.p1",
+            "kind": "promise",
+            "facts": [1],
+            "reason": "Inherited contract from Dictionary class that keys() returns enumeration of all keys"
+        },
+        {
+            "source": "doc9.p2",
+            "kind": "promise",
+            "facts": [1],
+            "reason": "Inherited contract from Dictionary class that keys() returns an enumeration of the keys in this dictionary"
+        },
+        {
+            "source": "doc9.p3",
+            "kind": "background",
+            "facts": [],
+            "reason": "References elements() method but does not add new guarantees"
+        },
+        {
+            "source": "doc9.p4",
+            "kind": "background",
+            "facts": [],
+            "reason": "References Enumeration class but does not add new guarantees"
+        },
+        {
+            "source": "doc10",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes Dictionary class properties but does not affect keys() behavior directly"
+        },
+        {
+            "source": "doc11",
+            "kind": "background",
+            "facts": [],
+            "reason": "States that equals method should be used for key comparison but does not affect enumeration order"
+        },
+        {
+            "source": "doc12",
+            "kind": "background",
+            "facts": [],
+            "reason": "Notes that Dictionary is obsolete but does not affect current behavior of keys()"
+        },
+        {
+            "source": "doc13",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes Enumeration interface properties but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc14",
+            "kind": "background",
+            "facts": [],
+            "reason": "Provides example usage of Enumeration but does not add new guarantees"
+        },
+        {
+            "source": "doc15",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes general use cases for Enumeration but does not add new guarantees"
+        },
+        {
+            "source": "doc16",
+            "kind": "background",
+            "facts": [],
+            "reason": "Notes that Iterator is preferred over Enumeration but does not affect keys() behavior"
+        },
+        {
+            "source": "doc17.p1",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes hasMoreElements() method but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc17.p2",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes return value of hasMoreElements() but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc18.p1",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes nextElement() method but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc18.p2",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes return value of nextElement() but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc18.p3",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes exception thrown by nextElement() but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc19.p1",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes asIterator() method but does not affect keys() behavior"
+        },
+        {
+            "source": "doc19.p2",
+            "kind": "background",
+            "facts": [],
+            "reason": "Provides example usage of asIterator() but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc19.p3",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes default implementation of asIterator() but does not affect keys() behavior"
+        },
+        {
+            "source": "doc19.p4",
+            "kind": "background",
+            "facts": [],
+            "reason": "Describes return value of asIterator() but does not add new guarantees for keys()"
+        },
+        {
+            "source": "doc19.p5",
+            "kind": "background",
+            "facts": [],
+            "reason": "States version requirement for asIterator() but does not affect keys() behavior"
+        }
+    ]
+}

@@ -36,6 +36,24 @@ variables, for example:
 
 ```bash
 CONTEXT=32768 THREADS=16 THREADS_BATCH=32 PORT=8081 ./serve.sh
+```
+
+On a machine with an NVIDIA GPU and the CUDA toolkit (for example a TACC GPU node), build
+and serve with the model on the GPU:
+
+```bash
+GGML_CUDA=ON BUILD_DIR=build-cuda ./build.sh
+BUILD_DIR=build-cuda GPU_LAYERS=99 PORT=18080 ./serve.sh
+```
+
+Defaults stay CPU-only (`GGML_CUDA=OFF`, `GPU_LAYERS=0`, `BUILD_DIR=build`). Outputs can differ
+slightly between CPU and GPU even at temperature 0, so record the hardware with each run.
+
+`PARALLEL=N` starts N server slots. The context is divided among slots, so keep 16K per slot with
+`PARALLEL=4 CONTEXT=65536 ./serve.sh`. Whether concurrent requests are actually faster on this shared CPU machine is
+measured in `experiments/call1-batching/`; do not assume it.
+
+```sh
 PORT=8081 ./chat.sh 'Explain memory ownership in C++'
 ```
 

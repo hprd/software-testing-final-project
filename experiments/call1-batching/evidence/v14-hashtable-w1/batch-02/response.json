@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"facts\": [\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"The returned object is an enumeration of the keys in this hashtable\",\n      \"conditions\": \"When the keys() method is called on a Hashtable instance\",\n      \"source\": \"doc4\",\n      \"quote\": \"The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined.\"\n    },\n    {\n      \"kind\": \"permission\",\n      \"promise\": \"The order of keys in the enumeration is not specified\",\n      \"conditions\": \"When enumerating over the keys returned by keys() method\",\n      \"source\": \"doc4\",\n      \"quote\": \"The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined.\"\n    },\n    {\n      \"kind\": \"no_guarantee\",\n      \"promise\": \"Whether the enumeration supports the remove operation\",\n      \"conditions\": \"When using the Enumeration returned by keys() method\",\n      \"source\": \"doc4\",\n      \"quote\": \"The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined.\"\n    },\n    {\n      \"kind\": \"undefined_condition\",\n      \"promise\": \"Results of enumerating over keys when the hashtable is structurally modified during enumeration\",\n      \"conditions\": \"If the hashtable is structurally modified while enumerating over the keys returned by keys() method\",\n      \"source\": \"doc4\",\n      \"quote\": \"The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"The returned object is an enumeration of the keys in this dictionary\",\n      \"conditions\": \"When the keys() method is called on a Dictionary instance\",\n      \"source\": \"doc9.p1\",\n      \"quote\": \"Returns an enumeration of the keys in this dictionary. The general contract for the keys method is that an Enumeration object is returned that will generate all the keys for which this dictionary contains entries.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"The returned object is an enumeration of the keys in this dictionary\",\n      \"conditions\": \"When the keys() method is called on a Dictionary instance\",\n      \"source\": \"doc9.p2\",\n      \"quote\": \"@return  an enumeration of the keys in this dictionary.\"\n    }\n  ],\n  \"coverage\": [\n    {\n      \"source\": \"doc4\",\n      \"kind\": \"promise\",\n      \"facts\": [1, 2, 3, 4],\n      \"reason\": \"This passage defines the behavior of the keys() method in Hashtable, including that it returns an enumeration and specifies that modifications during enumeration lead to undefined results. It also implies ordering is not guaranteed.\"\n    },\n    {\n      \"source\": \"doc5\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage discusses fail-fast behavior of iterators in general, but does not directly affect the keys() method's specification for Hashtable.\"\n    },\n    {\n      \"source\": \"doc6\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage provides context about Hashtable being synchronized and its replacement by ConcurrentHashMap, but doesn't specify behavior of keys().\"\n    },\n    {\n      \"source\": \"doc7\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage defines the generic type parameter for the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys().\"\n    },\n    {\n      \"source\": \"doc8\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage defines the generic type parameter for mapped values in the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys().\"\n    },\n    {\n      \"source\": \"doc9.p1\",\n      \"kind\": \"promise\",\n      \"facts\": [5],\n      \"reason\": \"This passage provides the contract for the keys() method in Dictionary, which is inherited by Hashtable.\"\n    },\n    {\n      \"source\": \"doc9.p2\",\n      \"kind\": \"promise\",\n      \"facts\": [6],\n      \"reason\": \"This passage explicitly states what the keys() method returns in Dictionary, which is inherited by Hashtable.\"\n    },\n    {\n      \"source\": \"doc9.p3\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage references elements() method and does not add new information about keys().\"\n    }\n  ]\n}"
+      }
+    }
+  ],
+  "created": 1796109442,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1052,
+    "prompt_tokens": 1874,
+    "total_tokens": 2926,
+    "prompt_tokens_details": {
+      "cached_tokens": 716
+    }
+  },
+  "id": "chatcmpl-JuLPCL4HUOaCjSyHfJlzJUtWbn3a87Xo",
+  "timings": {
+    "cache_n": 716,
+    "prompt_n": 1158,
+    "prompt_ms": 13404.037,
+    "prompt_per_token_ms": 11.575161485319517,
+    "prompt_per_second": 86.39188328113389,
+    "predicted_n": 1052,
+    "predicted_ms": 103847.17,
+    "predicted_per_token_ms": 98.80796384395813,
+    "predicted_per_second": 10.120641708387431
+  }
+}

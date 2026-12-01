@@ -1,0 +1,31 @@
+{
+  "attempt": "initial",
+  "endpoint": "http://127.0.0.1:18080",
+  "error": "Incomplete or truncated model response",
+  "finish_reason": "length",
+  "hand_written_payload_supplied": false,
+  "input_sha256": "5d19ea4af0019fec443dae323b411484577f68528778d9bf15e0d05ab78f0e43",
+  "model": "local-coder",
+  "prompt_tokens": 5450,
+  "protocol": "registry-entry-generation-3",
+  "status": "error",
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 22291.887,
+    "predicted_n": 3000,
+    "predicted_per_second": 134.5332496975245,
+    "predicted_per_token_ms": 7.4331067022340775,
+    "prompt_ms": 1718.756,
+    "prompt_n": 5450,
+    "prompt_per_second": 3170.8980215923607,
+    "prompt_per_token_ms": 0.3153680733944954
+  },
+  "usage": {
+    "completion_tokens": 3000,
+    "prompt_tokens": 5450,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 8450
+  }
+}

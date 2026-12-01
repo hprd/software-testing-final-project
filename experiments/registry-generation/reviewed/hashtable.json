@@ -1,0 +1,86 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "keys() returns an enumeration of the keys in this hashtable",
+      "conditions": "Any call on a Hashtable",
+      "source": "doc1.p2",
+      "quote": "an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The enumeration generates all the keys for which the table contains entries",
+      "conditions": "Inherited general contract of Dictionary.keys()",
+      "source": "doc9.p1",
+      "quote": "an Enumeration object is returned that will generate all the keys for which this dictionary contains entries"
+    },
+    {
+      "kind": "undefined_condition",
+      "promise": "If the table is structurally modified while enumerating, the results of enumerating are undefined",
+      "conditions": "Structural modification during enumeration",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The key enumeration is not fail-fast",
+      "conditions": "Modification after the enumeration is created",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Successive nextElement calls return successive elements of the series",
+      "conditions": "Any Enumeration",
+      "source": "doc13",
+      "quote": "Successive calls to the nextElement method return successive elements of the series."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "hasMoreElements returns true if and only if at least one more element remains",
+      "conditions": "Any Enumeration",
+      "source": "doc17.p2",
+      "quote": "true if and only if this enumeration object contains at least one more element to provide; false otherwise."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "nextElement throws NoSuchElementException if no more elements exist",
+      "conditions": "After the last element",
+      "source": "doc18.p3",
+      "quote": "NoSuchElementException if no more elements exist."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The keys of the same unmodified table are enumerated in a different order",
+      "conditions": "The same unmodified plain Hashtable with two or more keys",
+      "outcomes": [
+        "keys() enumerates One then Two",
+        "keys() enumerates Two then One"
+      ],
+      "preserves": [
+        "every key for which the table has an entry is enumerated exactly once",
+        "no other objects are enumerated",
+        "hasMoreElements and nextElement keep their Enumeration contract, including NoSuchElementException after the last key"
+      ],
+      "why_allowed": "Inference from absence: neither Hashtable.keys() nor the inherited Dictionary.keys() contract promises any order; they require only that all keys are generated.",
+      "source": "",
+      "quote": ""
+    }
+  ],
+  "missing_information": [],
+  "development_review": {
+    "reviewer": "coding assistant (not independent human review)",
+    "date": "2026-12-01",
+    "scope": "Ordering alternative only, for registry-entry generation",
+    "original_classification": "evidence/call1-v13/hashtable/response.txt",
+    "corrections": [
+      "Kept model fact 1 (guarantee, doc1.p2) and fact 3 (doc4, not fail-fast; quote shortened to its first clause).",
+      "Removed model fact 2 (\"order not specified\", permission): its quote does not state that; order freedom is recorded as an inference in the alternative instead.",
+      "Added facts for the inherited Dictionary.keys() contract (doc9.p1), the undefined-on-modification condition (doc1.p1) and the Enumeration protocol (doc13, doc17.p2, doc18.p3).",
+      "Kept model alternative 1 (ordering), rewrote its outcomes as two concrete orders for the same input and marked it an inference (empty source/quote).",
+      "Removed model alternative 2 (NoSuchElementException after exhaustion may vary): contradicts doc18.p3."
+    ]
+  }
+}

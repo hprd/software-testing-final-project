@@ -1,0 +1,21 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-13-prefilled-coverage",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b",
+  "started_utc": "2026-12-01T11:11:09.772514+00:00",
+  "runner_sha256": "0c6b73cf8285ee6b6266bc40c748ceefbc0347e769904a23a8a1db49feae997b",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "1913b76fb63a482127a98f7355eee2f8094a78d16097f06bc1c47f62b733b756",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "c8ef9ad67f707cfeab44ff815ee48c14fc0d545a76fc925f0638c47b724b63ba",
+  "classification_sha256": "a1e2c6c05c266c37d38a740fd2c28b908d878724f499d3b59886e81aa70f6f08",
+  "candidate_origin": "reviewed_development_input",
+  "candidate_schema": "typed_facts_two_outcomes",
+  "constrained_output": false,
+  "prompt_tokens": 18685,
+  "max_output_tokens": 1200,
+  "error": "Request exceeds configured context budget"
+}

@@ -1,0 +1,66 @@
+{
+  "passages": [
+    {
+      "source": "doc8",
+      "reason": "This passage describes the generic type parameter for the Hashtable class and does not contain any statements about the behavior or result of the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc9.p1",
+      "reason": "This passage describes the general contract for the keys method in Dictionary, which is inherited by Hashtable. It states that an Enumeration object is returned that will generate all the keys for which the dictionary contains entries.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "an Enumeration object is returned that will generate all the keys for which this dictionary contains entries",
+          "conditions": "when the keys method is called on a Dictionary",
+          "quote": "Returns an enumeration of the keys in this dictionary. The general contract for the keys method is that an Enumeration object is returned that will generate all the keys for which this dictionary contains entries."
+        }
+      ]
+    },
+    {
+      "source": "doc9.p2",
+      "reason": "This passage explicitly states what the keys() method returns, which is an enumeration of the keys in the dictionary.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "an enumeration of the keys in this dictionary",
+          "conditions": "when the keys method is called on a Dictionary",
+          "quote": "@return  an enumeration of the keys in this dictionary."
+        }
+      ]
+    },
+    {
+      "source": "doc10",
+      "reason": "This passage describes the general characteristics and behavior of Dictionary, which is the abstract parent class of Hashtable. It does not contain specific information about the keys() method's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc11",
+      "reason": "This passage discusses how the equals method should be used by implementations of Dictionary to decide if two keys are the same. It does not directly specify the behavior or result of the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc12",
+      "reason": "This passage is a note about the obsolescence of the Dictionary class and suggests using the Map interface instead. It does not specify behavior or results of the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc13",
+      "reason": "This passage describes the general behavior of Enumeration objects, which is relevant to understanding what the keys() method returns but does not specify any particular behavior or result for the keys() method itself.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14",
+      "reason": "This passage provides an example of how to use Enumeration objects, which is related to the return value of keys() but does not specify behavior or results of the keys() method.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

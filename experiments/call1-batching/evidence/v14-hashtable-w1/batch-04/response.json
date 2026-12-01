@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"facts\": [\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Tests if this enumeration contains more elements\",\n      \"conditions\": \"When calling hasMoreElements on an Enumeration returned by Hashtable.keys()\",\n      \"source\": \"doc17.p1\",\n      \"quote\": \"Tests if this enumeration contains more elements.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Returns true if and only if this enumeration object contains at least one more element to provide; false otherwise\",\n      \"conditions\": \"When calling hasMoreElements on an Enumeration returned by Hashtable.keys()\",\n      \"source\": \"doc17.p2\",\n      \"quote\": \"@return  true if and only if this enumeration object\\n          contains at least one more element to provide;\\n         false otherwise.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Returns the next element of this enumeration if this enumeration object has at least one more element to provide\",\n      \"conditions\": \"When calling nextElement on an Enumeration returned by Hashtable.keys()\",\n      \"source\": \"doc18.p1\",\n      \"quote\": \"Returns the next element of this enumeration if this enumeration\\nobject has at least one more element to provide.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Returns the next element of this enumeration\",\n      \"conditions\": \"When calling nextElement on an Enumeration returned by Hashtable.keys() and there is a next element\",\n      \"source\": \"doc18.p2\",\n      \"quote\": \"@return     the next element of this enumeration.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Throws NoSuchElementException if no more elements exist\",\n      \"conditions\": \"When calling nextElement on an Enumeration returned by Hashtable.keys() and there are no more elements\",\n      \"source\": \"doc18.p3\",\n      \"quote\": \"@exception  NoSuchElementException  if no more elements exist.\"\n    },\n    {\n      \"kind\": \"permission\",\n      \"promise\": \"Returns an Iterator that traverses the remaining elements covered by this enumeration\",\n      \"conditions\": \"When calling asIterator on an Enumeration returned by Hashtable.keys()\",\n      \"source\": \"doc19.p1\",\n      \"quote\": \"Returns an Iterator that traverses the remaining elements\\ncovered by this enumeration. Traversal is undefined if any methods\\nare called on this enumeration after the call to asIterator.\"\n    },\n    {\n      \"kind\": \"no_guarantee\",\n      \"promise\": \"The default implementation returns an Iterator whose hasNext method calls this Enumeration's hasMoreElements method, whose next method calls this Enumeration's nextElement method, and whose remove method throws UnsupportedOperationException\",\n      \"conditions\": \"When calling asIterator on an Enumeration returned by Hashtable.keys()\",\n      \"source\": \"doc19.p3\",\n      \"quote\": \"@implSpec\\nThe default implementation returns an Iterator whose\\nhasNext method calls this Enumeration's\\nhasMoreElements method, whose next\\nmethod calls this Enumeration's nextElement method, and\\nwhose remove method throws\\nUnsupportedOperationException.\"\n    }\n  ],\n  \"coverage\": [\n    {\n      \"source\": \"doc17.p1\",\n      \"kind\": \"background\",\n      \"facts\": [1],\n      \"reason\": \"This passage provides background information about the hasMoreElements method's purpose but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc17.p2\",\n      \"kind\": \"promise\",\n      \"facts\": [2],\n      \"reason\": \"This passage guarantees the return value of hasMoreElements for an Enumeration returned by Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc18.p1\",\n      \"kind\": \"background\",\n      \"facts\": [3],\n      \"reason\": \"This passage provides background information about nextElement's behavior but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc18.p2\",\n      \"kind\": \"promise\",\n      \"facts\": [4],\n      \"reason\": \"This passage guarantees what nextElement returns for an Enumeration returned by Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc18.p3\",\n      \"kind\": \"promise\",\n      \"facts\": [5],\n      \"reason\": \"This passage guarantees the exception thrown when calling nextElement on an Enumeration returned by Hashtable.keys() with no more elements\"\n    },\n    {\n      \"source\": \"doc19.p1\",\n      \"kind\": \"permission\",\n      \"facts\": [6],\n      \"reason\": \"This passage allows returning an Iterator that traverses remaining elements, which is a behavior permitted for the Enumeration returned by Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc19.p2\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"This passage provides an API note with example usage but does not contribute to a promise or permission regarding the result of Hashtable.keys()\"\n    },\n    {\n      \"source\": \"doc19.p3\",\n      \"kind\": \"background\",\n      \"facts\": [7],\n      \"reason\": \"This passage describes implementation details that are not part of the API contract for Hashtable.keys() but provides background on how asIterator is implemented\"\n    }\n  ]\n}"
+      }
+    }
+  ],
+  "created": 1796109680,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1124,
+    "prompt_tokens": 1770,
+    "total_tokens": 2894,
+    "prompt_tokens_details": {
+      "cached_tokens": 989
+    }
+  },
+  "id": "chatcmpl-sZr1A5iqsxeUKBKa5Uk428zSrnJ6tBU6",
+  "timings": {
+    "cache_n": 989,
+    "prompt_n": 781,
+    "prompt_ms": 9406.029,
+    "prompt_per_token_ms": 12.043571062740078,
+    "prompt_per_second": 83.03185116694834,
+    "predicted_n": 1124,
+    "predicted_ms": 112801.783,
+    "predicted_per_token_ms": 100.44682368655387,
+    "predicted_per_second": 9.955516394630038
+  }
+}

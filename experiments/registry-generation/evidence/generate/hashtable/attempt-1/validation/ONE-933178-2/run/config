@@ -1,0 +1,11 @@
+nondexFilter=java\.base/java\.util\.Hashtable\.keys.*
+nondexMode=ONE
+nondexSeed=933178
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/hashtable/attempt-1/validation/ONE-933178-2
+nondexJarDir=.nondex
+nondexExecid=run
+nondexLogging=OFF
+test=

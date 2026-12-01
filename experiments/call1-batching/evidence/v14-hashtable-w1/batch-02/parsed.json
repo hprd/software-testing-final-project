@@ -1,0 +1,105 @@
+{
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "The returned object is an enumeration of the keys in this hashtable",
+      "conditions": "When the keys() method is called on a Hashtable instance",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+    },
+    {
+      "kind": "permission",
+      "promise": "The order of keys in the enumeration is not specified",
+      "conditions": "When enumerating over the keys returned by keys() method",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "Whether the enumeration supports the remove operation",
+      "conditions": "When using the Enumeration returned by keys() method",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+    },
+    {
+      "kind": "undefined_condition",
+      "promise": "Results of enumerating over keys when the hashtable is structurally modified during enumeration",
+      "conditions": "If the hashtable is structurally modified while enumerating over the keys returned by keys() method",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The returned object is an enumeration of the keys in this dictionary",
+      "conditions": "When the keys() method is called on a Dictionary instance",
+      "source": "doc9.p1",
+      "quote": "Returns an enumeration of the keys in this dictionary. The general contract for the keys method is that an Enumeration object is returned that will generate all the keys for which this dictionary contains entries."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The returned object is an enumeration of the keys in this dictionary",
+      "conditions": "When the keys() method is called on a Dictionary instance",
+      "source": "doc9.p2",
+      "quote": "@return  an enumeration of the keys in this dictionary."
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc4",
+      "kind": "promise",
+      "facts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reason": "This passage defines the behavior of the keys() method in Hashtable, including that it returns an enumeration and specifies that modifications during enumeration lead to undefined results. It also implies ordering is not guaranteed."
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage discusses fail-fast behavior of iterators in general, but does not directly affect the keys() method's specification for Hashtable."
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage provides context about Hashtable being synchronized and its replacement by ConcurrentHashMap, but doesn't specify behavior of keys()."
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage defines the generic type parameter for the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys()."
+    },
+    {
+      "source": "doc8",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage defines the generic type parameter for mapped values in the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys()."
+    },
+    {
+      "source": "doc9.p1",
+      "kind": "promise",
+      "facts": [
+        5
+      ],
+      "reason": "This passage provides the contract for the keys() method in Dictionary, which is inherited by Hashtable."
+    },
+    {
+      "source": "doc9.p2",
+      "kind": "promise",
+      "facts": [
+        6
+      ],
+      "reason": "This passage explicitly states what the keys() method returns in Dictionary, which is inherited by Hashtable."
+    },
+    {
+      "source": "doc9.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage references elements() method and does not add new information about keys()."
+    }
+  ]
+}

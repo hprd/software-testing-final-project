@@ -1,0 +1,110 @@
+{
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "Returns an enumeration of the keys in this hashtable",
+      "conditions": "The method is called on a Hashtable instance",
+      "source": "doc1.p1",
+      "quote": "Returns an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The returned object supports the Enumeration interface",
+      "conditions": "The method is called on a Hashtable instance",
+      "source": "doc1.p1",
+      "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined",
+      "conditions": "The hashtable is structurally modified during enumeration",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Returns an enumeration of the keys in this hashtable",
+      "conditions": "The method is called on a Hashtable instance",
+      "source": "doc1.p2",
+      "quote": "@return  an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "permission",
+      "promise": "The order of keys in the returned enumeration is unspecified",
+      "conditions": "The method is called on a Hashtable instance",
+      "source": "doc1.p1",
+      "quote": "Returns an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "Whether the returned enumeration supports the remove operation",
+      "conditions": "The method is called on a Hashtable instance",
+      "source": "doc1.p1",
+      "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+    },
+    {
+      "kind": "undefined_condition",
+      "promise": "Behavior when the hashtable is structurally modified during enumeration",
+      "conditions": "The hashtable is structurally modified while enumerating over the keys",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reason": "This passage defines the core behavior and constraints of the method including what it returns, how to use it, and the undefined behavior under modification"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [
+        4
+      ],
+      "reason": "This passage explicitly states the return value of the method as required by the API contract"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Provides a reference to the Enumeration interface but does not add new guarantees or constraints about the returned object"
+    },
+    {
+      "source": "doc1.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Provides a reference to the elements() method but does not add new guarantees or constraints about the returned object"
+    },
+    {
+      "source": "doc1.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Provides a reference to the keySet() method but does not add new guarantees or constraints about the returned object"
+    },
+    {
+      "source": "doc1.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Provides a reference to the Map interface but does not add new guarantees or constraints about the returned object"
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Describes general Hashtable properties and behavior but does not add specific guarantees for the keys() method"
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Provides an example of retrieving values from a Hashtable but does not add specific guarantees for the keys() method"
+    }
+  ]
+}

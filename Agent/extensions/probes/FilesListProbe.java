@@ -6,6 +6,8 @@ import edu.illinois.nondex.extensions.ExtensionRuntime;
 import edu.illinois.nondex.shuffling.ControlNondeterminism;
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.lang.reflect.Method;
 import java.net.URI;
 import java.nio.file.*;
 import java.util.*;
@@ -27,6 +29,16 @@ public final class FilesListProbe {
         return cache;
     }
     static void check(boolean ok, String why) { if (!ok) throw new AssertionError(why); }
+    /** Payload under test, named by the registry entry (probe.payload); controls do not assume a specific order. */
+    static Stream<Path> perturbRaw(Stream<Path> original) {
+        try {
+            Method m = Class.forName(System.getProperty("probe.payload"), true, null).getMethod("perturb", Stream.class);
+            return (Stream<Path>) m.invoke(null, original);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            throw new AssertionError("payload threw " + e.getCause(), e.getCause());
+        } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+    }
+    static Map<Path, Integer> counts(List<Path> l) { Map<Path, Integer> m = new TreeMap<>(); for (Path p : l) m.merge(p, 1, Integer::sum); return m; }
     static Path dir(int n) throws IOException {
         Path d = Files.createTempDirectory("registry-files-list");
         for (int i = 0; i < n; i++) Files.write(d.resolve("entry-" + i + ".txt"), new byte[] {(byte) i});
@@ -37,18 +49,71 @@ public final class FilesListProbe {
     static List<Path> swapped(List<Path> l) { List<Path> r = new ArrayList<>(l); if (r.size() >= 2) Collections.swap(r, 0, 1); return r; }
     static int fds() { return new File("/proc/self/fd").list().length; }
 
+    static void resourceControls(Path first) {
+        AtomicInteger closes = new AtomicInteger();
+        Stream<Path> untouched = Stream.<Path>generate(() -> {
+            throw new AssertionError("closed without traversal");
+        }).onClose(closes::incrementAndGet);
+        Stream<Path> wrapper = perturbRaw(untouched);
+        wrapper.close();
+        wrapper.close();
+        check(closes.get() == 1, "close before traversal must reach source exactly once");
+
+        UncheckedIOException error = new UncheckedIOException(new IOException("second read"));
+        try (Stream<Path> wrapped = perturbRaw(failingSecondRead(first, error))) {
+            wrapped.collect(Collectors.toList());
+            throw new AssertionError("full traversal swallowed I/O failure");
+        } catch (UncheckedIOException actual) {
+            check(actual == error, "traversal I/O failure changed");
+        }
+
+        boolean originalFailed = firstReadFailed(failingSecondRead(first, error), error);
+        boolean alternateFailed = firstReadFailed(perturbRaw(failingSecondRead(first, error)), error);
+        check(!originalFailed, "unwrapped first read should succeed");
+        System.out.println("PAYLOAD_IO_TIMING original_findFirst_threw=" + originalFailed
+                + " alternate_findFirst_threw=" + alternateFailed);
+    }
+
+    static Stream<Path> failingSecondRead(Path first, UncheckedIOException error) {
+        AtomicInteger reads = new AtomicInteger();
+        return Stream.generate(() -> {
+            if (reads.getAndIncrement() == 0) {
+                return first;
+            }
+            throw error;
+        });
+    }
+
+    static boolean firstReadFailed(Stream<Path> source, UncheckedIOException expected) {
+        try (Stream<Path> stream = source) {
+            check(stream.findFirst().isPresent(), "first read lost the available entry");
+            return false;
+        } catch (UncheckedIOException actual) {
+            check(actual == expected, "first-read I/O failure changed");
+            return true;
+        }
+    }
+
     static void contracts(boolean plain) throws Exception {
         Path a = Paths.get("a"), b = Paths.get("b"), c = Paths.get("c");
-        check(((Stream<Path>) FilesListOrder()).count() == 0, "payload empty");
+        resourceControls(a);
+        check(perturbRaw(Stream.empty()).count() == 0, "payload empty");
         check(perturb(Stream.of(a)).equals(Arrays.asList(a)), "payload singleton");
-        check(perturb(Stream.of(a, b, b, c)).equals(Arrays.asList(b, a, b, c)), "payload first-pair swap/multiplicity");
+        List<Path> dup = Arrays.asList(a, b, b, c);
+        check(counts(perturb(dup.stream())).equals(counts(dup)), "payload must preserve entries/multiplicity");
+        List<Path> distinct = Arrays.asList(a, b, c);
+        List<Path> once = perturb(distinct.stream());
+        check(counts(once).equals(counts(distinct)) && !once.equals(distinct), "payload must produce a different order: " + once);
+        check(once.equals(perturb(distinct.stream())), "payload must be deterministic for the same input");
         AtomicInteger pulled = new AtomicInteger();
         AtomicInteger closed = new AtomicInteger();
         Iterator<Path> source = Arrays.asList(a, b, c, Paths.get("d")).iterator();
         Stream<Path> counted = Stream.generate(() -> { pulled.incrementAndGet(); return source.next(); }).limit(4).onClose(closed::incrementAndGet);
-        Stream<Path> wrapped = (Stream<Path>) java.nio.file.FilesListOrder.perturb(counted);
-        check(pulled.get() == 0, "payload traversed at construction");
-        check(wrapped.findFirst().get().equals(b) && pulled.get() == 2, "payload read-ahead must be two entries, was " + pulled.get());
+        Stream<Path> wrapped = perturbRaw(counted);
+        check(pulled.get() == 0, "payload traversed at construction (Files.list is lazily populated)");
+        wrapped.findFirst().get();
+        check(pulled.get() <= 2, "first-pair experiment exceeded two reads on findFirst(): " + pulled.get());
+        System.out.println("PAYLOAD_READ_AHEAD findFirst_pulled=" + pulled.get() + " of 4");
         wrapped.close();
         check(closed.get() == 1, "close did not propagate");
         if (plain) { System.out.println("PLAIN_PAYLOAD_CONTROLS_PASSED"); return; }
@@ -57,10 +122,11 @@ public final class FilesListProbe {
             long eligible = e().eligible, fallback = e().fallback;
             List<Path> original = list(d, ExtensionEntry.MODE_FORCE_ORIGINAL), alternate = list(d, ExtensionEntry.MODE_FORCE_ALTERNATE);
             check(original.size() == n && new HashSet<>(original).equals(new HashSet<>(alternate)) && alternate.size() == n, "membership n=" + n);
-            check(alternate.equals(swapped(original)), "first-pair swap n=" + n);
+            check(list(d, ExtensionEntry.MODE_FORCE_ALTERNATE).equals(alternate), "alternate not deterministic n=" + n);
+            if (n >= 2) check(!alternate.equals(original), "alternate order unchanged n=" + n);
             List<Path> s1 = new ArrayList<>(original), s2 = new ArrayList<>(alternate); Collections.sort(s1); Collections.sort(s2);
             check(s1.equals(s2), "sorted consumer n=" + n);
-            check(e().eligible - eligible == 2 && e().fallback == fallback, "eligibility n=" + n);
+            check(e().eligible - eligible == 3 && e().fallback == fallback, "eligibility n=" + n);
         }
         Path d = dir(5);
         int baseline = fds();
@@ -78,8 +144,7 @@ public final class FilesListProbe {
         check(e().invocations == invocations, "exception path reached the return hook");
         System.out.println("FILES_LIST_CONTRACT_CONTROLS_PASSED");
     }
-    static Object FilesListOrder() { return java.nio.file.FilesListOrder.perturb(Stream.empty()); }
-    static List<Path> perturb(Stream<Path> s) { return ((Stream<Path>) java.nio.file.FilesListOrder.perturb(s)).collect(Collectors.toList()); }
+    static List<Path> perturb(Stream<Path> s) { return perturbRaw(s).collect(Collectors.toList()); }
 
     static void paired() throws Exception {
         Path d = dir(3);
@@ -93,6 +158,8 @@ public final class FilesListProbe {
         System.out.println("PAIRED_CROSS_LISTING_WITNESS_PASSED first=" + first.get(0).getFileName() + " second=" + second.get(0).getFileName());
     }
     static void bypass() throws Exception {
+        check(Boolean.getBoolean("probe.guard.context_default_filesystem"),
+                "the Files.list experiment requires context_default_filesystem=true");
         Path zip = Files.createTempDirectory("registry-zipfs").resolve("fixture.zip");
         try (FileSystem fs = FileSystems.newFileSystem(URI.create("jar:" + zip.toUri()), Collections.singletonMap("create", "true"))) {
             for (int i = 0; i < 3; i++) Files.write(fs.getPath("/z" + i), new byte[] {1});
@@ -100,14 +167,16 @@ public final class FilesListProbe {
         try (FileSystem fs = FileSystems.newFileSystem(URI.create("jar:" + zip.toUri()), Collections.<String, Object>emptyMap())) {
             long eligible = e().eligible, fallback = e().fallback;
             List<Path> original = list(fs.getPath("/"), ExtensionEntry.MODE_FORCE_ORIGINAL), alternate = list(fs.getPath("/"), ExtensionEntry.MODE_FORCE_ALTERNATE);
-            check(original.size() == 3 && original.equals(alternate), "non-default filesystem changed");
-            check(e().eligible == eligible && e().fallback - fallback == 2, "non-default filesystem must take the original path");
+            check(original.size() == 3 && counts(original).equals(counts(alternate)), "non-default filesystem contents changed");
+            check(original.equals(alternate), "non-default filesystem changed under default-filesystem guard");
+            check(e().eligible == eligible && e().fallback - fallback == 2,
+                    "non-default filesystem must take the original path");
         }
         System.out.println("BYPASS_CONTROLS_PASSED");
     }
     static void trace(boolean disabled, boolean excluded) throws Exception {
         Path d = dir(3);
-        List<Path> original = list(d, ExtensionEntry.MODE_FORCE_ORIGINAL), alternate = swapped(original);
+        List<Path> original = list(d, ExtensionEntry.MODE_FORCE_ORIGINAL), alternate = list(d, ExtensionEntry.MODE_FORCE_ALTERNATE);
         if (disabled) e().enabled = false;
         ControlNondeterminism.shuffle(new Boolean[] {Boolean.FALSE, Boolean.TRUE});
         NonDex nd = NonDex.getInstance();

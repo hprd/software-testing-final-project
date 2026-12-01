@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/nondex_registry.py", line 386, in <module>
+    main()
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/nondex_registry.py", line 382, in main
+    {'package': package, 'compose': compose, 'validate-class': validate_class, 'validate-entry': validate_entry}[a.stage](a)
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/nondex_registry.py", line 338, in validate_entry
+    result['commands'][label], output = java_case(out, home, patch, classes, label, [main, *args], props)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/nondex_registry.py", line 172, in java_case
+    output = run(out, label, argv, timeout=timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/extension_registry.py", line 54, in run
+    if proc.returncode: raise RuntimeError(label+' failed: '+str(path))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: contracts failed: /misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/validation/contracts.log

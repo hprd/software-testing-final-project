@@ -1,0 +1,80 @@
+{
+  "passages": [
+    {
+      "source": "doc16.p4",
+      "reason": "This passage explains a parameter requirement for SecurityManager.checkRead, but does not directly relate to the Files.list method's contract or behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p5",
+      "reason": "This passage describes an exception that may be thrown by SecurityManager.checkRead, which is indirectly related to access control but not directly part of Files.list's specification.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "SecurityException if the calling thread does not have permission to access the specified file",
+          "conditions": "When SecurityManager.checkRead is invoked",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc16.p6",
+      "reason": "This passage describes a null check in SecurityManager.checkRead, which is not directly relevant to Files.list's behavior.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "NullPointerException if the file argument is null",
+          "conditions": "When SecurityManager.checkRead is invoked",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc17.p1",
+      "reason": "This passage defines a method on Path that checks if it's absolute, but does not directly relate to Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc17.p2",
+      "reason": "This passage explains what an absolute path means, which is background information and not part of the Files.list contract.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc17.p3",
+      "reason": "This passage states a return value for Path.isAbsolute(), but does not relate to Files.list's specification.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "true if, and only if, this path is absolute",
+          "conditions": "When calling Path.isAbsolute()",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc18.p1",
+      "reason": "This passage describes a method on Path that returns the root component, which is not directly part of Files.list's specification.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc18.p2",
+      "reason": "This passage states what Path.getRoot() returns, but does not relate to Files.list's behavior.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "a path representing the root component of this path, or null",
+          "conditions": "When calling Path.getRoot()",
+          "quote": "1"
+        }
+      ]
+    }
+  ]
+}

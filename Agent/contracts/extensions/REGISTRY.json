@@ -203,6 +203,58 @@
       "evidence": {
         "manual_witness": "../../../experiments/manual-perturbations/files-list/README.md"
       }
+    },
+    {
+      "id": "hashtable-keys-generated-v1",
+      "enabled": false,
+      "validation_state": "generated_controls_passed_requires_review",
+      "note": "Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Hashtable",
+        "name": "keys",
+        "descriptor": "()Ljava/util/Enumeration;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "behavior": {
+        "owner": "java/util/HashtableKeysGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/Enumeration;)Ljava/util/Enumeration;",
+        "sources": [
+          {
+            "path": "payloads/src/hashtable-keys-generated-v1/java/util/HashtableKeysGeneratedOrder.java",
+            "sha256": "72c0e9c536f18b99ff68bbf95fab2e8d1fe30538e08a2cc3333eb357f0d88775"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/hashtable-keys-generated-v1.jar",
+          "sha256": "c82c48cf112a64138bb551d779253c22e0df712ef8c92f4585a95c5c333b051c"
+        },
+        "provenance": {
+          "author": "local model",
+          "model": "local-coder",
+          "protocol": "registry-entry-generation-1",
+          "attempt": 1,
+          "request_sha256": "821df5b605a98809947243707323883e223af0fc5e3ab3e70d406898638ecfb2",
+          "response_sha256": "4e0d489e125f40552bd4b857f5fb2fb6ccab123ef663eb4217a5a89928de5c8c"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "generation": "../../../experiments/registry-generation/evidence/generate/hashtable"
+      }
     }
   ]
 }

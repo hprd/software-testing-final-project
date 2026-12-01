@@ -1,0 +1,124 @@
+{
+  "passages": [
+    {
+      "source": "doc1.p1",
+      "reason": "This passage describes the return value and behavior of the method, stating it returns a lazily populated Stream with directory entries. This is a guarantee about what the method returns.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "Return a lazily populated Stream, the elements of which are the entries in the directory",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "The listing is not recursive",
+          "conditions": "None",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p2",
+      "reason": "This passage describes how the elements of the stream are constructed and mentions that special links to the directory itself and its parent are not included. These are guarantees about the content and exclusions.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Entries representing these links are not included",
+          "conditions": "None",
+          "quote": "3"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p3",
+      "reason": "This passage describes the consistency and thread safety of the stream, as well as its behavior with respect to directory updates. These are guarantees about the stream's properties.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The stream is weakly consistent",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method",
+          "conditions": "None",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p4",
+      "reason": "This passage describes how the stream manages its underlying directory resource, stating it contains a reference to an open directory and that closing the stream closes the directory. This is a guarantee about resource management.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The returned stream contains a reference to an open directory",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "The directory is closed by closing the stream",
+          "conditions": "None",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p5",
+      "reason": "This passage describes behavior when operating on a closed stream and mentions that elements may be returned after the stream has been closed due to read-ahead. These are guarantees about behavior in specific conditions.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+          "conditions": "None",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Due to read-ahead, one or more elements may be returned after the stream has been closed",
+          "conditions": "None",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p6",
+      "reason": "This passage describes how IOExceptions are handled after this method returns. It is a guarantee about exception handling behavior.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place",
+          "conditions": "None",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p7",
+      "reason": "This passage provides a recommendation for how to use the returned stream, which is background information rather than a guarantee or permission.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc1.p8",
+      "reason": "This passage describes the parameter of the method, which is background information about input requirements.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 354, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 345, in main
+    validate_classification(parsed,bundle)
+  File "/misc/scratch/hkp423/software-testing-final-project/Agent/analyze_api.py", line 193, in validate_classification
+    raise ValueError('Incomplete contract coverage: ' + '; '.join(coverage['errors']))
+ValueError: Incomplete contract coverage: Promise passage has no extracted fact: doc1.p8; Promise passage has no extracted fact: doc1.p9; Promise passage has no extracted fact: doc1.p10; Promise passage has no extracted fact: doc1.p11; Promise passage has no extracted fact: doc1.p12

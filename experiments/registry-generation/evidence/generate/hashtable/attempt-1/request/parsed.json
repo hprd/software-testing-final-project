@@ -1,0 +1,16 @@
+{
+  "alternative": "The keys of the same unmodified table are enumerated in a different order, specifically reversing the natural iteration order of the hashtable's internal structure.",
+  "guard": {
+    "context_minimum_size": 2
+  },
+  "guard_reasons": {
+    "context_minimum_size": "The alternative behavior only applies when there are at least two keys to reorder; fewer keys cannot be reordered."
+  },
+  "java_source": "package java.util;\n\nimport java.util.Enumeration;\nimport java.util.Vector;\n\npublic class HashtableKeysGeneratedOrder {\n    public static Enumeration perturb(Enumeration original) {\n        // Create a new enumeration that returns the same elements in reversed order\n        return new Enumeration() {\n            private Vector<Object> elements = new Vector<>();\n            private int currentIndex = 0;\n            \n            // Initialize the vector with all elements from the original enumeration\n            {\n                while (original.hasMoreElements()) {\n                    elements.add(original.nextElement());\n                }\n                // Reverse the order of elements\n                for (int i = 0; i < elements.size() / 2; i++) {\n                    Object temp = elements.get(i);\n                    elements.set(i, elements.get(elements.size() - 1 - i));\n                    elements.set(elements.size() - 1 - i, temp);\n                }\n            }\n            \n            @Override\n            public boolean hasMoreElements() {\n                return currentIndex < elements.size();\n            }\n            \n            @Override\n            public Object nextElement() {\n                if (!hasMoreElements()) {\n                    throw new java.util.NoSuchElementException();\n                }\n                return elements.get(currentIndex++);\n            }\n        };\n    }\n}",
+  "preserved_guarantees": [
+    "every key for which the table has an entry is enumerated exactly once (fact 2)",
+    "no other objects are enumerated (fact 2)",
+    "hasMoreElements and nextElement keep their Enumeration contract, including NoSuchElementException after the last key (facts 5, 6, 7)"
+  ],
+  "unresolved": []
+}

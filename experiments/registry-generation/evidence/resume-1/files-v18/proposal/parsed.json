@@ -1,0 +1,44 @@
+{
+  "status": "alternatives_found",
+  "alternatives": [
+    {
+      "behavior": "The order of elements in the returned Stream",
+      "conditions": "Same valid input directory path, receiver Files, and state (directory contents unchanged)",
+      "outcomes": [
+        "Stream returns elements in alphabetical order by file name",
+        "Stream returns elements in arbitrary order based on filesystem implementation"
+      ],
+      "preserves": [
+        "Return a lazily populated Stream, the elements of which are the entries in the directory",
+        "The listing is not recursive",
+        "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir",
+        "Entries representing these links are not included",
+        "The stream is weakly consistent",
+        "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method"
+      ],
+      "why_allowed": "The documentation does not specify an ordering for the elements in the returned Stream. The Java API specification for java.nio.file.Files.list(Path) does not guarantee any particular order of elements, which means different filesystem implementations or internal optimizations may return elements in different orders.",
+      "source": "doc1.p1",
+      "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory."
+    },
+    {
+      "behavior": "Whether the returned Stream reflects directory updates occurring after the method returns",
+      "conditions": "Same valid input directory path, receiver Files, and state (directory contents may change after method call)",
+      "outcomes": [
+        "Stream does not reflect updates to the directory that occur after returning from this method",
+        "Stream may reflect some or all updates to the directory that occur after returning from this method"
+      ],
+      "preserves": [
+        "Return a lazily populated Stream, the elements of which are the entries in the directory",
+        "The listing is not recursive",
+        "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir",
+        "Entries representing these links are not included",
+        "The stream is weakly consistent",
+        "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method"
+      ],
+      "why_allowed": "The documentation explicitly states that the stream is weakly consistent and that it is thread safe but does not freeze the directory while iterating. It also says that the stream 'may (or may not) reflect updates to the directory that occur after returning from this method.' This allows for different behaviors depending on implementation details or timing of operations.",
+      "source": "doc1.p3",
+      "quote": "The stream is weakly consistent. It is thread safe but does\nnot freeze the directory while iterating, so it may (or may not)\nreflect updates to the directory that occur after returning from this\nmethod."
+    }
+  ],
+  "missing_information": []
+}

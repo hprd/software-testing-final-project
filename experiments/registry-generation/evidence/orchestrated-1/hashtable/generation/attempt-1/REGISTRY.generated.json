@@ -1,0 +1,310 @@
+{
+  "schema_version": "nondex-registry-1",
+  "description": "External NonDex extension registry. NonDex composes enabled entries, plus entries named by nondexRegistryCandidates; per-API behavior stays here, not in NonDex.",
+  "compatibility": {
+    "jdk": "Temurin 11.0.33+10",
+    "modules_sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae",
+    "source_archive_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+  },
+  "entries": [
+    {
+      "id": "class-declared-methods-reversal-v1",
+      "enabled": false,
+      "validation_state": "integrated_controls_passed_requires_review",
+      "note": "Reconstruction of existing stock support, scoped to the orderfixture control package.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/lang/Class",
+        "name": "getDeclaredMethods",
+        "descriptor": "()[Ljava/lang/reflect/Method;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "receiver_name_prefix": "orderfixture.",
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/lang/ClassOrderingTransformation",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        ],
+        "artifact": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/class-declared-methods-reversal-v1.jar",
+          "sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970"
+        },
+        "provenance": "Unchanged initial Qwen transformation-only output (transformation-1); assistant source review"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "replace_exact_stock_hook"
+      },
+      "evidence": {
+        "standalone_execution": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+          "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+        },
+        "source_review": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/source-review.json",
+          "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+        },
+        "contract_review": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+          "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+        },
+        "companion_integration": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/registry-1/verification.json"
+        }
+      }
+    },
+    {
+      "id": "class-declared-methods-reversal-commons-lang-v1",
+      "enabled": false,
+      "validation_state": "reconstruction_scope_variant_requires_review",
+      "note": "Same reviewed payload with the receiver guard widened to the Commons Lang subject package for the real-subject reconstruction run. Not new coverage.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/lang/Class",
+        "name": "getDeclaredMethods",
+        "descriptor": "()[Ljava/lang/reflect/Method;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "receiver_name_prefix": "org.apache.commons.lang3.",
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/lang/ClassOrderingTransformation",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        ],
+        "artifact": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/class-declared-methods-reversal-v1.jar",
+          "sha256": "8f3e0ed989fda5019898a167120165d5f20aac8b05ae8e084fb553c3ea9a0970"
+        },
+        "provenance": "Unchanged initial Qwen transformation-only output (transformation-1); assistant source review"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "replace_exact_stock_hook"
+      },
+      "evidence": {
+        "base_entry": "class-declared-methods-reversal-v1"
+      }
+    },
+    {
+      "id": "hashtable-keys-reversal-v1",
+      "enabled": false,
+      "validation_state": "proposed_requires_validation",
+      "note": "Uncovered by stock NonDex (see NonDex.wiki/SUPPORTED-APIS.md). Plain Hashtable only; subclasses keep the original enumeration.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Hashtable",
+        "name": "keys",
+        "descriptor": "()Ljava/util/Enumeration;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_exact_class": "java.util.Hashtable",
+        "context_minimum_size": 2
+      },
+      "behavior": {
+        "owner": "java/util/HashtableKeysOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/Enumeration;)Ljava/util/Enumeration;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/src/hashtable-keys-reversal-v1/java/util/HashtableKeysOrder.java",
+            "sha256": "21aa888f78af9fe74dfbbc259bdcfbe47065d8877c3bd885223d5df7ff247e6e"
+          }
+        ],
+        "artifact": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/hashtable-keys-reversal-v1.jar",
+          "sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52"
+        },
+        "provenance": "Coding-assistant authored from the manual Hashtable witness; not model-generated"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "manual_witness": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/manual-perturbations/hashtable/README.md"
+      }
+    },
+    {
+      "id": "files-list-first-pair-swap-v1",
+      "enabled": false,
+      "validation_state": "proposed_requires_validation",
+      "note": "Uncovered by stock NonDex. Default filesystem only; each call is an independent seeded choice.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/nio/file/Files",
+        "name": "list",
+        "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+        "invocation": "static"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "behavior": {
+        "owner": "java/nio/file/FilesListOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/stream/Stream;)Ljava/util/stream/Stream;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/src/files-list-first-pair-swap-v1/java/nio/file/FilesListOrder.java",
+            "sha256": "827aa71f56a7e21d8642295d7ad8f9f05d3f85ebd8d2e7cdbd4fc6ecc91d0d0a"
+          }
+        ],
+        "artifact": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/files-list-first-pair-swap-v1.jar",
+          "sha256": "b162473eb98fcf20eea81280c79deda9663dc440a8943bdd95baefd48c204a87"
+        },
+        "provenance": "Coding-assistant authored from the manual Files.list witness; not model-generated"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "manual_witness": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/manual-perturbations/files-list/README.md"
+      }
+    },
+    {
+      "id": "hashtable-keys-generated-v1",
+      "enabled": false,
+      "validation_state": "generated_controls_passed_requires_review",
+      "note": "Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Hashtable",
+        "name": "keys",
+        "descriptor": "()Ljava/util/Enumeration;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "behavior": {
+        "owner": "java/util/HashtableKeysGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/Enumeration;)Ljava/util/Enumeration;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/src/hashtable-keys-generated-v1/java/util/HashtableKeysGeneratedOrder.java",
+            "sha256": "72c0e9c536f18b99ff68bbf95fab2e8d1fe30538e08a2cc3333eb357f0d88775"
+          }
+        ],
+        "artifact": {
+          "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/hashtable-keys-generated-v1.jar",
+          "sha256": "c82c48cf112a64138bb551d779253c22e0df712ef8c92f4585a95c5c333b051c"
+        },
+        "provenance": {
+          "author": "local model",
+          "model": "local-coder",
+          "protocol": "registry-entry-generation-1",
+          "attempt": 1,
+          "request_sha256": "821df5b605a98809947243707323883e223af0fc5e3ab3e70d406898638ecfb2",
+          "response_sha256": "4e0d489e125f40552bd4b857f5fb2fb6ccab123ef663eb4217a5a89928de5c8c"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "generation": "../../../experiments/registry-generation/evidence/generate/hashtable"
+      }
+    },
+    {
+      "id": "hashtable-orchestrated-v1",
+      "enabled": false,
+      "validation_state": "generated_unvalidated",
+      "note": "Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Hashtable",
+        "name": "keys",
+        "descriptor": "()Ljava/util/Enumeration;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "behavior": {
+        "owner": "java/util/HashtableKeysGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "(Ljava/util/Enumeration;)Ljava/util/Enumeration;",
+        "sources": [
+          {
+            "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/generation/attempt-1/src/java/util/HashtableKeysGeneratedOrder.java",
+            "sha256": "af2252d2a1c9bba52904e00bc471396e232192d213b4f3f3dfc7de223540dc8b"
+          }
+        ],
+        "artifact": {
+          "path": "payload.jar",
+          "sha256": "412c7e38a8e4bf688230c61dbf8907a25bfc1f77965e6e3013c279f84eefa430"
+        },
+        "provenance": {
+          "author": "local model",
+          "model": "local-coder",
+          "protocol": "registry-entry-generation-3",
+          "attempt": 1,
+          "request_sha256": "577304286c9100100f120b986f4bf673b3c4a53b23d331c4c7356df6b57adab5",
+          "response_sha256": "cd2221ff99d7c9d64c7303e4a2d1eb51c89ff10843ae290f3aca8eaba43fde56"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {}
+    }
+  ]
+}

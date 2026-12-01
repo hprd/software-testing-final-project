@@ -1,0 +1,99 @@
+{
+  "status": "incomplete",
+  "errors": [
+    "Fact does not cite this passage: doc1.p2",
+    "Fact does not cite this passage: doc1.p6",
+    "Promise passage has no extracted fact: doc1.p8",
+    "Promise passage has no extracted fact: doc1.p9",
+    "Promise passage has no extracted fact: doc1.p10",
+    "Promise passage has no extracted fact: doc1.p11",
+    "Promise passage has no extracted fact: doc1.p12",
+    "Required guarantee/condition evidence omitted: lazy_nonrecursive_entries",
+    "Required guarantee/condition evidence omitted: special_links_excluded",
+    "Required guarantee/condition evidence omitted: closed_stream_end",
+    "Required guarantee/condition evidence omitted: traversal_io_exception",
+    "Required guarantee/condition evidence omitted: optional_not_directory_exception",
+    "Required guarantee/condition evidence omitted: opening_io_exception",
+    "Required guarantee/condition evidence omitted: security_check_read"
+  ],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "matched",
+    "name": "FILES-LIST.json",
+    "sha256": "8db818fe794cc781011a79f00cb538498bf058b53b2e9175f8903cbaa61d3c64",
+    "review": "Coding-assistant development reference based on experiments/registry-generation/reviewed/files-list.json and its pinned Javadoc bundle. Independent human review pending. Checks evidence and fact kinds; does not establish semantic entailment."
+  },
+  "requirements": [
+    {
+      "requirement": "lazy_nonrecursive_entries",
+      "expected": "Returns a lazily populated stream whose elements are the entries in the directory; the listing is not recursive",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "paths_resolved_against_directory",
+      "expected": "Each element is the entry name resolved against dir",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "special_links_excluded",
+      "expected": "Special links to the directory itself and its parent are not included",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "weak_consistency",
+      "expected": "The stream is weakly consistent and may or may not reflect directory updates made after the call",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "close_propagation",
+      "expected": "The stream holds an open directory, which is closed by closing the stream",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "closed_stream_end",
+      "expected": "Operating on a closed stream behaves as if the end of stream has been reached",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "read_ahead_after_close",
+      "expected": "Because of read-ahead, one or more elements may be returned after the stream is closed",
+      "evidence_available": true,
+      "evidence_covered_by_facts": true
+    },
+    {
+      "requirement": "traversal_io_exception",
+      "expected": "An IOException when accessing the directory after the call returns is wrapped in UncheckedIOException, thrown by the accessing method",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "optional_not_directory_exception",
+      "expected": "NotDirectoryException (optional specific exception) if the file could not be opened because it is not a directory",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "opening_io_exception",
+      "expected": "IOException if an I/O error occurs when opening the directory",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    },
+    {
+      "requirement": "security_check_read",
+      "expected": "SecurityException via checkRead when the default provider is used with a security manager that denies read access",
+      "evidence_available": true,
+      "evidence_covered_by_facts": false
+    }
+  ],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review",
+  "replay_note": "Post-run reference replay. Original schema and quotation dispositions are preserved in result.json."
+}

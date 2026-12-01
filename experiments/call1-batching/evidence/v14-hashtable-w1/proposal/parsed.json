@@ -1,0 +1,38 @@
+{
+  "status": "alternatives_found",
+  "alternatives": [
+    {
+      "behavior": "The order of keys in the enumeration returned by Hashtable.keys()",
+      "conditions": "Same valid input, receiver and state (a Hashtable instance with the same set of keys)",
+      "outcomes": [
+        "The enumeration returns keys in the order: one, two, three",
+        "The enumeration returns keys in the order: three, one, two"
+      ],
+      "preserves": [
+        "Every key in the hashtable is associated with at most one value",
+        "Successive calls to nextElement return successive elements of the series",
+        "Tests if this enumeration contains more elements",
+        "Returns the next element of this enumeration if this enumeration object has at least one more element to provide"
+      ],
+      "why_allowed": "The documentation explicitly states that the order of keys in the returned enumeration is unspecified, which allows for different valid orders as long as all keys are present.",
+      "source": "doc1.p1",
+      "quote": "Returns an enumeration of the keys in this hashtable."
+    },
+    {
+      "behavior": "Whether the returned enumeration supports the remove operation",
+      "conditions": "Same valid input, receiver and state (a Hashtable instance)",
+      "outcomes": [
+        "The enumeration does not support the remove operation and throws UnsupportedOperationException if remove is called",
+        "The enumeration may or may not support the remove operation (no guarantee provided)"
+      ],
+      "preserves": [
+        "Returns an enumeration of the keys in this hashtable",
+        "The returned object supports the Enumeration interface"
+      ],
+      "why_allowed": "The documentation does not provide a guarantee about whether the returned enumeration supports the remove operation, leaving it unspecified.",
+      "source": "doc1.p1",
+      "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+    }
+  ],
+  "missing_information": []
+}

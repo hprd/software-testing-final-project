@@ -1,0 +1,10 @@
+{
+  "budget": 1,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-budget-1/classification/batch-01/request.json",
+      "sha256": "615b665639d21ae84bd394250bf8ec311a34d8036fb0c26c445e17b6bbd5033c"
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "api": "java.nio.file.Files.list(java.nio.file.Path)",
+  "documentation": [
+    {
+      "id": "doc1.p1",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "Return a lazily populated Stream, the elements of\nwhich are the entries in the directory.  The listing is not recursive."
+    },
+    {
+      "id": "doc1.p2",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "The elements of the stream are Path objects that are\nobtained as if by resolving the name of the\ndirectory entry against dir. Some file systems maintain special\nlinks to the directory itself and the directory's parent directory.\nEntries representing these links are not included."
+    },
+    {
+      "id": "doc1.p3",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "The stream is weakly consistent. It is thread safe but does\nnot freeze the directory while iterating, so it may (or may not)\nreflect updates to the directory that occur after returning from this\nmethod."
+    },
+    {
+      "id": "doc1.p4",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "The returned stream contains a reference to an open directory.\nThe directory is closed by closing the stream."
+    },
+    {
+      "id": "doc1.p5",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "Operating on a closed stream behaves as if the end of stream\nhas been reached. Due to read-ahead, one or more elements may be\nreturned after the stream has been closed."
+    },
+    {
+      "id": "doc1.p6",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "If an IOException is thrown when accessing the directory\nafter this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused\nthe access to take place."
+    },
+    {
+      "id": "doc1.p7",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@apiNote\nThis method must be used within a try-with-resources statement or similar\ncontrol structure to ensure that the stream's open directory is closed\npromptly after the stream's operations have completed."
+    },
+    {
+      "id": "doc1.p8",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@param   dir  The path to the directory"
+    },
+    {
+      "id": "doc1.p9",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@return  The Stream describing the content of the\n         directory"
+    },
+    {
+      "id": "doc1.p10",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@throws  NotDirectoryException\n         if the file could not otherwise be opened because it is not\n         a directory (optional specific exception)"
+    },
+    {
+      "id": "doc1.p11",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@throws  IOException\n         if an I/O error occurs when opening the directory"
+    },
+    {
+      "id": "doc1.p12",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@throws  SecurityException\n         In the case of the default provider, and a security manager is\n         installed, the checkRead\n         method is invoked to check read access to the directory."
+    },
+    {
+      "id": "doc1.p13",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@see     #newDirectoryStream(Path)"
+    },
+    {
+      "id": "doc1.p14",
+      "role": "target_contract",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "text": "@since   1.8"
+    },
+    {
+      "id": "doc2",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "A sequence of elements supporting sequential and parallel aggregate\noperations.  The following example illustrates an aggregate operation using\nStream and IntStream:\n\n\nint sum = widgets.stream()\n                     .filter(w -> w.getColor() == RED)\n                     .mapToInt(w -> w.getWeight())\n                     .sum();\n\n\n\nIn this example, widgets is a Collection<Widget>.  We create\na stream of Widget objects via Collection.stream(),\nfilter it to produce a stream containing only the red widgets, and then\ntransform it into a stream of int values representing the weight of\neach red widget. Then this stream is summed to produce a total weight."
+    },
+    {
+      "id": "doc3",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "In addition to Stream, which is a stream of object references,\nthere are primitive specializations for IntStream, LongStream,\nand DoubleStream, all of which are referred to as \"streams\" and\nconform to the characteristics and restrictions described here."
+    },
+    {
+      "id": "doc4",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "To perform a computation, stream\noperations are composed into a\nstream pipeline.  A stream pipeline consists of a source (which\nmight be an array, a collection, a generator function, an I/O channel,\netc), zero or more intermediate operations (which transform a\nstream into another stream, such as Stream#filter(Predicate)), and a\nterminal operation (which produces a result or side-effect, such\nas Stream#count() or Stream#forEach(Consumer)).\nStreams are lazy; computation on the source data is only performed when the\nterminal operation is initiated, and source elements are consumed only\nas needed."
+    },
+    {
+      "id": "doc5",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "A stream implementation is permitted significant latitude in optimizing\nthe computation of the result.  For example, a stream implementation is free\nto elide operations (or entire stages) from a stream pipeline -- and\ntherefore elide invocation of behavioral parameters -- if it can prove that\nit would not affect the result of the computation.  This means that\nside-effects of behavioral parameters may not always be executed and should\nnot be relied upon, unless otherwise specified (such as by the terminal\noperations forEach and forEachOrdered). (For a specific\nexample of such an optimization, see the API note documented on the\n#count operation.  For more detail, see the\nside-effects section of the\nstream package documentation.)"
+    },
+    {
+      "id": "doc6",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "Collections and streams, while bearing some superficial similarities,\nhave different goals.  Collections are primarily concerned with the efficient\nmanagement of, and access to, their elements.  By contrast, streams do not\nprovide a means to directly access or manipulate their elements, and are\ninstead concerned with declaratively describing their source and the\ncomputational operations which will be performed in aggregate on that source.\nHowever, if the provided stream operations do not offer the desired\nfunctionality, the #iterator() and #spliterator() operations\ncan be used to perform a controlled traversal."
+    },
+    {
+      "id": "doc7",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "A stream pipeline, like the \"widgets\" example above, can be viewed as\na query on the stream source.  Unless the source was explicitly\ndesigned for concurrent modification (such as a ConcurrentHashMap),\nunpredictable or erroneous behavior may result from modifying the stream\nsource while it is being queried."
+    },
+    {
+      "id": "doc8",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "Most stream operations accept parameters that describe user-specified\nbehavior, such as the lambda expression w -> w.getWeight() passed to\nmapToInt in the example above.  To preserve correct behavior,\nthese behavioral parameters:\n\n\n\nmust be non-interfering\n(they do not modify the stream source); and\n\n\nin most cases must be stateless\n(their result should not depend on any state that might change during execution\nof the stream pipeline)."
+    },
+    {
+      "id": "doc9",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "Such parameters are always instances of a\nfunctional interface such\nas java.util.function.Function, and are often lambda expressions or\nmethod references.  Unless otherwise specified these parameters must be\nnon-null."
+    },
+    {
+      "id": "doc10",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "A stream should be operated on (invoking an intermediate or terminal stream\noperation) only once.  This rules out, for example, \"forked\" streams, where\nthe same source feeds two or more pipelines, or multiple traversals of the\nsame stream.  A stream implementation may throw IllegalStateException\nif it detects that the stream is being reused. However, since some stream\noperations may return their receiver rather than a new stream object, it may\nnot be possible to detect reuse in all cases."
+    },
+    {
+      "id": "doc11",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "Streams have a #close() method and implement AutoCloseable.\nOperating on a stream after it has been closed will throw IllegalStateException.\nMost stream instances do not actually need to be closed after use, as they\nare backed by collections, arrays, or generating functions, which require no\nspecial resource management. Generally, only streams whose source is an IO channel,\nsuch as those returned by Files#lines(Path), will require closing. If a\nstream does require closing, it must be opened as a resource within a try-with-resources\nstatement or similar control structure to ensure that it is closed promptly after its\noperations have completed."
+    },
+    {
+      "id": "doc12",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "Stream pipelines may execute either sequentially or in\nparallel.  This\nexecution mode is a property of the stream.  Streams are created\nwith an initial choice of sequential or parallel execution.  (For example,\nCollection.stream() creates a sequential stream,\nand Collection.parallelStream() creates\na parallel one.)  This choice of execution mode may be modified by the\n#sequential() or #parallel() methods, and may be queried with\nthe #isParallel() method."
+    },
+    {
+      "id": "doc13",
+      "role": "related_constraints",
+      "symbol": "java.util.stream.Stream",
+      "text": "@param <T> the type of the stream elements"
+    },
+    {
+      "id": "doc14.p1",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "text": "Resolve the given path against this path."
+    },
+    {
+      "id": "doc14.p2",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "text": "If the other parameter is an absolute\npath then this method trivially returns other. If other\nis an empty path then this method trivially returns this path.\nOtherwise this method considers this path to be a directory and resolves\nthe given path against this path. In the simplest case, the given path\ndoes not have a root component, in which case this method\njoins the given path to this path and returns a resulting path\nthat ends with the given path. Where the given path has\na root component then resolution is highly implementation dependent and\ntherefore unspecified."
+    },
+    {
+      "id": "doc14.p3",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "text": "@param   other\n         the path to resolve against this path"
+    },
+    {
+      "id": "doc14.p4",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "text": "@return  the resulting path"
+    },
+    {
+      "id": "doc14.p5",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "text": "@see #relativize"
+    },
+    {
+      "id": "doc15",
+      "role": "needed_definitions",
+      "symbol": "java.io.IOException",
+      "text": "Signals that an I/O exception of some sort has occurred. This\nclass is the general class of exceptions produced by failed or\ninterrupted I/O operations."
+    },
+    {
+      "id": "doc16.p1",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "Throws a SecurityException if the\ncalling thread is not allowed to read the file specified by the\nstring argument."
+    },
+    {
+      "id": "doc16.p2",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "This method calls checkPermission with the\nFilePermission(file,\"read\") permission."
+    },
+    {
+      "id": "doc16.p3",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "If you override this method, then you should make a call to\nsuper.checkRead\nat the point the overridden method would normally throw an\nexception."
+    },
+    {
+      "id": "doc16.p4",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "@param      file   the system-dependent file name."
+    },
+    {
+      "id": "doc16.p5",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "@exception  SecurityException if the calling thread does not have\n            permission to access the specified file."
+    },
+    {
+      "id": "doc16.p6",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "@exception  NullPointerException if the file argument is\n            null."
+    },
+    {
+      "id": "doc16.p7",
+      "role": "related_constraints",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "text": "@see        #checkPermission(java.security.Permission) checkPermission"
+    },
+    {
+      "id": "doc17.p1",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "text": "Tells whether or not this path is absolute."
+    },
+    {
+      "id": "doc17.p2",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "text": "An absolute path is complete in that it doesn't need to be combined\nwith other path information in order to locate a file."
+    },
+    {
+      "id": "doc17.p3",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "text": "@return  true if, and only if, this path is absolute"
+    },
+    {
+      "id": "doc18.p1",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.getRoot()",
+      "text": "Returns the root component of this path as a Path object,\nor null if this path does not have a root component."
+    },
+    {
+      "id": "doc18.p2",
+      "role": "related_constraints",
+      "symbol": "java.nio.file.Path.getRoot()",
+      "text": "@return  a path representing the root component of this path,\n         or null"
+    }
+  ],
+  "facts": [
+    {
+      "conditions": "Successful call on a directory",
+      "kind": "guarantee",
+      "number": 1,
+      "promise": "Returns a lazily populated stream whose elements are the entries in the directory; the listing is not recursive",
+      "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory. The listing is not recursive.",
+      "source": "doc1.p1"
+    },
+    {
+      "conditions": "Successful call",
+      "kind": "guarantee",
+      "number": 2,
+      "promise": "Each element is the entry name resolved against dir",
+      "quote": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir.",
+      "source": "doc1.p2"
+    },
+    {
+      "conditions": "File systems that maintain such links",
+      "kind": "guarantee",
+      "number": 3,
+      "promise": "Special links to the directory itself and its parent are not included",
+      "quote": "Entries representing these links are not included.",
+      "source": "doc1.p2"
+    },
+    {
+      "conditions": "Directory modified after the call returns",
+      "kind": "permission",
+      "number": 4,
+      "promise": "The stream is weakly consistent and may or may not reflect directory updates made after the call",
+      "quote": "so it may (or may not) reflect updates to the directory that occur after returning from this method.",
+      "source": "doc1.p3"
+    },
+    {
+      "conditions": "Successful call",
+      "kind": "guarantee",
+      "number": 5,
+      "promise": "The stream holds an open directory, which is closed by closing the stream",
+      "quote": "The returned stream contains a reference to an open directory. The directory is closed by closing the stream.",
+      "source": "doc1.p4"
+    },
+    {
+      "conditions": "After close",
+      "kind": "guarantee",
+      "number": 6,
+      "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+      "quote": "Operating on a closed stream behaves as if the end of stream has been reached.",
+      "source": "doc1.p5"
+    },
+    {
+      "conditions": "After close",
+      "kind": "permission",
+      "number": 7,
+      "promise": "Because of read-ahead, one or more elements may be returned after the stream is closed",
+      "quote": "Due to read-ahead, one or more elements may be returned after the stream has been closed.",
+      "source": "doc1.p5"
+    },
+    {
+      "conditions": "I/O error during traversal",
+      "kind": "guarantee",
+      "number": 8,
+      "promise": "An IOException when accessing the directory after the call returns is wrapped in UncheckedIOException, thrown by the accessing method",
+      "quote": "it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place.",
+      "source": "doc1.p6"
+    },
+    {
+      "conditions": "dir is not a directory",
+      "kind": "guarantee",
+      "number": 9,
+      "promise": "NotDirectoryException (optional specific exception) if the file could not be opened because it is not a directory",
+      "quote": "if the file could not otherwise be opened because it is not a directory",
+      "source": "doc1.p10"
+    },
+    {
+      "conditions": "I/O error at open",
+      "kind": "guarantee",
+      "number": 10,
+      "promise": "IOException if an I/O error occurs when opening the directory",
+      "quote": "if an I/O error occurs when opening the directory",
+      "source": "doc1.p11"
+    },
+    {
+      "conditions": "Default provider and installed security manager",
+      "kind": "guarantee",
+      "number": 11,
+      "promise": "SecurityException via checkRead when the default provider is used with a security manager that denies read access",
+      "quote": "the checkRead method is invoked to check read access to the directory.",
+      "source": "doc1.p12"
+    }
+  ],
+  "guard_context_type": "java.nio.file.Path",
+  "guard_vocabulary": {
+    "context_default_filesystem": {
+      "meaning": "Context must be a java.nio.file.Path: when true, apply only to paths on the default filesystem",
+      "type": "boolean"
+    },
+    "context_exact_class": {
+      "meaning": "Apply only when the context object's runtime class has exactly this binary name (so subclasses keep the original behavior)",
+      "type": "string"
+    }
+  },
+  "interface": {
+    "class": "FilesListGeneratedOrder",
+    "method": "public static java.util.stream.Stream perturb(java.util.stream.Stream original)",
+    "package": "java.nio.file",
+    "raw_types": "Use the raw or wildcard type exactly as written above; generic type parameters are erased at this hook."
+  },
+  "invocation": "static",
+  "java_version": "OpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)",
+  "limitations": [
+    "java.nio.file.Files: No direct comment; applicable inherited documentation may still exist",
+    "java.util.stream.Stream: More than eight declared methods; relevance selection requires review",
+    "java.nio.file.Path: No direct comment; applicable inherited documentation may still exist",
+    "*: Missing/ambiguous documentation reference; relevance requires review",
+    "#endsWith: Missing/ambiguous documentation reference; relevance requires review",
+    "java.nio.file.Files.list(java.nio.file.Path): Reference relevance is heuristic; no complete applicable-contract claim"
+  ],
+  "output_structure": {
+    "alternative": "one sentence: what differs from the original result",
+    "guard": {
+      "predicate name from guard_vocabulary": "value"
+    },
+    "guard_reasons": {
+      "predicate name": "why"
+    },
+    "java_source": "complete Java source file",
+    "preserved_guarantees": [
+      "plain-language guarantee your code keeps, citing fact numbers"
+    ],
+    "unresolved": [
+      "open issue, or empty list"
+    ]
+  },
+  "returns": "java.util.stream.Stream",
+  "selected_alternative": {
+    "behavior": "Two listings of the same unchanged directory return its entries in different orders",
+    "conditions": "The same unchanged directory with two or more entries, listed more than once",
+    "outcomes": [
+      "a listing returns a.txt then b.txt",
+      "another listing returns b.txt then a.txt"
+    ],
+    "preserves": [
+      "exactly the directory entries, each once, resolved against dir",
+      "special self/parent links excluded",
+      "the stream stays lazily populated",
+      "closing the stream closes the directory",
+      "exceptions and UncheckedIOException wrapping unchanged"
+    ],
+    "quote": "",
+    "source": "",
+    "why_allowed": "Inference from absence: Files.list(Path) promises which entries are returned but not their order. The explicit statement is in DirectoryStream (\"The elements returned by the iterator are in no specific order\"), which was not in the supplied bundle; see missing_information."
+  }
+}
