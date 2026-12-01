@@ -17,6 +17,7 @@ No model calls. The earlier v1 companion (``extension_registry.py``) and its
 evidence are preserved unchanged as the pinned-NonDex route.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -40,13 +41,28 @@ CLASS_TARGET = {'module': 'java.base', 'owner': 'java/lang/Class', 'name': 'getD
                 'descriptor': '()[Ljava/lang/reflect/Method;', 'invocation': 'instance'}
 
 
-def git(*args):
-    return subprocess.check_output(['git', '-C', str(NONDEX), *args], text=True).strip()
+UPSTREAM_BASE = 'f1f407ce3e026f597567e7d96ee08cb08875690f'
 
 
 def nondex_identity():
-    return dict(revision=git('rev-parse', 'HEAD'), branch=git('rev-parse', '--abbrev-ref', 'HEAD'),
-                tracked_changes=bool(git('status', '--porcelain', '--untracked-files=no')))
+    """Identify the tracked NonDex project copy (NonDex/LOCAL-COPY.md).
+
+    NonDex is no longer a submodule, so its identity is the main-project commit,
+    whether NonDex/ has uncommitted tracked changes, and a digest over the
+    working-tree content of every tracked NonDex file.
+    """
+    def out(*args):
+        return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True)
+    digest = hashlib.sha256()
+    for name in sorted(out('ls-files', '-z', '--', 'NonDex').split('\0')):
+        if not name:
+            continue
+        path = ROOT / name
+        data = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+        digest.update(name.encode() + b'\0' + hashlib.sha256(data).digest())
+    return dict(kind='tracked_project_copy', upstream_base=UPSTREAM_BASE, project_commit=out('rev-parse', 'HEAD').strip(),
+                tracked_changes=bool(out('status', '--porcelain', '--untracked-files=no', '--', 'NonDex').strip()),
+                content_sha256=digest.hexdigest())
 
 
 def entry_of(registry, entry_id):

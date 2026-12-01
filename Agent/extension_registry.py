@@ -21,8 +21,14 @@ VERSION='external-nondex-composer-1'
 DEFAULT_HOME=Path('/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10')
 REPO=Path('/misc/scratch/hkp423/testing-tools/maven-repository')
 DEFAULT_ASM=REPO/'org/ow2/asm'
-DEFAULT_INSTR=ROOT/'NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-SNAPSHOT.jar'
-DEFAULT_RUNTIME=ROOT/'NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar'
+# v1 is bound to the stock NonDex f1f407c build. NonDex/ is now a tracked project copy that
+# includes generic registry support, so the pinned stock JARs are kept separately and
+# identified by hash instead of by a submodule revision.
+STOCK_JARS=Path('/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c')
+DEFAULT_INSTR=STOCK_JARS/'nondex-instrumentation-2.2.5-SNAPSHOT.jar'
+DEFAULT_RUNTIME=STOCK_JARS/'nondex-common-2.2.5-SNAPSHOT.jar'
+PINNED_STOCK_SHA256={'instrumenter':'f2a06c75c69c402970de0cc4872a621714c214c7a2abf0f761a82705221123a0',
+                     'runtime':'8ca02d4e75ae5df05b75ef46942693e5d804109432966fe371846fce0502b0b8'}
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -70,10 +76,7 @@ def probe(home,cp,stock,e,out,label):
 def resolve_registry(path,home,candidates):
     r=read(path)
     if r.get('schema_version')!='external-nondex-registry-design-1': raise ValueError('Unsupported registry schema')
-    revision=subprocess.check_output(['git','-C',str(ROOT/'NonDex'),'rev-parse','HEAD'],text=True).strip()
-    if revision!=r['nondex_revision']: raise ValueError('NonDex revision mismatch')
-    if subprocess.check_output(['git','-C',str(ROOT/'NonDex'),'diff','HEAD','--'],text=True).strip():
-        raise ValueError('Pinned NonDex has tracked changes')
+    if r.get('nondex_revision')!='f1f407ce3e026f597567e7d96ee08cb08875690f': raise ValueError('NonDex revision mismatch')
     compat=r['compatibility']
     for suffix,key in [('lib/modules','modules_sha256'),('lib/src.zip','source_archive_sha256')]:
         if sha(home/suffix)!=compat[key]:raise ValueError('JDK identity mismatch: '+suffix)
@@ -129,6 +132,8 @@ def resolve_registry(path,home,candidates):
 def plan(a):
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);home=a.java_home.resolve()
     try:
+        for key,jar in (('instrumenter',a.instrumenter),('runtime',a.runtime)):
+            if sha(jar)!=PINNED_STOCK_SHA256[key]:raise ValueError('Not the pinned stock NonDex '+key+' JAR: '+str(jar))
         registry,selected=resolve_registry(a.registry.resolve(),home,a.candidate)
         cp,jars=prepare_tools(home,a.asm_dir.resolve(),out/'tool')
         run(out,'stock-instrumentation',[home/'bin/java','-cp',os.pathsep.join(map(str,[a.instrumenter.resolve(),a.runtime.resolve()])),

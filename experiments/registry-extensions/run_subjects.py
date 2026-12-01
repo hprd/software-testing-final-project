@@ -22,11 +22,14 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import time
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'Agent'))
+from nondex_registry import nondex_identity  # noqa: E402
 JAVA_HOME = Path('/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10')
 MAVEN = Path('/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn')
 REPO = Path('/misc/scratch/hkp423/testing-tools/maven-repository')
@@ -127,12 +130,9 @@ def main():
     source = ROOT / case['subject']
     if subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip() != case['revision']:
         raise SystemExit('Subject checkout is not at the pinned revision')
-    nondex = ROOT / 'NonDex'
     result = dict(case=a.case, **case, runs=a.runs, status='in_progress', model_requests=0,
                   registry=dict(path=str(REGISTRY), sha256=sha(REGISTRY)),
-                  nondex=dict(revision=subprocess.check_output(['git', '-C', str(nondex), 'rev-parse', 'HEAD'], text=True).strip(),
-                              tracked_changes=bool(subprocess.check_output(['git', '-C', str(nondex), 'status', '--porcelain',
-                                                                           '--untracked-files=no'], text=True).strip())),
+                  nondex=nondex_identity(),
                   plugin=PLUGIN, java_home=str(JAVA_HOME), stages={})
     write(out / 'result.json', result)
     archive = out / 'subject.tar'

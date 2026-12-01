@@ -55,9 +55,9 @@ def support_decision(group, java_version, source_hash, enabled=True):
     recorded = json.loads((ROOT / 'experiments/classifying-nondeterministic-specification/evidence/run-1/documentation/coverage.json').read_text())
     if source_hash != recorded['jdk_source_sha256'] or 'build 11.0.33+10' not in java_version:
         return dict(unknown, reason='Runtime/source archive does not match the audited JDK scope.')
-    revision = subprocess.check_output(['git', '-C', str(ROOT / 'NonDex'), 'rev-parse', 'HEAD'], text=True).strip()
-    if revision != audit['revision'] or any(digest(ROOT / 'NonDex' / p) != h for p, h in audit['compiled_sources_sha256'].items()):
-        return dict(unknown, reason='NonDex revision or instrumentation sources differ from the recorded audit.')
+    sources_audit = matching_sources_audit(audit)
+    if sources_audit is None:
+        return dict(unknown, reason='NonDex instrumentation sources match no recorded stock-equivalent audit.')
     name = group['method_name']
     selector = 'java/lang/Class.' + name
     direct = audit['direct_hook_methods'].get('java/lang/Class.class', [])
@@ -68,7 +68,34 @@ def support_decision(group, java_version, source_hash, enabled=True):
         return unknown
     return {'status': 'covered_for_audited_scope', 'skip': True, 'dimension': 'permutation',
             'evidence': str(audit_file.relative_to(ROOT)), 'evidence_sha256': digest(audit_file),
-            'nondex_revision': revision, 'scope': 'Recorded direct Class array path on the exact audited JDK; additional dimensions unassessed.'}
+            'nondex_sources_audit': str(sources_audit.relative_to(ROOT)), 'nondex_sources_audit_sha256': digest(sources_audit),
+            'scope': 'Recorded direct Class array path on the exact audited JDK; additional dimensions unassessed.'}
+
+
+STOCK_AUDIT_KEYS = ('registered_classes', 'standard_selectors', 'direct_hook_methods', 'runs')
+SOURCE_AUDITS = ('NonDex.wiki/verification/java11-results.json', 'NonDex.wiki/verification/java11-registry-results.json')
+
+
+def matching_sources_audit(stock):
+    """Return the recorded audit whose compiled sources equal the current NonDex/ copy.
+
+    NonDex/ is a tracked project copy (NonDex/LOCAL-COPY.md), not a submodule, so its
+    identity is its source content. Besides the original stock audit, a rerun of the same
+    verifier on the registry-enabled sources counts only if its stock coverage fields are
+    identical to the stock audit's.
+    """
+    current = {str(p.relative_to(ROOT / 'NonDex')) for module in ('nondex-common', 'nondex-instrumentation')
+               for p in (ROOT / 'NonDex' / module / 'src/main/java').rglob('*.java')}
+    for name in SOURCE_AUDITS:
+        path = ROOT / name
+        if not path.is_file():
+            continue
+        recorded = json.loads(path.read_text())
+        sources = recorded['compiled_sources_sha256']
+        if (set(sources) == current and all(digest(ROOT / 'NonDex' / p) == h for p, h in sources.items())
+                and all(recorded[k] == stock[k] for k in STOCK_AUDIT_KEYS)):
+            return path
+    return None
 
 
 def extract_archive(archive, destination, owners):

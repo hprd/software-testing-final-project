@@ -9,14 +9,11 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import extension_registry as registry
-import subprocess
 
-PINNED=registry.read(registry.ROOT/'Agent/contracts/extensions/CLASS-ORDERING.example.json')['nondex_revision']
-HEAD=subprocess.check_output(['git','-C',str(registry.ROOT/'NonDex'),'rev-parse','HEAD'],text=True).strip()
-# The v1 companion is deliberately bound to unchanged pinned NonDex. The project
-# submodule now points at the registry-enabled fork; check out the pinned revision
-# in NonDex/ to rerun this historical suite (see Agent/README.md).
-requires_pinned=unittest.skipUnless(HEAD==PINNED,'v1 companion requires NonDex at '+PINNED[:7]+', found '+HEAD[:7])
+# The v1 companion uses the pinned stock NonDex f1f407c JARs, kept outside NonDex/
+# and identified by hash (see extension_registry.PINNED_STOCK_SHA256).
+requires_pinned=unittest.skipUnless(registry.DEFAULT_INSTR.is_file() and registry.DEFAULT_RUNTIME.is_file(),
+                                    'pinned stock NonDex JARs not available at '+str(registry.STOCK_JARS))
 
 
 @requires_pinned

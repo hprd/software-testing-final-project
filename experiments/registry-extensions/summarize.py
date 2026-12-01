@@ -4,7 +4,7 @@ import json
 import sys
 
 r = json.load(open(sys.argv[1]))
-print(r['case'], r['test'], r['candidate'], 'status=' + r['status'], 'nondex=' + r['nondex']['revision'][:7])
+print(r['case'], r['test'], r['candidate'], 'status=' + r['status'], 'nondex=' + (r['nondex'].get('revision') or r['nondex']['content_sha256'])[:12])
 for label, stage in r['stages'].items():
     if 'executions' not in stage:
         s = stage.get('surefire', {})
