@@ -1,6 +1,6 @@
 # Registry extensions through the NonDex Maven goal
 
-This experiment runs unchanged subject tests through `mvn nondex:nondex` from the project's NonDex fork. The fork reads [Agent/contracts/extensions/REGISTRY.json](../../Agent/contracts/extensions/REGISTRY.json). NonDex contains only the generic registry mechanism ([fork documentation](../../NonDex/docs/registry-extensions.md)). Each API's alternate behavior is a reviewed payload in the registry. The design is [PROJECT_OVERVIEW.md §8](../../PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-consumed-by-nondex); results are in [RESULTS.md](RESULTS.md).
+This experiment runs unchanged subject tests through `mvn nondex:nondex` from the project's modified NonDex (`NonDex/`). It reads [Agent/contracts/extensions/REGISTRY.json](../../Agent/contracts/extensions/REGISTRY.json). NonDex contains only the generic registry mechanism ([fork documentation](../../NonDex/docs/registry-extensions.md)). Each API's alternate behavior is a reviewed payload in the registry. The design is [PROJECT_OVERVIEW.md §8](../../PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-consumed-by-nondex); results are in [RESULTS.md](RESULTS.md).
 
 ## Entries exercised
 
@@ -15,10 +15,10 @@ All entries are `"enabled": false` and are staged per run with `-DnondexRegistry
 
 ## What runs
 
-1. **Controls** ([Agent/nondex_registry.py](../../Agent/nondex_registry.py)): `compose` builds stock instrumentation with the fork and calls NonDex's own `ComposeMain`. `validate-class` reruns the 23-case Class suite from the v1 companion against that output. `validate-entry` runs 19-case suites for Hashtable and Files.list from [Agent/extensions/probes/](../../Agent/extensions/probes/). These cover payload controls without NonDex, contents/multiplicity, guard bypass, the production-disabled fallback, the same-JVM order witness, filter/range exclusion and FULL/ONE replay for three seeds × two repetitions.
+1. **Controls** ([Agent/nondex_registry.py](../../Agent/nondex_registry.py)): `compose` builds stock instrumentation with `NonDex/` and calls NonDex's own `ComposeMain`. `validate-class` reruns the 23-case Class suite from the v1 companion against that output. `validate-entry` runs 19-case suites for Hashtable and Files.list from [Agent/extensions/probes/](../../Agent/extensions/probes/). These cover payload controls without NonDex, contents/multiplicity, guard bypass, the production-disabled fallback, the same-JVM order witness, filter/range exclusion and FULL/ONE replay for three seeds × two repetitions.
 2. **Subject runs** ([run_subjects.py](run_subjects.py)), from a fresh `git archive` of each pinned subject:
    - `baseline`: plain `mvn test`.
-   - `stock`: the fork with no registry.
+   - `stock`: `NonDex/` with no registry.
    - `registry-isolated`: one candidate, with `nondexFilter` set to the target API frame so only that API explores.
    - `registry-combined`: the candidate together with all stock perturbations.
    - `recheck`: plain `mvn test`.
@@ -28,10 +28,10 @@ All entries are `"enabled": false` and are staged per run with `-DnondexRegistry
 
 ## Reproduce
 
-Requires the fork built and installed (`2.2.5-registry-SNAPSHOT`), Temurin 11.0.33+10, Maven 3.9.9 and the subjects' dependencies in the offline repository, as in [NONDEX-TEST-RESULTS.md](../manual-perturbations/NONDEX-TEST-RESULTS.md). The script defaults point at this workspace's paths.
+Requires `NonDex/` built and installed (`2.2.5-registry-SNAPSHOT`), Temurin 11.0.33+10, Maven 3.9.9 and the subjects' dependencies in the offline repository, as in [NONDEX-TEST-RESULTS.md](../manual-perturbations/NONDEX-TEST-RESULTS.md). The script defaults point at this workspace's paths.
 
 ```sh
-# Build and install the fork (from NonDex/, on branch registry-extensions)
+# Build and install NonDex (from NonDex/)
 mvn -o -B -Dmaven.repo.local=$REPO -DskipTests -Drat.skip=true -Dmaven.javadoc.skip=true \
   -pl nondex-maven-plugin -am install
 

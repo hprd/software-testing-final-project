@@ -1,10 +1,10 @@
 # Registry extension results
 
-November 30, 2026. NonDex fork `c9bcd54` (`registry-extensions` branch, `2.2.5-registry-SNAPSHOT`), Temurin 11.0.33+10, Maven 3.9.9. Zero model requests in this stage. Evidence: [evidence/](evidence/), with hashes in [evidence-manifest.json](evidence/evidence-manifest.json).
+November 30, 2026. NonDex with registry support (`2.2.5-registry-SNAPSHOT`; code commit `c9bcd54`, made while NonDex was a submodule; now tracked as `NonDex/`), Temurin 11.0.33+10, Maven 3.9.9. Zero model requests in this stage. Evidence: [evidence/](evidence/), with hashes in [evidence-manifest.json](evidence/evidence-manifest.json).
 
 ## Summary
 
-- **The fork without a registry behaves like stock NonDex.** Its instrumentation output matches the pinned stock JAR entry for entry (31/31). The wiki's coverage verifier, rerun on the fork, reproduced the pinned audit exactly on Java 8 and Java 11: 15 registered classes, 20 selectors, the same hook signatures, and identical results for all 175 probes × 3 seeds. All 92 upstream `nondex-test` tests pass on both JDKs. In the shared Maven repository, the stock `2.2.5-SNAPSHOT` artifacts are unchanged.
+- **NonDex without a registry behaves like stock NonDex.** Its instrumentation output matches the pinned stock JAR entry for entry (31/31). The wiki's coverage verifier, rerun on the registry code, reproduced the pinned audit exactly on Java 8 and Java 11: 15 registered classes, 20 selectors, the same hook signatures, and identical results for all 175 probes × 3 seeds. All 92 upstream `nondex-test` tests pass on both JDKs. In the shared Maven repository, the stock `2.2.5-SNAPSHOT` artifacts are unchanged.
 - **The Class reconstruction runs through NonDex's own composer.** All 23 v1 control cases pass. The seeded decision traces are identical to those of the v1 companion for all 12 FULL/ONE seed runs.
 - **Two APIs that stock NonDex does not cover now expose real order dependencies through `mvn nondex:nondex`**, on unchanged tests, with an unperturbed baseline and recheck that both pass:
   - `Hashtable.keys()`: Commons Lang `StreamsTest#testOfEnumeration` failed in 12/20 executions. Stock NonDex: 0/20.
@@ -77,4 +77,7 @@ Limits:
 - The Hashtable reversal snapshots the enumeration eagerly while `keys()` holds the table lock. The Files.list wrapper reads ahead two entries, which can shift when an I/O error becomes visible. Concurrent mutation and custom filesystem providers are outside scope.
 - The choice is binary (original or alternate), not a full permutation.
 - These two APIs were found earlier by a manual search. This stage demonstrates registry integration, not automatic discovery or LLM-generated payloads.
-- The NonDex submodule commit exists only on a local branch until a fork remote is published ([HANDOFF.md](../../HANDOFF.md)).
+
+## After converting NonDex to a tracked folder
+
+NonDex was then imported as a plain directory, blob-identical to `1c5f015`. On the committed tree (`3a8804c`), the verifier again reproduced the stock audit on Java 8 and 11, with 92/92 upstream tests passing ([java8](../../NonDex.wiki/verification/java8-registry-results.json), [java11](../../NonDex.wiki/verification/java11-registry-results.json)). The rebuilt plugin, the 17 composer tests and the Files.list suite (19/19) all pass. A fresh Commons IO run gave the same outcome: stock 0/10, isolated 3/10, combined 3/10 ([post-conversion evidence](evidence/post-conversion/io-files/result.json)). These runs record NonDex by project commit and content digest instead of a submodule revision.

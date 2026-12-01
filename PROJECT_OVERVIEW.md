@@ -252,9 +252,9 @@ On failure, save diagnostics and either reject or use the bounded repair path wi
 
 ### 8. Integrate through an external registry consumed by NonDex
 
-**Design decision (revised November 30, 2026, at the user's direction): NonDex may change generically so it can consume our registry, but per-API alternate behaviors stay in the registry, never in NonDex's source.** The project's NonDex fork (`registry-extensions` branch, version `2.2.5-registry-SNAPSHOT`) gained a generic registry hook: the Maven goal composes selected registry entries with its stock instrumentation and runs tests against the result. Adding a new API means adding a registry entry and a reviewed, precompiled payload. It does not mean editing NonDex's selector lists or behavior code. No LLM call belongs in this integration stage.
+**Design decision (revised November 30, 2026, at the user's direction): NonDex may change generically so it can consume our registry, but per-API alternate behaviors stay in the registry, never in NonDex's source.** The project's NonDex copy, tracked directly in `NonDex/` (version `2.2.5-registry-SNAPSHOT`; [provenance](NonDex/LOCAL-COPY.md)), gained a generic registry hook: the Maven goal composes selected registry entries with its stock instrumentation and runs tests against the result. Adding a new API means adding a registry entry and a reviewed, precompiled payload. It does not mean editing NonDex's selector lists or behavior code. No LLM call belongs in this integration stage.
 
-This supersedes the earlier "unchanged NonDex plus companion launcher" design. That design's staged implementation, `Agent/extension_registry.py`, and its [evidence](experiments/class-ordering/REGISTRY-RESULTS.md) are preserved as the pinned-NonDex route. It still refuses any NonDex revision other than `f1f407c`. Its seeded-choice adapter, exact-signature composition checks and stock-hook replacement were ported into the fork unchanged in behavior; the reconstruction controls produce identical decision traces through both routes.
+This supersedes the earlier "unchanged NonDex plus companion launcher" design. That design's staged implementation, `Agent/extension_registry.py`, and its [evidence](experiments/class-ordering/REGISTRY-RESULTS.md) are preserved as the pinned-NonDex route. It still refuses any NonDex revision other than `f1f407c`. Its seeded-choice adapter, exact-signature composition checks and stock-hook replacement were ported into NonDex unchanged in behavior; the reconstruction controls produce identical decision traces through both routes.
 
 #### Responsibility boundary
 
@@ -265,7 +265,7 @@ This supersedes the earlier "unchanged NonDex plus companion launcher" design. T
 | `ExtensionRuntime`: guard evaluation, seeded original/alternate choice via public `ControlNondeterminism.shuffle`, stock fallback, per-extension counters | Evidence, review records and validation state (ignored by NonDex) |
 | A small fixed vocabulary of guard predicates and hook templates | Admission policy: which entries are `enabled`, which are staged as candidates |
 
-The fork documents its own usage in [NonDex/docs/registry-extensions.md](NonDex/docs/registry-extensions.md). Project commands are in [Agent/README.md](Agent/README.md#nondex-registry-fork).
+NonDex documents its registry usage in [NonDex/docs/registry-extensions.md](NonDex/docs/registry-extensions.md). Project commands are in [Agent/README.md](Agent/README.md#nondex-registry-support).
 
 #### What composition does
 
@@ -304,7 +304,7 @@ An eligible call shuffles a fresh `[FALSE, TRUE]` marker array through the publi
 
 A registry entry is configuration plus a reviewed behavior; it is not proof of legality. NonDex verifies identity, shape and wiring only. Contract review, payload review and control suites stay in the project ([`Agent/nondex_registry.py`](Agent/nondex_registry.py), [controls and subject runs](experiments/registry-extensions/README.md)). Entries stay `"enabled": false` and are staged with `nondexRegistryCandidates` until independently reviewed. Update [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md) when registry coverage is verified, keeping stock coverage and registry-extension coverage distinct.
 
-The submodule commit exists on a local fork branch until a remote fork is created. See [HANDOFF.md](HANDOFF.md) for the publishing step. A Gradle-plugin wiring, Java 8 `rt.jar` targets, non-`java.base` modules, iterators/streams that need stateful templates, and multi-entry chaining on one method remain out of scope.
+NonDex is tracked directly in the main project, so no separate fork remote is needed; upstream changes are merged manually (see [LOCAL-COPY.md](NonDex/LOCAL-COPY.md)). A Gradle-plugin wiring, Java 8 `rt.jar` targets, non-`java.base` modules, iterators/streams that need stateful templates, and multi-entry chaining on one method remain out of scope.
 
 ### 9. Execute existing tests and attribute outcomes
 
@@ -510,7 +510,7 @@ This is the intended order of work. It builds on the existing `Agent/` documenta
 4. **Build the automated input preparation around NonDex.** Accept a Java project/test selection, extract method calls and overloads, compare against actual tool coverage, and collect applicable documentation and implementation context. Reuse and improve the existing `Agent/` inventory and documentation infrastructure where appropriate.
 5. **Connect the prepared inputs to the existing LLM invocation stages.** Extend the current coordinator into the NonDex workflow so that coverage filtering and input preparation lead to model analysis without manual per-API setup. Reuse the existing model requests for structured evidence, variations, constraints, and inconclusive outcomes; evaluate and improve their reliability.
 6. **Automate implementation and validation.** Start with generated behavior helpers and deterministic reviewed interception, following the bounded feedback loop above. Compile, check invariants and applicability, and revise or reject invalid candidates. Broader interception generation can be evaluated later. Preserve the evidence and human interventions.
-7. **Integrate through the registry-enabled NonDex fork.** NonDex carries only the generic registry mechanism; reviewed per-API entries and payloads stay in the project registry. Compose stock plus extension instrumentation in the Maven goal, reuse seeded runtime choices, and validate both existing and newly supported paths. Follow the external-registry integration design above.
+7. **Integrate through the registry-enabled NonDex copy.** NonDex carries only the generic registry mechanism; reviewed per-API entries and payloads stay in the project registry. Compose stock plus extension instrumentation in the Maven goal, reuse seeded runtime choices, and validate both existing and newly supported paths. Follow the external-registry integration design above.
 8. **Evaluate the complete workflow.** Separate existing-API reconstruction from new coverage, freeze subject revisions and independently reviewed cases, report failures and exclusions, and measure automation quality and manual effort.
 9. **Extend to ChaosAPI after the NonDex workflow is established.** Adapt the behavior models, interception, and validation to its environmental, random, and timing strategies.
 

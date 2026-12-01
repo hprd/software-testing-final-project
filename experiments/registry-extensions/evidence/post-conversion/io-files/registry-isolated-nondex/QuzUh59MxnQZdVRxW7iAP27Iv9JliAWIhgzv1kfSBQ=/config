@@ -1,0 +1,11 @@
+nondexFilter=java.base/java.nio.file.Files.list.*
+nondexMode=FULL
+nondexSeed=1223286
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/post-conversion/io-files/subject/.nondex
+nondexJarDir=/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/post-conversion/io-files/subject/.nondex/registry/f8e925eabd84cd1f
+nondexExecid=QuzUh59MxnQZdVRxW7iAP27Iv9JliAWIhgzv1kfSBQ=
+nondexLogging=INFO
+test=

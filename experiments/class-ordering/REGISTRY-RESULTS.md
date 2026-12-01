@@ -1,10 +1,10 @@
 # External registry composition results
 
 > **Superseded route (later November 30):** the same composition and seeded choice now run inside the
-> project's NonDex fork, consuming `Agent/contracts/extensions/REGISTRY.json` from the Maven goal. The
+> project's NonDex copy, consuming `Agent/contracts/extensions/REGISTRY.json` from the Maven goal. The
 > 23 cases below pass there with identical decision traces; see
 > [registry-extensions/RESULTS.md](../registry-extensions/RESULTS.md). This report and its companion
-> remain the pinned-NonDex (`f1f407c`) record.
+> remain the stock-NonDex (`f1f407c`) record.
 
 November 30, 2026. The deterministic companion now plans, composes and validates
 the reviewed Class transformation alongside stock NonDex. NonDex source and

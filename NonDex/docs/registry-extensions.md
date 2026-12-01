@@ -1,6 +1,6 @@
-# External extension registry (fork)
+# External extension registry
 
-This fork (`2.2.5-registry-SNAPSHOT`, branch `registry-extensions`) lets NonDex
+This project copy of NonDex (`2.2.5-registry-SNAPSHOT`; see [../LOCAL-COPY.md](../LOCAL-COPY.md)) lets NonDex
 perturb additional JDK methods described in an **external registry file**,
 without adding those APIs to NonDex's source. NonDex contains only the generic
 mechanism; each API's alternate behavior is a precompiled payload referenced by

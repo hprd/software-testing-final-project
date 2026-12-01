@@ -5,7 +5,8 @@
 [![Issue Count](https://codeclimate.com/github/TestingResearchIllinois/NonDex/badges/issue_count.svg)](https://codeclimate.com/github/TestingResearchIllinois/NonDex)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/4ef0b45fa77a4d58af5e23917c9bf5ae)](https://www.codacy.com/app/gyori/NonDex?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=TestingResearchIllinois/NonDex&amp;utm_campaign=Badge_Grade)
 
-> **Fork note (`registry-extensions` branch, `2.2.5-registry-SNAPSHOT`):** this fork can also
+> **Project note (`2.2.5-registry-SNAPSHOT`):** this copy of NonDex, maintained in
+> software-testing-final-project (see [LOCAL-COPY.md](LOCAL-COPY.md)), can also
 > perturb JDK methods described in an external registry file, without adding those APIs to
 > NonDex's source. See [docs/registry-extensions.md](docs/registry-extensions.md). Without
 > `-DnondexRegistry`, it behaves like stock NonDex.

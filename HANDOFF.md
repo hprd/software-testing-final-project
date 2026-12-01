@@ -6,6 +6,17 @@ This is the operational status document: completed work, evidence, limitations, 
 
 ## Latest work and immediate next step
 
+- **NonDex is now a tracked project directory, not a submodule (November 30):** at the user's request, `NonDex/` was imported as ordinary files from local branch `registry-extensions` (`1c5f015`). All 233 tracked files are blob-identical, including two JARs that upstream force-tracks. [NonDex/LOCAL-COPY.md](NonDex/LOCAL-COPY.md) records the upstream base `f1f407c`, the project commits `c9bcd54`/`1c5f015`, and the generic-only change rule. No fork or `.gitmodules` entry is needed; the old branch history remains in the local `.git/modules/NonDex`.
+  - **Tooling:** nothing reads NonDex's Git revision any more.
+    - `nondex_registry.py` and `run_subjects.py` record the project commit, a tracked-change flag and a content digest of `NonDex/`.
+    - The v1 companion verifies the pinned stock JARs by hash (backed up in `/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c/`), so its 13 tests run again.
+    - `prepare_context.py`'s existing-support check matches NonDex source content against recorded stock-equivalent audits. This also fixes a regression: since `c9bcd54`, the check had reported coverage as unknown, because the registry change edited three audited sources.
+  - **Verified on the committed tree `3a8804c`:**
+    - The verifier reproduced the stock audit exactly on Java 8 and 11, with 92/92 upstream tests passing; the results are archived as `NonDex.wiki/verification/java{8,11}-registry-results.json`.
+    - The Maven build and install from the plain folder succeeded with 0 checkstyle violations.
+    - The `prepare_context` integration test passes (Class selector covered), as do the 17 composer tests, the 13 v1 tests, the Files.list suite (19/19) and a fresh Commons IO subject run (stock 0/10, registry isolated and combined 3/10 each).
+  - **Next:** independent review of the two new entries, then LLM-produced registry entries for uncovered APIs. Nothing has been pushed.
+
 - **NonDex now consumes the external registry; two uncovered APIs expose real order dependencies through `mvn nondex:nondex` (November 30):** at the user's direction, NonDex may change *generically* to read our registry, while per-API behaviors stay in the registry. The NonDex submodule now points at fork branch `registry-extensions`: code commit `c9bcd54` plus docs commit `1c5f015`, version `2.2.5-registry-SNAPSHOT` so the stock `2.2.5-SNAPSHOT` artifacts in the shared Maven repository stay untouched.
   - **What the fork adds:** `-DnondexRegistry` / `-DnondexRegistryCandidates`; `RegistryComposer`, which validates entries, transforms only the exact target method, generates one entry class per extension, and writes a separate content-addressed JAR so the stock JAR and MD5 cache are never touched; and `ExtensionRuntime`, which evaluates the guard, makes a seeded choice via the public shuffle on two markers, falls back to stock, and writes per-extension counters to `<execution>/extensions`.
   - **Project side:** [REGISTRY.json](Agent/contracts/extensions/REGISTRY.json) (`nondex-registry-1`) holds four disabled entries: the fixture Class entry, a Commons Lang-scoped Class variant, and new `hashtable-keys-reversal-v1` and `files-list-first-pair-swap-v1` entries whose payloads were assistant-authored from the manual witnesses. [nondex_registry.py](Agent/nondex_registry.py) packages payloads, drives NonDex's composer and runs the control suites. Design is [PROJECT_OVERVIEW §8](PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-consumed-by-nondex).
@@ -17,10 +28,10 @@ This is the operational status document: completed work, evidence, limitations, 
   - The Class reconstruction activated about 85 times per execution on `MethodUtilsTest` (68 tests) with no failures.
   - Zero model calls. [Results](experiments/registry-extensions/RESULTS.md), [evidence](experiments/registry-extensions/evidence/).
 
-  **Limits:** the payloads, guards and controls are coding-assistant authored and reviewed, with no independent human review, and all entries remain disabled. Scope is Temurin 11.0.33+10, `java.base`, focused tests, and a binary choice. The v1 companion is preserved but requires NonDex at `f1f407c`; its 13 tests pass there and skip otherwise. **The fork commits exist only locally:** no fork remote exists and the session had no GitHub credentials. Before pushing the main project, create a fork, push `NonDex` branch `registry-extensions`, and update `.gitmodules`' NonDex URL; otherwise clones cannot fetch `1c5f015`.
+  **Limits:** the payloads, guards and controls are coding-assistant authored and reviewed, with no independent human review, and all entries remain disabled. Scope is Temurin 11.0.33+10, `java.base`, focused tests, and a binary choice. The v1 companion is preserved but requires NonDex at `f1f407c`; its 13 tests pass there and skip otherwise. *(Superseded by the entry above: NonDex is now tracked directly, so no fork needs to be published.)*
 
   **Next:**
-  1. Publish the fork and update `.gitmodules`.
+  1. ~~Publish the fork~~ (superseded: NonDex is tracked directly).
   2. Get independent review of the two new entries before enabling them.
   3. Update coverage claims as reviewed.
   4. Connect the LLM pipeline so that a proposal for an uncovered API produces a registry entry and payload (the transformation-only route), instead of an assistant-authored payload.
@@ -151,16 +162,16 @@ The November 19 prototype and Hashtable perturbation results below were recorded
 | `Agent/` | Research prototype for inventory, documentation preparation/resolution, LLM review, evaluation, and execution coordination. This is project-owned code, not an implemented general NonDex extension. Start with [Agent/README.md](Agent/README.md) and [Agent/WORKFLOW.md](Agent/WORKFLOW.md). |
 | `Agent/src/` | Java compiler/documentation helpers used by the Python workflow. |
 | `Agent/contracts/` | Small manually reviewed contract references, including Hashtable and collector controls; not a complete supported-API catalog. |
-| `Agent/contracts/extensions/` | `REGISTRY.json` (`nondex-registry-1`, consumed by the NonDex fork), payload sources and compiled JARs under `payloads/`, and the historical v1 `CLASS-ORDERING.example.json`. Entries are disabled until reviewed. |
+| `Agent/contracts/extensions/` | `REGISTRY.json` (`nondex-registry-1`, consumed by `NonDex/`), payload sources and compiled JARs under `payloads/`, and the historical v1 `CLASS-ORDERING.example.json`. Entries are disabled until reviewed. |
 | `Agent/evaluation/` | Development cases, scoring/reporting helpers, and the [iteration record](Agent/evaluation/ITERATION-LOG.md). Classification of supplied scenarios is different from discovering and implementing new support. |
 | `Agent/tests/` | Prototype tests, including mocked orchestration checks and some environment-dependent integration controls. Passing mocks does not establish LLM accuracy. |
 | `Agent/results/` | Ignored generated inventories, documentation artifacts, model responses, and experiment logs. Mentioned historical results may not exist in a new clone. |
-| `NonDex/` | Git submodule containing the tool being extended. It now tracks the project fork's `registry-extensions` branch (`1c5f015`, built from code commit `c9bcd54`) on top of upstream `f1f407ce3e026f597567e7d96ee08cb08875690f`. Fork changes are generic registry support only ([docs](NonDex/docs/registry-extensions.md)); the fork remote is not yet published. Its active instrumentation is under `nondex-instrumentation/`; historical source files in `nondex-core/` are not an authoritative support list. |
+| `NonDex/` | The tool being extended, tracked directly in this repository (no longer a submodule). Upstream `f1f407ce3e026f597567e7d96ee08cb08875690f` plus generic registry support only; see [LOCAL-COPY.md](NonDex/LOCAL-COPY.md) and [registry docs](NonDex/docs/registry-extensions.md). Its active instrumentation is under `nondex-instrumentation/`; historical source files in `nondex-core/` are not an authoritative support list. |
 | `NonDex.wiki/` | Project-maintained NonDex documentation copy tracked directly by the main repository. [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md) now contains the local audited support list, indirect paths, bypasses, and correctness caveats. Local edits do not imply changes were published upstream. |
 | `NonDex.wiki/verification/` | Source-based coverage verifier, Java API probes, runtime manifests, and [coverage matrix](NonDex.wiki/verification/COVERAGE-MATRIX.md). This verifies stock-tool coverage on Java 8 and 11, not the project's LLM pipeline. |
 | `experiments/` | Experiment index: [manual perturbations](experiments/manual-perturbations/README.md) and [nondeterministic-specification classification](experiments/classifying-nondeterministic-specification/README.md). |
 | `experiments/classifying-nondeterministic-specification/` | Reproducible wrapper around the existing full-project inventory, method-scoped JDK documentation queue, and staged LLM review for `StreamsTest#testOfEnumeration`. Raw requests/responses and the source-based assessment are kept separate. |
-| `experiments/registry-extensions/` | Control suites and real `mvn nondex:nondex` subject runs for registry entries through the NonDex fork. Selected evidence is under `evidence/`; `build/` is ignored. |
+| `experiments/registry-extensions/` | Control suites and real `mvn nondex:nondex` subject runs for registry entries through `NonDex/`'s registry support. Selected evidence is under `evidence/`; `build/` is ignored. |
 | `experiments/manual-perturbations/hashtable/` | Standalone, manually scoped JDK bytecode patch and controls for the known Commons Lang test. Read its [README](experiments/manual-perturbations/hashtable/README.md). It is not integrated into stock NonDex. Generated `build/` files are ignored. |
 | `experiments/manual-perturbations/files-list/` | Standalone scoped JDK patch for independent `Files.list(Path)` order in the unchanged Commons IO target. Includes a reproducible runner, lazy stream wrapper, controls, and selected evidence. It is not registered in `Agent/pipeline.py` or integrated into stock NonDex. Generated `build/` files are ignored. |
 | `search/` | Exploratory API recommendations, test-usage evidence, source revision records, original [search task](search/SEARCH-TASK.md), and chronological experiment notes. Earlier notes can be superseded by later results. |
@@ -172,7 +183,7 @@ The November 19 prototype and Hashtable perturbation results below were recorded
 
 ## Sharing evidence and local artifacts
 
-Inspect live Git status before sharing work. The parent records the NonDex submodule at the fork commit on branch `registry-extensions`, which must be pushed to a fork remote, with `.gitmodules` updated, before the parent is pushed. Changes in the remaining submodules have their own history and require their commits to be available remotely. The `NonDex.wiki/` copy is ordinary main-project content and is transferred with its main-project commit.
+Inspect live Git status before sharing work. `NonDex/` and `NonDex.wiki/` are ordinary main-project content and travel with its commits. Changes in the remaining submodules have their own history and require their commits to be available remotely. The `NonDex.wiki/` copy is ordinary main-project content and is transferred with its main-project commit.
 
 Several important local artifacts are explicitly ignored and will **not** accompany an ordinary push:
 

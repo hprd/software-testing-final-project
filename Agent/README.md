@@ -235,13 +235,13 @@ validation remain deterministic. See [the transformation results](../experiments
 for the unchanged Qwen candidate, corrected same-JVM witness and separate source
 review. Known behavior primitives should normally be reused without generation.
 
-## NonDex registry fork
+## NonDex registry support
 
-The NonDex submodule now points at the project fork (branch `registry-extensions`,
-version `2.2.5-registry-SNAPSHOT`). NonDex reads `nondex-registry-1` files and
+`NonDex/` is the project's modified NonDex, tracked directly in this repository
+(version `2.2.5-registry-SNAPSHOT`; [provenance](../NonDex/LOCAL-COPY.md)). NonDex reads `nondex-registry-1` files and
 composes their entries in its own Maven goal; it contains no per-API behavior. See
-[NonDex/docs/registry-extensions.md](../NonDex/docs/registry-extensions.md) for the
-fork's options and entry format. The project registry is
+[NonDex/docs/registry-extensions.md](../NonDex/docs/registry-extensions.md) for its
+options and entry format. The project registry is
 [contracts/extensions/REGISTRY.json](contracts/extensions/REGISTRY.json). Its reviewed payload sources
 and compiled JARs are under `contracts/extensions/payloads/`.
 
@@ -260,7 +260,7 @@ python3.11 -m unittest Agent.tests.test_nondex_registry
 
 - `package` verifies the recorded source hashes, compiles the payload against
   `java.base`, writes a deterministic JAR and records its hash in the registry.
-- `compose` builds stock instrumentation with the fork, then calls NonDex's
+- `compose` builds stock instrumentation with `NonDex/`, then calls NonDex's
   `ComposeMain`.
 - `validate-class` reruns the v1 23-case Class suite on NonDex's output.
 - `validate-entry` runs the 19-case suites in `extensions/probes/`.
@@ -271,9 +271,10 @@ Entries stay `"enabled": false` and are staged with `-DnondexRegistryCandidates`
 
 ## External registry planner and composer (v1, pinned NonDex)
 
-This earlier route requires the NonDex submodule at `f1f407c`; its tests skip
-otherwise. To rerun it, use `git -C NonDex checkout f1f407c` and return with
-`git -C NonDex checkout registry-extensions`.
+This earlier route uses the pinned stock NonDex `f1f407c` JARs, verified by hash
+(`extension_registry.PINNED_STOCK_SHA256`). They are kept outside `NonDex/` in
+`/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c/`; pass `--instrumenter`
+and `--runtime` elsewhere. Its tests skip when those JARs are absent.
 
 
 `extension_registry.py` stages the reviewed Class transformation with unchanged

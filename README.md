@@ -18,8 +18,8 @@ git clone --recurse-submodules https://github.com/hprd/software-testing-final-pr
 cd software-testing-final-project
 ```
 
-This also downloads `ChaosAPI`, `NonDex`, and `local-llm/llama.cpp` at the commits recorded by this repository.
-The project-maintained NonDex wiki copy is tracked directly in `NonDex.wiki/` and is included in a normal clone; it does not require a separate wiki push.
+This also downloads `ChaosAPI` and `local-llm/llama.cpp` at the commits recorded by this repository.
+The project's modified NonDex (`NonDex/`, see [LOCAL-COPY.md](NonDex/LOCAL-COPY.md)) and the NonDex wiki copy (`NonDex.wiki/`) are tracked directly and included in a normal clone; neither needs a separate fork or wiki push.
 
 If you already cloned the project and the submodule folders are empty, run
 this from the project root:

@@ -1,0 +1,83 @@
+{
+  "artifact": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/post-conversion/compose/registry/7c48b0e5fa3952d9/nondex-instr.jar",
+    "sha256": "66010cc7b416cc7079349fafda8119109f68e3519cb87dcfbd34b688f7a37069"
+  },
+  "candidates": [
+    "hashtable-keys-reversal-v1",
+    "files-list-first-pair-swap-v1"
+  ],
+  "driver": "nondex-registry-driver-1",
+  "instrumenter": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "78060dad47d8bfbca51f4061058c44f18ce1caf8dd5a12e146e21c81d983710e"
+  },
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "manifest": {
+    "composer": "nondex-registry-composer-1",
+    "entries": [
+      {
+        "generated_entry": "edu/illinois/nondex/extensions/generated/Ee81eb17b9efffbbd",
+        "id": "hashtable-keys-reversal-v1",
+        "inspection": {
+          "extension_hooks": 1,
+          "nondex_calls_before": 0,
+          "remaining_stock_hooks": 0,
+          "returns": 1,
+          "stock_hooks_before": 0,
+          "unrelated_methods_verified": 45
+        },
+        "original_class_sha256": "5360b1dd114d0834d324b34774a42b0f2618a924aad00c68650946b33ff2e550",
+        "payload_sha256": "4a814b7d90475c9e34a327d4603a13f84195b722c03ceccbc1bcf1006f819a52",
+        "policy": "add_uncovered",
+        "target": "java/util/Hashtable.keys()Ljava/util/Enumeration;",
+        "transformed_class_sha256": "074e1d787857079563ac6622b0d17d8dc44d5a1b5624a4c456c6ccb707b6cf7e"
+      },
+      {
+        "generated_entry": "edu/illinois/nondex/extensions/generated/E0282fa81f29d3e18",
+        "id": "files-list-first-pair-swap-v1",
+        "inspection": {
+          "extension_hooks": 1,
+          "nondex_calls_before": 0,
+          "remaining_stock_hooks": 0,
+          "returns": 1,
+          "stock_hooks_before": 0,
+          "unrelated_methods_verified": 82
+        },
+        "original_class_sha256": "136634f7cff681551bcb1ddd62de3bd555f852be83ae0bf698740c169be6ce2e",
+        "payload_sha256": "b162473eb98fcf20eea81280c79deda9663dc440a8943bdd95baefd48c204a87",
+        "policy": "add_uncovered",
+        "target": "java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+        "transformed_class_sha256": "eef14a9ef054dd3ee6687f06fae7bbca31f02daa033d9503fb3befda9421b181"
+      }
+    ],
+    "input_digest": "7c48b0e5fa3952d9b21b862c4e3969fc0bd3ef43b9e4f98253898f13e8e5edef",
+    "jar_sha256": "66010cc7b416cc7079349fafda8119109f68e3519cb87dcfbd34b688f7a37069",
+    "registry": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "registry_sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8",
+    "stock_entries": 31,
+    "untouched_stock_entries": 31
+  },
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f2d717d3b6ce7f3a34302a650d09338833c1cdb51659d4aa364939bdd43b54a4",
+    "kind": "tracked_project_copy",
+    "project_commit": "3a8804cd47257fee088ab2b0db9ce22f5f1fcb0c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "production_admission": false,
+  "registry": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "sha256": "9b1c38190dade33b2f7e8ac37ff902e869f2f0333e01fd750ce2d100a9f738d8"
+  },
+  "runtime": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "2161bdae7fef4b6b3fede58aedf28dbf768b4da5e8051c25b6d7bd25283769be"
+  },
+  "status": "composed_requires_validation",
+  "stock": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-extensions/build/post-conversion/compose/stock/nondex-instr.jar",
+    "sha256": "8810c9e52e1b91b1b658105708f6efdbdb6db049f916816bec00ac7f362a06c3"
+  }
+}

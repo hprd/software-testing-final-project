@@ -60,15 +60,15 @@ unpatched membership/security controls. Baseline command failures stop as
 `inconclusive_tooling_failure`; they are not sent for model repair. The raw run
 that exposed this harness defect remains distinct from the corrected replay.
 
-The integration boundary is now the [registry-enabled NonDex fork](../PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-consumed-by-nondex):
+The integration boundary is now the [registry-enabled NonDex copy](../PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-consumed-by-nondex):
 NonDex composes registry entries in its own Maven goal, while per-API payloads and
 admission stay in the project registry. `nondex_registry.py` packages payloads,
 drives NonDex's composer and runs the control suites; see
-[commands](README.md#nondex-registry-fork) and
+[commands](README.md#nondex-registry-support) and
 [results](../experiments/registry-extensions/RESULTS.md).
 
-The earlier pinned-NonDex companion below is preserved as history; it refuses any
-NonDex revision other than `f1f407c`.
+The earlier pinned-NonDex companion below is preserved as history; it runs only against the
+pinned stock `f1f407c` JARs, verified by hash.
 `extension_registry.py plan` checks the registry, pinned inputs and actual stock
 bytecode; `build` compiles unchanged reviewed behavior and composes an augmented
 artifact; `validate` runs the separate Class control suite with unchanged NonDex

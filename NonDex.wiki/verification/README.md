@@ -54,6 +54,7 @@ Membership violations in the custom probes are **recorded rather than hidden or 
 - [Coverage matrix](COVERAGE-MATRIX.md): all 175 measured paths, with per-seed choice counts and correctness flags.
 - [Java 8 results](java8-results.json): Red Hat OpenJDK 8u514, build 25.514-b01.
 - [Java 11 results](java11-results.json): Temurin 11.0.33+10.
+- [Java 8](java8-registry-results.json) and [Java 11](java11-registry-results.json) reruns on the project's registry-enabled `../../NonDex/` (project commit `3a8804c`; the `revision` field is the main-project commit, because NonDex is no longer a submodule). Their registry, selector, hook and probe-run fields equal the stock results above, and all 92 upstream tests pass. `Agent/prepare_context.py` accepts either result set as the source identity for its support check.
 - [Probe source](ApiAudit.java) and [runner](verify.py).
 
 Both environments emit incidental `yp_bind_client_create_v3` name-service warnings; these are retained in the raw JDK/JUnit output in the manifests. They are not test failures.
