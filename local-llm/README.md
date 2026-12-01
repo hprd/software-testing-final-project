@@ -36,6 +36,13 @@ variables, for example:
 
 ```bash
 CONTEXT=32768 THREADS=16 THREADS_BATCH=32 PORT=8081 ./serve.sh
+```
+
+`PARALLEL=N` starts N server slots. The context is divided among slots, so keep 16K per slot with
+`PARALLEL=4 CONTEXT=65536 ./serve.sh`. Whether concurrent requests are actually faster on this shared CPU machine is
+measured in `experiments/call1-batching/`; do not assume it.
+
+```sh
 PORT=8081 ./chat.sh 'Explain memory ownership in C++'
 ```
 
