@@ -1,0 +1,13 @@
+{
+  "source_revision": "f1f407ce3e026f597567e7d96ee08cb08875690f",
+  "java": "11.0.33",
+  "build_skipped_tests": true,
+  "sha256": {
+    "nondex-annotations/2.2.5-SNAPSHOT/nondex-annotations-2.2.5-SNAPSHOT.jar": "0dceb507c4f702aab568de9fc0ae7205d009fac88a5f2edd373112c38ed0e2d4",
+    "nondex-common/2.2.5-SNAPSHOT/nondex-common-2.2.5-SNAPSHOT.jar": "99a41a2632e6156ca6ad7e31c5ce0c289e22c664ed7f999d7ec694a0a1658736",
+    "nondex-core/2.2.5-SNAPSHOT/nondex-core-2.2.5-SNAPSHOT.jar": "01dc0b2b08552561e0179f38ff2f7a17ed0bbfedfe45525ee088489acf412118",
+    "nondex-instrumentation/2.2.5-SNAPSHOT/nondex-instrumentation-2.2.5-SNAPSHOT.jar": "a1c397503d08abb088552b0418529664c72173a397d1be7e8707d33c4bc014d8",
+    "nondex-maven-plugin/2.2.5-SNAPSHOT/nondex-maven-plugin-2.2.5-SNAPSHOT.jar": "e844ac5e9ad621f47f5bbf4b4c2a1fac02c1d840739ad919781684db18410b97",
+    "nondex-test/2.2.5-SNAPSHOT/nondex-test-2.2.5-SNAPSHOT.jar": "86784109ee81f4463c8db6e7ce51d945cb2ea91318f4ec5afcc25d679be48cad"
+  }
+}

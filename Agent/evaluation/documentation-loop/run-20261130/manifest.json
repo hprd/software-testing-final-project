@@ -1,0 +1,92 @@
+{
+  "status": "complete_with_errors",
+  "created_utc": "2026-12-01T06:43:55.362724+00:00",
+  "cases_sha256": "45d5f722337c755c21fb3ae0ca7d1505848dde8f54678cd9ca328dc392fb4a3b",
+  "script_sha256": "2601b25fae15029626a9453d455e7fbb79b7d7d7d38c88cb417c681e18c74709",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "model": "local-coder",
+  "iterations": [
+    {
+      "iteration": 1,
+      "change": "baseline",
+      "status": "complete",
+      "file": "iteration-01.json",
+      "score": 6,
+      "total": 7
+    },
+    {
+      "iteration": 2,
+      "change": "definitions",
+      "status": "complete",
+      "file": "iteration-02.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 3,
+      "change": "conditional_guarantees",
+      "status": "complete",
+      "file": "iteration-03.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 4,
+      "change": "lack_of_order",
+      "status": "complete",
+      "file": "iteration-04.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 5,
+      "change": "undefined_is_not_permission",
+      "status": "complete",
+      "file": "iteration-05.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 6,
+      "change": "explicit_choice",
+      "status": "invalid",
+      "file": "iteration-06.json",
+      "score": 0,
+      "total": 7
+    },
+    {
+      "iteration": 7,
+      "change": "literal_evidence",
+      "status": "complete",
+      "file": "iteration-07.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 8,
+      "change": "source_accounting",
+      "status": "invalid",
+      "file": "iteration-08.json",
+      "score": 0,
+      "total": 7
+    },
+    {
+      "iteration": 9,
+      "change": "same_input",
+      "status": "complete",
+      "file": "iteration-09.json",
+      "score": 7,
+      "total": 7
+    },
+    {
+      "iteration": 10,
+      "change": "scope_and_exceptions",
+      "status": "complete",
+      "file": "iteration-10.json",
+      "score": 7,
+      "total": 7
+    }
+  ],
+  "note": "Fixed development set; cumulative prompt changes and repeated exposure preclude a held-out reliability estimate.",
+  "finished_utc": "2026-12-01T06:51:14.747430+00:00"
+}

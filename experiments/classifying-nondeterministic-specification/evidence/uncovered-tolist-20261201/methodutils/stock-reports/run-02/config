@@ -1,0 +1,11 @@
+nondexFilter=.*
+nondexMode=FULL
+nondexSeed=974622
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/tmp/commons-lang-tolist-stock-control-20261201/.nondex
+nondexJarDir=/tmp/commons-lang-tolist-stock-control-20261201/.nondex
+nondexExecid=HdQ6Nq3biA18MnpaG7m713Rq3d017f6eu6W7BXNF0GI=
+nondexLogging=CONFIG
+test=

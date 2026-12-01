@@ -1,0 +1,1733 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "3f7fd482356a97a17dd2",
+    "owner": "java.util.stream.Collectors",
+    "signature": "<T,K,U>toMap(java.util.function.Function<? super T,? extends K>,java.util.function.Function<? super T,? extends U>)",
+    "kind": "method_invocation",
+    "method_name": "toMap",
+    "parameter_types": [
+      "java.util.function.Function",
+      "java.util.function.Function"
+    ]
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "c411e76f57e893087ee07769",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reason": "Exact selected API contract",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1407,
+      "end_line": 1462,
+      "sha256": "4e31dacf9ca5612dd5714d8683ee7a8ed488c5647d8287778484945e93f140c2",
+      "text": "    /**\n     * Returns a {@code Collector} that accumulates elements into a\n     * {@code Map} whose keys and values are the result of applying the provided\n     * mapping functions to the input elements.\n     *\n     * <p>If the mapped keys contain duplicates (according to\n     * {@link Object#equals(Object)}), an {@code IllegalStateException} is\n     * thrown when the collection operation is performed.  If the mapped keys\n     * might have duplicates, use {@link #toMap(Function, Function, BinaryOperator)}\n     * instead.\n     *\n     * <p>There are no guarantees on the type, mutability, serializability,\n     * or thread-safety of the {@code Map} returned.\n     *\n     * @apiNote\n     * It is common for either the key or the value to be the input elements.\n     * In this case, the utility method\n     * {@link java.util.function.Function#identity()} may be helpful.\n     * For example, the following produces a {@code Map} mapping\n     * students to their grade point average:\n     * <pre>{@code\n     * Map<Student, Double> studentToGPA\n     *   = students.stream().collect(\n     *     toMap(Function.identity(),\n     *           student -> computeGPA(student)));\n     * }</pre>\n     * And the following produces a {@code Map} mapping a unique identifier to\n     * students:\n     * <pre>{@code\n     * Map<String, Student> studentIdToStudent\n     *   = students.stream().collect(\n     *     toMap(Student::getId,\n     *           Function.identity()));\n     * }</pre>\n     *\n     * @implNote\n     * The returned {@code Collector} is not concurrent.  For parallel stream\n     * pipelines, the {@code combiner} function operates by merging the keys\n     * from one map into another, which can be an expensive operation.  If it is\n     * not required that results are inserted into the {@code Map} in encounter\n     * order, using {@link #toConcurrentMap(Function, Function)}\n     * may offer better parallel performance.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper a mapping function to produce keys\n     * @param valueMapper a mapping function to produce values\n     * @return a {@code Collector} which collects elements into a {@code Map}\n     * whose keys and values are the result of applying mapping functions to\n     * the input elements\n     *\n     * @see #toMap(Function, Function, BinaryOperator)\n     * @see #toMap(Function, Function, BinaryOperator, Supplier)\n     * @see #toConcurrentMap(Function, Function)\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "c411e76f57e893087ee07769"
+    },
+    {
+      "id": "ac1e5566898ff03035618beb",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 59,
+      "end_line": 63,
+      "sha256": "0e94dd7050cbedce837eea187b132ca05926866201ca5af9870ffcb4207028a1",
+      "text": "/**\n * Implementations of {@link Collector} that implement various useful reduction\n * operations, such as accumulating elements into collections, summarizing\n * elements according to various criteria, etc.\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "b17e3c03c5aea8446fe6404e"
+    },
+    {
+      "id": "402aa000d42e2a0612810a9f",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 64,
+      "end_line": 101,
+      "sha256": "c4deb89464f063da4c0e2d0363dd935b5680be35baa678e7825439065afff5ba",
+      "text": " * <p>The following are examples of using the predefined collectors to perform\n * common mutable reduction tasks:\n *\n * <pre>{@code\n * // Accumulate names into a List\n * List<String> list = people.stream()\n *   .map(Person::getName)\n *   .collect(Collectors.toList());\n *\n * // Accumulate names into a TreeSet\n * Set<String> set = people.stream()\n *   .map(Person::getName)\n *   .collect(Collectors.toCollection(TreeSet::new));\n *\n * // Convert elements to strings and concatenate them, separated by commas\n * String joined = things.stream()\n *   .map(Object::toString)\n *   .collect(Collectors.joining(\", \"));\n *\n * // Compute sum of salaries of employee\n * int total = employees.stream()\n *   .collect(Collectors.summingInt(Employee::getSalary));\n *\n * // Group employees by department\n * Map<Department, List<Employee>> byDept = employees.stream()\n *   .collect(Collectors.groupingBy(Employee::getDepartment));\n *\n * // Compute sum of salaries by department\n * Map<Department, Integer> totalByDept = employees.stream()\n *   .collect(Collectors.groupingBy(Employee::getDepartment,\n *                                  Collectors.summingInt(Employee::getSalary)));\n *\n * // Partition students into passing and failing\n * Map<Boolean, List<Student>> passingFailing = students.stream()\n *   .collect(Collectors.partitioningBy(s -> s.getGrade() >= PASS_THRESHOLD));\n *\n * }</pre>\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "b17e3c03c5aea8446fe6404e"
+    },
+    {
+      "id": "d998057e35b92305dc7f0c29",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 36,
+      "end_line": 42,
+      "sha256": "9810c1c08ca67386dc4211e01c81b44745e1d84054464c572925efa8ac551c59",
+      "text": "/**\n * A <a href=\"package-summary.html#Reduction\">mutable reduction operation</a> that\n * accumulates input elements into a mutable result container, optionally transforming\n * the accumulated result into a final representation after all input elements\n * have been processed.  Reduction operations can be performed either sequentially\n * or in parallel.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "ccc49d70c1ee17e45282c8a7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 43,
+      "end_line": 49,
+      "sha256": "30d2ce0a890d4d2bd253ff4359bdc18c9206a2576104093cd2d5aa0be43c4bf5",
+      "text": " * <p>Examples of mutable reduction operations include:\n * accumulating elements into a {@code Collection}; concatenating\n * strings using a {@code StringBuilder}; computing summary information about\n * elements such as sum, min, max, or average; computing \"pivot table\" summaries\n * such as \"maximum valued transaction by seller\", etc.  The class {@link Collectors}\n * provides implementations of many common mutable reductions.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "00f625743490b16b0aefb4fa",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 50,
+      "end_line": 58,
+      "sha256": "3d4c2105f81aaee9ac44d34a38c4eff2755c55fe2d6598df9bcca78f2c94fcd2",
+      "text": " * <p>A {@code Collector} is specified by four functions that work together to\n * accumulate entries into a mutable result container, and optionally perform\n * a final transform on the result.  They are: <ul>\n *     <li>creation of a new result container ({@link #supplier()})</li>\n *     <li>incorporating a new data element into a result container ({@link #accumulator()})</li>\n *     <li>combining two result containers into one ({@link #combiner()})</li>\n *     <li>performing an optional final transform on the container ({@link #finisher()})</li>\n * </ul>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "ae7655914ea519852fae9803",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 59,
+      "end_line": 62,
+      "sha256": "1573947612eeb98ccc27ada6ba6827086ba61a3c5c392a41b94ea0d5b57c1d1b",
+      "text": " * <p>Collectors also have a set of characteristics, such as\n * {@link Characteristics#CONCURRENT}, that provide hints that can be used by a\n * reduction implementation to provide better performance.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "cacc67f65d574cddd07ebb0f",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 63,
+      "end_line": 70,
+      "sha256": "d29d29ff2aff7386bd2ccec9928d6972466fd7f3768ca5fbdf82658a8ce83119",
+      "text": " * <p>A sequential implementation of a reduction using a collector would\n * create a single result container using the supplier function, and invoke the\n * accumulator function once for each input element.  A parallel implementation\n * would partition the input, create a result container for each partition,\n * accumulate the contents of each partition into a subresult for that partition,\n * and then use the combiner function to merge the subresults into a combined\n * result.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "6d87484bd1c3c188b49a4103",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 71,
+      "end_line": 74,
+      "sha256": "3fcf68eca9adca91e33865a00a009bb19bfa7dda18b0a518235e25aa0efa2123",
+      "text": " * <p>To ensure that sequential and parallel executions produce equivalent\n * results, the collector functions must satisfy an <em>identity</em> and an\n * <a href=\"package-summary.html#Associativity\">associativity</a> constraints.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "72bb65b305c0f033f79e056d",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 75,
+      "end_line": 80,
+      "sha256": "d18642c23f9c888e208b396eeb3da41db581cc574b858f22faed4eacecd1e6f4",
+      "text": " * <p>The identity constraint says that for any partially accumulated result,\n * combining it with an empty result container must produce an equivalent\n * result.  That is, for a partially accumulated result {@code a} that is the\n * result of any series of accumulator and combiner invocations, {@code a} must\n * be equivalent to {@code combiner.apply(a, supplier.get())}.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "7b120c4c9f6579edffca63d5",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 81,
+      "end_line": 97,
+      "sha256": "f98dc47cd300b90177956d36bccbecfc157f48d024d63f725b4573eb4cb40516",
+      "text": " * <p>The associativity constraint says that splitting the computation must\n * produce an equivalent result.  That is, for any input elements {@code t1}\n * and {@code t2}, the results {@code r1} and {@code r2} in the computation\n * below must be equivalent:\n * <pre>{@code\n *     A a1 = supplier.get();\n *     accumulator.accept(a1, t1);\n *     accumulator.accept(a1, t2);\n *     R r1 = finisher.apply(a1);  // result without splitting\n *\n *     A a2 = supplier.get();\n *     accumulator.accept(a2, t1);\n *     A a3 = supplier.get();\n *     accumulator.accept(a3, t2);\n *     R r2 = finisher.apply(combiner.apply(a2, a3));  // result with splitting\n * } </pre>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "824ad5f58cf36e9ef67f0200",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 98,
+      "end_line": 105,
+      "sha256": "9cade4d072f668e3b901bb3e21a1514eb3f4b9b004d1da373715bf8935b8628c",
+      "text": " * <p>For collectors that do not have the {@code UNORDERED} characteristic,\n * two accumulated results {@code a1} and {@code a2} are equivalent if\n * {@code finisher.apply(a1).equals(finisher.apply(a2))}.  For unordered\n * collectors, equivalence is relaxed to allow for non-equality related to\n * differences in order.  (For example, an unordered collector that accumulated\n * elements to a {@code List} would consider two lists equivalent if they\n * contained the same elements, ignoring order.)\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "9af13823ad863b5931cc6b35",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 106,
+      "end_line": 138,
+      "sha256": "f8d88917559df5af3905e25104f668ff0e3e7fc8f1118bf0fbfe5b6e41b6c11c",
+      "text": " * <p>Libraries that implement reduction based on {@code Collector}, such as\n * {@link Stream#collect(Collector)}, must adhere to the following constraints:\n * <ul>\n *     <li>The first argument passed to the accumulator function, both\n *     arguments passed to the combiner function, and the argument passed to the\n *     finisher function must be the result of a previous invocation of the\n *     result supplier, accumulator, or combiner functions.</li>\n *     <li>The implementation should not do anything with the result of any of\n *     the result supplier, accumulator, or combiner functions other than to\n *     pass them again to the accumulator, combiner, or finisher functions,\n *     or return them to the caller of the reduction operation.</li>\n *     <li>If a result is passed to the combiner or finisher\n *     function, and the same object is not returned from that function, it is\n *     never used again.</li>\n *     <li>Once a result is passed to the combiner or finisher function, it\n *     is never passed to the accumulator function again.</li>\n *     <li>For non-concurrent collectors, any result returned from the result\n *     supplier, accumulator, or combiner functions must be serially\n *     thread-confined.  This enables collection to occur in parallel without\n *     the {@code Collector} needing to implement any additional synchronization.\n *     The reduction implementation must manage that the input is properly\n *     partitioned, that partitions are processed in isolation, and combining\n *     happens only after accumulation is complete.</li>\n *     <li>For concurrent collectors, an implementation is free to (but not\n *     required to) implement reduction concurrently.  A concurrent reduction\n *     is one where the accumulator function is called concurrently from\n *     multiple threads, using the same concurrently-modifiable result container,\n *     rather than keeping the result isolated during accumulation.\n *     A concurrent reduction should only be applied if the collector has the\n *     {@link Characteristics#UNORDERED} characteristics or if the\n *     originating data is unordered.</li>\n * </ul>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "cd03270e8c4ae12338d0369c",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 139,
+      "end_line": 152,
+      "sha256": "11c336107c8fa85486264a9f0b6b0250eb63734df8b15b2ac73c38e29c993db9",
+      "text": " * <p>In addition to the predefined implementations in {@link Collectors}, the\n * static factory methods {@link #of(Supplier, BiConsumer, BinaryOperator, Characteristics...)}\n * can be used to construct collectors.  For example, you could create a collector\n * that accumulates widgets into a {@code TreeSet} with:\n *\n * <pre>{@code\n *     Collector<Widget, ?, TreeSet<Widget>> intoSet =\n *         Collector.of(TreeSet::new, TreeSet::add,\n *                      (left, right) -> { left.addAll(right); return left; });\n * }</pre>\n *\n * (This behavior is also implemented by the predefined collector\n * {@link Collectors#toCollection(Supplier)}).\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "2554f82d7cbfc1140fa794c9",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 153,
+      "end_line": 162,
+      "sha256": "6c58b78347d5c5232a61b5f3449f0c286f1dbc517e9a2c1b1d1f0b72ff843992",
+      "text": " * @apiNote\n * Performing a reduction operation with a {@code Collector} should produce a\n * result equivalent to:\n * <pre>{@code\n *     R container = collector.supplier().get();\n *     for (T t : data)\n *         collector.accumulator().accept(container, t);\n *     return collector.finisher().apply(container);\n * }</pre>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "9d3250076f1f30fab9c9bcd1",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 163,
+      "end_line": 168,
+      "sha256": "33c83e985a7159a378ab7a94d08d0cb566a8cb0bcbbe92f3109d7cedb3998fa0",
+      "text": " * <p>However, the library is free to partition the input, perform the reduction\n * on the partitions, and then use the combiner function to combine the partial\n * results to achieve a parallel reduction.  (Depending on the specific reduction\n * operation, this may perform better or worse, depending on the relative cost\n * of the accumulator and combiner functions.)\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "02b30460f64742aa7578cbf2",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 169,
+      "end_line": 187,
+      "sha256": "34d50da793d7a32b4d1ab17d0c5f0a3c04b76aaa02c0976ba9286d9c362e94b9",
+      "text": " * <p>Collectors are designed to be <em>composed</em>; many of the methods\n * in {@link Collectors} are functions that take a collector and produce\n * a new collector.  For example, given the following collector that computes\n * the sum of the salaries of a stream of employees:\n *\n * <pre>{@code\n *     Collector<Employee, ?, Integer> summingSalaries\n *         = Collectors.summingInt(Employee::getSalary))\n * }</pre>\n *\n * If we wanted to create a collector to tabulate the sum of salaries by\n * department, we could reuse the \"sum of salaries\" logic using\n * {@link Collectors#groupingBy(Function, Collector)}:\n *\n * <pre>{@code\n *     Collector<Employee, ?, Map<Department, Integer>> summingSalariesByDept\n *         = Collectors.groupingBy(Employee::getDepartment, summingSalaries);\n * }</pre>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "482ed03066ebfd03118206f2",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 191,
+      "end_line": 191,
+      "sha256": "6c471be4abf7f928d9be852c1cf8fcb5c74103312bc9cccacaa8bc9176401e0e",
+      "text": " * @param <T> the type of input elements to the reduction operation",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "21bf064af1035203dcf5eb4d",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 192,
+      "end_line": 193,
+      "sha256": "c73bdcc4dc5e90426e666b237267f2ebfd6b0e355425b977e078b066be32fe62",
+      "text": " * @param <A> the mutable accumulation type of the reduction operation (often\n *            hidden as an implementation detail)",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "f98c5b4c1876c16984d60e5f",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 194,
+      "end_line": 194,
+      "sha256": "b2cafcc8f9ebc5129e91598f8acd6cc35a22df795fa79626e4a9a3e0ab3569d0",
+      "text": " * @param <R> the result type of the reduction operation",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "e5ed56506773dda859d3274f"
+    },
+    {
+      "id": "5c0d6656e3edabaa94d71ee7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.supplier()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 198,
+      "end_line": 202,
+      "sha256": "74e44d04ec039ab2db6059c881042213a56a6e131b18665adcf2a4038a690335",
+      "text": "    /**\n     * A function that creates and returns a new mutable result container.\n     *\n     * @return a function which returns a new, mutable result container\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "5c0d6656e3edabaa94d71ee7"
+    },
+    {
+      "id": "184b9eb8159ed8a50971b951",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.accumulator()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 205,
+      "end_line": 209,
+      "sha256": "81ae8e4bcd377ad9b98027d1bff45f97283674f7f8973bb2ae6cfa41a8b49f4c",
+      "text": "    /**\n     * A function that folds a value into a mutable result container.\n     *\n     * @return a function which folds a value into a mutable result container\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "184b9eb8159ed8a50971b951"
+    },
+    {
+      "id": "286a9573da2907b48c5ac7a7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.combiner()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 212,
+      "end_line": 219,
+      "sha256": "b155e7696f9215f641ba9c7e2a5763119cf906b1989e9c8d2a535b636f0a6adc",
+      "text": "    /**\n     * A function that accepts two partial results and merges them.  The\n     * combiner function may fold state from one argument into the other and\n     * return that, or may return a new result container.\n     *\n     * @return a function which combines two partial results into a combined\n     * result\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "286a9573da2907b48c5ac7a7"
+    },
+    {
+      "id": "73e48886647b424fcce00d3b",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.finisher()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 222,
+      "end_line": 232,
+      "sha256": "68f6919bf0266609223750287471e3d958e04f1ae9c87622a7bc310bf8f36b48",
+      "text": "    /**\n     * Perform the final transformation from the intermediate accumulation type\n     * {@code A} to the final result type {@code R}.\n     *\n     * <p>If the characteristic {@code IDENTITY_FINISH} is\n     * set, this function may be presumed to be an identity transform with an\n     * unchecked cast from {@code A} to {@code R}.\n     *\n     * @return a function which transforms the intermediate result to the final\n     * result\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "73e48886647b424fcce00d3b"
+    },
+    {
+      "id": "d184781e128db4f16b1b061e",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.characteristics()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 235,
+      "end_line": 240,
+      "sha256": "6c54234f4696d0be2923d8db44c91f346c5c3e1c58b52aac03e411b466282266",
+      "text": "    /**\n     * Returns a {@code Set} of {@code Collector.Characteristics} indicating\n     * the characteristics of this Collector.  This set should be immutable.\n     *\n     * @return an immutable set of collector characteristics\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "d184781e128db4f16b1b061e"
+    },
+    {
+      "id": "23eba457929e03e555c15b96",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics...)",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 243,
+      "end_line": 259,
+      "sha256": "ed1cf6f7a87d66c80a14e342ed176a9ce0f5d24ad512414635d65b6e8cbd6c1c",
+      "text": "    /**\n     * Returns a new {@code Collector} described by the given {@code supplier},\n     * {@code accumulator}, and {@code combiner} functions.  The resulting\n     * {@code Collector} has the {@code Collector.Characteristics.IDENTITY_FINISH}\n     * characteristic.\n     *\n     * @param supplier The supplier function for the new collector\n     * @param accumulator The accumulator function for the new collector\n     * @param combiner The combiner function for the new collector\n     * @param characteristics The collector characteristics for the new\n     *                        collector\n     * @param <T> The type of input elements for the new collector\n     * @param <R> The type of intermediate accumulation result, and final result,\n     *           for the new collector\n     * @throws NullPointerException if any argument is null\n     * @return the new {@code Collector}\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "23eba457929e03e555c15b96"
+    },
+    {
+      "id": "39908e981e951ab5c76c819d",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics...)",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 275,
+      "end_line": 290,
+      "sha256": "ea362aef2b3bb42b8bf2a383ff15b1465e115cde1948804f19d93b569a466831",
+      "text": "    /**\n     * Returns a new {@code Collector} described by the given {@code supplier},\n     * {@code accumulator}, {@code combiner}, and {@code finisher} functions.\n     *\n     * @param supplier The supplier function for the new collector\n     * @param accumulator The accumulator function for the new collector\n     * @param combiner The combiner function for the new collector\n     * @param finisher The finisher function for the new collector\n     * @param characteristics The collector characteristics for the new\n     *                        collector\n     * @param <T> The type of input elements for the new collector\n     * @param <A> The intermediate accumulation type of the new collector\n     * @param <R> The final result type of the new collector\n     * @throws NullPointerException if any argument is null\n     * @return the new {@code Collector}\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "39908e981e951ab5c76c819d"
+    },
+    {
+      "id": "db893b83ec44e0c4673d009e",
+      "kind": "javadoc",
+      "symbol": "java.lang.Object.equals(java.lang.Object)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/Object.java",
+      "start_line": 111,
+      "end_line": 156,
+      "sha256": "c1564549fd3c830acff83c4934823d424ea9c1fe4bbc02d13ea44e2e61dd8c1f",
+      "text": "    /**\n     * Indicates whether some other object is \"equal to\" this one.\n     * <p>\n     * The {@code equals} method implements an equivalence relation\n     * on non-null object references:\n     * <ul>\n     * <li>It is <i>reflexive</i>: for any non-null reference value\n     *     {@code x}, {@code x.equals(x)} should return\n     *     {@code true}.\n     * <li>It is <i>symmetric</i>: for any non-null reference values\n     *     {@code x} and {@code y}, {@code x.equals(y)}\n     *     should return {@code true} if and only if\n     *     {@code y.equals(x)} returns {@code true}.\n     * <li>It is <i>transitive</i>: for any non-null reference values\n     *     {@code x}, {@code y}, and {@code z}, if\n     *     {@code x.equals(y)} returns {@code true} and\n     *     {@code y.equals(z)} returns {@code true}, then\n     *     {@code x.equals(z)} should return {@code true}.\n     * <li>It is <i>consistent</i>: for any non-null reference values\n     *     {@code x} and {@code y}, multiple invocations of\n     *     {@code x.equals(y)} consistently return {@code true}\n     *     or consistently return {@code false}, provided no\n     *     information used in {@code equals} comparisons on the\n     *     objects is modified.\n     * <li>For any non-null reference value {@code x},\n     *     {@code x.equals(null)} should return {@code false}.\n     * </ul>\n     * <p>\n     * The {@code equals} method for class {@code Object} implements\n     * the most discriminating possible equivalence relation on objects;\n     * that is, for any non-null reference values {@code x} and\n     * {@code y}, this method returns {@code true} if and only\n     * if {@code x} and {@code y} refer to the same object\n     * ({@code x == y} has the value {@code true}).\n     * <p>\n     * Note that it is generally necessary to override the {@code hashCode}\n     * method whenever this method is overridden, so as to maintain the\n     * general contract for the {@code hashCode} method, which states\n     * that equal objects must have equal hash codes.\n     *\n     * @param   obj   the reference object with which to compare.\n     * @return  {@code true} if this object is the same as the obj\n     *          argument; {@code false} otherwise.\n     * @see     #hashCode()\n     * @see     java.util.HashMap\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "db893b83ec44e0c4673d009e"
+    },
+    {
+      "id": "923d60a5076139c782faafe9",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1511,
+      "end_line": 1566,
+      "sha256": "919ebcb9e7c73b1d1e76e66ef86d48f0e6707fa324b650334919d2ce4a925626",
+      "text": "    /**\n     * Returns a {@code Collector} that accumulates elements into a\n     * {@code Map} whose keys and values are the result of applying the provided\n     * mapping functions to the input elements.\n     *\n     * <p>If the mapped\n     * keys contain duplicates (according to {@link Object#equals(Object)}),\n     * the value mapping function is applied to each equal element, and the\n     * results are merged using the provided merging function.\n     *\n     * <p>There are no guarantees on the type, mutability, serializability,\n     * or thread-safety of the {@code Map} returned.\n     *\n     * @apiNote\n     * There are multiple ways to deal with collisions between multiple elements\n     * mapping to the same key.  The other forms of {@code toMap} simply use\n     * a merge function that throws unconditionally, but you can easily write\n     * more flexible merge policies.  For example, if you have a stream\n     * of {@code Person}, and you want to produce a \"phone book\" mapping name to\n     * address, but it is possible that two persons have the same name, you can\n     * do as follows to gracefully deal with these collisions, and produce a\n     * {@code Map} mapping names to a concatenated list of addresses:\n     * <pre>{@code\n     * Map<String, String> phoneBook\n     *   = people.stream().collect(\n     *     toMap(Person::getName,\n     *           Person::getAddress,\n     *           (s, a) -> s + \", \" + a));\n     * }</pre>\n     *\n     * @implNote\n     * The returned {@code Collector} is not concurrent.  For parallel stream\n     * pipelines, the {@code combiner} function operates by merging the keys\n     * from one map into another, which can be an expensive operation.  If it is\n     * not required that results are merged into the {@code Map} in encounter\n     * order, using {@link #toConcurrentMap(Function, Function, BinaryOperator)}\n     * may offer better parallel performance.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper a mapping function to produce keys\n     * @param valueMapper a mapping function to produce values\n     * @param mergeFunction a merge function, used to resolve collisions between\n     *                      values associated with the same key, as supplied\n     *                      to {@link Map#merge(Object, Object, BiFunction)}\n     * @return a {@code Collector} which collects elements into a {@code Map}\n     * whose keys are the result of applying a key mapping function to the input\n     * elements, and whose values are the result of applying a value mapping\n     * function to all input elements equal to the key and combining them\n     * using the merge function\n     *\n     * @see #toMap(Function, Function)\n     * @see #toMap(Function, Function, BinaryOperator, Supplier)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator)\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "923d60a5076139c782faafe9"
+    },
+    {
+      "id": "ed1c5512d8b7546c1b979eff",
+      "kind": "javadoc",
+      "symbol": "java.util.function.Function.identity()",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/function/Function.java",
+      "start_line": 91,
+      "end_line": 96,
+      "sha256": "cd917a0060c8687979396f2452aa88ab8f6af47ab2fb7e5320538796e8ef94de",
+      "text": "    /**\n     * Returns a function that always returns its input argument.\n     *\n     * @param <T> the type of the input and output objects to the function\n     * @return a function that always returns its input argument\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "ed1c5512d8b7546c1b979eff"
+    },
+    {
+      "id": "21a1befb27eb128f143e07b7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1670,
+      "end_line": 1721,
+      "sha256": "6cf74cd9aea39f5b0adf335387d271cdb417324b47961afdda2e888a81b012d8",
+      "text": "    /**\n     * Returns a concurrent {@code Collector} that accumulates elements into a\n     * {@code ConcurrentMap} whose keys and values are the result of applying\n     * the provided mapping functions to the input elements.\n     *\n     * <p>If the mapped keys contain duplicates (according to\n     * {@link Object#equals(Object)}), an {@code IllegalStateException} is\n     * thrown when the collection operation is performed.  If the mapped keys\n     * may have duplicates, use\n     * {@link #toConcurrentMap(Function, Function, BinaryOperator)} instead.\n     *\n     * <p>There are no guarantees on the type, mutability, or serializability\n     * of the {@code ConcurrentMap} returned.\n     *\n     * @apiNote\n     * It is common for either the key or the value to be the input elements.\n     * In this case, the utility method\n     * {@link java.util.function.Function#identity()} may be helpful.\n     * For example, the following produces a {@code ConcurrentMap} mapping\n     * students to their grade point average:\n     * <pre>{@code\n     * ConcurrentMap<Student, Double> studentToGPA\n     *   = students.stream().collect(\n     *     toConcurrentMap(Function.identity(),\n     *                     student -> computeGPA(student)));\n     * }</pre>\n     * And the following produces a {@code ConcurrentMap} mapping a\n     * unique identifier to students:\n     * <pre>{@code\n     * ConcurrentMap<String, Student> studentIdToStudent\n     *   = students.stream().collect(\n     *     toConcurrentMap(Student::getId,\n     *                     Function.identity()));\n     * }</pre>\n     *\n     * <p>This is a {@link Collector.Characteristics#CONCURRENT concurrent} and\n     * {@link Collector.Characteristics#UNORDERED unordered} Collector.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper the mapping function to produce keys\n     * @param valueMapper the mapping function to produce values\n     * @return a concurrent, unordered {@code Collector} which collects elements into a\n     * {@code ConcurrentMap} whose keys are the result of applying a key mapping\n     * function to the input elements, and whose values are the result of\n     * applying a value mapping function to the input elements\n     *\n     * @see #toMap(Function, Function)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator, Supplier)\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "21a1befb27eb128f143e07b7"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "Object#equals(Object)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toMap(Function, Function, BinaryOperator)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "java.util.function.Function#identity()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toConcurrentMap(Function, Function)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toMap(Function, Function, BinaryOperator)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toMap(Function, Function, BinaryOperator, Supplier)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toConcurrentMap(Function, Function)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors",
+      "reference": "Collector",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "#supplier()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "#accumulator()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "#combiner()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "#finisher()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Characteristics#CONCURRENT",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Stream#collect(Collector)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Characteristics#UNORDERED",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "#of(Supplier, BiConsumer, BinaryOperator, Characteristics...)",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors#toCollection(Supplier)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors#groupingBy(Function, Collector)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Stream#collect(Collector)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "Collectors",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "package-summary.html#Reduction",
+      "kind": "html_anchor",
+      "resolution": "resolved",
+      "selection": "budget_excluded",
+      "excerpt_id": null
+    },
+    {
+      "from": "java.util.stream.Collector",
+      "reference": "package-summary.html#Associativity",
+      "kind": "html_anchor",
+      "resolution": "resolved",
+      "selection": "budget_excluded",
+      "excerpt_id": null
+    },
+    {
+      "from": "java.lang.Object.equals(java.lang.Object)",
+      "reference": "#hashCode()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.lang.Object.equals(java.lang.Object)",
+      "reference": "java.util.HashMap",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "Object#equals(Object)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "#toConcurrentMap(Function, Function, BinaryOperator)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "Map#merge(Object, Object, BiFunction)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "#toMap(Function, Function)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "#toMap(Function, Function, BinaryOperator, Supplier)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reference": "#toConcurrentMap(Function, Function, BinaryOperator)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "Object#equals(Object)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toConcurrentMap(Function, Function, BinaryOperator)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "java.util.function.Function#identity()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "Collector.Characteristics#CONCURRENT",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "Collector.Characteristics#UNORDERED",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toMap(Function, Function)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toConcurrentMap(Function, Function, BinaryOperator)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reference": "#toConcurrentMap(Function, Function, BinaryOperator, Supplier)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "c411e76f57e893087ee07769",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.stream.Collectors",
+      "contract_role": "declaring_type",
+      "selection": "selected",
+      "excerpt_id": "b17e3c03c5aea8446fe6404e",
+      "reason": "Declaring type requirements"
+    },
+    {
+      "symbol": "java.util.stream.Collector",
+      "contract_role": "return_protocol",
+      "selection": "selected",
+      "excerpt_id": "e5ed56506773dda859d3274f",
+      "reason": "Returned interface may impose protocol constraints"
+    },
+    {
+      "symbol": "java.util.stream.Collector.supplier()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "5c0d6656e3edabaa94d71ee7",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.accumulator()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "184b9eb8159ed8a50971b951",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.combiner()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "286a9573da2907b48c5ac7a7",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.finisher()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "73e48886647b424fcce00d3b",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.characteristics()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "d184781e128db4f16b1b061e",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics...)",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "23eba457929e03e555c15b96",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics...)",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "39908e981e951ab5c76c819d",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.lang.Object.equals(java.lang.Object)",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "db893b83ec44e0c4673d009e",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "923d60a5076139c782faafe9",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.function.Function.identity()",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "ed1c5512d8b7546c1b979eff",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "21a1befb27eb128f143e07b7",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Stream.collect(java.util.stream.Collector<? super T, A, R>)",
+      "contract_role": "linked_method",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Collectors.toCollection(java.util.function.Supplier<C>)",
+      "contract_role": "linked_method",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Collectors.groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+      "contract_role": "linked_method",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "contract_role": "linked_method",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.util.Map.merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)",
+      "contract_role": "linked_method",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Direct method-contract link"
+    },
+    {
+      "candidate_id": "c411e76f57e893087ee07769",
+      "category": "target_contract",
+      "start_line": 1407,
+      "end_line": 1462,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "c411e76f57e893087ee07769"
+    },
+    {
+      "candidate_id": "b17e3c03c5aea8446fe6404e",
+      "category": "related_constraints",
+      "start_line": 59,
+      "end_line": 63,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "ac1e5566898ff03035618beb"
+    },
+    {
+      "candidate_id": "b17e3c03c5aea8446fe6404e",
+      "category": "related_constraints",
+      "start_line": 64,
+      "end_line": 101,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "402aa000d42e2a0612810a9f"
+    },
+    {
+      "candidate_id": "b17e3c03c5aea8446fe6404e",
+      "category": "related_constraints",
+      "start_line": 102,
+      "end_line": 103,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 36,
+      "end_line": 42,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "d998057e35b92305dc7f0c29"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 43,
+      "end_line": 49,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "ccc49d70c1ee17e45282c8a7"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 50,
+      "end_line": 58,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "00f625743490b16b0aefb4fa"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 59,
+      "end_line": 62,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "ae7655914ea519852fae9803"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 63,
+      "end_line": 70,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "cacc67f65d574cddd07ebb0f"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 71,
+      "end_line": 74,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "6d87484bd1c3c188b49a4103"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 75,
+      "end_line": 80,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "72bb65b305c0f033f79e056d"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 81,
+      "end_line": 97,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "7b120c4c9f6579edffca63d5"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 98,
+      "end_line": 105,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "824ad5f58cf36e9ef67f0200"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 106,
+      "end_line": 138,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "9af13823ad863b5931cc6b35"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 139,
+      "end_line": 152,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "cd03270e8c4ae12338d0369c"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 153,
+      "end_line": 162,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "2554f82d7cbfc1140fa794c9"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 163,
+      "end_line": 168,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "9d3250076f1f30fab9c9bcd1"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 169,
+      "end_line": 187,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "02b30460f64742aa7578cbf2"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 188,
+      "end_line": 188,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 189,
+      "end_line": 190,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 191,
+      "end_line": 191,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "482ed03066ebfd03118206f2"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 192,
+      "end_line": 193,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "21bf064af1035203dcf5eb4d"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 194,
+      "end_line": 194,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "f98c5b4c1876c16984d60e5f"
+    },
+    {
+      "candidate_id": "e5ed56506773dda859d3274f",
+      "category": "related_constraints",
+      "start_line": 195,
+      "end_line": 196,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "5c0d6656e3edabaa94d71ee7",
+      "category": "related_constraints",
+      "start_line": 198,
+      "end_line": 202,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "5c0d6656e3edabaa94d71ee7"
+    },
+    {
+      "candidate_id": "184b9eb8159ed8a50971b951",
+      "category": "related_constraints",
+      "start_line": 205,
+      "end_line": 209,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "184b9eb8159ed8a50971b951"
+    },
+    {
+      "candidate_id": "286a9573da2907b48c5ac7a7",
+      "category": "related_constraints",
+      "start_line": 212,
+      "end_line": 219,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "286a9573da2907b48c5ac7a7"
+    },
+    {
+      "candidate_id": "73e48886647b424fcce00d3b",
+      "category": "related_constraints",
+      "start_line": 222,
+      "end_line": 232,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "73e48886647b424fcce00d3b"
+    },
+    {
+      "candidate_id": "d184781e128db4f16b1b061e",
+      "category": "related_constraints",
+      "start_line": 235,
+      "end_line": 240,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "d184781e128db4f16b1b061e"
+    },
+    {
+      "candidate_id": "23eba457929e03e555c15b96",
+      "category": "related_constraints",
+      "start_line": 243,
+      "end_line": 259,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "23eba457929e03e555c15b96"
+    },
+    {
+      "candidate_id": "39908e981e951ab5c76c819d",
+      "category": "related_constraints",
+      "start_line": 275,
+      "end_line": 290,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "39908e981e951ab5c76c819d"
+    },
+    {
+      "candidate_id": "db893b83ec44e0c4673d009e",
+      "category": "related_constraints",
+      "start_line": 111,
+      "end_line": 156,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "db893b83ec44e0c4673d009e"
+    },
+    {
+      "candidate_id": "923d60a5076139c782faafe9",
+      "category": "related_constraints",
+      "start_line": 1511,
+      "end_line": 1566,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "923d60a5076139c782faafe9"
+    },
+    {
+      "candidate_id": "ed1c5512d8b7546c1b979eff",
+      "category": "related_constraints",
+      "start_line": 91,
+      "end_line": 96,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "ed1c5512d8b7546c1b979eff"
+    },
+    {
+      "candidate_id": "21a1befb27eb128f143e07b7",
+      "category": "related_constraints",
+      "start_line": 1670,
+      "end_line": 1721,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "21a1befb27eb128f143e07b7"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#supplier()",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#accumulator()",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#combiner()",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#finisher()",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "Characteristics#CONCURRENT",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream.Stream.collect(java.util.stream.Collector<? super T, A, R>)",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "Characteristics#UNORDERED",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#of(Supplier, BiConsumer, BinaryOperator, Characteristics...)",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream.Collectors.toCollection(java.util.function.Supplier<C>)",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream.Collectors.groupingBy(java.util.function.Function<? super T, ? extends K>, java.util.stream.Collector<? super T, A, D>)",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream#Reduction",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream#Associativity",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.Map.merge(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>)",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "Collector.Characteristics#CONCURRENT",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "Collector.Characteristics#UNORDERED",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 21,
+    "included_chars": 23697,
+    "candidate_chars": 23806
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 73,
+    "misses": 11
+  },
+  "documentation_candidates": [
+    {
+      "id": "c411e76f57e893087ee07769",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reason": "Exact selected API contract",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1407,
+      "end_line": 1462,
+      "sha256": "4e31dacf9ca5612dd5714d8683ee7a8ed488c5647d8287778484945e93f140c2",
+      "text": "    /**\n     * Returns a {@code Collector} that accumulates elements into a\n     * {@code Map} whose keys and values are the result of applying the provided\n     * mapping functions to the input elements.\n     *\n     * <p>If the mapped keys contain duplicates (according to\n     * {@link Object#equals(Object)}), an {@code IllegalStateException} is\n     * thrown when the collection operation is performed.  If the mapped keys\n     * might have duplicates, use {@link #toMap(Function, Function, BinaryOperator)}\n     * instead.\n     *\n     * <p>There are no guarantees on the type, mutability, serializability,\n     * or thread-safety of the {@code Map} returned.\n     *\n     * @apiNote\n     * It is common for either the key or the value to be the input elements.\n     * In this case, the utility method\n     * {@link java.util.function.Function#identity()} may be helpful.\n     * For example, the following produces a {@code Map} mapping\n     * students to their grade point average:\n     * <pre>{@code\n     * Map<Student, Double> studentToGPA\n     *   = students.stream().collect(\n     *     toMap(Function.identity(),\n     *           student -> computeGPA(student)));\n     * }</pre>\n     * And the following produces a {@code Map} mapping a unique identifier to\n     * students:\n     * <pre>{@code\n     * Map<String, Student> studentIdToStudent\n     *   = students.stream().collect(\n     *     toMap(Student::getId,\n     *           Function.identity()));\n     * }</pre>\n     *\n     * @implNote\n     * The returned {@code Collector} is not concurrent.  For parallel stream\n     * pipelines, the {@code combiner} function operates by merging the keys\n     * from one map into another, which can be an expensive operation.  If it is\n     * not required that results are inserted into the {@code Map} in encounter\n     * order, using {@link #toConcurrentMap(Function, Function)}\n     * may offer better parallel performance.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper a mapping function to produce keys\n     * @param valueMapper a mapping function to produce values\n     * @return a {@code Collector} which collects elements into a {@code Map}\n     * whose keys and values are the result of applying mapping functions to\n     * the input elements\n     *\n     * @see #toMap(Function, Function, BinaryOperator)\n     * @see #toMap(Function, Function, BinaryOperator, Supplier)\n     * @see #toConcurrentMap(Function, Function)\n     */",
+      "contract_role": "method"
+    },
+    {
+      "id": "b17e3c03c5aea8446fe6404e",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 59,
+      "end_line": 103,
+      "sha256": "8457caadce6f049e98ad9cfa5664f40ede3d6586a3e47576af20f96026efcc40",
+      "text": "/**\n * Implementations of {@link Collector} that implement various useful reduction\n * operations, such as accumulating elements into collections, summarizing\n * elements according to various criteria, etc.\n *\n * <p>The following are examples of using the predefined collectors to perform\n * common mutable reduction tasks:\n *\n * <pre>{@code\n * // Accumulate names into a List\n * List<String> list = people.stream()\n *   .map(Person::getName)\n *   .collect(Collectors.toList());\n *\n * // Accumulate names into a TreeSet\n * Set<String> set = people.stream()\n *   .map(Person::getName)\n *   .collect(Collectors.toCollection(TreeSet::new));\n *\n * // Convert elements to strings and concatenate them, separated by commas\n * String joined = things.stream()\n *   .map(Object::toString)\n *   .collect(Collectors.joining(\", \"));\n *\n * // Compute sum of salaries of employee\n * int total = employees.stream()\n *   .collect(Collectors.summingInt(Employee::getSalary));\n *\n * // Group employees by department\n * Map<Department, List<Employee>> byDept = employees.stream()\n *   .collect(Collectors.groupingBy(Employee::getDepartment));\n *\n * // Compute sum of salaries by department\n * Map<Department, Integer> totalByDept = employees.stream()\n *   .collect(Collectors.groupingBy(Employee::getDepartment,\n *                                  Collectors.summingInt(Employee::getSalary)));\n *\n * // Partition students into passing and failing\n * Map<Boolean, List<Student>> passingFailing = students.stream()\n *   .collect(Collectors.partitioningBy(s -> s.getGrade() >= PASS_THRESHOLD));\n *\n * }</pre>\n *\n * @since 1.8\n */",
+      "contract_role": "declaring_type"
+    },
+    {
+      "id": "e5ed56506773dda859d3274f",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 36,
+      "end_line": 196,
+      "sha256": "125893c6b2fd2a9fe5bf659bebbfe9eb978a3c822a88edeec5b3de1610546492",
+      "text": "/**\n * A <a href=\"package-summary.html#Reduction\">mutable reduction operation</a> that\n * accumulates input elements into a mutable result container, optionally transforming\n * the accumulated result into a final representation after all input elements\n * have been processed.  Reduction operations can be performed either sequentially\n * or in parallel.\n *\n * <p>Examples of mutable reduction operations include:\n * accumulating elements into a {@code Collection}; concatenating\n * strings using a {@code StringBuilder}; computing summary information about\n * elements such as sum, min, max, or average; computing \"pivot table\" summaries\n * such as \"maximum valued transaction by seller\", etc.  The class {@link Collectors}\n * provides implementations of many common mutable reductions.\n *\n * <p>A {@code Collector} is specified by four functions that work together to\n * accumulate entries into a mutable result container, and optionally perform\n * a final transform on the result.  They are: <ul>\n *     <li>creation of a new result container ({@link #supplier()})</li>\n *     <li>incorporating a new data element into a result container ({@link #accumulator()})</li>\n *     <li>combining two result containers into one ({@link #combiner()})</li>\n *     <li>performing an optional final transform on the container ({@link #finisher()})</li>\n * </ul>\n *\n * <p>Collectors also have a set of characteristics, such as\n * {@link Characteristics#CONCURRENT}, that provide hints that can be used by a\n * reduction implementation to provide better performance.\n *\n * <p>A sequential implementation of a reduction using a collector would\n * create a single result container using the supplier function, and invoke the\n * accumulator function once for each input element.  A parallel implementation\n * would partition the input, create a result container for each partition,\n * accumulate the contents of each partition into a subresult for that partition,\n * and then use the combiner function to merge the subresults into a combined\n * result.\n *\n * <p>To ensure that sequential and parallel executions produce equivalent\n * results, the collector functions must satisfy an <em>identity</em> and an\n * <a href=\"package-summary.html#Associativity\">associativity</a> constraints.\n *\n * <p>The identity constraint says that for any partially accumulated result,\n * combining it with an empty result container must produce an equivalent\n * result.  That is, for a partially accumulated result {@code a} that is the\n * result of any series of accumulator and combiner invocations, {@code a} must\n * be equivalent to {@code combiner.apply(a, supplier.get())}.\n *\n * <p>The associativity constraint says that splitting the computation must\n * produce an equivalent result.  That is, for any input elements {@code t1}\n * and {@code t2}, the results {@code r1} and {@code r2} in the computation\n * below must be equivalent:\n * <pre>{@code\n *     A a1 = supplier.get();\n *     accumulator.accept(a1, t1);\n *     accumulator.accept(a1, t2);\n *     R r1 = finisher.apply(a1);  // result without splitting\n *\n *     A a2 = supplier.get();\n *     accumulator.accept(a2, t1);\n *     A a3 = supplier.get();\n *     accumulator.accept(a3, t2);\n *     R r2 = finisher.apply(combiner.apply(a2, a3));  // result with splitting\n * } </pre>\n *\n * <p>For collectors that do not have the {@code UNORDERED} characteristic,\n * two accumulated results {@code a1} and {@code a2} are equivalent if\n * {@code finisher.apply(a1).equals(finisher.apply(a2))}.  For unordered\n * collectors, equivalence is relaxed to allow for non-equality related to\n * differences in order.  (For example, an unordered collector that accumulated\n * elements to a {@code List} would consider two lists equivalent if they\n * contained the same elements, ignoring order.)\n *\n * <p>Libraries that implement reduction based on {@code Collector}, such as\n * {@link Stream#collect(Collector)}, must adhere to the following constraints:\n * <ul>\n *     <li>The first argument passed to the accumulator function, both\n *     arguments passed to the combiner function, and the argument passed to the\n *     finisher function must be the result of a previous invocation of the\n *     result supplier, accumulator, or combiner functions.</li>\n *     <li>The implementation should not do anything with the result of any of\n *     the result supplier, accumulator, or combiner functions other than to\n *     pass them again to the accumulator, combiner, or finisher functions,\n *     or return them to the caller of the reduction operation.</li>\n *     <li>If a result is passed to the combiner or finisher\n *     function, and the same object is not returned from that function, it is\n *     never used again.</li>\n *     <li>Once a result is passed to the combiner or finisher function, it\n *     is never passed to the accumulator function again.</li>\n *     <li>For non-concurrent collectors, any result returned from the result\n *     supplier, accumulator, or combiner functions must be serially\n *     thread-confined.  This enables collection to occur in parallel without\n *     the {@code Collector} needing to implement any additional synchronization.\n *     The reduction implementation must manage that the input is properly\n *     partitioned, that partitions are processed in isolation, and combining\n *     happens only after accumulation is complete.</li>\n *     <li>For concurrent collectors, an implementation is free to (but not\n *     required to) implement reduction concurrently.  A concurrent reduction\n *     is one where the accumulator function is called concurrently from\n *     multiple threads, using the same concurrently-modifiable result container,\n *     rather than keeping the result isolated during accumulation.\n *     A concurrent reduction should only be applied if the collector has the\n *     {@link Characteristics#UNORDERED} characteristics or if the\n *     originating data is unordered.</li>\n * </ul>\n *\n * <p>In addition to the predefined implementations in {@link Collectors}, the\n * static factory methods {@link #of(Supplier, BiConsumer, BinaryOperator, Characteristics...)}\n * can be used to construct collectors.  For example, you could create a collector\n * that accumulates widgets into a {@code TreeSet} with:\n *\n * <pre>{@code\n *     Collector<Widget, ?, TreeSet<Widget>> intoSet =\n *         Collector.of(TreeSet::new, TreeSet::add,\n *                      (left, right) -> { left.addAll(right); return left; });\n * }</pre>\n *\n * (This behavior is also implemented by the predefined collector\n * {@link Collectors#toCollection(Supplier)}).\n *\n * @apiNote\n * Performing a reduction operation with a {@code Collector} should produce a\n * result equivalent to:\n * <pre>{@code\n *     R container = collector.supplier().get();\n *     for (T t : data)\n *         collector.accumulator().accept(container, t);\n *     return collector.finisher().apply(container);\n * }</pre>\n *\n * <p>However, the library is free to partition the input, perform the reduction\n * on the partitions, and then use the combiner function to combine the partial\n * results to achieve a parallel reduction.  (Depending on the specific reduction\n * operation, this may perform better or worse, depending on the relative cost\n * of the accumulator and combiner functions.)\n *\n * <p>Collectors are designed to be <em>composed</em>; many of the methods\n * in {@link Collectors} are functions that take a collector and produce\n * a new collector.  For example, given the following collector that computes\n * the sum of the salaries of a stream of employees:\n *\n * <pre>{@code\n *     Collector<Employee, ?, Integer> summingSalaries\n *         = Collectors.summingInt(Employee::getSalary))\n * }</pre>\n *\n * If we wanted to create a collector to tabulate the sum of salaries by\n * department, we could reuse the \"sum of salaries\" logic using\n * {@link Collectors#groupingBy(Function, Collector)}:\n *\n * <pre>{@code\n *     Collector<Employee, ?, Map<Department, Integer>> summingSalariesByDept\n *         = Collectors.groupingBy(Employee::getDepartment, summingSalaries);\n * }</pre>\n *\n * @see Stream#collect(Collector)\n * @see Collectors\n *\n * @param <T> the type of input elements to the reduction operation\n * @param <A> the mutable accumulation type of the reduction operation (often\n *            hidden as an implementation detail)\n * @param <R> the result type of the reduction operation\n * @since 1.8\n */",
+      "contract_role": "return_protocol"
+    },
+    {
+      "id": "5c0d6656e3edabaa94d71ee7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.supplier()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 198,
+      "end_line": 202,
+      "sha256": "74e44d04ec039ab2db6059c881042213a56a6e131b18665adcf2a4038a690335",
+      "text": "    /**\n     * A function that creates and returns a new mutable result container.\n     *\n     * @return a function which returns a new, mutable result container\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "184b9eb8159ed8a50971b951",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.accumulator()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 205,
+      "end_line": 209,
+      "sha256": "81ae8e4bcd377ad9b98027d1bff45f97283674f7f8973bb2ae6cfa41a8b49f4c",
+      "text": "    /**\n     * A function that folds a value into a mutable result container.\n     *\n     * @return a function which folds a value into a mutable result container\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "286a9573da2907b48c5ac7a7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.combiner()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 212,
+      "end_line": 219,
+      "sha256": "b155e7696f9215f641ba9c7e2a5763119cf906b1989e9c8d2a535b636f0a6adc",
+      "text": "    /**\n     * A function that accepts two partial results and merges them.  The\n     * combiner function may fold state from one argument into the other and\n     * return that, or may return a new result container.\n     *\n     * @return a function which combines two partial results into a combined\n     * result\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "73e48886647b424fcce00d3b",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.finisher()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 222,
+      "end_line": 232,
+      "sha256": "68f6919bf0266609223750287471e3d958e04f1ae9c87622a7bc310bf8f36b48",
+      "text": "    /**\n     * Perform the final transformation from the intermediate accumulation type\n     * {@code A} to the final result type {@code R}.\n     *\n     * <p>If the characteristic {@code IDENTITY_FINISH} is\n     * set, this function may be presumed to be an identity transform with an\n     * unchecked cast from {@code A} to {@code R}.\n     *\n     * @return a function which transforms the intermediate result to the final\n     * result\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "d184781e128db4f16b1b061e",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.characteristics()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 235,
+      "end_line": 240,
+      "sha256": "6c54234f4696d0be2923d8db44c91f346c5c3e1c58b52aac03e411b466282266",
+      "text": "    /**\n     * Returns a {@code Set} of {@code Collector.Characteristics} indicating\n     * the characteristics of this Collector.  This set should be immutable.\n     *\n     * @return an immutable set of collector characteristics\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "23eba457929e03e555c15b96",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<R>, java.util.function.BiConsumer<R, T>, java.util.function.BinaryOperator<R>, java.util.stream.Collector.Characteristics...)",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 243,
+      "end_line": 259,
+      "sha256": "ed1cf6f7a87d66c80a14e342ed176a9ce0f5d24ad512414635d65b6e8cbd6c1c",
+      "text": "    /**\n     * Returns a new {@code Collector} described by the given {@code supplier},\n     * {@code accumulator}, and {@code combiner} functions.  The resulting\n     * {@code Collector} has the {@code Collector.Characteristics.IDENTITY_FINISH}\n     * characteristic.\n     *\n     * @param supplier The supplier function for the new collector\n     * @param accumulator The accumulator function for the new collector\n     * @param combiner The combiner function for the new collector\n     * @param characteristics The collector characteristics for the new\n     *                        collector\n     * @param <T> The type of input elements for the new collector\n     * @param <R> The type of intermediate accumulation result, and final result,\n     *           for the new collector\n     * @throws NullPointerException if any argument is null\n     * @return the new {@code Collector}\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "39908e981e951ab5c76c819d",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collector.of(java.util.function.Supplier<A>, java.util.function.BiConsumer<A, T>, java.util.function.BinaryOperator<A>, java.util.function.Function<A, R>, java.util.stream.Collector.Characteristics...)",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collector.java",
+      "start_line": 275,
+      "end_line": 290,
+      "sha256": "ea362aef2b3bb42b8bf2a383ff15b1465e115cde1948804f19d93b569a466831",
+      "text": "    /**\n     * Returns a new {@code Collector} described by the given {@code supplier},\n     * {@code accumulator}, {@code combiner}, and {@code finisher} functions.\n     *\n     * @param supplier The supplier function for the new collector\n     * @param accumulator The accumulator function for the new collector\n     * @param combiner The combiner function for the new collector\n     * @param finisher The finisher function for the new collector\n     * @param characteristics The collector characteristics for the new\n     *                        collector\n     * @param <T> The type of input elements for the new collector\n     * @param <A> The intermediate accumulation type of the new collector\n     * @param <R> The final result type of the new collector\n     * @throws NullPointerException if any argument is null\n     * @return the new {@code Collector}\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "db893b83ec44e0c4673d009e",
+      "kind": "javadoc",
+      "symbol": "java.lang.Object.equals(java.lang.Object)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/Object.java",
+      "start_line": 111,
+      "end_line": 156,
+      "sha256": "c1564549fd3c830acff83c4934823d424ea9c1fe4bbc02d13ea44e2e61dd8c1f",
+      "text": "    /**\n     * Indicates whether some other object is \"equal to\" this one.\n     * <p>\n     * The {@code equals} method implements an equivalence relation\n     * on non-null object references:\n     * <ul>\n     * <li>It is <i>reflexive</i>: for any non-null reference value\n     *     {@code x}, {@code x.equals(x)} should return\n     *     {@code true}.\n     * <li>It is <i>symmetric</i>: for any non-null reference values\n     *     {@code x} and {@code y}, {@code x.equals(y)}\n     *     should return {@code true} if and only if\n     *     {@code y.equals(x)} returns {@code true}.\n     * <li>It is <i>transitive</i>: for any non-null reference values\n     *     {@code x}, {@code y}, and {@code z}, if\n     *     {@code x.equals(y)} returns {@code true} and\n     *     {@code y.equals(z)} returns {@code true}, then\n     *     {@code x.equals(z)} should return {@code true}.\n     * <li>It is <i>consistent</i>: for any non-null reference values\n     *     {@code x} and {@code y}, multiple invocations of\n     *     {@code x.equals(y)} consistently return {@code true}\n     *     or consistently return {@code false}, provided no\n     *     information used in {@code equals} comparisons on the\n     *     objects is modified.\n     * <li>For any non-null reference value {@code x},\n     *     {@code x.equals(null)} should return {@code false}.\n     * </ul>\n     * <p>\n     * The {@code equals} method for class {@code Object} implements\n     * the most discriminating possible equivalence relation on objects;\n     * that is, for any non-null reference values {@code x} and\n     * {@code y}, this method returns {@code true} if and only\n     * if {@code x} and {@code y} refer to the same object\n     * ({@code x == y} has the value {@code true}).\n     * <p>\n     * Note that it is generally necessary to override the {@code hashCode}\n     * method whenever this method is overridden, so as to maintain the\n     * general contract for the {@code hashCode} method, which states\n     * that equal objects must have equal hash codes.\n     *\n     * @param   obj   the reference object with which to compare.\n     * @return  {@code true} if this object is the same as the obj\n     *          argument; {@code false} otherwise.\n     * @see     #hashCode()\n     * @see     java.util.HashMap\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "923d60a5076139c782faafe9",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>, java.util.function.BinaryOperator<U>)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1511,
+      "end_line": 1566,
+      "sha256": "919ebcb9e7c73b1d1e76e66ef86d48f0e6707fa324b650334919d2ce4a925626",
+      "text": "    /**\n     * Returns a {@code Collector} that accumulates elements into a\n     * {@code Map} whose keys and values are the result of applying the provided\n     * mapping functions to the input elements.\n     *\n     * <p>If the mapped\n     * keys contain duplicates (according to {@link Object#equals(Object)}),\n     * the value mapping function is applied to each equal element, and the\n     * results are merged using the provided merging function.\n     *\n     * <p>There are no guarantees on the type, mutability, serializability,\n     * or thread-safety of the {@code Map} returned.\n     *\n     * @apiNote\n     * There are multiple ways to deal with collisions between multiple elements\n     * mapping to the same key.  The other forms of {@code toMap} simply use\n     * a merge function that throws unconditionally, but you can easily write\n     * more flexible merge policies.  For example, if you have a stream\n     * of {@code Person}, and you want to produce a \"phone book\" mapping name to\n     * address, but it is possible that two persons have the same name, you can\n     * do as follows to gracefully deal with these collisions, and produce a\n     * {@code Map} mapping names to a concatenated list of addresses:\n     * <pre>{@code\n     * Map<String, String> phoneBook\n     *   = people.stream().collect(\n     *     toMap(Person::getName,\n     *           Person::getAddress,\n     *           (s, a) -> s + \", \" + a));\n     * }</pre>\n     *\n     * @implNote\n     * The returned {@code Collector} is not concurrent.  For parallel stream\n     * pipelines, the {@code combiner} function operates by merging the keys\n     * from one map into another, which can be an expensive operation.  If it is\n     * not required that results are merged into the {@code Map} in encounter\n     * order, using {@link #toConcurrentMap(Function, Function, BinaryOperator)}\n     * may offer better parallel performance.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper a mapping function to produce keys\n     * @param valueMapper a mapping function to produce values\n     * @param mergeFunction a merge function, used to resolve collisions between\n     *                      values associated with the same key, as supplied\n     *                      to {@link Map#merge(Object, Object, BiFunction)}\n     * @return a {@code Collector} which collects elements into a {@code Map}\n     * whose keys are the result of applying a key mapping function to the input\n     * elements, and whose values are the result of applying a value mapping\n     * function to all input elements equal to the key and combining them\n     * using the merge function\n     *\n     * @see #toMap(Function, Function)\n     * @see #toMap(Function, Function, BinaryOperator, Supplier)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator)\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "ed1c5512d8b7546c1b979eff",
+      "kind": "javadoc",
+      "symbol": "java.util.function.Function.identity()",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/function/Function.java",
+      "start_line": 91,
+      "end_line": 96,
+      "sha256": "cd917a0060c8687979396f2452aa88ab8f6af47ab2fb7e5320538796e8ef94de",
+      "text": "    /**\n     * Returns a function that always returns its input argument.\n     *\n     * @param <T> the type of the input and output objects to the function\n     * @return a function that always returns its input argument\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "21a1befb27eb128f143e07b7",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Collectors.toConcurrentMap(java.util.function.Function<? super T, ? extends K>, java.util.function.Function<? super T, ? extends U>)",
+      "reason": "Direct method-contract link",
+      "source_root": "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Collectors.java",
+      "start_line": 1670,
+      "end_line": 1721,
+      "sha256": "6cf74cd9aea39f5b0adf335387d271cdb417324b47961afdda2e888a81b012d8",
+      "text": "    /**\n     * Returns a concurrent {@code Collector} that accumulates elements into a\n     * {@code ConcurrentMap} whose keys and values are the result of applying\n     * the provided mapping functions to the input elements.\n     *\n     * <p>If the mapped keys contain duplicates (according to\n     * {@link Object#equals(Object)}), an {@code IllegalStateException} is\n     * thrown when the collection operation is performed.  If the mapped keys\n     * may have duplicates, use\n     * {@link #toConcurrentMap(Function, Function, BinaryOperator)} instead.\n     *\n     * <p>There are no guarantees on the type, mutability, or serializability\n     * of the {@code ConcurrentMap} returned.\n     *\n     * @apiNote\n     * It is common for either the key or the value to be the input elements.\n     * In this case, the utility method\n     * {@link java.util.function.Function#identity()} may be helpful.\n     * For example, the following produces a {@code ConcurrentMap} mapping\n     * students to their grade point average:\n     * <pre>{@code\n     * ConcurrentMap<Student, Double> studentToGPA\n     *   = students.stream().collect(\n     *     toConcurrentMap(Function.identity(),\n     *                     student -> computeGPA(student)));\n     * }</pre>\n     * And the following produces a {@code ConcurrentMap} mapping a\n     * unique identifier to students:\n     * <pre>{@code\n     * ConcurrentMap<String, Student> studentIdToStudent\n     *   = students.stream().collect(\n     *     toConcurrentMap(Student::getId,\n     *                     Function.identity()));\n     * }</pre>\n     *\n     * <p>This is a {@link Collector.Characteristics#CONCURRENT concurrent} and\n     * {@link Collector.Characteristics#UNORDERED unordered} Collector.\n     *\n     * @param <T> the type of the input elements\n     * @param <K> the output type of the key mapping function\n     * @param <U> the output type of the value mapping function\n     * @param keyMapper the mapping function to produce keys\n     * @param valueMapper the mapping function to produce values\n     * @return a concurrent, unordered {@code Collector} which collects elements into a\n     * {@code ConcurrentMap} whose keys are the result of applying a key mapping\n     * function to the input elements, and whose values are the result of\n     * applying a value mapping function to the input elements\n     *\n     * @see #toMap(Function, Function)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator)\n     * @see #toConcurrentMap(Function, Function, BinaryOperator, Supplier)\n     */",
+      "contract_role": "linked_method"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "disabled"
+  },
+  "provenance": {
+    "java_version": "yp_bind_client_create_v3: RPC: Unknown host\nyp_bind_client_create_v3: RPC: Unknown host\nopenjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "sha256": "05bf26ab9c3ab2c6f790eba2c4009b9e439f23449b0b06b5abba9ddf3a3eeb61"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/tmp/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "a97788e8316340af52ff3d0ac517ae6d444441f4b00fc48c1fdeb36588063e42",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

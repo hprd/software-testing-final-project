@@ -1,0 +1,58 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< org.apache.commons:commons-lang3 >------------------
+[INFO] Building Apache Commons Lang 3.22.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-cli) @ commons-lang3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+[INFO] Running org.apache.commons.lang3.reflect.MethodUtilsTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.096 s <<< FAILURE! -- in org.apache.commons.lang3.reflect.MethodUtilsTest
+[ERROR] org.apache.commons.lang3.reflect.MethodUtilsTest.testInvokeMethod -- Time elapsed: 0.067 s <<< ERROR!
+java.lang.UnsupportedOperationException
+	at java.base/java.util.Collections$UnmodifiableList.sort(Collections.java:1332)
+	at org.apache.commons.lang3.reflect.MethodUtils.getMatchingAccessibleMethod(MethodUtils.java:387)
+	at org.apache.commons.lang3.reflect.MethodUtils.getInvokeMethod(MethodUtils.java:351)
+	at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:873)
+	at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:973)
+	at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:934)
+	at org.apache.commons.lang3.reflect.MethodUtilsTest.testInvokeMethod(MethodUtilsTest.java:1127)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   MethodUtilsTest.testInvokeMethod:1127 » UnsupportedOperation
+[INFO] 
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.946 s
+[INFO] Finished at: 2026-12-01T09:54:36-06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-cli) on project commons-lang3: 
+[ERROR] 
+[ERROR] See /misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

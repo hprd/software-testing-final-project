@@ -1,0 +1,1 @@
+[0.086s][info][class,load] java.util.stream.Collectors source: /misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/patch/classes

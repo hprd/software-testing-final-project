@@ -1,0 +1,9 @@
+# Local compiler outputs; source and recorded evidence are tracked separately.
+patch/classes/
+patch/classes-control/
+patch-tomap/classes/
+patch-tomap/classes-control/
+preparation/baseline-classes/
+preparation/scanner-classes/
+preparation-tomap/baseline-classes/
+preparation-tomap/scanner-classes/

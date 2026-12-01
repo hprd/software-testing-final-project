@@ -65,6 +65,7 @@ for forbidden in (quote.replace('no particular','a fixed'), quote.replace('2 * c
  else:raise AssertionError('Changed quotation accepted: '+forbidden)
 assert m.normalized('/** One-line documentation. */')=='One-line documentation.'
 assert 'Zero, one or two alternatives is completely fine' in m.CLASSIFY
+assert 'A required outcome remains a guarantee when it applies only under an if-condition' in m.CLASSIFY
 assert 'dimension' not in (m.SYSTEM+m.CLASSIFY+m.ASSESS).lower()
 formatted='''/** The result does <em>not</em> change.
  * <p>Use {@code List<T>} &amp; {@literal <clinit>}.

@@ -7,6 +7,7 @@
 
 ## Reference perturbations and reconstruction
 
+- **Commons Lang collector mutability witness.** An unchanged subject test passed normally, failed under a scoped standalone JDK patch returning an unmodifiable collector result, and passed on recheck. Independent contract review is pending. [Collector evidence](classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/RESULTS.md)
 - **Registry extensions through NonDex.** Hand-written Hashtable and Files.list entries supply reference payloads and controls for the registry-enabled Maven goal. The Class entry exercises replacement of an existing stock hook. [Registry experiments](registry-extensions/README.md) · [Results](registry-extensions/RESULTS.md)
 - **Files.list primitive selection.** The model chose a behavior from a fixed menu using the reviewed contract. The selected hand-written payload passed 19 controls in a fresh NonDex composition. [Selection and limits](registry-generation/RESULTS.md#fileslist-primitive-selection)
 - **Stock ordering reconstruction.** The Class runs cover helper generation and controls. The untuned `java.io.File.list()` run recovered the stock ordering hook and exposed a false positive in contract assessment. [Class reconstruction](class-ordering/README.md) · [File.list result](registry-generation/RESULTS.md#untuned-filelist-stock-reconstruction)
@@ -16,6 +17,7 @@
 
 - **Specification classification.** API inventory, JDK documentation collection, and staged model review on the Commons Lang Hashtable witness. [Pilot](classifying-nondeterministic-specification/README.md)
 - **Documentation-first reconstruction.** Separate Javadoc collection and five recorded Class classifications covering quotation checks, overlapping proposals, and missing guarantees. [Classification runs](documentation-first/README.md)
+- **Focused documentation review.** Ten prompt iterations on fixed excerpts used provisional labels to explore conditions, permissions, and uncertainty. [Development results](../Agent/evaluation/documentation-loop/RESULTS.md)
 - **Source-context extraction.** JavaParser and Spoon probes on the pinned JDK, with raw excerpts and resolution results. [Extraction comparison](source-context-comparison/README.md)
 
 [NonDex API support](../NonDex.wiki/SUPPORTED-APIS.md) is the authoritative coverage record. [Handoff](../HANDOFF.md#project-standing) records project status and next work.

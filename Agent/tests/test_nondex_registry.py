@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nondex_registry import INSTR, RUNTIME  # noqa: E402
 from extension_registry import DEFAULT_HOME  # noqa: E402
 
+DEFAULT_HOME = Path(os.environ.get('CONTEXT_TEST_JAVA_HOME', str(DEFAULT_HOME)))
+
 REGISTRY = Path(__file__).resolve().parents[1] / 'contracts/extensions/REGISTRY.json'
 CP = os.pathsep.join(map(str, [INSTR, RUNTIME]))
 

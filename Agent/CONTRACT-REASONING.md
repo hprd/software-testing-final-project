@@ -118,3 +118,7 @@ scope is unchanged. Order validation must use a same-JVM paired comparison;
 independent JVMs may legitimately choose different orders. This restriction comes
 from the existing no-order guarantee, not a new API requirement. A passing scoped
 implementation remains separate from automatic discovery and NonDex integration.
+
+## Focused human review
+
+A useful result is either a source-backed finding about an output guarantee or documented flexibility, with its conditions and scope, or a narrowly stated question for a human when those cannot be established. For each unresolved issue, identify the passage ID or missing source, the affected receiver or condition, and the specific fact or decision needed. Preserve supported findings independently; do not infer permission from missing or ambiguous documentation. A question is a request for review, not a verified legal perturbation. The current prompt requests these details, but its free-text output and evidence checks do not guarantee the questions are complete or correct.
