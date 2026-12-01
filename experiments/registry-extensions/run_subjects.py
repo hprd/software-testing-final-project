@@ -123,15 +123,20 @@ def main():
     p.add_argument('--runs', type=int, default=10)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--timeout', type=int, default=3600)
+    p.add_argument('--registry', type=Path, default=REGISTRY, help='Registry file (default: the project REGISTRY.json)')
+    p.add_argument('--candidate', help="Override the case's registry candidate, e.g. a generated entry for the same target")
     a = p.parse_args()
-    case = CASES[a.case]
+    case = dict(CASES[a.case])
+    if a.candidate:
+        case['candidate'] = a.candidate
+    registry_file = a.registry.resolve()
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     source = ROOT / case['subject']
     if subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip() != case['revision']:
         raise SystemExit('Subject checkout is not at the pinned revision')
     result = dict(case=a.case, **case, runs=a.runs, status='in_progress', model_requests=0,
-                  registry=dict(path=str(REGISTRY), sha256=sha(REGISTRY)),
+                  registry=dict(path=str(registry_file), sha256=sha(registry_file)),
                   nondex=nondex_identity(),
                   plugin=PLUGIN, java_home=str(JAVA_HOME), stages={})
     write(out / 'result.json', result)
@@ -144,7 +149,7 @@ def main():
         tar.extractall(subject)
     test = '-Dtest=' + case['test']
     nondex_args = ['-DnondexRuns=' + str(a.runs), '-DnondexRunsWithoutShuffling=1', '-DnondexLogging=INFO']
-    registry_args = ['-DnondexRegistry=' + str(REGISTRY), '-DnondexRegistryCandidates=' + case['candidate']]
+    registry_args = ['-DnondexRegistry=' + str(registry_file), '-DnondexRegistryCandidates=' + case['candidate']]
     stages = [('baseline', [test, 'test']),
               ('stock', [test, *nondex_args, PLUGIN]),
               ('registry-isolated', [test, *nondex_args, *registry_args, '-DnondexFilter=' + case['filter'], PLUGIN]),

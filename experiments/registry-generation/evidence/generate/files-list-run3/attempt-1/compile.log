@@ -1,0 +1,8 @@
+/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java:23: error: incompatible types: invalid method reference
+        original.forEach(elements::add);
+                         ^
+    incompatible types: Object cannot be converted to Path
+Note: /misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-1/src/java/nio/file/FilesListGeneratedOrder.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+1 error

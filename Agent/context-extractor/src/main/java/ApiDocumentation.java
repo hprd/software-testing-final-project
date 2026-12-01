@@ -100,6 +100,9 @@ public class ApiDocumentation extends ApiContext {
     }
     void followHtml(String href,Node context,int depth,String role,boolean definition)throws Exception {
         Map<String,Object> edge=object("from",name(context),"reference",href,"kind",definition?"term_definition":"html_anchor");references.add(edge);
+        if(role.startsWith("return_protocol")) {
+            edge.put("resolution","not_followed");edge.put("selection","excluded");edge.put("reason",RETURN_PROTOCOL_LINK);return;
+        }
         if(!href.contains("package-summary.html#")||href.startsWith("http")||href.contains("{@")||role.equals("declaring_type")||role.equals("linked_type")) {
             edge.put("resolution","not_followed");edge.put("selection","excluded");edge.put("reason","External/navigation reference outside initial local-package policy");return;
         }
@@ -132,6 +135,10 @@ public class ApiDocumentation extends ApiContext {
         edge.put("selection",id==null?"budget_excluded":"selected");edge.put("excerpt_id",id);
         if(id!=null)for(var part:documentation)if(id.equals(part.get("id")))part.put("contract_role","definition");
     }
+    // Relevance policy v2: the returned type's own contract (type and member comments) is kept, but links
+    // inside it (examples, navigation, other types' members) are recorded and not expanded. Links in the
+    // target method's own or inherited contract are still followed.
+    static final String RETURN_PROTOCOL_LINK="Link inside returned-type documentation; recorded, not expanded (relevance policy v2)";
     void follow(String ref,Node context,int depth,String role,boolean navigation)throws Exception {
         Map<String,Object> edge=object("from",name(context),"reference",ref,"kind",navigation?"see_also":"inline_link");references.add(edge);
         // Resolve direct method references first. Type-wide navigation remains visible without crawling it.
@@ -139,6 +146,7 @@ public class ApiDocumentation extends ApiContext {
         List<Node> matches;
         try {matches=resolveReference(ref,context);}catch(Exception|StackOverflowError e){matches=Collections.emptyList();edge.put("error",e.toString());}
         edge.put("resolution",matches.size()==1?"resolved":matches.isEmpty()?"unresolved":"ambiguous");edge.put("matches",matches.size());
+        if(select&&role.startsWith("return_protocol")){edge.put("selection","excluded");edge.put("reason",RETURN_PROTOCOL_LINK);return;}
         if(!select){edge.put("selection","excluded");edge.put("reason","Navigation/type-wide link; not recursively expanded by initial relevance policy");return;}
         if(matches.size()!=1){edge.put("selection","not_selected");gap("documentation_reference_unresolved",ref,"Missing/ambiguous documentation reference; relevance requires review");return;}
         if(depth>=maxDepth){edge.put("selection","budget_excluded");gap("documentation_depth_budget",ref,"Resolved reference not expanded");return;}

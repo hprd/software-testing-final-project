@@ -1,0 +1,129 @@
+{
+  "attempts": [
+    {
+      "alternative": "The entries in the directory listing are returned in a different order than originally produced by the standard implementation.",
+      "attempt": 1,
+      "diagnostics": "Deterministic gates rejected the response:\n- context_minimum_size needs a Map or Collection context\n- source policy: IO or processes",
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "guard_reasons": {
+        "context_minimum_size": "To have a meaningful reordering, we need at least two entries."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "context_minimum_size needs a Map or Collection context",
+        "source policy: IO or processes"
+      ],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "d9a78e51ebd6ef700dbdf75278cd37224f80a2f66c33cab1a1b7486c893b7308",
+        "model": "local-coder",
+        "prompt_tokens": 5375,
+        "protocol": "registry-entry-generation-2",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5374,
+          "predicted_ms": 280015.675,
+          "predicted_n": 1728,
+          "predicted_per_second": 6.167511872326433,
+          "predicted_per_token_ms": 162.13993920092645,
+          "prompt_ms": 205.628,
+          "prompt_n": 1,
+          "prompt_per_second": 4.863150932752349,
+          "prompt_per_token_ms": 205.628
+        },
+        "usage": {
+          "completion_tokens": 1728,
+          "prompt_tokens": 5375,
+          "prompt_tokens_details": {
+            "cached_tokens": 5374
+          },
+          "total_tokens": 7103
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The stream elements are returned in reverse order compared to the original stream",
+      "attempt": 2,
+      "diagnostics": "Deterministic gates rejected the response:\n- context_minimum_size needs a Map or Collection context",
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "guard_reasons": {
+        "context_minimum_size": "To have a meaningful reordering, we need at least two elements. A stream with zero or one element cannot be reordered."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "context_minimum_size needs a Map or Collection context"
+      ],
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "c8f1b3417bbf6e543f09f95a0225ac3e42af6723997981ae308cc9f3d5923817",
+        "model": "local-coder",
+        "prompt_tokens": 6983,
+        "protocol": "registry-entry-generation-2",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5369,
+          "predicted_ms": 57051.721,
+          "predicted_n": 372,
+          "predicted_per_second": 6.5028713156611,
+          "predicted_per_token_ms": 153.77822371967653,
+          "prompt_ms": 60185.59,
+          "prompt_n": 1614,
+          "prompt_per_second": 26.817050393624125,
+          "prompt_per_token_ms": 37.289708798017344
+        },
+        "usage": {
+          "completion_tokens": 372,
+          "prompt_tokens": 6983,
+          "prompt_tokens_details": {
+            "cached_tokens": 5369
+          },
+          "total_tokens": 7355
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/reviewed/files-list.json",
+    "sha256": "cef601867ab9d7faed59dbc8fc066ff5c71c5d9d879251e47f1a572c8f3d35b5"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/files-list/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "a26ff04ccf306362674096b1c867ccb95c95ad3e3ed056fd7a9a52713aaa0218"
+  },
+  "entry_id": "files-list-generated-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "c6fe7787d6163a76402c95bc520dd16c0f1c47e1",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-2",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

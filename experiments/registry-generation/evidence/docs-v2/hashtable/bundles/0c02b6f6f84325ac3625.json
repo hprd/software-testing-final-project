@@ -1,0 +1,1385 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "0c02b6f6f84325ac3625",
+    "owner": "java.util.Hashtable",
+    "signature": "keys()",
+    "kind": "method_invocation",
+    "method_name": "keys",
+    "parameter_types": []
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "6c5254a6c631b9fbed712b83",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Exact selected API contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 260,
+      "end_line": 271,
+      "sha256": "ea73337d0e2287643162e38ecae6f472e5f46d8ef9b51e4656600f39241da8f0",
+      "text": "    /**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "6c5254a6c631b9fbed712b83"
+    },
+    {
+      "id": "38621451c97087c1f531c911",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 34,
+      "end_line": 79,
+      "sha256": "644e080e68659765741c1ae53790607e370ed066aab0430683f48f5da0ff2cf8",
+      "text": "/**\n * This class implements a hash table, which maps keys to values. Any\n * non-{@code null} object can be used as a key or as a value. <p>\n *\n * To successfully store and retrieve objects from a hashtable, the\n * objects used as keys must implement the {@code hashCode}\n * method and the {@code equals} method. <p>\n *\n * An instance of {@code Hashtable} has two parameters that affect its\n * performance: <i>initial capacity</i> and <i>load factor</i>.  The\n * <i>capacity</i> is the number of <i>buckets</i> in the hash table, and the\n * <i>initial capacity</i> is simply the capacity at the time the hash table\n * is created.  Note that the hash table is <i>open</i>: in the case of a \"hash\n * collision\", a single bucket stores multiple entries, which must be searched\n * sequentially.  The <i>load factor</i> is a measure of how full the hash\n * table is allowed to get before its capacity is automatically increased.\n * The initial capacity and load factor parameters are merely hints to\n * the implementation.  The exact details as to when and whether the rehash\n * method is invoked are implementation-dependent.<p>\n *\n * Generally, the default load factor (.75) offers a good tradeoff between\n * time and space costs.  Higher values decrease the space overhead but\n * increase the time cost to look up an entry (which is reflected in most\n * {@code Hashtable} operations, including {@code get} and {@code put}).<p>\n *\n * The initial capacity controls a tradeoff between wasted space and the\n * need for {@code rehash} operations, which are time-consuming.\n * No {@code rehash} operations will <i>ever</i> occur if the initial\n * capacity is greater than the maximum number of entries the\n * {@code Hashtable} will contain divided by its load factor.  However,\n * setting the initial capacity too high can waste space.<p>\n *\n * If many entries are to be made into a {@code Hashtable},\n * creating it with a sufficiently large capacity may allow the\n * entries to be inserted more efficiently than letting it perform\n * automatic rehashing as needed to grow the table. <p>\n *\n * This example creates a hashtable of numbers. It uses the names of\n * the numbers as keys:\n * <pre>   {@code\n *   Hashtable<String, Integer> numbers\n *     = new Hashtable<String, Integer>();\n *   numbers.put(\"one\", 1);\n *   numbers.put(\"two\", 2);\n *   numbers.put(\"three\", 3);}</pre>\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "56ad4118c90dc3013cfa9b4b",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 80,
+      "end_line": 86,
+      "sha256": "e664d6497a15dc363d8019a05240c4cd3693a1c38ea05021585150504d2e770d",
+      "text": " * <p>To retrieve a number, use the following code:\n * <pre>   {@code\n *   Integer n = numbers.get(\"two\");\n *   if (n != null) {\n *     System.out.println(\"two = \" + n);\n *   }}</pre>\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "12b471cf21ffffc280405ea4",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 87,
+      "end_line": 99,
+      "sha256": "9f8e19cdeaea8c9297c29eedd334c3bfa3a078bfd814fc3c619b1299731cf1c8",
+      "text": " * <p>The iterators returned by the {@code iterator} method of the collections\n * returned by all of this class's \"collection view methods\" are\n * <em>fail-fast</em>: if the Hashtable is structurally modified at any time\n * after the iterator is created, in any way except through the iterator's own\n * {@code remove} method, the iterator will throw a {@link\n * ConcurrentModificationException}.  Thus, in the face of concurrent\n * modification, the iterator fails quickly and cleanly, rather than risking\n * arbitrary, non-deterministic behavior at an undetermined time in the future.\n * The Enumerations returned by Hashtable's {@link #keys keys} and\n * {@link #elements elements} methods are <em>not</em> fail-fast; if the\n * Hashtable is structurally modified at any time after the enumeration is\n * created then the results of enumerating are undefined.\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "b15c8765a5a483f9d6e88516",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 100,
+      "end_line": 107,
+      "sha256": "95e46d5b021dd502f61c96f810a8c7f57358ef3eb7d0af6a4a2db166c03843a8",
+      "text": " * <p>Note that the fail-fast behavior of an iterator cannot be guaranteed\n * as it is, generally speaking, impossible to make any hard guarantees in the\n * presence of unsynchronized concurrent modification.  Fail-fast iterators\n * throw {@code ConcurrentModificationException} on a best-effort basis.\n * Therefore, it would be wrong to write a program that depended on this\n * exception for its correctness: <i>the fail-fast behavior of iterators\n * should be used only to detect bugs.</i>\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "48709f2b36ec9cf3d2c4272f",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 108,
+      "end_line": 119,
+      "sha256": "eea75f80d641ead8bf4e64c818024ea439becd19e1c5e1786d6493552e1f8688",
+      "text": " * <p>As of the Java 2 platform v1.2, this class was retrofitted to\n * implement the {@link Map} interface, making it a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n *\n * Java Collections Framework</a>.  Unlike the new collection\n * implementations, {@code Hashtable} is synchronized.  If a\n * thread-safe implementation is not needed, it is recommended to use\n * {@link HashMap} in place of {@code Hashtable}.  If a thread-safe\n * highly-concurrent implementation is desired, then it is recommended\n * to use {@link java.util.concurrent.ConcurrentHashMap} in place of\n * {@code Hashtable}.\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "483ac9d1579ec130d13a1ab7",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 120,
+      "end_line": 120,
+      "sha256": "3c440a33ea140f7df41bb920d4764908398cb804d5dc7fa83832e95d3c846b13",
+      "text": " * @param <K> the type of keys maintained by this map",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "1bf13673651cf6d75cf708ee",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 121,
+      "end_line": 122,
+      "sha256": "fe3edbbbe2ba5c0c6dda20caba3d478e158cff235dda907c2d8d623ccbaef01a",
+      "text": " * @param <V> the type of mapped values\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "f13d545943408fb90b77a324"
+    },
+    {
+      "id": "6b884c5f13f9d31a541c6aed",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary.keys()",
+      "reason": "Applicable ancestor method; preserve original conditions/tags",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 75,
+      "end_line": 84,
+      "sha256": "c8a7930a4e8cbb6336986701aab546be76970cd9c918369765edbadcccf78cdb",
+      "text": "    /**\n     * Returns an enumeration of the keys in this dictionary. The general\n     * contract for the keys method is that an {@code Enumeration} object\n     * is returned that will generate all the keys for which this dictionary\n     * contains entries.\n     *\n     * @return  an enumeration of the keys in this dictionary.\n     * @see     java.util.Dictionary#elements()\n     * @see     java.util.Enumeration\n     */",
+      "contract_role": "inherited_method",
+      "category": "inherited_requirements",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "6b884c5f13f9d31a541c6aed"
+    },
+    {
+      "id": "a420176736124b10a75725c2",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary",
+      "reason": "Ancestor type contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 28,
+      "end_line": 34,
+      "sha256": "9713c256353f202a4f3f9cc76477a459cbf6e662b1338f6ac05e11ab4cdda512",
+      "text": "/**\n * The {@code Dictionary} class is the abstract parent of any\n * class, such as {@code Hashtable}, which maps keys to values.\n * Every key and every value is an object. In any one {@code Dictionary}\n * object, every key is associated with at most one value. Given a\n * {@code Dictionary} and a key, the associated element can be looked up.\n * Any non-{@code null} object can be used as a key and as a value.",
+      "contract_role": "declaring_type",
+      "category": "inherited_requirements",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "be4b9439571592cb2ad9110d"
+    },
+    {
+      "id": "5830dc89809ecca41477cce7",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary",
+      "reason": "Ancestor type contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 35,
+      "end_line": 37,
+      "sha256": "46f88c9bc47685e96943f7caf5af01892db1c91552932be75c66b7584cf6b700",
+      "text": " * <p>\n * As a rule, the {@code equals} method should be used by\n * implementations of this class to decide if two keys are the same.",
+      "contract_role": "declaring_type",
+      "category": "inherited_requirements",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "be4b9439571592cb2ad9110d"
+    },
+    {
+      "id": "24f24d927bdaa109cde0be67",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary",
+      "reason": "Ancestor type contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 38,
+      "end_line": 41,
+      "sha256": "5fc3237e0de1a2527d617c2ae84ab548c15c00051ceeb6025352ce33b1f2194e",
+      "text": " * <p>\n * <strong>NOTE: This class is obsolete.  New implementations should\n * implement the Map interface, rather than extending this class.</strong>\n *",
+      "contract_role": "declaring_type",
+      "category": "inherited_requirements",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "be4b9439571592cb2ad9110d"
+    },
+    {
+      "id": "faf707a0afd3471d30656411",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 28,
+      "end_line": 32,
+      "sha256": "95f9d3948451ce871eb264de59bef53d825f7ad1e9159d1bb1a2d9833ba5ec57",
+      "text": "/**\n * An object that implements the Enumeration interface generates a\n * series of elements, one at a time. Successive calls to the\n * {@code nextElement} method return successive elements of the\n * series.",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "56064c9edd4d4fad2b3c09c6"
+    },
+    {
+      "id": "49749ae672f3354fcdc856f0",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 33,
+      "end_line": 37,
+      "sha256": "c910e5d24efc4ce76cdae1398428913a527d4eda0433df20870d3c6fa049d70e",
+      "text": " * <p>\n * For example, to print all elements of a {@code Vector<E>} <i>v</i>:\n * <pre>\n *   for (Enumeration&lt;E&gt; e = v.elements(); e.hasMoreElements();)\n *       System.out.println(e.nextElement());</pre>",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "56064c9edd4d4fad2b3c09c6"
+    },
+    {
+      "id": "d9e780e84d161429e304bd9c",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 38,
+      "end_line": 43,
+      "sha256": "62e19fb7c5a535f0e83beb5ec84eef928d661b56ce2a1a7e9221e3d044b7b432",
+      "text": " * <p>\n * Methods are provided to enumerate through the elements of a\n * vector, the keys of a hashtable, and the values in a hashtable.\n * Enumerations are also used to specify the input streams to a\n * {@code SequenceInputStream}.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "56064c9edd4d4fad2b3c09c6"
+    },
+    {
+      "id": "dd8bcc468ccc3a0214d15561",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 44,
+      "end_line": 51,
+      "sha256": "4209538c4ef85ba01a0b16db547a9211198c0235971590f2ab60c886678e1c9a",
+      "text": " * @apiNote\n * The functionality of this interface is duplicated by the {@link Iterator}\n * interface.  In addition, {@code Iterator} adds an optional remove operation,\n * and has shorter method names.  New implementations should consider using\n * {@code Iterator} in preference to {@code Enumeration}. It is possible to\n * adapt an {@code Enumeration} to an {@code Iterator} by using the\n * {@link #asIterator} method.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "56064c9edd4d4fad2b3c09c6"
+    },
+    {
+      "id": "bede7ac4347e8e103ae1dc03",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.hasMoreElements()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 65,
+      "end_line": 71,
+      "sha256": "51d0e671aa6b176aacb59a0faaa1defe3bc6622cd395a7a6c42af27b37d1dc0b",
+      "text": "    /**\n     * Tests if this enumeration contains more elements.\n     *\n     * @return  {@code true} if and only if this enumeration object\n     *           contains at least one more element to provide;\n     *          {@code false} otherwise.\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "bede7ac4347e8e103ae1dc03"
+    },
+    {
+      "id": "1c8fe094b4b461a70750bea8",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.nextElement()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 74,
+      "end_line": 80,
+      "sha256": "f527806d00c1b3806e56462e640ebd87cc46c955726966d1e5390a1b87fddfb8",
+      "text": "    /**\n     * Returns the next element of this enumeration if this enumeration\n     * object has at least one more element to provide.\n     *\n     * @return     the next element of this enumeration.\n     * @exception  NoSuchElementException  if no more elements exist.\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "1c8fe094b4b461a70750bea8"
+    },
+    {
+      "id": "b7c236314df35d69846a0fd0",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.asIterator()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 83,
+      "end_line": 116,
+      "sha256": "501ad95b2bd8abc54d4e9ac996be1d6173b3460551c3e700e31c860ad5d459ad",
+      "text": "    /**\n     * Returns an {@link Iterator} that traverses the remaining elements\n     * covered by this enumeration. Traversal is undefined if any methods\n     * are called on this enumeration after the call to {@code asIterator}.\n     *\n     * @apiNote\n     * This method is intended to help adapt code that produces\n     * {@code Enumeration} instances to code that consumes {@code Iterator}\n     * instances. For example, the {@link java.util.jar.JarFile#entries\n     * JarFile.entries()} method returns an {@code Enumeration<JarEntry>}.\n     * This can be turned into an {@code Iterator}, and then the\n     * {@code forEachRemaining()} method can be used:\n     *\n     * <pre>{@code\n     *     JarFile jarFile = ... ;\n     *     jarFile.entries().asIterator().forEachRemaining(entry -> { ... });\n     * }</pre>\n     *\n     * (Note that there is also a {@link java.util.jar.JarFile#stream\n     * JarFile.stream()} method that returns a {@code Stream} of entries,\n     * which may be more convenient in some cases.)\n     *\n     * @implSpec\n     * The default implementation returns an {@code Iterator} whose\n     * {@link Iterator#hasNext hasNext} method calls this Enumeration's\n     * {@code hasMoreElements} method, whose {@link Iterator#next next}\n     * method calls this Enumeration's {@code nextElement} method, and\n     * whose {@link Iterator#remove remove} method throws\n     * {@code UnsupportedOperationException}.\n     *\n     * @return an Iterator representing the remaining elements of this Enumeration\n     *\n     * @since 9\n     */",
+      "contract_role": "return_protocol_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "b7c236314df35d69846a0fd0"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.util.Hashtable.keys()",
+      "reference": "java.util.Dictionary.keys()",
+      "kind": "inherited_contract",
+      "resolution": "resolved",
+      "selection": "selected",
+      "substituted_parameters": []
+    },
+    {
+      "from": "java.util.Hashtable.keys()",
+      "reference": "Enumeration",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable.keys()",
+      "reference": "#elements()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable.keys()",
+      "reference": "#keySet()",
+      "kind": "see_also",
+      "resolution": "ambiguous",
+      "matches": 2,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable.keys()",
+      "reference": "Map",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "*",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "#keys",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "#elements",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Map",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "HashMap",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "java.util.concurrent.ConcurrentHashMap",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Object#equals(java.lang.Object)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Object#hashCode()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Hashtable#rehash()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Collection",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "Map",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "HashMap",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "TreeMap",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Hashtable",
+      "reference": "{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "External/navigation reference outside initial local-package policy"
+    },
+    {
+      "from": "java.util.Dictionary.keys()",
+      "reference": "java.util.Dictionary#elements()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Dictionary.keys()",
+      "reference": "java.util.Enumeration",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Dictionary",
+      "reference": "java.util.Map",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Dictionary",
+      "reference": "java.lang.Object#equals(java.lang.Object)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Dictionary",
+      "reference": "java.lang.Object#hashCode()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Dictionary",
+      "reference": "java.util.Hashtable",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "Iterator",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "#asIterator",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Iterator",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.io.SequenceInputStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Enumeration#nextElement()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Hashtable",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Hashtable#elements()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Hashtable#keys()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Vector",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration",
+      "reference": "java.util.Vector#elements()",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "Iterator",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "java.util.jar.JarFile#entries",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "java.util.jar.JarFile#stream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "Iterator#hasNext",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "Iterator#next",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.Enumeration.asIterator()",
+      "reference": "Iterator#remove",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.util.Hashtable.keys()",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "6c5254a6c631b9fbed712b83",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.Hashtable",
+      "contract_role": "declaring_type",
+      "selection": "selected",
+      "excerpt_id": "f13d545943408fb90b77a324",
+      "reason": "Declaring type requirements"
+    },
+    {
+      "symbol": "java.util.Dictionary.keys()",
+      "contract_role": "inherited_method",
+      "selection": "selected",
+      "excerpt_id": "6b884c5f13f9d31a541c6aed",
+      "reason": "Applicable ancestor method; preserve original conditions/tags"
+    },
+    {
+      "symbol": "java.util.Dictionary",
+      "contract_role": "declaring_type",
+      "selection": "selected",
+      "excerpt_id": "be4b9439571592cb2ad9110d",
+      "reason": "Ancestor type contract"
+    },
+    {
+      "symbol": "java.util.Enumeration",
+      "contract_role": "return_protocol",
+      "selection": "selected",
+      "excerpt_id": "56064c9edd4d4fad2b3c09c6",
+      "reason": "Returned interface may impose protocol constraints"
+    },
+    {
+      "symbol": "java.util.Enumeration.hasMoreElements()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "bede7ac4347e8e103ae1dc03",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.Enumeration.nextElement()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "1c8fe094b4b461a70750bea8",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "symbol": "java.util.Enumeration.asIterator()",
+      "contract_role": "return_protocol_method",
+      "selection": "selected",
+      "excerpt_id": "b7c236314df35d69846a0fd0",
+      "reason": "Small returned-interface protocol; include member contracts"
+    },
+    {
+      "candidate_id": "6c5254a6c631b9fbed712b83",
+      "category": "target_contract",
+      "start_line": 260,
+      "end_line": 271,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "6c5254a6c631b9fbed712b83"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 34,
+      "end_line": 79,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "38621451c97087c1f531c911"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 80,
+      "end_line": 86,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "56ad4118c90dc3013cfa9b4b"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 87,
+      "end_line": 99,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "12b471cf21ffffc280405ea4"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 100,
+      "end_line": 107,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "b15c8765a5a483f9d6e88516"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 108,
+      "end_line": 119,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "48709f2b36ec9cf3d2c4272f"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 120,
+      "end_line": 120,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "483ac9d1579ec130d13a1ab7"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 121,
+      "end_line": 122,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "1bf13673651cf6d75cf708ee"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 123,
+      "end_line": 123,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 124,
+      "end_line": 124,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 125,
+      "end_line": 125,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 126,
+      "end_line": 126,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 127,
+      "end_line": 127,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 128,
+      "end_line": 128,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 129,
+      "end_line": 129,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 130,
+      "end_line": 130,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 131,
+      "end_line": 131,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 132,
+      "end_line": 132,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "f13d545943408fb90b77a324",
+      "category": "related_constraints",
+      "start_line": 133,
+      "end_line": 134,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "6b884c5f13f9d31a541c6aed",
+      "category": "inherited_requirements",
+      "start_line": 75,
+      "end_line": 84,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "6b884c5f13f9d31a541c6aed"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 28,
+      "end_line": 34,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "a420176736124b10a75725c2"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 35,
+      "end_line": 37,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "5830dc89809ecca41477cce7"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 38,
+      "end_line": 41,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "24f24d927bdaa109cde0be67"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 42,
+      "end_line": 42,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 43,
+      "end_line": 43,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 44,
+      "end_line": 44,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 45,
+      "end_line": 45,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 46,
+      "end_line": 46,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "be4b9439571592cb2ad9110d",
+      "category": "inherited_requirements",
+      "start_line": 47,
+      "end_line": 48,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 28,
+      "end_line": 32,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "faf707a0afd3471d30656411"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 33,
+      "end_line": 37,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "49749ae672f3354fcdc856f0"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 38,
+      "end_line": 43,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "d9e780e84d161429e304bd9c"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 44,
+      "end_line": 51,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "dd8bcc468ccc3a0214d15561"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 52,
+      "end_line": 52,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 53,
+      "end_line": 53,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 54,
+      "end_line": 54,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 55,
+      "end_line": 55,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 56,
+      "end_line": 56,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 57,
+      "end_line": 57,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 58,
+      "end_line": 58,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 59,
+      "end_line": 60,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 61,
+      "end_line": 61,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "56064c9edd4d4fad2b3c09c6",
+      "category": "related_constraints",
+      "start_line": 62,
+      "end_line": 63,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "bede7ac4347e8e103ae1dc03",
+      "category": "related_constraints",
+      "start_line": 65,
+      "end_line": 71,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "bede7ac4347e8e103ae1dc03"
+    },
+    {
+      "candidate_id": "1c8fe094b4b461a70750bea8",
+      "category": "related_constraints",
+      "start_line": 74,
+      "end_line": 80,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "1c8fe094b4b461a70750bea8"
+    },
+    {
+      "candidate_id": "b7c236314df35d69846a0fd0",
+      "category": "related_constraints",
+      "start_line": 83,
+      "end_line": 116,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "b7c236314df35d69846a0fd0"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 8,
+    "included_chars": 9398,
+    "candidate_chars": 10230
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 23,
+    "misses": 13
+  },
+  "documentation_candidates": [
+    {
+      "id": "6c5254a6c631b9fbed712b83",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Exact selected API contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 260,
+      "end_line": 271,
+      "sha256": "ea73337d0e2287643162e38ecae6f472e5f46d8ef9b51e4656600f39241da8f0",
+      "text": "    /**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */",
+      "contract_role": "method"
+    },
+    {
+      "id": "f13d545943408fb90b77a324",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Declaring type requirements",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 34,
+      "end_line": 134,
+      "sha256": "eeac619dffb7091164feae680af48faeb47f821ed5158719c51695c7eafa0541",
+      "text": "/**\n * This class implements a hash table, which maps keys to values. Any\n * non-{@code null} object can be used as a key or as a value. <p>\n *\n * To successfully store and retrieve objects from a hashtable, the\n * objects used as keys must implement the {@code hashCode}\n * method and the {@code equals} method. <p>\n *\n * An instance of {@code Hashtable} has two parameters that affect its\n * performance: <i>initial capacity</i> and <i>load factor</i>.  The\n * <i>capacity</i> is the number of <i>buckets</i> in the hash table, and the\n * <i>initial capacity</i> is simply the capacity at the time the hash table\n * is created.  Note that the hash table is <i>open</i>: in the case of a \"hash\n * collision\", a single bucket stores multiple entries, which must be searched\n * sequentially.  The <i>load factor</i> is a measure of how full the hash\n * table is allowed to get before its capacity is automatically increased.\n * The initial capacity and load factor parameters are merely hints to\n * the implementation.  The exact details as to when and whether the rehash\n * method is invoked are implementation-dependent.<p>\n *\n * Generally, the default load factor (.75) offers a good tradeoff between\n * time and space costs.  Higher values decrease the space overhead but\n * increase the time cost to look up an entry (which is reflected in most\n * {@code Hashtable} operations, including {@code get} and {@code put}).<p>\n *\n * The initial capacity controls a tradeoff between wasted space and the\n * need for {@code rehash} operations, which are time-consuming.\n * No {@code rehash} operations will <i>ever</i> occur if the initial\n * capacity is greater than the maximum number of entries the\n * {@code Hashtable} will contain divided by its load factor.  However,\n * setting the initial capacity too high can waste space.<p>\n *\n * If many entries are to be made into a {@code Hashtable},\n * creating it with a sufficiently large capacity may allow the\n * entries to be inserted more efficiently than letting it perform\n * automatic rehashing as needed to grow the table. <p>\n *\n * This example creates a hashtable of numbers. It uses the names of\n * the numbers as keys:\n * <pre>   {@code\n *   Hashtable<String, Integer> numbers\n *     = new Hashtable<String, Integer>();\n *   numbers.put(\"one\", 1);\n *   numbers.put(\"two\", 2);\n *   numbers.put(\"three\", 3);}</pre>\n *\n * <p>To retrieve a number, use the following code:\n * <pre>   {@code\n *   Integer n = numbers.get(\"two\");\n *   if (n != null) {\n *     System.out.println(\"two = \" + n);\n *   }}</pre>\n *\n * <p>The iterators returned by the {@code iterator} method of the collections\n * returned by all of this class's \"collection view methods\" are\n * <em>fail-fast</em>: if the Hashtable is structurally modified at any time\n * after the iterator is created, in any way except through the iterator's own\n * {@code remove} method, the iterator will throw a {@link\n * ConcurrentModificationException}.  Thus, in the face of concurrent\n * modification, the iterator fails quickly and cleanly, rather than risking\n * arbitrary, non-deterministic behavior at an undetermined time in the future.\n * The Enumerations returned by Hashtable's {@link #keys keys} and\n * {@link #elements elements} methods are <em>not</em> fail-fast; if the\n * Hashtable is structurally modified at any time after the enumeration is\n * created then the results of enumerating are undefined.\n *\n * <p>Note that the fail-fast behavior of an iterator cannot be guaranteed\n * as it is, generally speaking, impossible to make any hard guarantees in the\n * presence of unsynchronized concurrent modification.  Fail-fast iterators\n * throw {@code ConcurrentModificationException} on a best-effort basis.\n * Therefore, it would be wrong to write a program that depended on this\n * exception for its correctness: <i>the fail-fast behavior of iterators\n * should be used only to detect bugs.</i>\n *\n * <p>As of the Java 2 platform v1.2, this class was retrofitted to\n * implement the {@link Map} interface, making it a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n *\n * Java Collections Framework</a>.  Unlike the new collection\n * implementations, {@code Hashtable} is synchronized.  If a\n * thread-safe implementation is not needed, it is recommended to use\n * {@link HashMap} in place of {@code Hashtable}.  If a thread-safe\n * highly-concurrent implementation is desired, then it is recommended\n * to use {@link java.util.concurrent.ConcurrentHashMap} in place of\n * {@code Hashtable}.\n *\n * @param <K> the type of keys maintained by this map\n * @param <V> the type of mapped values\n *\n * @author  Arthur van Hoff\n * @author  Josh Bloch\n * @author  Neal Gafter\n * @see     Object#equals(java.lang.Object)\n * @see     Object#hashCode()\n * @see     Hashtable#rehash()\n * @see     Collection\n * @see     Map\n * @see     HashMap\n * @see     TreeMap\n * @since 1.0\n */",
+      "contract_role": "declaring_type"
+    },
+    {
+      "id": "6b884c5f13f9d31a541c6aed",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary.keys()",
+      "reason": "Applicable ancestor method; preserve original conditions/tags",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 75,
+      "end_line": 84,
+      "sha256": "c8a7930a4e8cbb6336986701aab546be76970cd9c918369765edbadcccf78cdb",
+      "text": "    /**\n     * Returns an enumeration of the keys in this dictionary. The general\n     * contract for the keys method is that an {@code Enumeration} object\n     * is returned that will generate all the keys for which this dictionary\n     * contains entries.\n     *\n     * @return  an enumeration of the keys in this dictionary.\n     * @see     java.util.Dictionary#elements()\n     * @see     java.util.Enumeration\n     */",
+      "contract_role": "inherited_method"
+    },
+    {
+      "id": "be4b9439571592cb2ad9110d",
+      "kind": "javadoc",
+      "symbol": "java.util.Dictionary",
+      "reason": "Ancestor type contract",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Dictionary.java",
+      "start_line": 28,
+      "end_line": 48,
+      "sha256": "67de10f5bac37fb99603aa9409d3f54f07f22f7683cba05c3ad848815723f620",
+      "text": "/**\n * The {@code Dictionary} class is the abstract parent of any\n * class, such as {@code Hashtable}, which maps keys to values.\n * Every key and every value is an object. In any one {@code Dictionary}\n * object, every key is associated with at most one value. Given a\n * {@code Dictionary} and a key, the associated element can be looked up.\n * Any non-{@code null} object can be used as a key and as a value.\n * <p>\n * As a rule, the {@code equals} method should be used by\n * implementations of this class to decide if two keys are the same.\n * <p>\n * <strong>NOTE: This class is obsolete.  New implementations should\n * implement the Map interface, rather than extending this class.</strong>\n *\n * @author  unascribed\n * @see     java.util.Map\n * @see     java.lang.Object#equals(java.lang.Object)\n * @see     java.lang.Object#hashCode()\n * @see     java.util.Hashtable\n * @since   1.0\n */",
+      "contract_role": "declaring_type"
+    },
+    {
+      "id": "56064c9edd4d4fad2b3c09c6",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 28,
+      "end_line": 63,
+      "sha256": "21e0084a291954cf32c709e19a1b235a14fdf557fd58cf4da4d1c5370005aec0",
+      "text": "/**\n * An object that implements the Enumeration interface generates a\n * series of elements, one at a time. Successive calls to the\n * {@code nextElement} method return successive elements of the\n * series.\n * <p>\n * For example, to print all elements of a {@code Vector<E>} <i>v</i>:\n * <pre>\n *   for (Enumeration&lt;E&gt; e = v.elements(); e.hasMoreElements();)\n *       System.out.println(e.nextElement());</pre>\n * <p>\n * Methods are provided to enumerate through the elements of a\n * vector, the keys of a hashtable, and the values in a hashtable.\n * Enumerations are also used to specify the input streams to a\n * {@code SequenceInputStream}.\n *\n * @apiNote\n * The functionality of this interface is duplicated by the {@link Iterator}\n * interface.  In addition, {@code Iterator} adds an optional remove operation,\n * and has shorter method names.  New implementations should consider using\n * {@code Iterator} in preference to {@code Enumeration}. It is possible to\n * adapt an {@code Enumeration} to an {@code Iterator} by using the\n * {@link #asIterator} method.\n *\n * @see     java.util.Iterator\n * @see     java.io.SequenceInputStream\n * @see     java.util.Enumeration#nextElement()\n * @see     java.util.Hashtable\n * @see     java.util.Hashtable#elements()\n * @see     java.util.Hashtable#keys()\n * @see     java.util.Vector\n * @see     java.util.Vector#elements()\n *\n * @author  Lee Boynton\n * @since   1.0\n */",
+      "contract_role": "return_protocol"
+    },
+    {
+      "id": "bede7ac4347e8e103ae1dc03",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.hasMoreElements()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 65,
+      "end_line": 71,
+      "sha256": "51d0e671aa6b176aacb59a0faaa1defe3bc6622cd395a7a6c42af27b37d1dc0b",
+      "text": "    /**\n     * Tests if this enumeration contains more elements.\n     *\n     * @return  {@code true} if and only if this enumeration object\n     *           contains at least one more element to provide;\n     *          {@code false} otherwise.\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "1c8fe094b4b461a70750bea8",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.nextElement()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 74,
+      "end_line": 80,
+      "sha256": "f527806d00c1b3806e56462e640ebd87cc46c955726966d1e5390a1b87fddfb8",
+      "text": "    /**\n     * Returns the next element of this enumeration if this enumeration\n     * object has at least one more element to provide.\n     *\n     * @return     the next element of this enumeration.\n     * @exception  NoSuchElementException  if no more elements exist.\n     */",
+      "contract_role": "return_protocol_method"
+    },
+    {
+      "id": "b7c236314df35d69846a0fd0",
+      "kind": "javadoc",
+      "symbol": "java.util.Enumeration.asIterator()",
+      "reason": "Small returned-interface protocol; include member contracts",
+      "source_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Enumeration.java",
+      "start_line": 83,
+      "end_line": 116,
+      "sha256": "501ad95b2bd8abc54d4e9ac996be1d6173b3460551c3e700e31c860ad5d459ad",
+      "text": "    /**\n     * Returns an {@link Iterator} that traverses the remaining elements\n     * covered by this enumeration. Traversal is undefined if any methods\n     * are called on this enumeration after the call to {@code asIterator}.\n     *\n     * @apiNote\n     * This method is intended to help adapt code that produces\n     * {@code Enumeration} instances to code that consumes {@code Iterator}\n     * instances. For example, the {@link java.util.jar.JarFile#entries\n     * JarFile.entries()} method returns an {@code Enumeration<JarEntry>}.\n     * This can be turned into an {@code Iterator}, and then the\n     * {@code forEachRemaining()} method can be used:\n     *\n     * <pre>{@code\n     *     JarFile jarFile = ... ;\n     *     jarFile.entries().asIterator().forEachRemaining(entry -> { ... });\n     * }</pre>\n     *\n     * (Note that there is also a {@link java.util.jar.JarFile#stream\n     * JarFile.stream()} method that returns a {@code Stream} of entries,\n     * which may be more convenient in some cases.)\n     *\n     * @implSpec\n     * The default implementation returns an {@code Iterator} whose\n     * {@link Iterator#hasNext hasNext} method calls this Enumeration's\n     * {@code hasMoreElements} method, whose {@link Iterator#next next}\n     * method calls this Enumeration's {@code nextElement} method, and\n     * whose {@link Iterator#remove remove} method throws\n     * {@code UnsupportedOperationException}.\n     *\n     * @return an Iterator representing the remaining elements of this Enumeration\n     *\n     * @since 9\n     */",
+      "contract_role": "return_protocol_method"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "miss"
+  },
+  "provenance": {
+    "java_version": "openjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "sha256": "d7323260d39f277c2d80dce6dbf5c7e81830e50a2fbf9391169c0a9ca3da4119"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "8cf227f130653d4fec050d78a314636949f2aa5fa19bdd10484a4a65fe113eeb",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

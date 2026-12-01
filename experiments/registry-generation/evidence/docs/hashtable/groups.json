@@ -1,0 +1,180 @@
+[
+  {
+    "owner": "java.lang.Object",
+    "signature": "Object()",
+    "kind": "method_invocation",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "1865ce2f4d51985ac222",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 5,
+        "expression": "super()"
+      }
+    ],
+    "canonical_name": "java.lang.Object.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Hashtable",
+    "signature": "Hashtable()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "45830c16ab845e2c816a",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 7,
+        "expression": "new Hashtable<>()"
+      }
+    ],
+    "canonical_name": "java.util.Hashtable.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Hashtable",
+    "signature": "put(K,V)",
+    "kind": "method_invocation",
+    "method_name": "put",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.Object"
+    ],
+    "id": "87c867fbd3c7f770902d",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 8,
+        "expression": "table.put(\"One\", 1)"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 9,
+        "expression": "table.put(\"Two\", 2)"
+      }
+    ],
+    "canonical_name": "java.util.Hashtable.put(java.lang.Object,java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Hashtable",
+    "signature": "keys()",
+    "kind": "method_invocation",
+    "method_name": "keys",
+    "parameter_types": [],
+    "id": "0c02b6f6f84325ac3625",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 11,
+        "expression": "table.keys()"
+      }
+    ],
+    "canonical_name": "java.util.Hashtable.keys()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": true
+  },
+  {
+    "owner": "java.util.Enumeration",
+    "signature": "hasMoreElements()",
+    "kind": "method_invocation",
+    "method_name": "hasMoreElements",
+    "parameter_types": [],
+    "id": "f0b340c346b98a5e2f16",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 11,
+        "expression": "keys.hasMoreElements()"
+      }
+    ],
+    "canonical_name": "java.util.Enumeration.hasMoreElements()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Enumeration",
+    "signature": "nextElement()",
+    "kind": "method_invocation",
+    "method_name": "nextElement",
+    "parameter_types": [],
+    "id": "1b16be99f630d2f3f94c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 11,
+        "expression": "keys.nextElement()"
+      }
+    ],
+    "canonical_name": "java.util.Enumeration.nextElement()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.AssertionError",
+    "signature": "AssertionError(int)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "2ee6eed0e4752abebfd1",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/HashtableKeysFixture.java",
+        "line": 14,
+        "expression": "new AssertionError(count)"
+      }
+    ],
+    "canonical_name": "java.lang.AssertionError.<init>(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  }
+]

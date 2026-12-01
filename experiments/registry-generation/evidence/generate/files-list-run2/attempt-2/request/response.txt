@@ -1,0 +1,18 @@
+{
+  "alternative": "The stream elements are returned in reverse order compared to the original stream",
+  "preserved_guarantees": [
+    "exactly the directory entries, each once, resolved against dir (fact 1, 2)",
+    "special self/parent links excluded (fact 3)",
+    "the stream stays lazily populated (fact 1)",
+    "closing the stream closes the directory (fact 5)",
+    "exceptions and UncheckedIOException wrapping unchanged (fact 8)"
+  ],
+  "guard": {
+    "context_minimum_size": 2
+  },
+  "guard_reasons": {
+    "context_minimum_size": "To have a meaningful reordering, we need at least two elements. A stream with zero or one element cannot be reordered."
+  },
+  "java_source": "package java.nio.file;\n\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Spliterator;\nimport java.util.stream.Stream;\nimport java.util.stream.StreamSupport;\n\npublic class FilesListGeneratedOrder {\n    public static Stream perturb(Stream original) {\n        // Collect the original stream into a list to enable reordering.\n        // This is necessary because we must return a new stream with elements in different order.\n        ArrayList list = new ArrayList();\n        original.forEach(list::add);\n        \n        // Reverse the list to provide a different ordering.\n        Collections.reverse(list);\n        \n        // Create a new lazy stream from the reversed list.\n        // This preserves all other guarantees including laziness and resource management.\n        Spliterator spliterator = list.spliterator();\n        return StreamSupport.stream(spliterator, false);\n    }\n}",
+  "unresolved": []
+}

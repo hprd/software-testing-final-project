@@ -1,0 +1,236 @@
+[
+  {
+    "owner": "java.lang.Object",
+    "signature": "Object()",
+    "kind": "method_invocation",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "1865ce2f4d51985ac222",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 8,
+        "expression": "super()"
+      }
+    ],
+    "canonical_name": "java.lang.Object.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.nio.file.Files",
+    "signature": "createTempDirectory(java.lang.String,java.nio.file.attribute.FileAttribute<?>...)",
+    "kind": "method_invocation",
+    "method_name": "createTempDirectory",
+    "parameter_types": [
+      "java.lang.String",
+      "java.nio.file.attribute.FileAttribute[]"
+    ],
+    "id": "c5051ccd6db842d1a8f6",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 10,
+        "expression": "Files.createTempDirectory(\"files-list-fixture\")"
+      }
+    ],
+    "canonical_name": "java.nio.file.Files.createTempDirectory(java.lang.String,java.nio.file.attribute.FileAttribute[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.nio.file.Files",
+    "signature": "createFile(java.nio.file.Path,java.nio.file.attribute.FileAttribute<?>...)",
+    "kind": "method_invocation",
+    "method_name": "createFile",
+    "parameter_types": [
+      "java.nio.file.Path",
+      "java.nio.file.attribute.FileAttribute[]"
+    ],
+    "id": "45195c918f1dc99c4ba6",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 11,
+        "expression": "Files.createFile(dir.resolve(\"a\"))"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 12,
+        "expression": "Files.createFile(dir.resolve(\"b\"))"
+      }
+    ],
+    "canonical_name": "java.nio.file.Files.createFile(java.nio.file.Path,java.nio.file.attribute.FileAttribute[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.nio.file.Path",
+    "signature": "resolve(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "resolve",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "4add082cd501f54b70fd",
+    "resolved": true,
+    "call_count": 4,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 11,
+        "expression": "dir.resolve(\"a\")"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 12,
+        "expression": "dir.resolve(\"b\")"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 16,
+        "expression": "dir.resolve(\"a\")"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 17,
+        "expression": "dir.resolve(\"b\")"
+      }
+    ],
+    "canonical_name": "java.nio.file.Path.resolve(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.nio.file.Files",
+    "signature": "list(java.nio.file.Path)",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": [
+      "java.nio.file.Path"
+    ],
+    "id": "e9fbc792c2c38f736b8c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 13,
+        "expression": "Files.list(dir)"
+      }
+    ],
+    "canonical_name": "java.nio.file.Files.list(java.nio.file.Path)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": true
+  },
+  {
+    "owner": "java.util.stream.Stream",
+    "signature": "count()",
+    "kind": "method_invocation",
+    "method_name": "count",
+    "parameter_types": [],
+    "id": "959a20b093ded4915aa5",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 14,
+        "expression": "entries.count()"
+      }
+    ],
+    "canonical_name": "java.util.stream.Stream.count()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.AssertionError",
+    "signature": "AssertionError()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "41b29862be5994ecc24f",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 14,
+        "expression": "new AssertionError()"
+      }
+    ],
+    "canonical_name": "java.lang.AssertionError.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.nio.file.Files",
+    "signature": "delete(java.nio.file.Path)",
+    "kind": "method_invocation",
+    "method_name": "delete",
+    "parameter_types": [
+      "java.nio.file.Path"
+    ],
+    "id": "f175227965e978db550e",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 16,
+        "expression": "Files.delete(dir.resolve(\"a\"))"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 17,
+        "expression": "Files.delete(dir.resolve(\"b\"))"
+      },
+      {
+        "file": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/fixtures/FilesListFixture.java",
+        "line": 18,
+        "expression": "Files.delete(dir)"
+      }
+    ],
+    "canonical_name": "java.nio.file.Files.delete(java.nio.file.Path)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  }
+]

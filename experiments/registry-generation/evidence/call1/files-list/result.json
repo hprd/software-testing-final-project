@@ -1,0 +1,17 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-12-return-contract",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "1d85489cd5712cb5ff48a6d8f62ea2a66e7048785bf13d9d01cb24439cb3dd83",
+  "started_utc": "2026-12-01T06:00:02.167227+00:00",
+  "runner_sha256": "50cce6c453456c3499546ba2ceb5a9061f65e274443c423ff8f806bb674e1e80",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "prompt_tokens": 8289,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "error": "Incomplete/truncated model response"
+}

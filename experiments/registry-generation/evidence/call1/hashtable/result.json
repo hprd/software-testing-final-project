@@ -1,0 +1,373 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-12-return-contract",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "b8852089aaf534e3d36b05273a03037719127a6e212dcf567c17a8817ef88cc7",
+  "started_utc": "2026-12-01T05:51:56.045860+00:00",
+  "runner_sha256": "50cce6c453456c3499546ba2ceb5a9061f65e274443c423ff8f806bb674e1e80",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "prompt_tokens": 5188,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "permission",
+        "promise": "The keys() method returns an enumeration of the keys in the hashtable",
+        "conditions": "When called on a Hashtable instance",
+        "source": "doc1.p2",
+        "quote": "@return  an enumeration of the keys in this hashtable."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "The order of elements returned by the enumeration is not specified",
+        "conditions": "When enumerating over the keys of a Hashtable",
+        "source": "doc1.p1",
+        "quote": "Returns an enumeration of the keys in this hashtable. Use the Enumeration methods on the returned object to fetch the keys sequentially."
+      },
+      {
+        "kind": "undefined_condition",
+        "promise": "Results are undefined if the hashtable is structurally modified during enumeration",
+        "conditions": "If the Hashtable is modified while enumerating over its keys",
+        "source": "doc1.p1",
+        "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order in which keys are returned by the enumeration may vary between different invocations or implementations",
+        "conditions": "Same valid Hashtable instance, no structural modification during enumeration",
+        "outcomes": [
+          "Enumeration returns keys in the order: one, two, three",
+          "Enumeration returns keys in the order: three, one, two"
+        ],
+        "preserves": [
+          "The enumeration will contain all keys present in the hashtable at the time of invocation",
+          "Each key will be returned exactly once by the enumeration",
+          "The enumeration's behavior is undefined if the hashtable is structurally modified during enumeration"
+        ],
+        "why_allowed": "The documentation does not specify the order of elements returned by the enumeration, only that they can be fetched sequentially. This implies that different orders are allowed as long as all keys are included.",
+        "source": "doc1.p1",
+        "quote": "Returns an enumeration of the keys in this hashtable. Use the Enumeration methods on the returned object to fetch the keys sequentially."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "permission",
+        "facts": [
+          1,
+          2
+        ],
+        "reason": "Provides permission for unspecified ordering and defines the general contract of returning an enumeration"
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          3
+        ],
+        "reason": "Explicitly states what the method returns"
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides background information on Hashtable but does not affect the specific behavior of keys()"
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Example usage, not part of contract"
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes fail-fast behavior for iterators but not enumerations"
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Clarifies that fail-fast behavior is best-effort, not relevant to enumeration behavior"
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides context on Hashtable's design and alternatives but does not affect keys() contract"
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Generic type parameter documentation, not part of method contract"
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "Generic type parameter documentation, not part of method contract"
+      },
+      {
+        "source": "doc9.p1",
+        "kind": "permission",
+        "facts": [
+          2
+        ],
+        "reason": "Inherited from Dictionary class, supports the idea that enumeration order is unspecified"
+      },
+      {
+        "source": "doc9.p2",
+        "kind": "promise",
+        "facts": [
+          3
+        ],
+        "reason": "Inherited return contract for keys method"
+      },
+      {
+        "source": "doc10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes Dictionary class but not specific behavior of keys()"
+      },
+      {
+        "source": "doc11",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes key equality behavior, not enumeration order"
+      },
+      {
+        "source": "doc12",
+        "kind": "background",
+        "facts": [],
+        "reason": "Notes that Dictionary is obsolete but doesn't affect current contract"
+      },
+      {
+        "source": "doc13",
+        "kind": "background",
+        "facts": [],
+        "reason": "General description of Enumeration interface, not specific to keys()"
+      },
+      {
+        "source": "doc14",
+        "kind": "background",
+        "facts": [],
+        "reason": "Example usage of Enumeration, not part of contract"
+      },
+      {
+        "source": "doc15",
+        "kind": "background",
+        "facts": [],
+        "reason": "General description of Enumeration use cases, not specific to keys()"
+      },
+      {
+        "source": "doc16",
+        "kind": "background",
+        "facts": [],
+        "reason": "Suggests Iterator over Enumeration but doesn't affect current contract"
+      },
+      {
+        "source": "doc17.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes hasMoreElements method, not keys() behavior"
+      },
+      {
+        "source": "doc17.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes hasMoreElements return value, not keys() behavior"
+      },
+      {
+        "source": "doc18.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes nextElement method, not keys() behavior"
+      },
+      {
+        "source": "doc18.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes nextElement return value, not keys() behavior"
+      },
+      {
+        "source": "doc18.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes nextElement exception, not keys() behavior"
+      },
+      {
+        "source": "doc19.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes asIterator method, not keys() behavior"
+      },
+      {
+        "source": "doc19.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Example usage of asIterator, not part of keys() contract"
+      },
+      {
+        "source": "doc19.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Implementation specification for asIterator, not keys() contract"
+      },
+      {
+        "source": "doc19.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Return value of asIterator, not keys() contract"
+      },
+      {
+        "source": "doc19.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Version information for asIterator, not keys() contract"
+      },
+      {
+        "source": "doc20",
+        "kind": "background",
+        "facts": [],
+        "reason": "General description of Iterator interface, not specific to keys()"
+      },
+      {
+        "source": "doc21",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator is part of Collections Framework, not specific to keys()"
+      },
+      {
+        "source": "doc22",
+        "kind": "background",
+        "facts": [],
+        "reason": "Suggests conversion from Enumeration to Iterator but doesn't affect keys() contract"
+      },
+      {
+        "source": "doc23",
+        "kind": "background",
+        "facts": [],
+        "reason": "Generic type parameter documentation, not part of method contract"
+      },
+      {
+        "source": "doc24.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.entries() documentation, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc24.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.entries() return value, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc24.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.entries() exception, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc25.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.stream() documentation, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc25.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.stream() return value, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc25.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.stream() exception, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc25.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "JarFile.stream() version information, not relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc26.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.hasNext() documentation, not relevant to keys()"
+      },
+      {
+        "source": "doc26.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.hasNext() return value, not relevant to keys()"
+      },
+      {
+        "source": "doc27.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.next() documentation, not relevant to keys()"
+      },
+      {
+        "source": "doc27.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.next() return value, not relevant to keys()"
+      },
+      {
+        "source": "doc27.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.next() exception, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() documentation, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() modification behavior, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() after forEachRemaining, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() default implementation, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() exception, not relevant to keys()"
+      },
+      {
+        "source": "doc28.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Iterator.remove() state requirements, not relevant to keys()"
+      }
+    ]
+  },
+  "error": "Incomplete contract coverage: Fact does not cite this passage: doc1.p1; Fact does not cite this passage: doc1.p2; Fact does not cite this passage: doc9.p1; Fact does not cite this passage: doc9.p2; Unaccounted passages: doc1.p3, doc1.p4, doc1.p5, doc1.p6, doc9.p3, doc9.p4"
+}

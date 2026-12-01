@@ -1,0 +1,400 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-13-prefilled-coverage",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "a26ff04ccf306362674096b1c867ccb95c95ad3e3ed056fd7a9a52713aaa0218",
+  "started_utc": "2026-12-01T06:30:32.698257+00:00",
+  "runner_sha256": "670feea0de1d501a699bde2bfd071087b75def7fb97e8fc09d50593cb712bd4d",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "constrained_output": true,
+  "prompt_tokens": 5103,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "The returned stream contains Path objects obtained by resolving the directory entry names against the given directory path.",
+        "conditions": "When the method list is called on a valid directory path.",
+        "source": "doc1.p2",
+        "quote": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir."
+      },
+      {
+        "kind": "permission",
+        "promise": "The order of elements in the returned stream is not specified.",
+        "conditions": "When the method list is called on a valid directory path.",
+        "source": "doc1.p1",
+        "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory. The listing is not recursive."
+      },
+      {
+        "kind": "permission",
+        "promise": "The stream is weakly consistent and thread-safe but does not freeze the directory while iterating.",
+        "conditions": "When the method list is called on a valid directory path.",
+        "source": "doc1.p3",
+        "quote": "The stream is weakly consistent. It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned stream contains a reference to an open directory and must be closed to close the directory.",
+        "conditions": "When the method list is called on a valid directory path.",
+        "source": "doc1.p4",
+        "quote": "The returned stream contains a reference to an open directory. The directory is closed by closing the stream."
+      },
+      {
+        "kind": "permission",
+        "promise": "Behavior after closing the stream is unspecified but may return elements due to read-ahead.",
+        "conditions": "When the stream has been closed.",
+        "source": "doc1.p5",
+        "quote": "Operating on a closed stream behaves as if the end of stream has been reached. Due to read-ahead, one or more elements may be returned after the stream has been closed."
+      },
+      {
+        "kind": "permission",
+        "promise": "IOExceptions thrown after method return are wrapped in UncheckedIOException.",
+        "conditions": "When an IOException occurs during access to the directory after the method returns.",
+        "source": "doc1.p6",
+        "quote": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place."
+      },
+      {
+        "kind": "permission",
+        "promise": "The stream may or may not reflect updates to the directory that occur after the method returns.",
+        "conditions": "When the method list is called on a valid directory path.",
+        "source": "doc1.p3",
+        "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of Path elements in the returned Stream can vary.",
+        "conditions": "Same valid input directory path, same receiver and state.",
+        "outcomes": [
+          "Stream returns entries in alphabetical order",
+          "Stream returns entries in creation time order"
+        ],
+        "preserves": [
+          "Each entry is a Path object obtained by resolving the name of the directory entry against the given directory path",
+          "The stream is weakly consistent and thread-safe",
+          "The returned stream contains a reference to an open directory that is closed when the stream is closed"
+        ],
+        "why_allowed": "The documentation states that the listing is not recursive but does not specify ordering of elements in the returned Stream. The Stream contract allows for unspecified ordering.",
+        "source": "doc1.p1",
+        "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory. The listing is not recursive."
+      },
+      {
+        "behavior": "The stream may or may not reflect updates to the directory that occur after the method returns.",
+        "conditions": "Same valid input directory path, same receiver and state.",
+        "outcomes": [
+          "Stream reflects updates made to the directory after the method call",
+          "Stream does not reflect updates made to the directory after the method call"
+        ],
+        "preserves": [
+          "The returned stream contains a reference to an open directory that is closed when the stream is closed",
+          "Each entry is a Path object obtained by resolving the name of the directory entry against the given directory path"
+        ],
+        "why_allowed": "The documentation explicitly states that the stream is weakly consistent and thread-safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method.",
+        "source": "doc1.p3",
+        "quote": "The stream is weakly consistent. It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      },
+      {
+        "behavior": "The number of elements returned by the stream after closing can vary due to read-ahead.",
+        "conditions": "Same valid input directory path, same receiver and state, with stream closed.",
+        "outcomes": [
+          "Stream returns no additional elements after being closed",
+          "Stream returns one or more elements after being closed due to read-ahead"
+        ],
+        "preserves": [
+          "Operating on a closed stream behaves as if the end of stream has been reached",
+          "Each entry is a Path object obtained by resolving the name of the directory entry against the given directory path"
+        ],
+        "why_allowed": "The documentation states that operating on a closed stream behaves as if the end of stream has been reached, but due to read-ahead, one or more elements may be returned after the stream has been closed.",
+        "source": "doc1.p5",
+        "quote": "Operating on a closed stream behaves as if the end of stream has been reached. Due to read-ahead, one or more elements may be returned after the stream has been closed."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "permission",
+        "facts": [
+          2
+        ],
+        "reason": "Documents that the listing is not recursive but does not specify ordering, allowing for alternative behaviors in element order."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          1
+        ],
+        "reason": "States that elements are Path objects obtained by resolving directory entry names against the given path, which must be preserved."
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "permission",
+        "facts": [
+          3,
+          7
+        ],
+        "reason": "Documents weak consistency and thread safety but allows for variation in whether updates are reflected after method return or not."
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "promise",
+        "facts": [
+          4
+        ],
+        "reason": "States that the returned stream contains a reference to an open directory, which must be closed when the stream is closed."
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "permission",
+        "facts": [
+          5
+        ],
+        "reason": "Documents that behavior after closing is unspecified but may return elements due to read-ahead."
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "permission",
+        "facts": [
+          6
+        ],
+        "reason": "States that IOExceptions are wrapped in UncheckedIOException, which allows for variation in how errors are handled after method return."
+      },
+      {
+        "source": "doc1.p7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a usage note about try-with-resources but does not affect the behavior of the API itself."
+      },
+      {
+        "source": "doc1.p8",
+        "kind": "promise",
+        "facts": [],
+        "reason": "Documents parameter requirements, which are not directly related to alternative behaviors."
+      },
+      {
+        "source": "doc1.p9",
+        "kind": "promise",
+        "facts": [],
+        "reason": "Documents return value type and expectation, which is a requirement but not an alternative behavior."
+      },
+      {
+        "source": "doc1.p10",
+        "kind": "promise",
+        "facts": [],
+        "reason": "Documents exception conditions for NotDirectoryException, which are required to be thrown under certain conditions."
+      },
+      {
+        "source": "doc1.p11",
+        "kind": "promise",
+        "facts": [],
+        "reason": "Documents IOException handling, which is a requirement but not an alternative behavior."
+      },
+      {
+        "source": "doc1.p12",
+        "kind": "promise",
+        "facts": [],
+        "reason": "Documents SecurityException handling, which is required to be thrown under certain conditions."
+      },
+      {
+        "source": "doc1.p13",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to another method but does not affect behavior of list."
+      },
+      {
+        "source": "doc1.p14",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides version information, which is not relevant to alternative behaviors."
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes general Stream behavior but does not introduce new guarantees or permissions for Files.list."
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes primitive specializations of streams, which are not relevant to the current API's behavior."
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes stream pipelines and lazy evaluation, which is background information for understanding Stream behavior but not specific to Files.list alternatives."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes optimization freedom in streams, which is general but not directly relevant to Files.list's specific alternative behaviors."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes differences between collections and streams, which is background information."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes concurrent modification behavior, which is general to streams but not specific to Files.list alternatives."
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes behavioral parameter requirements for streams, which are background constraints."
+      },
+      {
+        "source": "doc9",
+        "kind": "background",
+        "facts": [],
+        "reason": "States that parameters must be non-null, which is a general constraint but not an alternative behavior."
+      },
+      {
+        "source": "doc10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes reuse restrictions for streams, which are background constraints."
+      },
+      {
+        "source": "doc11",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes stream closing behavior and resource management, which is background information."
+      },
+      {
+        "source": "doc12",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes sequential vs parallel execution modes for streams, which is general but not specific to Files.list alternatives."
+      },
+      {
+        "source": "doc13",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides generic type information for Stream, which is background."
+      },
+      {
+        "source": "doc14.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes Path.resolve behavior, which is not directly relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc14.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides details on how resolve works, which is background information."
+      },
+      {
+        "source": "doc14.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents parameter for Path.resolve, which is not relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc14.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents return value of Path.resolve, which is background information."
+      },
+      {
+        "source": "doc14.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to relativize, which is not relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc15",
+        "kind": "background",
+        "facts": [],
+        "reason": "Defines IOException, which is background information."
+      },
+      {
+        "source": "doc16.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes SecurityManager.checkRead behavior, which is background for security checks but not alternative behaviors of Files.list."
+      },
+      {
+        "source": "doc16.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents how checkRead works internally, which is background information."
+      },
+      {
+        "source": "doc16.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides guidance for overriding checkRead, which is not relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc16.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents parameter of checkRead, which is background."
+      },
+      {
+        "source": "doc16.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents exception thrown by checkRead, which is background."
+      },
+      {
+        "source": "doc16.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents null check in checkRead, which is background."
+      },
+      {
+        "source": "doc16.p7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides reference to checkPermission, which is background."
+      },
+      {
+        "source": "doc17.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes Path.isAbsolute behavior, which is not relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc17.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides explanation of absolute paths, which is background."
+      },
+      {
+        "source": "doc17.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents return value of isAbsolute, which is background."
+      },
+      {
+        "source": "doc18.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes Path.getRoot behavior, which is not relevant to Files.list alternatives."
+      },
+      {
+        "source": "doc18.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Documents return value of getRoot, which is background."
+      }
+    ]
+  },
+  "error": "Incomplete contract coverage: Promise passage has no extracted fact: doc1.p8; Promise passage has no extracted fact: doc1.p9; Promise passage has no extracted fact: doc1.p10; Promise passage has no extracted fact: doc1.p11; Promise passage has no extracted fact: doc1.p12"
+}

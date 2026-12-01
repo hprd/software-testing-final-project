@@ -1,0 +1,96 @@
+{
+  "accepted_attempt": 1,
+  "attempts": [
+    {
+      "alternative": "The keys of the same unmodified table are enumerated in a different order, specifically reversing the natural iteration order of the hashtable's internal structure.",
+      "attempt": 1,
+      "guard": {
+        "context_minimum_size": 2
+      },
+      "guard_reasons": {
+        "context_minimum_size": "The alternative behavior only applies when there are at least two keys to reorder; fewer keys cannot be reordered."
+      },
+      "outcome": "controls_passed",
+      "problems": [],
+      "registry": {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/hashtable/attempt-1/REGISTRY.generated.json",
+        "sha256": "c4dd2cebc299615d59958ddc01312e3facfa3c76b99f2501e40797e62af95b2e"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "ff4909a30cd83a63d9bd8568c3681f17ceaabdf2b3a050f155817bfb2cf0da76",
+        "model": "local-coder",
+        "prompt_tokens": 4206,
+        "protocol": "registry-entry-generation-1",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 57491.744,
+          "predicted_n": 461,
+          "predicted_per_second": 8.001148825820975,
+          "predicted_per_token_ms": 124.98205217391305,
+          "prompt_ms": 77652.659,
+          "prompt_n": 4203,
+          "prompt_per_second": 54.12564172464461,
+          "prompt_per_token_ms": 18.47553152510112
+        },
+        "usage": {
+          "completion_tokens": 461,
+          "prompt_tokens": 4206,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 4667
+        }
+      },
+      "unresolved": [],
+      "validation": {
+        "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/hashtable/attempt-1/validation/result.json",
+        "sha256": "86fb3881406a205c2d297fe9484df29e81fdc8e0676ac15d70ed1dcd3233e15f"
+      }
+    }
+  ],
+  "classification": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/reviewed/hashtable.json",
+    "sha256": "957226d60c4897861c726322ab393a66dac0e4537f5b2116f48cbf0c77143e63"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/docs-v2/hashtable/bundles/0c02b6f6f84325ac3625.json",
+    "sha256": "3972adfca840c684a3706869b05989c9d34a04cc0857ad1269b052e97a293ab5"
+  },
+  "entry_id": "hashtable-keys-generated-v1",
+  "generated_registry": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/hashtable/attempt-1/REGISTRY.generated.json",
+    "sha256": "c4dd2cebc299615d59958ddc01312e3facfa3c76b99f2501e40797e62af95b2e"
+  },
+  "hand_written_payload_supplied": false,
+  "model_requests": 1,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "c6fe7787d6163a76402c95bc520dd16c0f1c47e1",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload_source": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/hashtable/attempt-1/src/java/util/HashtableKeysGeneratedOrder.java",
+    "sha256": "72c0e9c536f18b99ff68bbf95fab2e8d1fe30538e08a2cc3333eb357f0d88775"
+  },
+  "protocol": "registry-entry-generation-1",
+  "status": "generated_controls_passed_requires_review",
+  "target_facts": {
+    "descriptor": "()Ljava/util/Enumeration;",
+    "guard_context_type": "java.util.Hashtable",
+    "invocation": "instance",
+    "name": "keys",
+    "owner": "java/util/Hashtable",
+    "return_descriptor": "Ljava/util/Enumeration;",
+    "return_hooks": 1,
+    "return_type": "java.util.Enumeration",
+    "stock_policy": "add_uncovered"
+  }
+}

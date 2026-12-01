@@ -1,0 +1,45 @@
+{
+  "artifact": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/compose/registry/dca62f999744721d/nondex-instr.jar",
+    "sha256": "4af3b6bccceefc490031f7ecaa5bc2d188f81d5b52edaeb72e3ddb5e98d0bb49"
+  },
+  "artifacts": {
+    "classes/registryprobe/FilesListProbe$1.class": "d121b16516a30ea40909bdcab73d5e29229b797f400d7a8c6d6e5bcd32a3c066",
+    "classes/registryprobe/FilesListProbe.class": "e2f375ccbffda76681a508f78af6753cfdeb2a61d5e938608a18f52176fe25a3",
+    "compile-probe.log": "e5700edc64689a0d1ed451daa3f640276b0f8e4d45bd087dc00dac4888e06f1d",
+    "contracts.log": "854017ea2f584d4bab12bab4c14c08fe797feeded978a2024f0f554875911f7d",
+    "contracts/run/config": "2a98b8fdb25eb479260655346b6b397684a18ff5be8dbe3832fd47b7a32b2d27",
+    "contracts/run/invocations": "488cc5a44c3159d68a9d08207bbc98d92e51d307783976cb8d08ac088068b4d3"
+  },
+  "commands": {},
+  "compose": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/compose/result.json",
+    "sha256": "354f2298bf8f5d559a1b46614187a436d8783b054f7311e89c7db370144a53be"
+  },
+  "decisions": {},
+  "driver": "nondex-registry-driver-1",
+  "entry": "files-list-generated-v1",
+  "error": "contracts failed: /misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/validation/contracts.log",
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "c6fe7787d6163a76402c95bc520dd16c0f1c47e1",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/registry-generation/build/generate/files-list-run3/attempt-2/payload.jar",
+    "sha256": "7f645ac398a38e4baafc78b52998ab2124057b70d27ebe90658f33b1dc291b07"
+  },
+  "probe": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/extensions/probes/FilesListProbe.java",
+    "sha256": "6869e608aac84766484ad0805c62d7c2b3c30d3d3c184aaac12e95cdde63d92e"
+  },
+  "production_admission": false,
+  "runtime": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "2161bdae7fef4b6b3fede58aedf28dbf768b4da5e8051c25b6d7bd25283769be"
+  },
+  "status": "failed"
+}

@@ -1,0 +1,18 @@
+{
+  "alternative": "The perturbed result returns the same directory entries in a different order than the original, while preserving all other guarantees.",
+  "guard": {
+    "context_default_filesystem": true
+  },
+  "guard_reasons": {
+    "context_default_filesystem": "The behavior change is specific to how the default filesystem handles directory listings; other filesystems may have different ordering semantics or constraints."
+  },
+  "java_source": "package java.nio.file;\n\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.Spliterator;\nimport java.util.Spliterators;\nimport java.util.stream.Stream;\nimport java.util.stream.StreamSupport;\n\npublic class FilesListGeneratedOrder {\n    public static Stream perturb(Stream original) {\n        // Collect the elements into a list to allow reordering\n        ArrayList<Object> elements = new ArrayList<>();\n        original.forEach(elements::add);\n        \n        // Sort by hash code to create a deterministic but different ordering\n        // This ensures that for the same directory, we get a consistent reordering\n        // while still providing a different order than the original\n        elements.sort(Comparator.comparingInt(Object::hashCode));\n        \n        // Create a new lazy stream from the reordered elements\n        @SuppressWarnings(\"unchecked\")\n        Spliterator<Object> spliterator = Spliterators.spliteratorUnknownSize(elements.iterator(), 0);\n        return (Stream) StreamSupport.stream(spliterator, false);\n    }\n}",
+  "preserved_guarantees": [
+    "exactly the directory entries, each once, resolved against dir (fact 1, 2)",
+    "special self/parent links excluded (fact 3)",
+    "the stream stays lazily populated (fact 1)",
+    "closing the stream closes the directory (fact 5)",
+    "exceptions and UncheckedIOException wrapping unchanged (facts 6, 8)"
+  ],
+  "unresolved": []
+}

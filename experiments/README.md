@@ -2,6 +2,8 @@
 
 - [Class ordering reconstruction](class-ordering/README.md): reviewed input, live implementation assessment and a passing assistant-authored reference patch. The separate [Qwen generation/review evaluation](class-ordering/QWEN-RESULTS.md) preserves failed first/repair attempts and independent compiler/runtime diagnostics.
 
+- [Model-written registry entries](registry-generation/README.md): the local model writes the alternate behavior and guard for uncovered APIs. The Hashtable entry passes the controls and reproduces the Commons Lang order dependency (12/20, stock 0/20). Files.list has no working payload in three runs ([results](registry-generation/RESULTS.md)).
+
 - [Registry extensions through NonDex](registry-extensions/README.md): NonDex's registry support composes reviewed entries in `mvn nondex:nondex`. The Class reconstruction controls pass on NonDex's composer. New `Hashtable.keys()` and `Files.list(Path)` entries expose order dependencies in unchanged Commons Lang and Commons IO tests that stock NonDex passes ([results](registry-extensions/RESULTS.md)).
 
 - [Manual perturbations](manual-perturbations/README.md): the scoped Hashtable and Files.list JDK patches, controls, and stock NonDex test runs.

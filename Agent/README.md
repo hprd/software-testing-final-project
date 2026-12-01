@@ -269,6 +269,39 @@ Subject runs through `mvn nondex:nondex` are in
 [experiments/registry-extensions](../experiments/registry-extensions/README.md).
 Entries stay `"enabled": false` and are staged with `-DnondexRegistryCandidates`.
 
+## Model-written registry entries
+
+`generate_registry_entry.py` has the local model write a registry entry's alternate
+behavior for an API that stock NonDex does not cover. The model receives the
+original documentation, the Call 1 facts and one selected alternative. It returns only:
+- the payload source, with a fixed class and `public static R perturb(R original)` signature;
+- guard predicates chosen from NonDex's fixed vocabulary.
+
+Deterministic tooling owns everything else:
+- the target's exact descriptor, invocation kind and return count, read from JDK bytecode;
+- the stock-overlap check, hook template and seeded choice;
+- the gates: JSON shape, guard applicability, and a source policy rejecting randomness, clocks, IO, reflection, threads, NonDex internals and recursive target calls;
+- compilation, packaging, NonDex composition and the target's control suite.
+
+One repair request is allowed, built from the actual gate, compiler or control
+diagnostics. Hand-written payloads for the same API are never sent.
+
+```sh
+python3.11 Agent/generate_registry_entry.py run \
+  --target 'java/util/Hashtable.keys()Ljava/util/Enumeration;' \
+  --documentation DOCS/bundles/ID.json --classification CALL1/result.json \
+  --entry-id hashtable-keys-generated-v1 --output OUT
+python3.11 Agent/generate_registry_entry.py admit --result OUT/result.json --evidence EVIDENCE_DIR
+python3.11 -m unittest Agent.tests.test_generate_registry_entry   # fake endpoint, real controls
+```
+
+`--reviewed` marks an explicitly reviewed classification instead of raw Call 1
+output. `admit` copies a passing entry into `REGISTRY.json`, still disabled,
+with state `generated_controls_passed_requires_review`. Control suites are keyed by
+target in `nondex_registry.TARGET_SUITES`. A new target still needs a hand-written,
+contract-level probe in `extensions/probes/` before generated entries for it can
+be validated. Results: [experiments/registry-generation](../experiments/registry-generation/README.md).
+
 ## External registry planner and composer (v1, pinned NonDex)
 
 This earlier route uses the pinned stock NonDex `f1f407c` JARs, verified by hash
