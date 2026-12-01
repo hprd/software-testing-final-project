@@ -1,0 +1,82 @@
+[
+  {
+    "execution_id": "493yE1DqWRy5RhG5YtuUNt3SGgwoCVpfqOzGH56zdnw=",
+    "report": "run-01/report.xml",
+    "seed": "1016066",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "HdQ6Nq3biA18MnpaG7m713Rq3d017f6eu6W7BXNF0GI=",
+    "report": "run-02/report.xml",
+    "seed": "974622",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "clean_FhyQ4DXyeXTG3dp6kJ+m971+VG+qlrVTr6Zujfh28JI=",
+    "report": "run-03/report.xml",
+    "seed": "933178",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "clean_fYXH0EeS+1zhZyNmmwNWxNzFHMrq1w2FpgLZjIYcjFI=",
+    "report": "run-04/report.xml",
+    "seed": "933178",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "g+8kDxKnfiacsugotIaDK2VfSx5BWr5Z2vr5OIpBfY=",
+    "report": "run-05/report.xml",
+    "seed": "933178",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "jMkeJvTWE2IW188Gc9lwHnm2elUto2pMZkILwuNlk=",
+    "report": "run-06/report.xml",
+    "seed": "1016066",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "p9M47qb8bcVupmV64uME7wLP5ciFX4WkLKHKjjhLKss=",
+    "report": "run-07/report.xml",
+    "seed": "933178",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  {
+    "execution_id": "zk88vjQV1ghjtKkAsXlRrQzYycGOYxwF6pMpDhncc=",
+    "report": "run-08/report.xml",
+    "seed": "974622",
+    "java": "11.0.33",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  }
+]

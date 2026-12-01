@@ -1,0 +1,4696 @@
+[
+  {
+    "owner": "java.lang.Enum",
+    "signature": "Enum(java.lang.String,int)",
+    "kind": "method_invocation",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.String",
+      "int"
+    ],
+    "id": "ebfbe1e7ac5aaaca9778",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 59,
+        "expression": "super()"
+      }
+    ],
+    "canonical_name": "java.lang.Enum.<init>(java.lang.String,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils.Interfaces",
+    "signature": "Interfaces()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "87add1cf9c1f0bb34d0b",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 62,
+        "expression": "new Interfaces()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 65,
+        "expression": "new Interfaces()"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.Interfaces.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.regex.Pattern",
+    "signature": "compile(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "compile",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "70677abf54adb095e5d1",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 93,
+        "expression": "Pattern.compile(\"(?:\\\\[\\\\])+\")"
+      }
+    ],
+    "canonical_name": "java.util.regex.Pattern.compile(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Objects",
+    "signature": "<T>compare(T,T,java.util.Comparator<? super T>)",
+    "kind": "method_invocation",
+    "method_name": "compare",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.Object",
+      "java.util.Comparator"
+    ],
+    "id": "03ba849ef609668f8b1a",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 95,
+        "expression": "Objects.compare(getName(o1), getName(o2), String::compareTo)"
+      }
+    ],
+    "canonical_name": "java.util.Objects.compare(java.lang.Object,java.lang.Object,java.util.Comparator)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getName(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getName",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "bf968176d61e9ffa1686",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 95,
+        "expression": "getName(o1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 95,
+        "expression": "getName(o2)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getName(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "compareTo(java.lang.String)",
+    "kind": "method_reference",
+    "method_name": "compareTo",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "f775ca481f553fe6e068",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 95,
+        "expression": "String::compareTo"
+      }
+    ],
+    "canonical_name": "java.lang.String.compareTo(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "valueOf(char)",
+    "kind": "method_invocation",
+    "method_name": "valueOf",
+    "parameter_types": [
+      "char"
+    ],
+    "id": "a8f36d960b036d1a951e",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 105,
+        "expression": "String.valueOf(PACKAGE_SEPARATOR_CHAR)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 115,
+        "expression": "String.valueOf(INNER_CLASS_SEPARATOR_CHAR)"
+      }
+    ],
+    "canonical_name": "java.lang.String.valueOf(char)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.HashMap",
+    "signature": "HashMap()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "0f7cabae640f9eda2754",
+    "resolved": true,
+    "call_count": 4,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 120,
+        "expression": "new HashMap<>()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 137,
+        "expression": "new HashMap<>()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 154,
+        "expression": "new HashMap<>()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 176,
+        "expression": "new HashMap<>()"
+      }
+    ],
+    "canonical_name": "java.util.HashMap.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map",
+    "signature": "put(K,V)",
+    "kind": "method_invocation",
+    "method_name": "put",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.Object"
+    ],
+    "id": "e857b670dfa100d3bd8c",
+    "resolved": true,
+    "call_count": 27,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 123,
+        "expression": "NAME_PRIMITIVE_MAP.put(Boolean.TYPE.getName(), Boolean.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 124,
+        "expression": "NAME_PRIMITIVE_MAP.put(Byte.TYPE.getName(), Byte.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 125,
+        "expression": "NAME_PRIMITIVE_MAP.put(Character.TYPE.getName(), Character.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 126,
+        "expression": "NAME_PRIMITIVE_MAP.put(Double.TYPE.getName(), Double.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 127,
+        "expression": "NAME_PRIMITIVE_MAP.put(Float.TYPE.getName(), Float.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 128,
+        "expression": "NAME_PRIMITIVE_MAP.put(Integer.TYPE.getName(), Integer.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 129,
+        "expression": "NAME_PRIMITIVE_MAP.put(Long.TYPE.getName(), Long.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 130,
+        "expression": "NAME_PRIMITIVE_MAP.put(Short.TYPE.getName(), Short.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 131,
+        "expression": "NAME_PRIMITIVE_MAP.put(Void.TYPE.getName(), Void.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 140,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Boolean.TYPE, Boolean.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 141,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Byte.TYPE, Byte.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 142,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Character.TYPE, Character.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 143,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Short.TYPE, Short.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 144,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Integer.TYPE, Integer.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 145,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Long.TYPE, Long.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 146,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Double.TYPE, Double.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 147,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Float.TYPE, Float.class)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 148,
+        "expression": "PRIMITIVE_WRAPPER_MAP.put(Void.TYPE, Void.TYPE)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 159,
+        "expression": "WRAPPER_PRIMITIVE_MAP.put(wrapperClass, primitiveClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 177,
+        "expression": "map.put(Integer.TYPE.getName(), \"I\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 178,
+        "expression": "map.put(Boolean.TYPE.getName(), \"Z\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 179,
+        "expression": "map.put(Float.TYPE.getName(), \"F\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 180,
+        "expression": "map.put(Long.TYPE.getName(), \"J\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 181,
+        "expression": "map.put(Short.TYPE.getName(), \"S\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 182,
+        "expression": "map.put(Byte.TYPE.getName(), \"B\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 183,
+        "expression": "map.put(Double.TYPE.getName(), \"D\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 184,
+        "expression": "map.put(Character.TYPE.getName(), \"C\")"
+      }
+    ],
+    "canonical_name": "java.util.Map.put(java.lang.Object,java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getName()",
+    "kind": "method_invocation",
+    "method_name": "getName",
+    "parameter_types": [],
+    "id": "e2f27f31e961fab0f7b8",
+    "resolved": true,
+    "call_count": 25,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 123,
+        "expression": "Boolean.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 124,
+        "expression": "Byte.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 125,
+        "expression": "Character.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 126,
+        "expression": "Double.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 127,
+        "expression": "Float.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 128,
+        "expression": "Integer.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 129,
+        "expression": "Long.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 130,
+        "expression": "Short.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 131,
+        "expression": "Void.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 177,
+        "expression": "Integer.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 178,
+        "expression": "Boolean.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 179,
+        "expression": "Float.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 180,
+        "expression": "Long.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 181,
+        "expression": "Short.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 182,
+        "expression": "Byte.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 183,
+        "expression": "Double.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 184,
+        "expression": "Character.TYPE.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 255,
+        "expression": "cls.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 820,
+        "expression": "cls.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 845,
+        "expression": "object.getClass().getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 859,
+        "expression": "cls.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 874,
+        "expression": "object.getClass().getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 905,
+        "expression": "cls.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1166,
+        "expression": "x.getName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1170,
+        "expression": "c.getName()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getName()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map",
+    "signature": "forEach(java.util.function.BiConsumer<? super K,? super V>)",
+    "kind": "method_invocation",
+    "method_name": "forEach",
+    "parameter_types": [
+      "java.util.function.BiConsumer"
+    ],
+    "id": "e9b81d0a692f399f0931",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 157,
+        "expression": "PRIMITIVE_WRAPPER_MAP.forEach((primitiveClass,wrapperClass)->{\n    if (!primitiveClass.equals(wrapperClass)) {\n        WRAPPER_PRIMITIVE_MAP.put(wrapperClass, primitiveClass);\n    }\n})"
+      }
+    ],
+    "canonical_name": "java.util.Map.forEach(java.util.function.BiConsumer)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Object",
+    "signature": "equals(java.lang.Object)",
+    "kind": "method_invocation",
+    "method_name": "equals",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "b502c02931cf1104fdf6",
+    "resolved": true,
+    "call_count": 25,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 158,
+        "expression": "primitiveClass.equals(wrapperClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1488,
+        "expression": "cls.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1495,
+        "expression": "Integer.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1496,
+        "expression": "Long.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1496,
+        "expression": "Float.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1496,
+        "expression": "Double.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1498,
+        "expression": "Long.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1499,
+        "expression": "Float.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1499,
+        "expression": "Double.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1501,
+        "expression": "Boolean.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1504,
+        "expression": "Double.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1507,
+        "expression": "Float.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1508,
+        "expression": "Double.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1510,
+        "expression": "Character.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1510,
+        "expression": "Short.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1511,
+        "expression": "Integer.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1511,
+        "expression": "Long.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1511,
+        "expression": "Float.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1511,
+        "expression": "Double.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1513,
+        "expression": "Byte.TYPE.equals(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1514,
+        "expression": "Short.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1514,
+        "expression": "Integer.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1514,
+        "expression": "Long.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1514,
+        "expression": "Float.TYPE.equals(toClass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1515,
+        "expression": "Double.TYPE.equals(toClass)"
+      }
+    ],
+    "canonical_name": "java.lang.Object.equals(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Collections",
+    "signature": "<K,V>unmodifiableMap(java.util.Map<? extends K,? extends V>)",
+    "kind": "method_invocation",
+    "method_name": "unmodifiableMap",
+    "parameter_types": [
+      "java.util.Map"
+    ],
+    "id": "879f80cd740bd7e232d1",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 185,
+        "expression": "Collections.unmodifiableMap(map)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "Collections.unmodifiableMap(map.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey)))"
+      }
+    ],
+    "canonical_name": "java.util.Collections.unmodifiableMap(java.util.Map)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.stream.Stream",
+    "signature": "<R,A>collect(java.util.stream.Collector<? super T,A,R>)",
+    "kind": "method_invocation",
+    "method_name": "collect",
+    "parameter_types": [
+      "java.util.stream.Collector"
+    ],
+    "id": "482c23c29d2964105b6a",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "map.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 211,
+        "expression": "classes.stream().map((e)->getName(e, null)).collect(Collectors.toList())"
+      }
+    ],
+    "canonical_name": "java.util.stream.Stream.collect(java.util.stream.Collector)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Collection",
+    "signature": "stream()",
+    "kind": "method_invocation",
+    "method_name": "stream",
+    "parameter_types": [],
+    "id": "3c717378dc5b052813c7",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "map.entrySet().stream()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 211,
+        "expression": "classes.stream()"
+      }
+    ],
+    "canonical_name": "java.util.Collection.stream()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map",
+    "signature": "entrySet()",
+    "kind": "method_invocation",
+    "method_name": "entrySet",
+    "parameter_types": [],
+    "id": "6d6ed3dfe7276d66e7df",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "map.entrySet()"
+      }
+    ],
+    "canonical_name": "java.util.Map.entrySet()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.stream.Collectors",
+    "signature": "<T,K,U>toMap(java.util.function.Function<? super T,? extends K>,java.util.function.Function<? super T,? extends U>)",
+    "kind": "method_invocation",
+    "method_name": "toMap",
+    "parameter_types": [
+      "java.util.function.Function",
+      "java.util.function.Function"
+    ],
+    "id": "3f7fd482356a97a17dd2",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey)"
+      }
+    ],
+    "canonical_name": "java.util.stream.Collectors.toMap(java.util.function.Function,java.util.function.Function)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map.Entry",
+    "signature": "getValue()",
+    "kind": "method_reference",
+    "method_name": "getValue",
+    "parameter_types": [],
+    "id": "3dd1233c742968396cb3",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "Map.Entry::getValue"
+      }
+    ],
+    "canonical_name": "java.util.Map.Entry.getValue()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map.Entry",
+    "signature": "getKey()",
+    "kind": "method_reference",
+    "method_name": "getKey",
+    "parameter_types": [],
+    "id": "b1734e529042a1fb841e",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 186,
+        "expression": "Map.Entry::getKey"
+      }
+    ],
+    "canonical_name": "java.util.Map.Entry.getKey()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.stream.Stream",
+    "signature": "<R>map(java.util.function.Function<? super T,? extends R>)",
+    "kind": "method_invocation",
+    "method_name": "map",
+    "parameter_types": [
+      "java.util.function.Function"
+    ],
+    "id": "14568ac5292b8299c8e2",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 211,
+        "expression": "classes.stream().map((e)->getName(e, null))"
+      }
+    ],
+    "canonical_name": "java.util.stream.Stream.map(java.util.function.Function)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getName(java.lang.Class<?>,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getName",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.lang.String"
+    ],
+    "id": "a81f937cec46b52c85b2",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 211,
+        "expression": "getName(e, null)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 803,
+        "expression": "getName(cls, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getName(java.lang.Class,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.stream.Collectors",
+    "signature": "<T>toList()",
+    "kind": "method_invocation",
+    "method_name": "toList",
+    "parameter_types": [],
+    "id": "d673bb01afdefd1166ae",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 211,
+        "expression": "Collectors.toList()"
+      }
+    ],
+    "canonical_name": "java.util.stream.Collectors.toList()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": true
+  },
+  {
+    "owner": "java.util.ArrayList",
+    "signature": "ArrayList(int)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "251a73ac9123deef3a3a",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 230,
+        "expression": "new ArrayList<>(classNames.size())"
+      }
+    ],
+    "canonical_name": "java.util.ArrayList.<init>(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.List",
+    "signature": "size()",
+    "kind": "method_invocation",
+    "method_name": "size",
+    "parameter_types": [],
+    "id": "378a3b00aaf3d9ed8846",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 230,
+        "expression": "classNames.size()"
+      }
+    ],
+    "canonical_name": "java.util.List.size()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Iterable",
+    "signature": "forEach(java.util.function.Consumer<? super T>)",
+    "kind": "method_invocation",
+    "method_name": "forEach",
+    "parameter_types": [
+      "java.util.function.Consumer"
+    ],
+    "id": "41e18efc0159fb93afb6",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 231,
+        "expression": "classNames.forEach((className)->{\n    try {\n        classes.add(Class.forName(className));\n    } catch (final Exception ex) {\n        classes.add(null);\n    }\n})"
+      }
+    ],
+    "canonical_name": "java.lang.Iterable.forEach(java.util.function.Consumer)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.List",
+    "signature": "add(E)",
+    "kind": "method_invocation",
+    "method_name": "add",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "4874d9d87008f7c1bb3e",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 233,
+        "expression": "classes.add(Class.forName(className))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 235,
+        "expression": "classes.add(null)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 429,
+        "expression": "classes.add(superclass)"
+      }
+    ],
+    "canonical_name": "java.util.List.add(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "forName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "forName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "6e4520d44873972a73cc",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 233,
+        "expression": "Class.forName(className)"
+      }
+    ],
+    "canonical_name": "java.lang.Class.forName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getAbbreviatedName(java.lang.String,int)",
+    "kind": "method_invocation",
+    "method_name": "getAbbreviatedName",
+    "parameter_types": [
+      "java.lang.String",
+      "int"
+    ],
+    "id": "257f07cfed435b623b20",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 255,
+        "expression": "getAbbreviatedName(cls.getName(), lengthHint)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 348,
+        "expression": "getAbbreviatedName(elementName, Math.max(1, lengthHint - dims - 2))"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getAbbreviatedName(java.lang.String,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.IllegalArgumentException",
+    "signature": "IllegalArgumentException(java.lang.String)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "a58b03daf47e8f306ea3",
+    "resolved": true,
+    "call_count": 13,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 333,
+        "expression": "new IllegalArgumentException(\"len must be > 0\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 523,
+        "expression": "new IllegalArgumentException(String.format(\"Maximum array dimension %d exceeded\", MAX_DIMENSIONS))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 527,
+        "expression": "new IllegalArgumentException(String.format(\"Invalid class name %s\", name))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 535,
+        "expression": "new IllegalArgumentException(String.format(\"Invalid class name %s\", name))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 541,
+        "expression": "new IllegalArgumentException(String.format(\"Invalid class name %s\", name))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 545,
+        "expression": "new IllegalArgumentException(String.format(\"Invalid class name %s\", name))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1754,
+        "expression": "new IllegalArgumentException(\"Class name is empty\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1763,
+        "expression": "new IllegalArgumentException(\"Array dimension greater than JVM specification maximum of 255.\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1766,
+        "expression": "new IllegalArgumentException(\"Expected \\'L\\' after \\'[\\' for an array style string.\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1770,
+        "expression": "new IllegalArgumentException(String.format(\"Class name greater than maximum length %,d\", MAX_CLASS_NAME_LENGTH))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1778,
+        "expression": "new IllegalArgumentException(String.format(\"Class name greater than maximum length %,d\", MAX_CLASS_NAME_LENGTH))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1786,
+        "expression": "new IllegalArgumentException(\"Malformed array name: \" + canonicalName)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1790,
+        "expression": "new IllegalArgumentException(\"Array dimension greater than JVM specification maximum of 255.\")"
+      }
+    ],
+    "canonical_name": "java.lang.IllegalArgumentException.<init>(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "length()",
+    "kind": "method_invocation",
+    "method_name": "length",
+    "parameter_types": [],
+    "id": "106c66bdbb91f09073e2",
+    "resolved": true,
+    "call_count": 16,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 338,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 343,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 346,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 346,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 347,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 519,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 534,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 537,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 538,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 547,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 946,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1233,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1234,
+        "expression": "className.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1768,
+        "expression": "canonicalName.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1776,
+        "expression": "canonicalName.length()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1788,
+        "expression": "canonicalName.length()"
+      }
+    ],
+    "canonical_name": "java.lang.String.length()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "charAt(int)",
+    "kind": "method_invocation",
+    "method_name": "charAt",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "671b1ea4c4fa76928d61",
+    "resolved": true,
+    "call_count": 10,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 343,
+        "expression": "className.charAt(dims)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 346,
+        "expression": "className.charAt(dims)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 346,
+        "expression": "className.charAt(className.length() - 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 520,
+        "expression": "className.charAt(dim)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 941,
+        "expression": "className.charAt(i)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 946,
+        "expression": "className.charAt(0)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 946,
+        "expression": "className.charAt(className.length() - 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1228,
+        "expression": "className.charAt(0)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1233,
+        "expression": "className.charAt(0)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1233,
+        "expression": "className.charAt(className.length() - 1)"
+      }
+    ],
+    "canonical_name": "java.lang.String.charAt(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "substring(int,int)",
+    "kind": "method_invocation",
+    "method_name": "substring",
+    "parameter_types": [
+      "int",
+      "int"
+    ],
+    "id": "8d3e5e1f8eedd22e66dd",
+    "resolved": true,
+    "call_count": 8,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 347,
+        "expression": "className.substring(dims + 1, className.length() - 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 348,
+        "expression": "className.substring(0, dims + 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 537,
+        "expression": "className.substring(1, className.length() - 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 539,
+        "expression": "className.substring(0, 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 646,
+        "expression": "next.substring(0, lastDotIndex)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 953,
+        "expression": "className.substring(0, i)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1234,
+        "expression": "className.substring(1, className.length() - 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1793,
+        "expression": "canonicalName.substring(0, arrIdx)"
+      }
+    ],
+    "canonical_name": "java.lang.String.substring(int,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Math",
+    "signature": "max(int,int)",
+    "kind": "method_invocation",
+    "method_name": "max",
+    "parameter_types": [
+      "int",
+      "int"
+    ],
+    "id": "f74fc1d53e7ab0facd80",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 348,
+        "expression": "Math.max(1, lengthHint - dims - 2)"
+      }
+    ],
+    "canonical_name": "java.lang.Math.max(int,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "toCharArray()",
+    "kind": "method_invocation",
+    "method_name": "toCharArray",
+    "parameter_types": [],
+    "id": "2b9925225fe927a49bef",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 350,
+        "expression": "className.toCharArray()"
+      }
+    ],
+    "canonical_name": "java.lang.String.toCharArray()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "useFull(int,int,int,int)",
+    "kind": "method_invocation",
+    "method_name": "useFull",
+    "parameter_types": [
+      "int",
+      "int",
+      "int",
+      "int"
+    ],
+    "id": "9ca449c268d80a701b5f",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 361,
+        "expression": "useFull(runAheadTarget, source, abbreviated.length, lengthHint)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.useFull(int,int,int,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "String(char[],int,int)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "char[]",
+      "int",
+      "int"
+    ],
+    "id": "a69c5d3683de27936f43",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 370,
+        "expression": "new String(abbreviated, 0, target)"
+      }
+    ],
+    "canonical_name": "java.lang.String.<init>(char[],int,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.LinkedHashSet",
+    "signature": "LinkedHashSet()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "93e69db9c98a08dfe7e8",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 389,
+        "expression": "new LinkedHashSet<>()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1372,
+        "expression": "new LinkedHashSet<>()"
+      }
+    ],
+    "canonical_name": "java.util.LinkedHashSet.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getAllInterfaces(java.lang.Class<?>,java.util.Set<java.lang.Class<?>>)",
+    "kind": "method_invocation",
+    "method_name": "getAllInterfaces",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.util.Set"
+    ],
+    "id": "2df0f608f0a4af09b78c",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 390,
+        "expression": "getAllInterfaces(cls, interfacesFound)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 404,
+        "expression": "getAllInterfaces(i, interfacesFound)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getAllInterfaces(java.lang.Class,java.util.Set)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.ArrayList",
+    "signature": "ArrayList(java.util.Collection<? extends E>)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.util.Collection"
+    ],
+    "id": "543cec89f7204d43a4b0",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 391,
+        "expression": "new ArrayList<>(interfacesFound)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 991,
+        "expression": "new ArrayList<>(getAllInterfaces(cls))"
+      }
+    ],
+    "canonical_name": "java.util.ArrayList.<init>(java.util.Collection)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getInterfaces()",
+    "kind": "method_invocation",
+    "method_name": "getInterfaces",
+    "parameter_types": [],
+    "id": "8a82a360f1cdfaec9fa4",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 402,
+        "expression": "cls.getInterfaces()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1384,
+        "expression": "c.getInterfaces()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getInterfaces()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Set",
+    "signature": "add(E)",
+    "kind": "method_invocation",
+    "method_name": "add",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "29d49607b9a626acddc4",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 403,
+        "expression": "interfacesFound.add(i)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1368,
+        "expression": "seenInterfaces.add(nextInterface)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1386,
+        "expression": "addTo.add(iface)"
+      }
+    ],
+    "canonical_name": "java.util.Set.add(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getSuperclass()",
+    "kind": "method_invocation",
+    "method_name": "getSuperclass",
+    "parameter_types": [],
+    "id": "045189d2c40eeba2be46",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 407,
+        "expression": "cls.getSuperclass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 427,
+        "expression": "cls.getSuperclass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 430,
+        "expression": "superclass.getSuperclass()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getSuperclass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.ArrayList",
+    "signature": "ArrayList()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "9c8c94f7951368b0b019",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 426,
+        "expression": "new ArrayList<>()"
+      }
+    ],
+    "canonical_name": "java.util.ArrayList.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getCanonicalName(java.lang.Class<?>,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getCanonicalName",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.lang.String"
+    ],
+    "id": "2c14a095ad1c4fda2b22",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 444,
+        "expression": "getCanonicalName(cls, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getCanonicalName(java.lang.Class,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getCanonicalName()",
+    "kind": "method_invocation",
+    "method_name": "getCanonicalName",
+    "parameter_types": [],
+    "id": "5bcc25efe5138d70bb45",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 460,
+        "expression": "cls.getCanonicalName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 489,
+        "expression": "object.getClass().getCanonicalName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1019,
+        "expression": "cls.getCanonicalName()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getCanonicalName()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getCanonicalName(java.lang.Object,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getCanonicalName",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.String"
+    ],
+    "id": "e410fa3e61510f82e323",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 473,
+        "expression": "getCanonicalName(object, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getCanonicalName(java.lang.Object,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Object",
+    "signature": "getClass()",
+    "kind": "method_invocation",
+    "method_name": "getClass",
+    "parameter_types": [],
+    "id": "a01233f5139d83179cc0",
+    "resolved": true,
+    "call_count": 8,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 489,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 845,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 874,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 919,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1032,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1187,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1304,
+        "expression": "object.getClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1717,
+        "expression": "array[i].getClass()"
+      }
+    ],
+    "canonical_name": "java.lang.Object.getClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.StringUtils",
+    "signature": "deleteWhitespace(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "deleteWhitespace",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "354a1948d2db33b10427",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 514,
+        "expression": "StringUtils.deleteWhitespace(name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1738,
+        "expression": "StringUtils.deleteWhitespace(className)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.StringUtils.deleteWhitespace(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "format(java.lang.String,java.lang.Object...)",
+    "kind": "method_invocation",
+    "method_name": "format",
+    "parameter_types": [
+      "java.lang.String",
+      "java.lang.Object[]"
+    ],
+    "id": "29877b83ba447142ed0d",
+    "resolved": true,
+    "call_count": 7,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 523,
+        "expression": "String.format(\"Maximum array dimension %d exceeded\", MAX_DIMENSIONS)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 527,
+        "expression": "String.format(\"Invalid class name %s\", name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 535,
+        "expression": "String.format(\"Invalid class name %s\", name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 541,
+        "expression": "String.format(\"Invalid class name %s\", name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 545,
+        "expression": "String.format(\"Invalid class name %s\", name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1770,
+        "expression": "String.format(\"Class name greater than maximum length %,d\", MAX_CLASS_NAME_LENGTH)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1778,
+        "expression": "String.format(\"Class name greater than maximum length %,d\", MAX_CLASS_NAME_LENGTH)"
+      }
+    ],
+    "canonical_name": "java.lang.String.format(java.lang.String,java.lang.Object[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "substring(int)",
+    "kind": "method_invocation",
+    "method_name": "substring",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "eff231b586d498e8ec56",
+    "resolved": true,
+    "call_count": 7,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 532,
+        "expression": "className.substring(dim)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 646,
+        "expression": "next.substring(lastDotIndex + 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 944,
+        "expression": "className.substring(i)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 947,
+        "expression": "className.substring(1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1229,
+        "expression": "className.substring(1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1242,
+        "expression": "className.substring(lastDotIdx + 1)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1784,
+        "expression": "canonicalName.substring(arrIdx)"
+      }
+    ],
+    "canonical_name": "java.lang.String.substring(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "startsWith(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "startsWith",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "00a5c1ae4b3c4a40c0fc",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 533,
+        "expression": "className.startsWith(\"L\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1227,
+        "expression": "className.startsWith(\"[\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1759,
+        "expression": "canonicalName.startsWith(encodedArrayOpen)"
+      }
+    ],
+    "canonical_name": "java.lang.String.startsWith(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "endsWith(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "endsWith",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "c08259df00abbd02e3d4",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 534,
+        "expression": "className.endsWith(\";\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1759,
+        "expression": "canonicalName.endsWith(encodedClassNameEnd)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1780,
+        "expression": "canonicalName.endsWith(arrayMarker)"
+      }
+    ],
+    "canonical_name": "java.lang.String.endsWith(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map",
+    "signature": "get(java.lang.Object)",
+    "kind": "method_invocation",
+    "method_name": "get",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "93848e6d68989d7118b1",
+    "resolved": true,
+    "call_count": 6,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 539,
+        "expression": "REVERSE_ABBREVIATION_MAP.get(className.substring(0, 1))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 963,
+        "expression": "NAME_PRIMITIVE_MAP.get(className)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1237,
+        "expression": "REVERSE_ABBREVIATION_MAP.get(className)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1695,
+        "expression": "PRIMITIVE_WRAPPER_MAP.get(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1794,
+        "expression": "ABBREVIATION_MAP.get(canonicalName)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1867,
+        "expression": "WRAPPER_PRIMITIVE_MAP.get(cls)"
+      }
+    ],
+    "canonical_name": "java.util.Map.get(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.StringBuilder",
+    "signature": "StringBuilder(int)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "c5461c191abb23abb86c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 547,
+        "expression": "new StringBuilder(className.length() + dim * 2)"
+      }
+    ],
+    "canonical_name": "java.lang.StringBuilder.<init>(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.StringBuilder",
+    "signature": "append(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "append",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "b779942b59f93801defb",
+    "resolved": true,
+    "call_count": 7,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 548,
+        "expression": "canonicalClassNameBuffer.append(className)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 550,
+        "expression": "canonicalClassNameBuffer.append(\"[]\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1230,
+        "expression": "arrayPrefix.append(\"[]\")"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1796,
+        "expression": "classNameBuffer.append(abbreviation)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1798,
+        "expression": "classNameBuffer.append(encodedClassNameStart).append(canonicalName).append(encodedClassNameEnd)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1798,
+        "expression": "classNameBuffer.append(encodedClassNameStart).append(canonicalName)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1798,
+        "expression": "classNameBuffer.append(encodedClassNameStart)"
+      }
+    ],
+    "canonical_name": "java.lang.StringBuilder.append(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.StringBuilder",
+    "signature": "toString()",
+    "kind": "method_invocation",
+    "method_name": "toString",
+    "parameter_types": [],
+    "id": "c817a7d742d4307e94ab",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 552,
+        "expression": "canonicalClassNameBuffer.toString()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1800,
+        "expression": "classNameBuffer.toString()"
+      }
+    ],
+    "canonical_name": "java.lang.StringBuilder.toString()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getClass(java.lang.ClassLoader,java.lang.String,boolean)",
+    "kind": "method_invocation",
+    "method_name": "getClass",
+    "parameter_types": [
+      "java.lang.ClassLoader",
+      "java.lang.String",
+      "boolean"
+    ],
+    "id": "3a99b4bba1a0625063a7",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 585,
+        "expression": "getClass(classLoader, className, true)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 717,
+        "expression": "getClass(loader, className, initialize)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getClass(java.lang.ClassLoader,java.lang.String,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getClass(java.lang.ClassLoader,java.lang.String,boolean,boolean)",
+    "kind": "method_invocation",
+    "method_name": "getClass",
+    "parameter_types": [
+      "java.lang.ClassLoader",
+      "java.lang.String",
+      "boolean",
+      "boolean"
+    ],
+    "id": "7cc781da21f11d38f1b4",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 619,
+        "expression": "getClass(classLoader, className, initialize, true)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 747,
+        "expression": "getClass(classLoader, className, initialize, false)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getClass(java.lang.ClassLoader,java.lang.String,boolean,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getPrimitiveClass(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getPrimitiveClass",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "a579968a712935829e8d",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 641,
+        "expression": "getPrimitiveClass(next)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getPrimitiveClass(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "forName(java.lang.String,boolean,java.lang.ClassLoader)",
+    "kind": "method_invocation",
+    "method_name": "forName",
+    "parameter_types": [
+      "java.lang.String",
+      "boolean",
+      "java.lang.ClassLoader"
+    ],
+    "id": "3de1c64d6e8281f328a9",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 642,
+        "expression": "Class.forName(normalizeWhitespace ? toCleanName(next) : toEncodedName(next), initialize, classLoader)"
+      }
+    ],
+    "canonical_name": "java.lang.Class.forName(java.lang.String,boolean,java.lang.ClassLoader)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "toCleanName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "toCleanName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "cec57efcfc37b5534550",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 642,
+        "expression": "toCleanName(next)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.toCleanName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "toEncodedName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "toEncodedName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "eabd31b52d3cd40c8404",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 642,
+        "expression": "toEncodedName(next)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1738,
+        "expression": "toEncodedName(StringUtils.deleteWhitespace(className))"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.toEncodedName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "lastIndexOf(int)",
+    "kind": "method_invocation",
+    "method_name": "lastIndexOf",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "92998bad4772510a2987",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 644,
+        "expression": "next.lastIndexOf(PACKAGE_SEPARATOR_CHAR)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 949,
+        "expression": "className.lastIndexOf(PACKAGE_SEPARATOR_CHAR)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1240,
+        "expression": "className.lastIndexOf(PACKAGE_SEPARATOR_CHAR)"
+      }
+    ],
+    "canonical_name": "java.lang.String.lastIndexOf(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.ClassNotFoundException",
+    "signature": "ClassNotFoundException(java.lang.String)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "6568416690a3d9f76e41",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 650,
+        "expression": "new ClassNotFoundException(className)"
+      }
+    ],
+    "canonical_name": "java.lang.ClassNotFoundException.<init>(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getClass(java.lang.String,boolean)",
+    "kind": "method_invocation",
+    "method_name": "getClass",
+    "parameter_types": [
+      "java.lang.String",
+      "boolean"
+    ],
+    "id": "3a99dc5f4da7bfc2a814",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 682,
+        "expression": "getClass(className, true)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getClass(java.lang.String,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Thread",
+    "signature": "getContextClassLoader()",
+    "kind": "method_invocation",
+    "method_name": "getContextClassLoader",
+    "parameter_types": [],
+    "id": "13e47e228a2b92f2adc4",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 715,
+        "expression": "Thread.currentThread().getContextClassLoader()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 775,
+        "expression": "Thread.currentThread().getContextClassLoader()"
+      }
+    ],
+    "canonical_name": "java.lang.Thread.getContextClassLoader()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Thread",
+    "signature": "currentThread()",
+    "kind": "method_invocation",
+    "method_name": "currentThread",
+    "parameter_types": [],
+    "id": "3482b46696403cd2d520",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 715,
+        "expression": "Thread.currentThread()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 775,
+        "expression": "Thread.currentThread()"
+      }
+    ],
+    "canonical_name": "java.lang.Thread.currentThread()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getClassLoader()",
+    "kind": "method_invocation",
+    "method_name": "getClassLoader",
+    "parameter_types": [],
+    "id": "4580c2e6ffc1bf2b3131",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 716,
+        "expression": "ClassUtils.class.getClassLoader()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 776,
+        "expression": "ClassUtils.class.getClassLoader()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getClassLoader()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getClassStrict(java.lang.ClassLoader,java.lang.String,boolean)",
+    "kind": "method_invocation",
+    "method_name": "getClassStrict",
+    "parameter_types": [
+      "java.lang.ClassLoader",
+      "java.lang.String",
+      "boolean"
+    ],
+    "id": "ecebe965ce23a5cba9a9",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 777,
+        "expression": "getClassStrict(loader, className, true)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getClassStrict(java.lang.ClassLoader,java.lang.String,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getComponentType()",
+    "kind": "method_invocation",
+    "method_name": "getComponentType",
+    "parameter_types": [],
+    "id": "d911d985a61de9c512c6",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 791,
+        "expression": "cls.getComponentType()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1148,
+        "expression": "c.getComponentType()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getComponentType()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getName(java.lang.Class<?>,java.lang.String,boolean)",
+    "kind": "method_invocation",
+    "method_name": "getName",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.lang.String",
+      "boolean"
+    ],
+    "id": "b22a3d3c68b9d816d34f",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 816,
+        "expression": "getName(cls, valueIfNull, false)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getName(java.lang.Class,java.lang.String,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getSimpleName()",
+    "kind": "method_invocation",
+    "method_name": "getSimpleName",
+    "parameter_types": [],
+    "id": "91dad14469ff6ff3f14d",
+    "resolved": true,
+    "call_count": 4,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 820,
+        "expression": "cls.getSimpleName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1162,
+        "expression": "x.getSimpleName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1271,
+        "expression": "cls.getSimpleName()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1304,
+        "expression": "object.getClass().getSimpleName()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getSimpleName()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getName(java.lang.Object,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getName",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.String"
+    ],
+    "id": "ad7415c2140bbeb714bd",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 832,
+        "expression": "getName(object, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getName(java.lang.Object,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getPackageCanonicalName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getPackageCanonicalName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "2b960ef2915695fdd99b",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 859,
+        "expression": "getPackageCanonicalName(cls.getName())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 874,
+        "expression": "getPackageCanonicalName(object.getClass().getName())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getPackageCanonicalName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getPackageName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getPackageName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "6ed17d96dbec8cce8aba",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 892,
+        "expression": "getPackageName(getCanonicalName(name))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 905,
+        "expression": "getPackageName(cls.getName())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getPackageName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getCanonicalName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getCanonicalName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "e64cd2040679d974b76d",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 892,
+        "expression": "getCanonicalName(name)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1130,
+        "expression": "getCanonicalName(canonicalName)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getCanonicalName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getPackageName(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getPackageName",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "bef134af66821b7d2077",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 919,
+        "expression": "getPackageName(object.getClass())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getPackageName(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.StringUtils",
+    "signature": "isEmpty(java.lang.CharSequence)",
+    "kind": "method_invocation",
+    "method_name": "isEmpty",
+    "parameter_types": [
+      "java.lang.CharSequence"
+    ],
+    "id": "809e6d5ec2cb052d3acf",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 936,
+        "expression": "StringUtils.isEmpty(className)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1222,
+        "expression": "StringUtils.isEmpty(className)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.StringUtils.isEmpty(java.lang.CharSequence)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getMethod(java.lang.String,java.lang.Class<?>...)",
+    "kind": "method_invocation",
+    "method_name": "getMethod",
+    "parameter_types": [
+      "java.lang.String",
+      "java.lang.Class[]"
+    ],
+    "id": "fa1a20a1ac9b02912825",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 987,
+        "expression": "cls.getMethod(methodName, parameterTypes)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 999,
+        "expression": "candidateClass.getMethod(methodName, parameterTypes)"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getMethod(java.lang.String,java.lang.Class[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "isPublic(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "isPublic",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "b6a52fa90e1045d30515",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 988,
+        "expression": "isPublic(declaredMethod.getDeclaringClass())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 994,
+        "expression": "isPublic(candidateClass)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.isPublic(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.reflect.Method",
+    "signature": "getDeclaringClass()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaringClass",
+    "parameter_types": [],
+    "id": "35a03f29d7d14ba8671f",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 988,
+        "expression": "declaredMethod.getDeclaringClass()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1003,
+        "expression": "candidateMethod.getDeclaringClass()"
+      }
+    ],
+    "canonical_name": "java.lang.reflect.Method.getDeclaringClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getAllInterfaces(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getAllInterfaces",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "04e95730ac28cee00b10",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 991,
+        "expression": "getAllInterfaces(cls)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getAllInterfaces(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.List",
+    "signature": "addAll(java.util.Collection<? extends E>)",
+    "kind": "method_invocation",
+    "method_name": "addAll",
+    "parameter_types": [
+      "java.util.Collection"
+    ],
+    "id": "026b3a59174d88345bfb",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 992,
+        "expression": "candidateClasses.addAll(getAllSuperclasses(cls))"
+      }
+    ],
+    "canonical_name": "java.util.List.addAll(java.util.Collection)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getAllSuperclasses(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getAllSuperclasses",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "2d8a112bb7ab7a43cf29",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 992,
+        "expression": "getAllSuperclasses(cls)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getAllSuperclasses(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.reflect.Modifier",
+    "signature": "isPublic(int)",
+    "kind": "method_invocation",
+    "method_name": "isPublic",
+    "parameter_types": [
+      "int"
+    ],
+    "id": "39af2b5da00669c081ea",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1003,
+        "expression": "Modifier.isPublic(candidateMethod.getDeclaringClass().getModifiers())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1662,
+        "expression": "Modifier.isPublic(cls.getModifiers())"
+      }
+    ],
+    "canonical_name": "java.lang.reflect.Modifier.isPublic(int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getModifiers()",
+    "kind": "method_invocation",
+    "method_name": "getModifiers",
+    "parameter_types": [],
+    "id": "7dcbf10e1ce34f681e2d",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1003,
+        "expression": "candidateMethod.getDeclaringClass().getModifiers()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1662,
+        "expression": "cls.getModifiers()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getModifiers()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.NoSuchMethodException",
+    "signature": "NoSuchMethodException(java.lang.String)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "e333f8aeadeb934c1b16",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1007,
+        "expression": "new NoSuchMethodException(\"Can\\'t find a public method for \" + methodName + \" \" + ArrayUtils.toString(parameterTypes))"
+      }
+    ],
+    "canonical_name": "java.lang.NoSuchMethodException.<init>(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ArrayUtils",
+    "signature": "toString(java.lang.Object)",
+    "kind": "method_invocation",
+    "method_name": "toString",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "dbf4dd6bcd8c07e88966",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1007,
+        "expression": "ArrayUtils.toString(parameterTypes)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ArrayUtils.toString(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getShortCanonicalName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getShortCanonicalName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "6a79aff9a264ed866842",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1019,
+        "expression": "getShortCanonicalName(cls.getCanonicalName())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getShortCanonicalName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getShortCanonicalName(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getShortCanonicalName",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "3647c279d12127211f02",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1032,
+        "expression": "getShortCanonicalName(object.getClass())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getShortCanonicalName(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getShortClassName(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getShortClassName",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "4bfda287cb59a3951626",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1130,
+        "expression": "getShortClassName(getCanonicalName(canonicalName))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1166,
+        "expression": "getShortClassName(x.getName())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1170,
+        "expression": "getShortClassName(c.getName())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getShortClassName(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "isArray()",
+    "kind": "method_invocation",
+    "method_name": "isArray",
+    "parameter_types": [],
+    "id": "22ac3ed689b3f4ebb741",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1146,
+        "expression": "c.isArray()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.isArray()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.ArrayDeque",
+    "signature": "ArrayDeque()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "d13fd50a9c629fdd1288",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1155,
+        "expression": "new ArrayDeque<>()"
+      }
+    ],
+    "canonical_name": "java.util.ArrayDeque.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "isAnonymousClass()",
+    "kind": "method_invocation",
+    "method_name": "isAnonymousClass",
+    "parameter_types": [],
+    "id": "385f8473a905ad195914",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1161,
+        "expression": "x.isAnonymousClass()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.isAnonymousClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "isLocalClass()",
+    "kind": "method_invocation",
+    "method_name": "isLocalClass",
+    "parameter_types": [],
+    "id": "dd75c894358bda171f5c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1161,
+        "expression": "x.isLocalClass()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.isLocalClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Deque",
+    "signature": "push(E)",
+    "kind": "method_invocation",
+    "method_name": "push",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "95b6428603cdb5fe2d5f",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1162,
+        "expression": "parts.push(x.getSimpleName())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1166,
+        "expression": "parts.push(getShortClassName(x.getName()))"
+      }
+    ],
+    "canonical_name": "java.util.Deque.push(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getDeclaringClass()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaringClass",
+    "parameter_types": [],
+    "id": "6b0f29771e9edd8754a0",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1163,
+        "expression": "x.getDeclaringClass()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getDeclaringClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "join(java.lang.CharSequence,java.lang.Iterable<? extends java.lang.CharSequence>)",
+    "kind": "method_invocation",
+    "method_name": "join",
+    "parameter_types": [
+      "java.lang.CharSequence",
+      "java.lang.Iterable"
+    ],
+    "id": "f8e3a8bf6a2bd3fce02f",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1168,
+        "expression": "String.join(\".\", parts)"
+      }
+    ],
+    "canonical_name": "java.lang.String.join(java.lang.CharSequence,java.lang.Iterable)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.StringUtils",
+    "signature": "repeat(java.lang.String,int)",
+    "kind": "method_invocation",
+    "method_name": "repeat",
+    "parameter_types": [
+      "java.lang.String",
+      "int"
+    ],
+    "id": "c4a77f738e3a709e94b0",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1172,
+        "expression": "StringUtils.repeat(\"[]\", dim)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1792,
+        "expression": "StringUtils.repeat(encodedArrayOpen, dims)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.StringUtils.repeat(java.lang.String,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getShortClassName(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "getShortClassName",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "4a24daa195ee117350a9",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1187,
+        "expression": "getShortClassName(object.getClass())"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getShortClassName(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.StringBuilder",
+    "signature": "StringBuilder()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "9dde2b652da4d8377efd",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1225,
+        "expression": "new StringBuilder()"
+      }
+    ],
+    "canonical_name": "java.lang.StringBuilder.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Map",
+    "signature": "containsKey(java.lang.Object)",
+    "kind": "method_invocation",
+    "method_name": "containsKey",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "c5ef1f75849b639068c9",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1236,
+        "expression": "REVERSE_ABBREVIATION_MAP.containsKey(className)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1651,
+        "expression": "WRAPPER_PRIMITIVE_MAP.containsKey(type)"
+      }
+    ],
+    "canonical_name": "java.util.Map.containsKey(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "indexOf(int,int)",
+    "kind": "method_invocation",
+    "method_name": "indexOf",
+    "parameter_types": [
+      "int",
+      "int"
+    ],
+    "id": "e168e10ec48a2ef40244",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1241,
+        "expression": "className.indexOf(INNER_CLASS_SEPARATOR_CHAR, lastDotIdx == -1 ? 0 : lastDotIdx + 1)"
+      }
+    ],
+    "canonical_name": "java.lang.String.indexOf(int,int)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "replace(char,char)",
+    "kind": "method_invocation",
+    "method_name": "replace",
+    "parameter_types": [
+      "char",
+      "char"
+    ],
+    "id": "022e022413d05869c588",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1244,
+        "expression": "out.replace(INNER_CLASS_SEPARATOR_CHAR, PACKAGE_SEPARATOR_CHAR)"
+      }
+    ],
+    "canonical_name": "java.lang.String.replace(char,char)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getSimpleName(java.lang.Class<?>,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getSimpleName",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.lang.String"
+    ],
+    "id": "d27da5fa8cec07315a31",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1258,
+        "expression": "getSimpleName(cls, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getSimpleName(java.lang.Class,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "getSimpleName(java.lang.Object,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "getSimpleName",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.String"
+    ],
+    "id": "b81f2016b80c7876a5f3",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1291,
+        "expression": "getSimpleName(object, StringUtils.EMPTY)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.getSimpleName(java.lang.Object,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "hierarchy(java.lang.Class<?>,org.apache.commons.lang3.ClassUtils.Interfaces)",
+    "kind": "method_invocation",
+    "method_name": "hierarchy",
+    "parameter_types": [
+      "java.lang.Class",
+      "org.apache.commons.lang3.ClassUtils.Interfaces"
+    ],
+    "id": "c2f64e46471303cab02c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1316,
+        "expression": "hierarchy(type, Interfaces.EXCLUDE)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.hierarchy(java.lang.Class,org.apache.commons.lang3.ClassUtils.Interfaces)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.concurrent.atomic.AtomicReference",
+    "signature": "AtomicReference(V)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "471965c1083f3a0484ca",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1329,
+        "expression": "new AtomicReference<>(type)"
+      }
+    ],
+    "canonical_name": "java.util.concurrent.atomic.AtomicReference.<init>(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "",
+    "signature": "()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "231cc5e38db6cf5f9a6e",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1330,
+        "expression": "new Iterator<Class<?>>(){\n    \n    () {\n        super();\n    }\n    \n    @Override()\n    public boolean hasNext() {\n        return next.get() != null;\n    }\n    \n    @Override()\n    public Class<?> next() {\n        return next.getAndUpdate(Class::getSuperclass);\n    }\n    \n    @Override()\n    public void remove() {\n        throw new UnsupportedOperationException();\n    }\n}"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1356,
+        "expression": "new Iterator<Class<?>>(){\n    \n    () {\n        super();\n    }\n    Iterator<Class<?>> interfaces = Collections.emptyIterator();\n    \n    @Override()\n    public boolean hasNext() {\n        return interfaces.hasNext() || wrapped.hasNext();\n    }\n    \n    @Override()\n    public Class<?> next() {\n        if (interfaces.hasNext()) {\n            final Class<?> nextInterface = interfaces.next();\n            seenInterfaces.add(nextInterface);\n            return nextInterface;\n        }\n        final Class<?> nextSuperclass = wrapped.next();\n        final Set<Class<?>> currentInterfaces = new LinkedHashSet<>();\n        walkInterfaces(currentInterfaces, nextSuperclass);\n        interfaces = currentInterfaces.iterator();\n        return nextSuperclass;\n    }\n    \n    @Override()\n    public void remove() {\n        throw new UnsupportedOperationException();\n    }\n    \n    private void walkInterfaces(final Set<Class<?>> addTo, final Class<?> c) {\n        for (final Class<?> iface : c.getInterfaces()) {\n            if (!seenInterfaces.contains(iface)) {\n                addTo.add(iface);\n            }\n            walkInterfaces(addTo, iface);\n        }\n    }\n}"
+      }
+    ],
+    "canonical_name": ".<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Object",
+    "signature": "Object()",
+    "kind": "method_invocation",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "1865ce2f4d51985ac222",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1330,
+        "expression": "super()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1356,
+        "expression": "super()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1881,
+        "expression": "super()"
+      }
+    ],
+    "canonical_name": "java.lang.Object.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.concurrent.atomic.AtomicReference",
+    "signature": "get()",
+    "kind": "method_invocation",
+    "method_name": "get",
+    "parameter_types": [],
+    "id": "a88089e34f4ebb86ee1f",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1334,
+        "expression": "next.get()"
+      }
+    ],
+    "canonical_name": "java.util.concurrent.atomic.AtomicReference.get()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.concurrent.atomic.AtomicReference",
+    "signature": "getAndUpdate(java.util.function.UnaryOperator<V>)",
+    "kind": "method_invocation",
+    "method_name": "getAndUpdate",
+    "parameter_types": [
+      "java.util.function.UnaryOperator"
+    ],
+    "id": "cce2593baacc7a332da7",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1339,
+        "expression": "next.getAndUpdate(Class::getSuperclass)"
+      }
+    ],
+    "canonical_name": "java.util.concurrent.atomic.AtomicReference.getAndUpdate(java.util.function.UnaryOperator)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getSuperclass()",
+    "kind": "method_reference",
+    "method_name": "getSuperclass",
+    "parameter_types": [],
+    "id": "5bc743693bacc0d74b00",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1339,
+        "expression": "Class::getSuperclass"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getSuperclass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.UnsupportedOperationException",
+    "signature": "UnsupportedOperationException()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "d64a1ea6564be4b9b0d3",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1344,
+        "expression": "new UnsupportedOperationException()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1380,
+        "expression": "new UnsupportedOperationException()"
+      }
+    ],
+    "canonical_name": "java.lang.UnsupportedOperationException.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.HashSet",
+    "signature": "HashSet()",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [],
+    "id": "199e55fe29a77555cda7",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1353,
+        "expression": "new HashSet<>()"
+      }
+    ],
+    "canonical_name": "java.util.HashSet.<init>()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Iterable",
+    "signature": "iterator()",
+    "kind": "method_invocation",
+    "method_name": "iterator",
+    "parameter_types": [],
+    "id": "72e3db2eedb3fe9472e9",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1354,
+        "expression": "classes.iterator()"
+      }
+    ],
+    "canonical_name": "java.lang.Iterable.iterator()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Collections",
+    "signature": "<T>emptyIterator()",
+    "kind": "method_invocation",
+    "method_name": "emptyIterator",
+    "parameter_types": [],
+    "id": "788e09d53d2a77da9536",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1357,
+        "expression": "Collections.emptyIterator()"
+      }
+    ],
+    "canonical_name": "java.util.Collections.emptyIterator()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Iterator",
+    "signature": "hasNext()",
+    "kind": "method_invocation",
+    "method_name": "hasNext",
+    "parameter_types": [],
+    "id": "b03c28b7fbcc9ed96a8c",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1361,
+        "expression": "interfaces.hasNext()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1361,
+        "expression": "wrapped.hasNext()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1366,
+        "expression": "interfaces.hasNext()"
+      }
+    ],
+    "canonical_name": "java.util.Iterator.hasNext()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Iterator",
+    "signature": "next()",
+    "kind": "method_invocation",
+    "method_name": "next",
+    "parameter_types": [],
+    "id": "5c2773aa6817d8ba9c84",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1367,
+        "expression": "interfaces.next()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1371,
+        "expression": "wrapped.next()"
+      }
+    ],
+    "canonical_name": "java.util.Iterator.next()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "",
+    "signature": "walkInterfaces(java.util.Set<java.lang.Class<?>>,java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "walkInterfaces",
+    "parameter_types": [
+      "java.util.Set",
+      "java.lang.Class"
+    ],
+    "id": "cd77de22e9cf4d85a8b8",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1373,
+        "expression": "walkInterfaces(currentInterfaces, nextSuperclass)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1388,
+        "expression": "walkInterfaces(addTo, iface)"
+      }
+    ],
+    "canonical_name": ".walkInterfaces(java.util.Set,java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Set",
+    "signature": "iterator()",
+    "kind": "method_invocation",
+    "method_name": "iterator",
+    "parameter_types": [],
+    "id": "a134ac69452ac2348f2a",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1374,
+        "expression": "currentInterfaces.iterator()"
+      }
+    ],
+    "canonical_name": "java.util.Set.iterator()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Set",
+    "signature": "contains(java.lang.Object)",
+    "kind": "method_invocation",
+    "method_name": "contains",
+    "parameter_types": [
+      "java.lang.Object"
+    ],
+    "id": "a7743c290a5bdb37fba8",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1385,
+        "expression": "seenInterfaces.contains(iface)"
+      }
+    ],
+    "canonical_name": "java.util.Set.contains(java.lang.Object)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "isAssignable(java.lang.Class<?>,java.lang.Class<?>,boolean)",
+    "kind": "method_invocation",
+    "method_name": "isAssignable",
+    "parameter_types": [
+      "java.lang.Class",
+      "java.lang.Class",
+      "boolean"
+    ],
+    "id": "caa617eb9178b48bea7f",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1432,
+        "expression": "isAssignable(cls, toClass, true)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1611,
+        "expression": "isAssignable(classArray[i], toClassArray[i], autoboxing)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.isAssignable(java.lang.Class,java.lang.Class,boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "isPrimitive()",
+    "kind": "method_invocation",
+    "method_name": "isPrimitive",
+    "parameter_types": [],
+    "id": "641d30e35e1da15408e1",
+    "resolved": true,
+    "call_count": 9,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1471,
+        "expression": "toClass.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1475,
+        "expression": "cls.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1475,
+        "expression": "toClass.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1481,
+        "expression": "toClass.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1481,
+        "expression": "cls.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1491,
+        "expression": "cls.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1492,
+        "expression": "toClass.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1638,
+        "expression": "type.isPrimitive()"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1695,
+        "expression": "cls.isPrimitive()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.isPrimitive()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "primitiveToWrapper(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "primitiveToWrapper",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "14b37c4664d32f669595",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1476,
+        "expression": "primitiveToWrapper(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1680,
+        "expression": "primitiveToWrapper(classes[i])"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.primitiveToWrapper(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "wrapperToPrimitive(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "wrapperToPrimitive",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "f3ef453e929ea5527c1d",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1482,
+        "expression": "wrapperToPrimitive(cls)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1849,
+        "expression": "wrapperToPrimitive(classes[i])"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.wrapperToPrimitive(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "isAssignableFrom(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "isAssignableFrom",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "407ff5949e3cb923c079",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1520,
+        "expression": "toClass.isAssignableFrom(cls)"
+      }
+    ],
+    "canonical_name": "java.lang.Class.isAssignableFrom(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "isAssignable(java.lang.Class<?>[],java.lang.Class<?>[],boolean)",
+    "kind": "method_invocation",
+    "method_name": "isAssignable",
+    "parameter_types": [
+      "java.lang.Class[]",
+      "java.lang.Class[]",
+      "boolean"
+    ],
+    "id": "24c2d023c57a5107fdc4",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1565,
+        "expression": "isAssignable(classArray, toClassArray, true)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.isAssignable(java.lang.Class[],java.lang.Class[],boolean)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ArrayUtils",
+    "signature": "isSameLength(java.lang.Object[],java.lang.Object[])",
+    "kind": "method_invocation",
+    "method_name": "isSameLength",
+    "parameter_types": [
+      "java.lang.Object[]",
+      "java.lang.Object[]"
+    ],
+    "id": "90c26ab8a0fc56327508",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1605,
+        "expression": "ArrayUtils.isSameLength(classArray, toClassArray)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ArrayUtils.isSameLength(java.lang.Object[],java.lang.Object[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ArrayUtils",
+    "signature": "nullToEmpty(java.lang.Class<?>[])",
+    "kind": "method_invocation",
+    "method_name": "nullToEmpty",
+    "parameter_types": [
+      "java.lang.Class[]"
+    ],
+    "id": "70f060cdb49872efd7ae",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1608,
+        "expression": "ArrayUtils.nullToEmpty(classArray)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1609,
+        "expression": "ArrayUtils.nullToEmpty(toClassArray)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ArrayUtils.nullToEmpty(java.lang.Class[])",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.Class",
+    "signature": "getEnclosingClass()",
+    "kind": "method_invocation",
+    "method_name": "getEnclosingClass",
+    "parameter_types": [],
+    "id": "7371d3a0ed7b4c4bb68c",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1625,
+        "expression": "cls.getEnclosingClass()"
+      }
+    ],
+    "canonical_name": "java.lang.Class.getEnclosingClass()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ClassUtils",
+    "signature": "isPrimitiveWrapper(java.lang.Class<?>)",
+    "kind": "method_invocation",
+    "method_name": "isPrimitiveWrapper",
+    "parameter_types": [
+      "java.lang.Class"
+    ],
+    "id": "a56153325f67f1f08ef9",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1638,
+        "expression": "isPrimitiveWrapper(type)"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ClassUtils.isPrimitiveWrapper(java.lang.Class)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "org.apache.commons.lang3.ArrayUtils",
+    "signature": "<T>setAll(T[],java.util.function.IntFunction<? extends T>)",
+    "kind": "method_invocation",
+    "method_name": "setAll",
+    "parameter_types": [
+      "java.lang.Object[]",
+      "java.util.function.IntFunction"
+    ],
+    "id": "a85f5dc2888208e2485e",
+    "resolved": true,
+    "call_count": 3,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1680,
+        "expression": "ArrayUtils.setAll(new Class[classes.length], (i)->primitiveToWrapper(classes[i]))"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1717,
+        "expression": "ArrayUtils.setAll(new Class[array.length], (i)->array[i] == null ? null : array[i].getClass())"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1849,
+        "expression": "ArrayUtils.setAll(new Class[classes.length], (i)->wrapperToPrimitive(classes[i]))"
+      }
+    ],
+    "canonical_name": "org.apache.commons.lang3.ArrayUtils.setAll(java.lang.Object[],java.util.function.IntFunction)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.Objects",
+    "signature": "<T>requireNonNull(T,java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "requireNonNull",
+    "parameter_types": [
+      "java.lang.Object",
+      "java.lang.String"
+    ],
+    "id": "fecab95c154038c6cf43",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1752,
+        "expression": "Objects.requireNonNull(canonicalName, \"className\")"
+      }
+    ],
+    "canonical_name": "java.util.Objects.requireNonNull(java.lang.Object,java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "isEmpty()",
+    "kind": "method_invocation",
+    "method_name": "isEmpty",
+    "parameter_types": [],
+    "id": "9df5f8165bc819614aaa",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1753,
+        "expression": "canonicalName.isEmpty()"
+      }
+    ],
+    "canonical_name": "java.lang.String.isEmpty()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.String",
+    "signature": "indexOf(java.lang.String)",
+    "kind": "method_invocation",
+    "method_name": "indexOf",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "bfd2643af0fec07969ee",
+    "resolved": true,
+    "call_count": 2,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1761,
+        "expression": "canonicalName.indexOf(encodedClassNameStart)"
+      },
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1774,
+        "expression": "canonicalName.indexOf(arrayMarker)"
+      }
+    ],
+    "canonical_name": "java.lang.String.indexOf(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.regex.Matcher",
+    "signature": "matches()",
+    "kind": "method_invocation",
+    "method_name": "matches",
+    "parameter_types": [],
+    "id": "af1524ec2d828922621e",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1785,
+        "expression": "ARRAY_TAIL_PATTERN.matcher(tail).matches()"
+      }
+    ],
+    "canonical_name": "java.util.regex.Matcher.matches()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.util.regex.Pattern",
+    "signature": "matcher(java.lang.CharSequence)",
+    "kind": "method_invocation",
+    "method_name": "matcher",
+    "parameter_types": [
+      "java.lang.CharSequence"
+    ],
+    "id": "01aa0ec6ff5f037ede44",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1785,
+        "expression": "ARRAY_TAIL_PATTERN.matcher(tail)"
+      }
+    ],
+    "canonical_name": "java.util.regex.Pattern.matcher(java.lang.CharSequence)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  },
+  {
+    "owner": "java.lang.StringBuilder",
+    "signature": "StringBuilder(java.lang.String)",
+    "kind": "constructor",
+    "method_name": "<init>",
+    "parameter_types": [
+      "java.lang.String"
+    ],
+    "id": "2754c6fb35deedaa66dd",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3/ClassUtils.java",
+        "line": 1792,
+        "expression": "new StringBuilder(StringUtils.repeat(encodedArrayOpen, dims))"
+      }
+    ],
+    "canonical_name": "java.lang.StringBuilder.<init>(java.lang.String)",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "return_path_only": false,
+  "stage": "documentation",
+  "target": {
+    "id": "d673bb01afdefd1166ae",
+    "owner": "java.util.stream.Collectors",
+    "signature": "<T>toList()",
+    "kind": "method_invocation",
+    "method_name": "toList",
+    "parameter_types": []
+  },
+  "source_roots": [
+    "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3",
+    "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation/source-archives/0/java.base"
+  ],
+  "classpath": [
+    "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/target/classes"
+  ],
+  "max_depth": 2,
+  "max_nodes": 24,
+  "max_chars": 24000
+}

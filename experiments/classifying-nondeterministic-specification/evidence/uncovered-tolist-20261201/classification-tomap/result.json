@@ -1,0 +1,17 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-14-focused-review",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "b4a277e5a8e4ced476d7ad6a003a29ccfd38d59d5ac3a92b10722fdbfb1e79ee",
+  "started_utc": "2026-12-01T15:57:46.663572+00:00",
+  "runner_sha256": "c60a588f873466e9798d162048b2c775a7b710aa885243c0a22e662bff9a9281",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "prompt_tokens": 11271,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "error": "Incomplete/truncated model response"
+}

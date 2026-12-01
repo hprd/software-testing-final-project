@@ -1,0 +1,25 @@
+{
+  "return_path_only": false,
+  "stage": "documentation",
+  "target": {
+    "id": "3f7fd482356a97a17dd2",
+    "owner": "java.util.stream.Collectors",
+    "signature": "<T,K,U>toMap(java.util.function.Function<? super T,? extends K>,java.util.function.Function<? super T,? extends U>)",
+    "kind": "method_invocation",
+    "method_name": "toMap",
+    "parameter_types": [
+      "java.util.function.Function",
+      "java.util.function.Function"
+    ]
+  },
+  "source_roots": [
+    "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/src/main/java/org/apache/commons/lang3",
+    "/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/preparation-tomap/source-archives/0/java.base"
+  ],
+  "classpath": [
+    "/misc/scratch/aab5473/software-testing-final-project/search/sources/commons-lang/target/classes"
+  ],
+  "max_depth": 2,
+  "max_nodes": 24,
+  "max_chars": 24000
+}

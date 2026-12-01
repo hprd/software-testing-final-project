@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "split": "development",
+  "provenance": "Source-attributed excerpts, provisional coding-assistant labels; not independent or comprehensive.",
+  "items": [
+    {
+      "id": "class_result",
+      "api": "java.lang.Class.getDeclaredMethods()",
+      "source_id": "doc1.p2",
+      "text": "If this Class object represents a type that has multiple\ndeclared methods with the same name and parameter types, but different\nreturn types, then the returned array has a Method object for\neach such method.",
+      "reference_kind": "guarantee",
+      "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+    },
+    {
+      "id": "class_empty",
+      "api": "java.lang.Class.getDeclaredMethods()",
+      "source_id": "doc1.p4",
+      "text": "If this Class object represents a class or interface with no\ndeclared methods, then the returned array has length 0.",
+      "reference_kind": "guarantee",
+      "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+    },
+    {
+      "id": "class_order",
+      "api": "java.lang.Class.getDeclaredMethods()",
+      "source_id": "doc1.p6",
+      "text": "The elements in the returned array are not sorted and are not in any\nparticular order.",
+      "reference_kind": "no_guarantee",
+      "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+    },
+    {
+      "id": "collector_order",
+      "api": "java.util.stream.Collectors",
+      "source_id": "187ad0f873dbe7b22833",
+      "text": "a {@code Collector} which collects all the input elements into a {@code List}, in encounter order",
+      "reference_kind": "guarantee",
+      "jdk_source_sha256": "770303b7c0daf531e6fd70a156e8a2517541f81d5655f121b86be2ed6e50deed"
+    },
+    {
+      "id": "collector_mutability",
+      "api": "java.util.stream.Collectors",
+      "source_id": "187ad0f873dbe7b22833",
+      "text": "There are no guarantees on the type, mutability, serializability, or thread-safety of the {@code List} returned",
+      "reference_kind": "no_guarantee",
+      "jdk_source_sha256": "770303b7c0daf531e6fd70a156e8a2517541f81d5655f121b86be2ed6e50deed"
+    },
+    {
+      "id": "findfirst_choice",
+      "api": "java.util.stream.Stream",
+      "source_id": "eb40d411bd135575a88f",
+      "text": "If the stream has no encounter order, then any element may be returned.",
+      "reference_kind": "permission",
+      "jdk_source_sha256": "770303b7c0daf531e6fd70a156e8a2517541f81d5655f121b86be2ed6e50deed"
+    },
+    {
+      "id": "hashtable_mutation",
+      "api": "java.util.Hashtable",
+      "source_id": "2e4653ac502852e28dc2",
+      "text": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined.",
+      "reference_kind": "undefined_condition",
+      "jdk_source_sha256": "770303b7c0daf531e6fd70a156e8a2517541f81d5655f121b86be2ed6e50deed"
+    }
+  ]
+}

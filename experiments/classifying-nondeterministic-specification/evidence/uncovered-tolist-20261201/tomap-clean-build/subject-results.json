@@ -1,0 +1,45 @@
+[
+  {
+    "name": "baseline",
+    "command": [
+      "/misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn",
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository",
+      "-Dtest=ClassUtilsTest#test_getClass",
+      "org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test"
+    ],
+    "exit_code": 0,
+    "report_fresh": true,
+    "elapsed_seconds": 3.86
+  },
+  {
+    "name": "perturbed",
+    "command": [
+      "/misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn",
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository",
+      "-Dtest=ClassUtilsTest#test_getClass",
+      "-DextraArgs=--patch-module=java.base=/misc/scratch/aab5473/software-testing-final-project/experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/patch-tomap/classes -Xlog:class+load=info:file=/tmp/contract-tomap-clean-classes.log",
+      "org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test"
+    ],
+    "exit_code": 0,
+    "report_fresh": true,
+    "elapsed_seconds": 3.68
+  },
+  {
+    "name": "recheck",
+    "command": [
+      "/misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn",
+      "-o",
+      "-B",
+      "-Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository",
+      "-Dtest=ClassUtilsTest#test_getClass",
+      "org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test"
+    ],
+    "exit_code": 0,
+    "report_fresh": true,
+    "elapsed_seconds": 3.65
+  }
+]

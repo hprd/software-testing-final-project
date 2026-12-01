@@ -1,0 +1,344 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-13-return-contract",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "b39093779df6fe47638c6bb1610ad7afea21851529bfa51fc19305b944bbcd89",
+  "started_utc": "2026-12-01T07:02:42.871701+00:00",
+  "runner_sha256": "85f505b6e67af0156fd850f27ad6ad10eda793c374244f7e76075fb62b8c8baa",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "prompt_tokens": 4220,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "The returned array contains Method objects reflecting all declared methods of the class or interface, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+        "conditions": "When this Class object represents a type with declared methods",
+        "source": "doc1.p1",
+        "quote": "Returns an array containing Method objects reflecting all the declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+      },
+      {
+        "kind": "permission",
+        "promise": "If multiple declared methods have the same name and parameter types but different return types, the returned array includes a Method object for each such method",
+        "conditions": "When this Class object represents a type with overloaded methods having same signature but different return types",
+        "source": "doc1.p2",
+        "quote": "If this Class object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a Method object for each such method."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned array does not include a Method object for a class initialization method <clinit>",
+        "conditions": "When this Class object represents a type that has a class initialization method <clinit>",
+        "source": "doc1.p3",
+        "quote": "If this Class object represents a type that has a class initialization method <clinit>, then the returned array does not have a corresponding Method object."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned array has length 0 if the Class object represents a class or interface with no declared methods",
+        "conditions": "When this Class object represents a class or interface with no declared methods",
+        "source": "doc1.p4",
+        "quote": "If this Class object represents a class or interface with no declared methods, then the returned array has length 0."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned array has length 0 if the Class object represents an array type, a primitive type, or void",
+        "conditions": "When this Class object represents an array type, a primitive type, or void",
+        "source": "doc1.p5",
+        "quote": "If this Class object represents an array type, a primitive type, or void, then the returned array has length 0."
+      },
+      {
+        "kind": "permission",
+        "promise": "The elements in the returned array are not sorted and are not in any particular order",
+        "conditions": "When this Class object represents a class with declared methods",
+        "source": "doc1.p6",
+        "quote": "The elements in the returned array are not sorted and are not in any particular order."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The return value is an array of Method objects representing all the declared methods of this class",
+        "conditions": "When this Class object represents a type with declared methods",
+        "source": "doc1.p7",
+        "quote": "@return  the array of Method objects representing all the declared methods of this class"
+      },
+      {
+        "kind": "permission",
+        "promise": "A SecurityException may be thrown if a security manager is present and access to declared members is denied",
+        "conditions": "When a security manager, s, is present and certain conditions are met regarding class loader and package access",
+        "source": "doc1.p8",
+        "quote": "@throws  SecurityException\n         If a security manager, s, is present and any of the following conditions is met:\n         \n         \n         \n         \n the caller's class loader is not the same as the class loader of this class and invocation of s.checkPermission method with RuntimePermission(\"accessDeclaredMembers\") denies access to the declared methods within this class\n         \n         the caller's class loader is not the same as or an ancestor of the class loader for the current class and invocation of s.checkPackageAccess() denies access to the package of this class"
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of Method objects in the returned array",
+        "conditions": "Same valid input (Class object with declared methods), receiver, and state (no security restrictions)",
+        "outcomes": [
+          "Method objects are ordered by their declaration order in source code",
+          "Method objects are ordered alphabetically by method name"
+        ],
+        "preserves": [
+          "The returned array contains all declared methods of the class",
+          "No Method object for <clinit> is included",
+          "Array length is 0 if no declared methods exist or if representing an array/primitive/void type"
+        ],
+        "why_allowed": "The documentation explicitly states that elements in the returned array are not sorted and are not in any particular order, which allows for different ordering behaviors.",
+        "source": "doc1.p6",
+        "quote": "The elements in the returned array are not sorted and are not in any particular order."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1
+        ],
+        "reason": "Defines what methods are included in the returned array"
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "permission",
+        "facts": [
+          2
+        ],
+        "reason": "Permits inclusion of multiple Method objects for overloaded methods with same signature but different return types"
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "promise",
+        "facts": [
+          3
+        ],
+        "reason": "Guarantees that <clinit> is excluded from the returned array"
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "promise",
+        "facts": [
+          4
+        ],
+        "reason": "Guarantees empty array for classes with no declared methods"
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "promise",
+        "facts": [
+          5
+        ],
+        "reason": "Guarantees empty array for array/primitive/void types"
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "permission",
+        "facts": [
+          6
+        ],
+        "reason": "Explicitly allows for unspecified ordering of elements in the returned array"
+      },
+      {
+        "source": "doc1.p7",
+        "kind": "promise",
+        "facts": [
+          7
+        ],
+        "reason": "Defines the exact return type and content of the method"
+      },
+      {
+        "source": "doc1.p8",
+        "kind": "permission",
+        "facts": [
+          8
+        ],
+        "reason": "Permits throwing SecurityException under certain conditions"
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides background on Class objects but does not affect the behavior of getDeclaredMethods()"
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes how Class objects are constructed, not their method behavior"
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains how Class methods expose characteristics but does not affect getDeclaredMethods()"
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides context on nestmates and nesting, not relevant to getDeclaredMethods() behavior"
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Example of using Class objects but not related to getDeclaredMethods()"
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Example of class literals, not related to getDeclaredMethods()"
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes generic type parameter but not method behavior"
+      },
+      {
+        "source": "doc9.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Related to SecurityManager.checkPackageAccess, not directly to getDeclaredMethods()"
+      },
+      {
+        "source": "doc9.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes when checkPackageAccess is called during class loading"
+      },
+      {
+        "source": "doc9.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Details implementation of checkPackageAccess but not getDeclaredMethods()"
+      },
+      {
+        "source": "doc9.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Implementation note about overriding checkPackageAccess"
+      },
+      {
+        "source": "doc9.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Implementation note about module restrictions for checkPackageAccess"
+      },
+      {
+        "source": "doc9.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Parameter documentation for checkPackageAccess"
+      },
+      {
+        "source": "doc9.p7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Exception thrown by checkPackageAccess"
+      },
+      {
+        "source": "doc9.p8",
+        "kind": "background",
+        "facts": [],
+        "reason": "Null pointer exception for checkPackageAccess"
+      },
+      {
+        "source": "doc9.p9",
+        "kind": "background",
+        "facts": [],
+        "reason": "Reference to loadClass method related to checkPackageAccess"
+      },
+      {
+        "source": "doc9.p10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Reference to Security.getProperty for checkPackageAccess"
+      },
+      {
+        "source": "doc9.p11",
+        "kind": "background",
+        "facts": [],
+        "reason": "Reference to checkPermission method related to checkPackageAccess"
+      },
+      {
+        "source": "doc10.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Related to SecurityManager.checkPermission but not getDeclaredMethods()"
+      },
+      {
+        "source": "doc10.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Implementation detail of checkPermission"
+      },
+      {
+        "source": "doc10.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Parameter documentation for checkPermission"
+      },
+      {
+        "source": "doc10.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Exception thrown by checkPermission"
+      },
+      {
+        "source": "doc10.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Null pointer exception for checkPermission"
+      },
+      {
+        "source": "doc10.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Version information for checkPermission"
+      },
+      {
+        "source": "doc11.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "Related to ClassLoader.getPlatformClassLoader, not getDeclaredMethods()"
+      },
+      {
+        "source": "doc11.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Implementation note for platform class loader"
+      },
+      {
+        "source": "doc11.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Return value of getPlatformClassLoader"
+      },
+      {
+        "source": "doc11.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Security exception for getPlatformClassLoader"
+      },
+      {
+        "source": "doc11.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Version information for getPlatformClassLoader"
+      },
+      {
+        "source": "doc11.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Specification reference for getPlatformClassLoader"
+      }
+    ]
+  },
+  "coverage_reference_sha256": "35f13cecd1c4073bcbf36ccb2d3e083177dd8e5eddbb9e647c3ba33bf449fb57",
+  "error": "Incomplete contract coverage: Unaccounted passages: doc1.p10, doc1.p11, doc1.p9; Required guarantee/condition evidence omitted: different_return_types; Required guarantee/condition evidence omitted: security_manager_condition; Required guarantee/condition evidence omitted: declared_member_access_denied; Required guarantee/condition evidence omitted: package_access_denied"
+}
