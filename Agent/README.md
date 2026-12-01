@@ -269,6 +269,19 @@ Subject runs through `mvn nondex:nondex` are in
 [experiments/registry-extensions](../experiments/registry-extensions/README.md).
 Entries stay `"enabled": false` and are staged with `-DnondexRegistryCandidates`.
 
+## Batched Call 1
+
+`batched_call1.py` (prompt v16) runs Call 1 as independent extraction batches plus one proposal request. The merged result goes through the same quotation and coverage gates as `analyze_api.py`.
+
+```sh
+python3.11 Agent/batched_call1.py --documentation DOCS/bundles/ID.json --output OUT \
+  --batch-size 8 --workers N --server-slots N     # N concurrent batches; start the server with PARALLEL=N
+python3.11 experiments/call1-batching/run_matrix.py --output OUT   # single v13 vs batched on 1, 2, 4 slots
+python3.11 -m unittest Agent.tests.test_batched_call1               # fake endpoint, real gate
+```
+
+Each run records per-request and end-to-end timings, machine load, slot and worker counts, deterministically accounted tags and merged duplicates. Results: [experiments/call1-batching](../experiments/call1-batching/README.md).
+
 ## Model-written registry entries
 
 `generate_registry_entry.py` has the local model write a registry entry's alternate

@@ -94,6 +94,17 @@ Prompt `extension-v2-docs-first-13-prefilled-coverage` adds `passage_table`, the
 
 A passage can no longer be silently skipped. The schema cannot make labels correct, tie facts to the right passages, or validate quotations; the quotation and coverage gates below still decide acceptance. `--unconstrained-output` sends the same prompt without the schema, for comparison. This llama.cpp build rejects `"items": false`, so the tuple length is fixed with `minItems`/`maxItems` instead.
 
+### Batched Call 1 (prompt v16)
+
+`batched_call1.py` keeps the bundle and gates but changes how the answer is produced:
+- **Deterministic accounting:** passages that are only a navigation or version tag (`@see`, `@since`, `@author`, `@version`, `@serial*`) are marked background, with a recorded reason.
+- **Batches:** the rest go to the model in batches of about 8. The target method's own contract is supplied as read-only context.
+- **Schema rules:** each row's facts are nested inside it. Background and unclear rows must be empty, and promise and permission rows must carry at least one fact. `@return`, `@throws` and `@exception` rows can only be promise or permission.
+- **Merge:** each fact's source is set to its row's passage. Exact duplicates within a passage are merged and recorded; the same statement from different passages is kept and counted for review.
+- **Proposal:** a final request proposes alternatives from the merged facts.
+
+This removes self-contradictory rows by construction. It cannot detect requirements labeled background; that needs a reference record.
+
 ## Guarantee coverage and duplicate proposals
 
 The current return-contract schema adds a `kind` to each extracted fact (`guarantee`, `permission`, `no_guarantee`, `undefined_condition` or `unspecified_condition`) and asks for atomic, attributed statements with applicable conditions. Each candidate must supply two distinct nonempty `outcomes` for the same valid input and context. The validator rejects missing/unknown kinds and missing, empty or textually identical outcome pairs, in addition to the existing quotation and passage-accounting checks. These structural checks do not prove that the facts are complete, that outcomes are actually different for the same input, or that either satisfies the contract. All facts remain in the downstream `required_guarantees` list as provisional source statements requiring human interpretation, including permissions and absence-of-guarantee statements; their `kind` must be retained when interpreting that list. Prior-schema results cannot pass the current expansion gate merely by having passed an older review.

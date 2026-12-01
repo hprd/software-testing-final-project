@@ -6,6 +6,7 @@
 - `PROJECT_OVERVIEW.md`: project ideas, terminology, intended end-to-end workflow, design considerations, evaluation, and general ordered to-do list. Keep this focused on intended work rather than current experiment results.
 - `HANDOFF.md`: current status, completed work, evidence, next work, limitations, directory guide, and reproduction. This is the source of truth for progress; check its date and live Git status.
 - `Agent/README.md` and `Agent/WORKFLOW.md`: prototype commands and implementation boundaries.
+- `TACC-SETUP.md`: running on TACC GPU nodes, the tool-path layout (`Agent/project_paths.py`), and the current ordered next steps.
 - [NonDex.wiki/SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md): authoritative documentation and ground truth for what the pinned NonDex can perturb, including method/path coverage, runtime scope, bypasses, and limitations. Read it before making coverage claims or selecting uncovered APIs.
 
 ## Project and evidence boundaries
