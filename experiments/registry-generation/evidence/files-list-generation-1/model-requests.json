@@ -1,0 +1,50 @@
+{
+  "budget": 10,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/batch-01/request.json",
+      "sha256": "db2c51dec3c2cf429f2370b8cebf92cfc410a795dd3e83ff5e3f6e55e915a8c2"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/batch-02/request.json",
+      "sha256": "3072b24c145de867419df4d4cf3a8ec5b03a8451636fccbc54193cac51ff6c6a"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/batch-03/request.json",
+      "sha256": "54941efe971840f92205015e0f2f4a18730417d7b4a070824d541a7f3c0044ae"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/batch-04/request.json",
+      "sha256": "b29e725d2be8c4e73d36688989e25e00c2a757a888e181cee8a5b4015dcde265"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/batch-05/request.json",
+      "sha256": "14fc4cca1f1e4bf820a4ec18f04c7c09362ec4b9b080a3a0d9d22a62b6cf986b"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/classification/proposal/request.json",
+      "sha256": "ddcf389e88cffa74d7f119334fe0bfe5f343b9e512501ae4a34d3ae6557ca7a5"
+    },
+    {
+      "stage": "implementation_assessment",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/assessment/request.json",
+      "sha256": "5d658ae8471118e93622a12269e910b0fe95bad40950f7ac654c0f30d28f5c47"
+    },
+    {
+      "stage": "generation_initial",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/generation/attempt-1/request/request.json",
+      "sha256": "5b241659081a8a7ed5b8190b0600979298488868b71723f969f02cb0345f3443"
+    },
+    {
+      "stage": "generation_repair",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/generation/attempt-2/request/request.json",
+      "sha256": "149bb5fe82a4964aff15bccfa7cf47196d6e6fd652a817833322917edbc276f0"
+    }
+  ]
+}

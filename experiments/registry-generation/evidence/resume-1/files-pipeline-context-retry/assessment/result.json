@@ -1,0 +1,19 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-13-prefilled-coverage",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "ca295451705f313e68b2dbf5a63c4a33131d8a507aced4401d6ae479175a4d4e",
+  "started_utc": "2026-12-01T10:01:39.214297+00:00",
+  "runner_sha256": "0c6b73cf8285ee6b6266bc40c748ceefbc0347e769904a23a8a1db49feae997b",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "1913b76fb63a482127a98f7355eee2f8094a78d16097f06bc1c47f62b733b756",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "788c07a9b1cc272e02c588fce2e41c09d1dd54fafa9e70302f49d5c9f564a500",
+  "classification_sha256": "8c7443a66ba26ac629e0562d7f98d87c296bea07cfde1e9188cb7df511c410ab",
+  "constrained_output": false,
+  "prompt_tokens": 15053,
+  "max_output_tokens": 4096,
+  "error": "Request exceeds configured context budget"
+}

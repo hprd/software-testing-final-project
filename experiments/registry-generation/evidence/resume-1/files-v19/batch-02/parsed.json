@@ -1,0 +1,80 @@
+{
+  "passages": [
+    {
+      "source": "doc1.p9",
+      "reason": "This passage states what the method returns, which is a guarantee of the result type and content.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The Stream describing the content of the directory",
+          "conditions": "When the method list is called on a directory path",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p10",
+      "reason": "This passage specifies an exception that may be thrown, which is a permission to throw this specific exception under certain conditions.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "The provider may optionally throw NotDirectoryException if the file could not otherwise be opened because it is not a directory",
+          "conditions": "When the file is not a directory",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p11",
+      "reason": "This passage specifies an exception that must be thrown under certain conditions, which is a guarantee of error behavior.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "IOException if an I/O error occurs when opening the directory",
+          "conditions": "When an I/O error occurs during directory opening",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p12",
+      "reason": "This passage specifies a SecurityException that may be thrown, which is a guarantee of security-related behavior.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory",
+          "conditions": "When a security manager is installed and read access needs to be checked",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc2",
+      "reason": "This passage describes general properties of Stream but does not add specific guarantees or permissions for the Files.list method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc3",
+      "reason": "This passage explains primitive specializations of streams but does not add specific guarantees or permissions for the Files.list method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc4",
+      "reason": "This passage describes how streams are lazy and how pipelines are composed, which is background information about stream behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc5",
+      "reason": "This passage discusses optimizations and side-effects in stream operations, which is background information about stream implementation details.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

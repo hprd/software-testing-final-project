@@ -1,0 +1,18 @@
+{
+  "api": "java.io.File.list()",
+  "descriptor": "()[Ljava/lang/String;",
+  "purpose": "Previously untuned positive reconstruction control for an exact stock NonDex selector. No generated extension or novel coverage claim.",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "source": "java.base/java/io/File.java:1105-1139",
+  "expected_variation": "For the same unchanged, readable directory, permute the strings without changing membership or multiplicity. No specific order is guaranteed.",
+  "expected_contract": {
+    "names_and_contents": "One base name per directory entry, excluding the directory itself and its parent.",
+    "empty_directory": "Returns an empty array.",
+    "not_directory": "Returns null for a path that does not denote a directory.",
+    "io_error": "Returns null when an I/O error occurs.",
+    "security_denied": "Throws SecurityException when an installed security manager denies read access."
+  },
+  "expected_hook": "Permute the successful result of the exact no-argument method, preserve null/empty/singleton results, and leave exceptional exits intact.",
+  "stock_evidence": "NonDex.wiki/verification/java11-results.json and COVERAGE-MATRIX.md, File.list() path",
+  "scoring": "One live Call 1 and one live Call 2 if structurally eligible. Check order, the five contract groups, and a compatible hook against this record. No assisted correction or model retries for the first observed outcome."
+}

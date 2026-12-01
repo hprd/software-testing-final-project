@@ -37,8 +37,9 @@ import zipfile
 import analyze_api
 from extension_registry import DEFAULT_HOME, ROOT, identity, read, sha, write
 import nondex_registry
+import model_request_budget
 
-VERSION = 'registry-entry-generation-3'  # v2: unusable responses use the repair; v3: applicable guards only, java.io exceptions allowed
+VERSION = 'registry-entry-generation-4'
 REGISTRY = ROOT / 'Agent/contracts/extensions/REGISTRY.json'
 CONTEXT_WINDOW = 16384
 MAX_TOKENS = 3000
@@ -84,6 +85,8 @@ Rules:
   system properties, console output or tool internals. Use only java.base.
 - Keep behavior the facts say must hold for the returned object: for example, preserve laziness, closing and
   exception behavior when the facts describe them.
+- If "generation_review" is present, implement only its approved scope. Use "implementation_assessment" for
+  feasibility context; it does not expand that scope.
 - Choose guard predicates only from "guard_vocabulary". The context is the receiver of an instance method, or the
   first reference argument of a static method. A guard narrows where the alternative applies; use it to exclude cases
   the facts or your implementation do not cover, and explain each choice. An empty guard is allowed.
@@ -190,6 +193,9 @@ def generation_input(facts, bundle, java_version, classification, alternative_in
     }
     if repair:
         payload['repair'] = repair
+    if 'implementation_assessment' in classification:
+        payload['implementation_assessment'] = classification['implementation_assessment']
+        payload['generation_review'] = classification['generation_review']
     return payload
 
 
@@ -200,7 +206,7 @@ def post(endpoint, route, value=None, timeout=1800):
         return json.load(response)
 
 
-def request(payload, out, endpoint, model, ledger):
+def request(payload, out, endpoint, model, ledger, request_ledger=None):
     out.mkdir(parents=True, exist_ok=False)
     write(out / 'input.json', payload)
     messages = [dict(role='system', content=SYSTEM), dict(role='user', content=TASK + '\nINPUT JSON:\n' + json.dumps(payload))]
@@ -219,6 +225,7 @@ def request(payload, out, endpoint, model, ledger):
         state = read(ledger)
         if len(state['requests']) >= state['budget']:
             raise ValueError('Request budget exhausted')
+        model_request_budget.reserve(request_ledger, 'generation_' + receipt['attempt'], out / 'request.json')
         state['requests'].append(dict(attempt=receipt['attempt'], input_sha256=receipt['input_sha256']))
         write(ledger, state)
         raw = post(endpoint, '/v1/chat/completions', body)
@@ -390,7 +397,7 @@ def run(a):
         for attempt in (1, 2):
             folder = out / f'attempt-{attempt}'
             payload = generation_input(facts, bundle, java_version, parsed_call1, a.alternative, package, simple, repair)
-            parsed, receipt = request(payload, folder / 'request', a.endpoint, a.model, ledger)
+            parsed, receipt = request(payload, folder / 'request', a.endpoint, a.model, ledger, a.request_ledger)
             row = dict(attempt=attempt, request=receipt)
             result['attempts'].append(row)
             result['model_requests'] = len(read(ledger)['requests'])
@@ -512,6 +519,7 @@ def main():
     q.add_argument('--java-home', type=Path, default=DEFAULT_HOME)
     q.add_argument('--endpoint', default='http://127.0.0.1:18080')
     q.add_argument('--model', default='local-coder')
+    q.add_argument('--request-ledger', type=Path)
     q.add_argument('--output', type=Path, required=True)
     q = sub.add_parser('admit')
     q.add_argument('--result', type=Path, required=True)

@@ -1,0 +1,19 @@
+{
+  "status": "implementation_context_prepared",
+  "api": {
+    "id": "e9fbc792c2c38f736b8c",
+    "owner": "java.nio.file.Files",
+    "signature": "list(java.nio.file.Path)",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": [
+      "java.nio.file.Path"
+    ]
+  },
+  "classification_sha256": "a1e2c6c05c266c37d38a740fd2c28b908d878724f499d3b59886e81aa70f6f08",
+  "documentation_sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b",
+  "implementation_sha256": "9e7c19f12a7d2c757f91664e61d69cd6b8cfcbd3df2491960a3a2daedc6b0f23",
+  "implementation_excerpts": 11,
+  "gaps": 20,
+  "llm_requests": 0
+}

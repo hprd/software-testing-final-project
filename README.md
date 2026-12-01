@@ -2,10 +2,9 @@
 
 This project explores using LLMs to automate adding Java API perturbation support to **NonDex**, with **ChaosAPI** as future work. The intended workflow identifies API usage, analyzes documentation for specification-permitted variations, generates and validates perturbations, and runs existing tests with expanded tool coverage. The aim is to reduce manual effort and expose assumptions that can cause flaky tests.
 
-- [Experiments](experiments/README.md): manual perturbations and live specification-classification pilots.
-- [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md): purpose, terminology, intended workflow, design considerations, and general roadmap.
-- [Immediate working milestone](PROJECT_OVERVIEW.md#immediate-working-milestone): shortest path to a working perturbation, with [pipeline suggestions and tool alternatives](PROJECT_OVERVIEW.md#pipeline-assessment-and-alternatives).
-- [HANDOFF.md](HANDOFF.md): current progress, latest work, limitations, directory guide, next steps, and reproduction details.
+- [Project overview](PROJECT_OVERVIEW.md) covers the research goal, pipeline design, and roadmap.
+- [Current progress and handoff](HANDOFF.md#project-standing) records what the prototype has demonstrated and what remains.
+- [Experiments](experiments/README.md) indexes the manual witnesses, reconstruction controls, and model-generated registry work.
 - [Agent/README.md](Agent/README.md): commands for the research prototype.
 - [TACC-SETUP.md](TACC-SETUP.md): running on a TACC GPU node, plus the current next steps.
 - [NonDex API support](NonDex.wiki/SUPPORTED-APIS.md): audited coverage of the pinned tool.

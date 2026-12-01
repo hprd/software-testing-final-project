@@ -1,0 +1,13 @@
+{
+  "budget": 2,
+  "requests": [
+    {
+      "attempt": "initial",
+      "input_sha256": "5d19ea4af0019fec443dae323b411484577f68528778d9bf15e0d05ab78f0e43"
+    },
+    {
+      "attempt": "repair",
+      "input_sha256": "c7e64b6e695d1253ce81db09cb26121577669e4d2842b1c844251f66813e2081"
+    }
+  ]
+}

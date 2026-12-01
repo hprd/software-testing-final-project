@@ -10,6 +10,7 @@ import datetime
 import documentation_text
 import documentation_selection
 import contract_coverage
+import model_request_budget
 
 VERSION = 'extension-v2-docs-first-13-prefilled-coverage'
 QUOTATION_RULES = '''Quote plain documentation text. Leave out HTML tags, Javadoc comment asterisks, comment markers and formatting wrappers such as {@code ...}; keep the words inside them. For a link, use its visible label. Write decoded characters, such as & instead of &amp;. Line breaks, indentation and spacing do not matter. Copy a short continuous passage, keeping its words, capitalization and punctuation. Do not paraphrase, skip words or insert ellipses. Keep literal symbols that are part of the text, such as <clinit>, List<T> and multiplication asterisks. The documentation supplied below is already rendered as plain text.'''
@@ -265,6 +266,7 @@ def main():
     p.add_argument('--timeout', type=int, default=900)
     p.add_argument('--context-window', type=int, default=16384)
     p.add_argument('--max-output-tokens', type=int, default=4096)
+    p.add_argument('--request-ledger', type=Path)
     p.add_argument('--unconstrained-output', action='store_true', help='Call 1 without the v13 response schema (for comparison)')
     a = p.parse_args()
     if bool(a.implementation) != bool(a.classification): p.error('Implementation and classification must be supplied together')
@@ -294,8 +296,6 @@ def main():
         if a.reviewed_input:
             review = previous['development_review']
             payload['development_review'] = {k: review[k] for k in ('reviewer', 'scope', 'corrections')}
-            payload['original_model_classification'] = json.loads(
-                (a.classification.parent / review['original_classification']).read_text())['parsed']
     out = a.output;out.mkdir(parents=True, exist_ok=False)
     record = {'stage':stage, 'prompt_version':VERSION, 'status':'in_progress', 'model':a.model,
               'documentation_sha256':sha(a.documentation),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -307,6 +307,7 @@ def main():
     if a.reviewed_input:
         record['candidate_origin'] = 'reviewed_development_input'
         record['candidate_schema'] = 'legacy_reviewed_replay' if a.legacy_reviewed_schema else 'typed_facts_two_outcomes'
+        record['original_classification_sha256'] = review['original_classification_sha256']
     write(out/'result.json', record)
     source_map = {model['id']: original for model, original in model_entries(bundle['documentation'])}
     if implementation:
@@ -330,6 +331,7 @@ def main():
         tokens=request('/tokenize',{'content':rendered['prompt'],'parse_special':True,'add_special':False})
         record['prompt_tokens']=len(tokens['tokens']);record['max_output_tokens']=a.max_output_tokens
         if record['prompt_tokens']+a.max_output_tokens+64>a.context_window:raise ValueError('Request exceeds configured context budget')
+        model_request_budget.reserve(a.request_ledger, stage, out/'request.json')
         record['model_requests']=1;write(out/'result.json',record)
         raw=request('/v1/chat/completions',body);write(out/'response.json',raw)
         if raw['choices'][0].get('finish_reason')!='stop':raise ValueError('Incomplete/truncated model response')

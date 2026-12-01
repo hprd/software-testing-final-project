@@ -1,0 +1,20 @@
+{
+  "budget": 10,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/classification/request.json",
+      "sha256": "c88b0e969ece36c5ab901e4abbfc8e4d847f7d52541ed8134a02d0de6bd1f414"
+    },
+    {
+      "stage": "implementation_assessment",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/assessment/request.json",
+      "sha256": "61cfc73419cbcfac3f00d58509a73a9290b8a1756dc7aeba2538db0036b7958f"
+    },
+    {
+      "stage": "generation_initial",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/generation/attempt-1/request/request.json",
+      "sha256": "577304286c9100100f120b986f4bf673b3c4a53b23d331c4c7356df6b57adab5"
+    }
+  ]
+}

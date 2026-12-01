@@ -1,0 +1,59 @@
+{
+  "passages": [
+    {
+      "source": "doc14.p1",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains how Path.resolve works, which is unrelated to the Stream returned by Files.list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p2",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains how Path.resolve works in various cases, which is unrelated to the Stream returned by Files.list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p3",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains the parameter for Path.resolve, which is unrelated to Files.list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p4",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains what Path.resolve returns, which is unrelated to Files.list.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "the path to resolve against this path",
+          "conditions": "when calling resolve method on a Path object",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc15",
+      "reason": "This passage defines IOException but does not directly apply to the contract of Files.list. It explains what IOException means in general, which is unrelated to Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p1",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains SecurityManager.checkRead, which is only mentioned in the context of Files.list as a potential exception.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p2",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains how SecurityManager.checkRead works internally, which is unrelated to Files.list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p3",
+      "reason": "This passage describes a related method's behavior but does not directly apply to the contract of Files.list. It explains how to properly override SecurityManager.checkRead, which is unrelated to Files.list.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

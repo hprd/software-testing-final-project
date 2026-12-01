@@ -1,0 +1,755 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-19-batched-source-spans",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b",
+  "runner_sha256": "30f7a6cff3db7502e9189e3b6b7058480456fefe0bd5de1d4fc7e0b8fb33f11e",
+  "analyzer_sha256": "0c6b73cf8285ee6b6266bc40c748ceefbc0347e769904a23a8a1db49feae997b",
+  "batch_size": 8,
+  "batches": 5,
+  "workers": 1,
+  "server_slots": 1,
+  "passages": 44,
+  "deterministic_background": [
+    "doc1.p13",
+    "doc1.p14",
+    "doc14.p5",
+    "doc16.p7"
+  ],
+  "forced_contract_tags": [
+    "doc1.p10",
+    "doc1.p11",
+    "doc1.p12",
+    "doc1.p9",
+    "doc14.p4",
+    "doc16.p5",
+    "doc16.p6",
+    "doc17.p3",
+    "doc18.p2"
+  ],
+  "loadavg_start": [
+    3.45,
+    2.18,
+    1.55
+  ],
+  "semantic_validation": "not_established",
+  "started_utc": "2026-12-01T11:09:08.111198+00:00",
+  "forced_contract_prose": [
+    "doc1.p1",
+    "doc1.p2",
+    "doc1.p3",
+    "doc1.p4",
+    "doc1.p5",
+    "doc1.p6"
+  ],
+  "batch_phase_seconds": 30.65,
+  "merged_exact_duplicates": [],
+  "same_statement_across_passages": {
+    "the returned stream contains a reference to an open directory": [
+      "doc1.p4",
+      "doc11"
+    ],
+    "the directory is closed by closing the stream": [
+      "doc1.p4",
+      "doc11"
+    ]
+  },
+  "proposal_seconds": 5.89,
+  "total_seconds": 36.54,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "Return a lazily populated Stream, the elements of which are the entries in the directory",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p1",
+        "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The listing is not recursive",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p1",
+        "quote": "The listing is not recursive."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p2",
+        "quote": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Some file systems maintain special links to the directory itself and the directory's parent directory",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p2",
+        "quote": "Some file systems maintain special links to the directory itself and the directory's parent directory."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Entries representing these links are not included",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p2",
+        "quote": "Entries representing these links are not included."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The stream is weakly consistent",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p3",
+        "quote": "The stream is weakly consistent."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "It is thread safe but does not freeze the directory while iterating",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p3",
+        "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      },
+      {
+        "kind": "permission",
+        "promise": "it may (or may not) reflect updates to the directory that occur after returning from this method",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p3",
+        "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned stream contains a reference to an open directory",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p4",
+        "quote": "The returned stream contains a reference to an open directory."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The directory is closed by closing the stream",
+        "conditions": "When the method is invoked with a valid directory path",
+        "source": "doc1.p4",
+        "quote": "The directory is closed by closing the stream."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+        "conditions": "When the method is invoked with a valid directory path and the stream is closed",
+        "source": "doc1.p5",
+        "quote": "Operating on a closed stream behaves as if the end of stream has been reached."
+      },
+      {
+        "kind": "permission",
+        "promise": "one or more elements may be returned after the stream has been closed",
+        "conditions": "When the method is invoked with a valid directory path and the stream is closed",
+        "source": "doc1.p5",
+        "quote": "Due to read-ahead, one or more elements may be returned after the stream has been closed."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place",
+        "conditions": "When an IOException occurs during directory access after method return",
+        "source": "doc1.p6",
+        "quote": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The Stream describing the content of the directory",
+        "conditions": "When the method list is called on a directory path",
+        "source": "doc1.p9",
+        "quote": "@return The Stream describing the content of the directory"
+      },
+      {
+        "kind": "permission",
+        "promise": "The provider may optionally throw NotDirectoryException if the file could not otherwise be opened because it is not a directory",
+        "conditions": "When the file is not a directory",
+        "source": "doc1.p10",
+        "quote": "@throws NotDirectoryException if the file could not otherwise be opened because it is not a directory (optional specific exception)"
+      },
+      {
+        "kind": "guarantee",
+        "promise": "IOException if an I/O error occurs when opening the directory",
+        "conditions": "When an I/O error occurs during directory opening",
+        "source": "doc1.p11",
+        "quote": "@throws IOException if an I/O error occurs when opening the directory"
+      },
+      {
+        "kind": "guarantee",
+        "promise": "SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory",
+        "conditions": "When the default provider is used and a security manager is installed",
+        "source": "doc1.p12",
+        "quote": "@throws SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned stream contains a reference to an open directory",
+        "conditions": "The stream is returned by Files.list(java.nio.file.Path)",
+        "source": "doc11",
+        "quote": "Generally, only streams whose source is an IO channel, such as those returned by Files#lines(Path), will require closing."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The directory is closed by closing the stream",
+        "conditions": "The stream is returned by Files.list(java.nio.file.Path)",
+        "source": "doc11",
+        "quote": "Generally, only streams whose source is an IO channel, such as those returned by Files#lines(Path), will require closing."
+      },
+      {
+        "kind": "permission",
+        "promise": "the resulting path",
+        "conditions": "when resolving a path against another path",
+        "source": "doc14.p4",
+        "quote": "@return the resulting path"
+      },
+      {
+        "kind": "permission",
+        "promise": "The SecurityManager.checkRead method may throw a SecurityException if the calling thread does not have permission to access the specified file",
+        "conditions": "When checkRead is invoked as part of security checks for directory access",
+        "source": "doc16.p5",
+        "quote": "@exception SecurityException if the calling thread does not have permission to access the specified file."
+      },
+      {
+        "kind": "permission",
+        "promise": "The SecurityManager.checkRead method may throw a NullPointerException if the file argument is null",
+        "conditions": "When the file argument passed to checkRead is null",
+        "source": "doc16.p6",
+        "quote": "@exception NullPointerException if the file argument is null."
+      },
+      {
+        "kind": "permission",
+        "promise": "The Path.isAbsolute() method returns true if, and only if, this path is absolute",
+        "conditions": "When calling isAbsolute() on a Path object",
+        "source": "doc17.p3",
+        "quote": "@return true if, and only if, this path is absolute"
+      },
+      {
+        "kind": "permission",
+        "promise": "The Path.getRoot() method returns a path representing the root component of this path, or null",
+        "conditions": "When calling getRoot() on a Path object",
+        "source": "doc18.p2",
+        "quote": "@return a path representing the root component of this path, or null"
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of elements in the returned Stream",
+        "conditions": "Same valid directory path input, with same directory contents and state",
+        "outcomes": [
+          "Stream containing Path objects representing files 'file1.txt', 'file2.txt', 'file3.txt' in that order",
+          "Stream containing Path objects representing files 'file2.txt', 'file1.txt', 'file3.txt' in that order"
+        ],
+        "preserves": [
+          "The stream is lazily populated",
+          "The listing is not recursive",
+          "Entries representing special links to the directory itself and its parent are not included",
+          "The elements of the stream are Path objects obtained by resolving the name of the directory entry against dir",
+          "The stream is weakly consistent",
+          "It is thread safe but does not freeze the directory while iterating"
+        ],
+        "why_allowed": "The documentation does not specify an order for the elements in the returned Stream. The Stream interface allows for lazy evaluation and does not guarantee ordering unless explicitly stated.",
+        "source": "",
+        "quote": ""
+      },
+      {
+        "behavior": "Whether or not the stream reflects directory updates that occur after the method returns",
+        "conditions": "Same valid directory path input, with same directory contents and state",
+        "outcomes": [
+          "Stream does not reflect any updates to the directory that occurred after the method returned",
+          "Stream reflects some or all updates to the directory that occurred after the method returned"
+        ],
+        "preserves": [
+          "The stream is weakly consistent",
+          "It is thread safe but does not freeze the directory while iterating",
+          "The listing is not recursive",
+          "Return a lazily populated Stream, the elements of which are the entries in the directory"
+        ],
+        "why_allowed": "The documentation explicitly states that the stream may or may not reflect updates to the directory that occur after returning from this method. This is a direct permission for alternative behaviors.",
+        "source": "doc1.p3",
+        "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "permission",
+        "facts": [
+          1,
+          2
+        ],
+        "reason": "This passage describes the basic behavior of the method, stating what kind of Stream is returned and that it contains directory entries. This is a background description of functionality."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "permission",
+        "facts": [
+          3,
+          4,
+          5
+        ],
+        "reason": "This passage explains how the elements of the stream are constructed and mentions special links that are excluded. This is background information about implementation details."
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "permission",
+        "facts": [
+          6,
+          7,
+          8
+        ],
+        "reason": "This passage describes thread safety and consistency properties of the returned stream. This is background information about behavior."
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "permission",
+        "facts": [
+          9,
+          10
+        ],
+        "reason": "This passage describes resource management behavior of the returned stream. This is background information about implementation details."
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "permission",
+        "facts": [
+          11,
+          12
+        ],
+        "reason": "This passage describes behavior when operating on a closed stream. This is background information about implementation details."
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "permission",
+        "facts": [
+          13
+        ],
+        "reason": "This passage describes how exceptions are handled when accessing the directory. This is background information about implementation details."
+      },
+      {
+        "source": "doc1.p7",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides a usage recommendation for proper resource management. This is background information about best practices."
+      },
+      {
+        "source": "doc1.p8",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage documents the parameter of the method. This is background information about input requirements."
+      },
+      {
+        "source": "doc1.p9",
+        "kind": "promise",
+        "facts": [
+          14
+        ],
+        "reason": "This passage states a clear requirement about the return value of the method."
+      },
+      {
+        "source": "doc1.p10",
+        "kind": "permission",
+        "facts": [
+          15
+        ],
+        "reason": "This passage specifies an exception that may be thrown, which is explicitly allowed."
+      },
+      {
+        "source": "doc1.p11",
+        "kind": "promise",
+        "facts": [
+          16
+        ],
+        "reason": "This passage specifies an exception that must be thrown under certain conditions."
+      },
+      {
+        "source": "doc1.p12",
+        "kind": "promise",
+        "facts": [
+          17
+        ],
+        "reason": "This passage specifies a SecurityException that must be thrown under certain conditions."
+      },
+      {
+        "source": "doc1.p13",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/version tag; accounted deterministically (no requirement)"
+      },
+      {
+        "source": "doc1.p14",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/version tag; accounted deterministically (no requirement)"
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides general information about Stream but does not directly specify behavior of Files.list."
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains primitive specializations of streams but does not directly relate to Files.list's behavior."
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage describes general stream pipeline behavior, not specific to Files.list."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses optimizations and side-effects in streams but does not directly specify Files.list's behavior."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains the fundamental difference between collections and streams, but does not contain specific guarantees or permissions about the Files.list API behavior."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses how stream pipelines behave when the source is modified concurrently, which is relevant to the thread safety and weak consistency of Files.list but not directly guaranteed or permitted by the method itself."
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses behavioral parameters for stream operations, but does not contain specific guarantees or permissions about the Files.list API behavior."
+      },
+      {
+        "source": "doc9",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage states that stream parameters must be non-null, which is a general constraint on stream usage and not specific to Files.list's behavior."
+      },
+      {
+        "source": "doc10",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains that streams should only be operated on once, but does not directly apply to the Files.list API's behavior or guarantees."
+      },
+      {
+        "source": "doc11",
+        "kind": "promise",
+        "facts": [
+          18,
+          19
+        ],
+        "reason": "This passage discusses stream closing behavior and resource management, which is relevant to Files.list since it returns a stream that must be closed to release the directory handle. The passage explicitly states that streams returned by Files.lines(Path) require closing, and implies similar behavior for Files.list."
+      },
+      {
+        "source": "doc12",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses execution mode of streams but does not contain specific guarantees or permissions about the Files.list API behavior."
+      },
+      {
+        "source": "doc13",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides a generic type parameter description for Stream, which is not directly relevant to the Files.list API's specific guarantees or permissions."
+      },
+      {
+        "source": "doc14.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage describes a method that resolves paths, but does not directly relate to the behavior of Files.list. It is background information."
+      },
+      {
+        "source": "doc14.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains how path resolution works in general, which is not directly relevant to the specific behavior of Files.list. It is background information."
+      },
+      {
+        "source": "doc14.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "This describes a parameter for path resolution and does not apply to Files.list's contract. It is background information."
+      },
+      {
+        "source": "doc14.p4",
+        "kind": "permission",
+        "facts": [
+          20
+        ],
+        "reason": "This describes the return value of path resolution, which is unrelated to Files.list. It is background information."
+      },
+      {
+        "source": "doc14.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/version tag; accounted deterministically (no requirement)"
+      },
+      {
+        "source": "doc15",
+        "kind": "background",
+        "facts": [],
+        "reason": "This defines IOException, which is mentioned in the Files.list contract but not directly described by this passage. It is background information."
+      },
+      {
+        "source": "doc16.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "This describes a security check that may be invoked during file access, which relates to the SecurityException in Files.list's contract. It is background information."
+      },
+      {
+        "source": "doc16.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This explains how the security manager checks read access, which is related to the SecurityException in Files.list but not directly stated in this passage. It is background information."
+      },
+      {
+        "source": "doc16.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "This describes how to properly override a security check, which is related to the SecurityException in Files.list but not directly stated in this passage. It is background information."
+      },
+      {
+        "source": "doc16.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains the parameter of checkRead but does not directly relate to Files.list behavior or its guarantees/permissions."
+      },
+      {
+        "source": "doc16.p5",
+        "kind": "permission",
+        "facts": [
+          21
+        ],
+        "reason": "This passage describes an exception thrown by checkRead, which is related to security checks but not directly about the Files.list API's behavior."
+      },
+      {
+        "source": "doc16.p6",
+        "kind": "permission",
+        "facts": [
+          22
+        ],
+        "reason": "This passage describes a null check in SecurityManager.checkRead, which is not directly relevant to Files.list's behavior."
+      },
+      {
+        "source": "doc16.p7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/version tag; accounted deterministically (no requirement)"
+      },
+      {
+        "source": "doc17.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage defines what isAbsolute() means but does not directly impact Files.list's behavior or guarantees."
+      },
+      {
+        "source": "doc17.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This explains the meaning of an absolute path, which is background information and not a guarantee or permission for Files.list."
+      },
+      {
+        "source": "doc17.p3",
+        "kind": "permission",
+        "facts": [
+          23
+        ],
+        "reason": "This states that isAbsolute() returns true if and only if the path is absolute. This is background information about Path.isAbsolute()."
+      },
+      {
+        "source": "doc18.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "This describes the behavior of getRoot(), which is background information about Path.getRoot()."
+      },
+      {
+        "source": "doc18.p2",
+        "kind": "permission",
+        "facts": [
+          24
+        ],
+        "reason": "This states what getRoot() returns, which is background information."
+      }
+    ]
+  },
+  "error": "Incomplete contract coverage: Required guarantee/condition evidence omitted: lazy_nonrecursive_entries; Required guarantee/condition evidence omitted: paths_resolved_against_directory; Required guarantee/condition evidence omitted: special_links_excluded; Required guarantee/condition evidence omitted: close_propagation; Required guarantee/condition evidence omitted: closed_stream_end; Required guarantee/condition evidence omitted: traversal_io_exception",
+  "loadavg_end": [
+    2.75,
+    2.16,
+    1.57
+  ],
+  "requests": [
+    {
+      "label": "batch-01",
+      "max_tokens": 2048,
+      "prompt_tokens": 2205,
+      "start": 1796123348.1602743,
+      "end": 1796123357.9760537,
+      "wall_seconds": 9.82,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1184,
+        "prompt_tokens": 2205,
+        "total_tokens": 3389,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2205,
+        "prompt_ms": 775.549,
+        "prompt_per_token_ms": 0.3517229024943311,
+        "prompt_per_second": 2843.1472415024714,
+        "predicted_n": 1184,
+        "predicted_ms": 9023.978,
+        "predicted_per_token_ms": 7.628045646661031,
+        "predicted_per_second": 131.09517775863372
+      }
+    },
+    {
+      "label": "batch-02",
+      "max_tokens": 2048,
+      "prompt_tokens": 2709,
+      "start": 1796123358.0183723,
+      "end": 1796123363.4071746,
+      "wall_seconds": 5.39,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 622,
+        "prompt_tokens": 2709,
+        "total_tokens": 3331,
+        "prompt_tokens_details": {
+          "cached_tokens": 1022
+        }
+      },
+      "timings": {
+        "cache_n": 1022,
+        "prompt_n": 1687,
+        "prompt_ms": 582.123,
+        "prompt_per_token_ms": 0.3450640189685833,
+        "prompt_per_second": 2898.012962896157,
+        "predicted_n": 622,
+        "predicted_ms": 4734.821,
+        "predicted_per_token_ms": 7.624510466988728,
+        "predicted_per_second": 131.15596133412436
+      }
+    },
+    {
+      "label": "batch-03",
+      "max_tokens": 2048,
+      "prompt_tokens": 3037,
+      "start": 1796123363.4790897,
+      "end": 1796123368.680762,
+      "wall_seconds": 5.2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 599,
+        "prompt_tokens": 3037,
+        "total_tokens": 3636,
+        "prompt_tokens_details": {
+          "cached_tokens": 1574
+        }
+      },
+      "timings": {
+        "cache_n": 1574,
+        "prompt_n": 1463,
+        "prompt_ms": 515.663,
+        "prompt_per_token_ms": 0.35246958304853043,
+        "prompt_per_second": 2837.124245873759,
+        "predicted_n": 599,
+        "predicted_ms": 4609.98,
+        "predicted_per_token_ms": 7.708996655518394,
+        "predicted_per_second": 129.71856710875102
+      }
+    },
+    {
+      "label": "batch-04",
+      "max_tokens": 2048,
+      "prompt_tokens": 2698,
+      "start": 1796123368.7240665,
+      "end": 1796123373.0817528,
+      "wall_seconds": 4.36,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 525,
+        "prompt_tokens": 2698,
+        "total_tokens": 3223,
+        "prompt_tokens_details": {
+          "cached_tokens": 1899
+        }
+      },
+      "timings": {
+        "cache_n": 1899,
+        "prompt_n": 799,
+        "prompt_ms": 335.794,
+        "prompt_per_token_ms": 0.42026783479349183,
+        "prompt_per_second": 2379.435010750639,
+        "predicted_n": 525,
+        "predicted_ms": 4006.292,
+        "predicted_per_token_ms": 7.645595419847328,
+        "predicted_per_second": 130.7942606280321
+      }
+    },
+    {
+      "label": "batch-05",
+      "max_tokens": 2048,
+      "prompt_tokens": 2567,
+      "start": 1796123373.133994,
+      "end": 1796123378.7613864,
+      "wall_seconds": 5.63,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 685,
+        "prompt_tokens": 2567,
+        "total_tokens": 3252,
+        "prompt_tokens_details": {
+          "cached_tokens": 1900
+        }
+      },
+      "timings": {
+        "cache_n": 1900,
+        "prompt_n": 667,
+        "prompt_ms": 318.026,
+        "prompt_per_token_ms": 0.47680059970014993,
+        "prompt_per_second": 2097.3127983246654,
+        "predicted_n": 685,
+        "predicted_ms": 5295.537,
+        "predicted_per_token_ms": 7.742013157894737,
+        "predicted_per_second": 129.16537076409813
+      }
+    },
+    {
+      "label": "proposal",
+      "max_tokens": 2048,
+      "prompt_tokens": 6226,
+      "start": 1796123378.8142452,
+      "end": 1796123384.656821,
+      "wall_seconds": 5.84,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 493,
+        "prompt_tokens": 6226,
+        "total_tokens": 6719,
+        "prompt_tokens_details": {
+          "cached_tokens": 202
+        }
+      },
+      "timings": {
+        "cache_n": 202,
+        "prompt_n": 6024,
+        "prompt_ms": 1819.502,
+        "prompt_per_token_ms": 0.3020421646746348,
+        "prompt_per_second": 3310.7960310018893,
+        "predicted_n": 493,
+        "predicted_ms": 3946.017,
+        "predicted_per_token_ms": 8.02035975609756,
+        "predicted_per_second": 124.68268636450375
+      }
+    }
+  ],
+  "model_requests": 6
+}

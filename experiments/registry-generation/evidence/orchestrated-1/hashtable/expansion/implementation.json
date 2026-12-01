@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "api": {
+    "id": "0c02b6f6f84325ac3625",
+    "owner": "java.util.Hashtable",
+    "signature": "keys()",
+    "kind": "method_invocation",
+    "method_name": "keys",
+    "parameter_types": []
+  },
+  "status": "extracted_with_gaps",
+  "documentation": [
+    {
+      "id": "6c5254a6c631b9fbed712b83",
+      "kind": "javadoc",
+      "symbol": "public synchronized Enumeration<K> keys()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 260,
+      "end_line": 271,
+      "sha256": "ea73337d0e2287643162e38ecae6f472e5f46d8ef9b51e4656600f39241da8f0",
+      "text": "    /**\n     * Returns an enumeration of the keys in this hashtable.\n     * Use the Enumeration methods on the returned object to fetch the keys\n     * sequentially. If the hashtable is structurally modified while enumerating\n     * over the keys then the results of enumerating are undefined.\n     *\n     * @return  an enumeration of the keys in this hashtable.\n     * @see     Enumeration\n     * @see     #elements()\n     * @see     #keySet()\n     * @see     Map\n     */"
+    },
+    {
+      "id": "f13d545943408fb90b77a324",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 34,
+      "end_line": 134,
+      "sha256": "eeac619dffb7091164feae680af48faeb47f821ed5158719c51695c7eafa0541",
+      "text": "/**\n * This class implements a hash table, which maps keys to values. Any\n * non-{@code null} object can be used as a key or as a value. <p>\n *\n * To successfully store and retrieve objects from a hashtable, the\n * objects used as keys must implement the {@code hashCode}\n * method and the {@code equals} method. <p>\n *\n * An instance of {@code Hashtable} has two parameters that affect its\n * performance: <i>initial capacity</i> and <i>load factor</i>.  The\n * <i>capacity</i> is the number of <i>buckets</i> in the hash table, and the\n * <i>initial capacity</i> is simply the capacity at the time the hash table\n * is created.  Note that the hash table is <i>open</i>: in the case of a \"hash\n * collision\", a single bucket stores multiple entries, which must be searched\n * sequentially.  The <i>load factor</i> is a measure of how full the hash\n * table is allowed to get before its capacity is automatically increased.\n * The initial capacity and load factor parameters are merely hints to\n * the implementation.  The exact details as to when and whether the rehash\n * method is invoked are implementation-dependent.<p>\n *\n * Generally, the default load factor (.75) offers a good tradeoff between\n * time and space costs.  Higher values decrease the space overhead but\n * increase the time cost to look up an entry (which is reflected in most\n * {@code Hashtable} operations, including {@code get} and {@code put}).<p>\n *\n * The initial capacity controls a tradeoff between wasted space and the\n * need for {@code rehash} operations, which are time-consuming.\n * No {@code rehash} operations will <i>ever</i> occur if the initial\n * capacity is greater than the maximum number of entries the\n * {@code Hashtable} will contain divided by its load factor.  However,\n * setting the initial capacity too high can waste space.<p>\n *\n * If many entries are to be made into a {@code Hashtable},\n * creating it with a sufficiently large capacity may allow the\n * entries to be inserted more efficiently than letting it perform\n * automatic rehashing as needed to grow the table. <p>\n *\n * This example creates a hashtable of numbers. It uses the names of\n * the numbers as keys:\n * <pre>   {@code\n *   Hashtable<String, Integer> numbers\n *     = new Hashtable<String, Integer>();\n *   numbers.put(\"one\", 1);\n *   numbers.put(\"two\", 2);\n *   numbers.put(\"three\", 3);}</pre>\n *\n * <p>To retrieve a number, use the following code:\n * <pre>   {@code\n *   Integer n = numbers.get(\"two\");\n *   if (n != null) {\n *     System.out.println(\"two = \" + n);\n *   }}</pre>\n *\n * <p>The iterators returned by the {@code iterator} method of the collections\n * returned by all of this class's \"collection view methods\" are\n * <em>fail-fast</em>: if the Hashtable is structurally modified at any time\n * after the iterator is created, in any way except through the iterator's own\n * {@code remove} method, the iterator will throw a {@link\n * ConcurrentModificationException}.  Thus, in the face of concurrent\n * modification, the iterator fails quickly and cleanly, rather than risking\n * arbitrary, non-deterministic behavior at an undetermined time in the future.\n * The Enumerations returned by Hashtable's {@link #keys keys} and\n * {@link #elements elements} methods are <em>not</em> fail-fast; if the\n * Hashtable is structurally modified at any time after the enumeration is\n * created then the results of enumerating are undefined.\n *\n * <p>Note that the fail-fast behavior of an iterator cannot be guaranteed\n * as it is, generally speaking, impossible to make any hard guarantees in the\n * presence of unsynchronized concurrent modification.  Fail-fast iterators\n * throw {@code ConcurrentModificationException} on a best-effort basis.\n * Therefore, it would be wrong to write a program that depended on this\n * exception for its correctness: <i>the fail-fast behavior of iterators\n * should be used only to detect bugs.</i>\n *\n * <p>As of the Java 2 platform v1.2, this class was retrofitted to\n * implement the {@link Map} interface, making it a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n *\n * Java Collections Framework</a>.  Unlike the new collection\n * implementations, {@code Hashtable} is synchronized.  If a\n * thread-safe implementation is not needed, it is recommended to use\n * {@link HashMap} in place of {@code Hashtable}.  If a thread-safe\n * highly-concurrent implementation is desired, then it is recommended\n * to use {@link java.util.concurrent.ConcurrentHashMap} in place of\n * {@code Hashtable}.\n *\n * @param <K> the type of keys maintained by this map\n * @param <V> the type of mapped values\n *\n * @author  Arthur van Hoff\n * @author  Josh Bloch\n * @author  Neal Gafter\n * @see     Object#equals(java.lang.Object)\n * @see     Object#hashCode()\n * @see     Hashtable#rehash()\n * @see     Collection\n * @see     Map\n * @see     HashMap\n * @see     TreeMap\n * @since 1.0\n */"
+    },
+    {
+      "id": "79adf55d054b468e7420a604",
+      "kind": "javadoc",
+      "symbol": "public static Enumeration<T> emptyEnumeration()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Collections.java",
+      "start_line": 4264,
+      "end_line": 4280,
+      "sha256": "8d72b35594af494df1fea13417ec663efc2b17409fe6f9026d09838bca221cd7",
+      "text": "    /**\n     * Returns an enumeration that has no elements.  More precisely,\n     *\n     * <ul>\n     * <li>{@link Enumeration#hasMoreElements hasMoreElements} always\n     * returns {@code false}.</li>\n     * <li> {@link Enumeration#nextElement nextElement} always throws\n     * {@link NoSuchElementException}.</li>\n     * </ul>\n     *\n     * <p>Implementations of this method are permitted, but not\n     * required, to return the same object from multiple invocations.\n     *\n     * @param  <T> the class of the objects in the enumeration\n     * @return an empty enumeration\n     * @since 1.7\n     */"
+    },
+    {
+      "id": "44783217506ed328c3c70135",
+      "kind": "javadoc",
+      "symbol": "java.util.Hashtable.Enumerator",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 1430,
+      "end_line": 1436,
+      "sha256": "33af0a56be45fb1d7af597b37567196368904a91f6c9262da97cb7049c7dab6b",
+      "text": "    /**\n     * A hashtable enumerator class.  This class implements both the\n     * Enumeration and Iterator interfaces, but individual instances\n     * can be created with the Iterator methods disabled.  This is necessary\n     * to avoid unintentionally increasing the capabilities granted a user\n     * by passing an Enumeration.\n     */"
+    },
+    {
+      "id": "cdceb96c8f5d64367a8accc9",
+      "kind": "javadoc",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 147,col 5)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 144,
+      "end_line": 146,
+      "sha256": "bf8c9d15ee20823a1014769c06d5501172426d1bee66d79d572d90b8a614ce60",
+      "text": "    /**\n     * The total number of entries in the hash table.\n     */"
+    }
+  ],
+  "implementation": [
+    {
+      "id": "b2c90471e142ca191f7cdffd",
+      "kind": "method",
+      "symbol": "public synchronized Enumeration<K> keys()",
+      "reason": "Selected entry or dependency at depth 0",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 272,
+      "end_line": 274,
+      "sha256": "5935d893564c8de28304349a649b9b6da4aeb04165b1ea8652b16788a928a9a2",
+      "text": "    public synchronized Enumeration<K> keys() {\n        return this.<K>getEnumeration(KEYS);\n    }"
+    },
+    {
+      "id": "0efa1f82d55a0cf07f573443",
+      "kind": "method",
+      "symbol": "private Enumeration<T> getEnumeration(int type)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 618,
+      "end_line": 624,
+      "sha256": "bf96d0335f9b41e5a427c1ff369f15f56c738d94fa657f1187b8ae3f2b4809e5",
+      "text": "    private <T> Enumeration<T> getEnumeration(int type) {\n        if (count == 0) {\n            return Collections.emptyEnumeration();\n        } else {\n            return new Enumerator<>(type, false);\n        }\n    }"
+    },
+    {
+      "id": "1c6235944d81cae3fadb7522",
+      "kind": "field",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 1426,col 5)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 1426,
+      "end_line": 1426,
+      "sha256": "2f772165812203ad4d45638a35d6e761d671cf9928ab9bc2fbce144e5718d58b",
+      "text": "    private static final int KEYS = 0;"
+    },
+    {
+      "id": "5bcb374a02f30e261b028751",
+      "kind": "method",
+      "symbol": "public static Enumeration<T> emptyEnumeration()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Collections.java",
+      "start_line": 4281,
+      "end_line": 4284,
+      "sha256": "c99c94d9c8c0be7bd33803e70faa609a3212259ea8743e254047ff7ee1e78a0d",
+      "text": "    @SuppressWarnings(\"unchecked\")\n    public static <T> Enumeration<T> emptyEnumeration() {\n        return (Enumeration<T>) EmptyEnumeration.EMPTY_ENUMERATION;\n    }"
+    },
+    {
+      "id": "2e993d9d24f2c4dce3dce127",
+      "kind": "method",
+      "symbol": " Enumerator(int type, boolean iterator)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 1457,
+      "end_line": 1460,
+      "sha256": "eb6443993d3e2f61456f91c0316f575c29100d4c105e1bff6f716e0b1a196e58",
+      "text": "        Enumerator(int type, boolean iterator) {\n            this.type = type;\n            this.iterator = iterator;\n        }"
+    },
+    {
+      "id": "f30fa0f6fbdc4640baee0e21",
+      "kind": "field",
+      "symbol": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 147,col 5)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Hashtable.java",
+      "start_line": 147,
+      "end_line": 147,
+      "sha256": "52cbea0ac3709d1dc7d45ff1e7a77c5eee54acf58534e651d064ab01b2874598",
+      "text": "    private transient int count;"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 272,col 5)",
+      "target": "java.util.Hashtable.getEnumeration(int)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 272,col 5)",
+      "target": "java.util.Hashtable.KEYS",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 618,col 5)",
+      "target": "java.util.Collections.emptyEnumeration()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 618,col 5)",
+      "target": "java.util.Hashtable.Enumerator.Enumerator(int, boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 618,col 5)",
+      "target": "java.util.Hashtable.count",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Collections.java:(line 4281,col 5)",
+      "target": "java.util.Collections.EmptyEnumeration.EMPTY_ENUMERATION",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 1457,col 9)",
+      "target": "java.util.Hashtable.Enumerator.type",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-hashtable-2/preparation/source-archives/0/java.base/java/util/Hashtable.java:(line 1457,col 9)",
+      "target": "java.util.Hashtable.Enumerator.iterator",
+      "status": "field_source"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "method_javadoc_absent",
+      "symbol": "private Enumeration<T> getEnumeration(int type)",
+      "reason": "Inherited/linked contracts may still apply"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Collections.EmptyEnumeration.EMPTY_ENUMERATION",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Hashtable.Enumerator.type",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Hashtable.Enumerator.iterator",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "contract_closure_unverified",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Linked/inherited/interface contracts are not automatically expanded"
+    },
+    {
+      "kind": "runtime_dispatch_unverified",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Static resolution does not establish every receiver/provider implementation"
+    },
+    {
+      "kind": "returned_object_behavior_unverified",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Returned-object and callback methods are not automatically selected"
+    },
+    {
+      "kind": "field_resolution_best_effort",
+      "symbol": "java.util.Hashtable.keys()",
+      "reason": "Only source-resolvable field references collected; declarations and initializers may be incomplete"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 80000,
+    "nodes": 6,
+    "included_chars": 7098
+  },
+  "selection_policy": "root_return_path",
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "implementation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "provenance": {
+    "documentation_sha256": "ebed895240335dea8f63ad5b67866ffad6e489728b63aa6ab6b81591a226586f",
+    "classification_sha256": "75c676290f2f6d3b67b940b1a419ddaf452a5c2f6da59c7c4ed1d6f0c40c2418",
+    "backend_sources": {
+      "ApiDocumentation.java": "0f8333b3089f9d271efeef78f8429815a06b7020c423b4dddbb2e7c47320b153",
+      "ApiContext.java": "5c9e7ad37b191669ed1ca9bcae0fd6dbf3b91502f21c4a5594ebb2592442c830"
+    },
+    "scope": "Research expansion after provisional classification; not external contract approval",
+    "candidate_origin": "reviewed_development_input",
+    "candidate_schema": "typed_facts_two_outcomes"
+  },
+  "required_guarantees": [
+    {
+      "kind": "guarantee",
+      "promise": "keys() returns an enumeration of the keys in this hashtable",
+      "conditions": "Any call on a Hashtable",
+      "source": "doc1.p2",
+      "quote": "an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The enumeration generates all the keys for which the table contains entries",
+      "conditions": "Inherited general contract of Dictionary.keys()",
+      "source": "doc9.p1",
+      "quote": "an Enumeration object is returned that will generate all the keys for which this dictionary contains entries"
+    },
+    {
+      "kind": "undefined_condition",
+      "promise": "If the table is structurally modified while enumerating, the results of enumerating are undefined",
+      "conditions": "Structural modification during enumeration",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The key enumeration is not fail-fast",
+      "conditions": "Modification after the enumeration is created",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Successive nextElement calls return successive elements of the series",
+      "conditions": "Any Enumeration",
+      "source": "doc13",
+      "quote": "Successive calls to the nextElement method return successive elements of the series."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "hasMoreElements returns true if and only if at least one more element remains",
+      "conditions": "Any Enumeration",
+      "source": "doc17.p2",
+      "quote": "true if and only if this enumeration object contains at least one more element to provide; false otherwise."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "nextElement throws NoSuchElementException if no more elements exist",
+      "conditions": "After the last element",
+      "source": "doc18.p3",
+      "quote": "NoSuchElementException if no more elements exist."
+    }
+  ]
+}

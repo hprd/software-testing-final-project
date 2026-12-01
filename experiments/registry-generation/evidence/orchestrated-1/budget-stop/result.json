@@ -1,0 +1,5 @@
+{
+  "status": "classification_stopped",
+  "detail": "Shared model request budget exhausted",
+  "model_requests": 1
+}

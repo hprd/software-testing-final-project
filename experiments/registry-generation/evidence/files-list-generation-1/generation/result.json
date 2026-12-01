@@ -1,0 +1,128 @@
+{
+  "attempts": [
+    {
+      "alternative": "The first two entries in the stream are swapped while all other entries remain in their original order.",
+      "attempt": 1,
+      "diagnostics": "Deterministic gates rejected the response:\n- missing public class FilesListGeneratedOrder",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the generation review."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "missing public class FilesListGeneratedOrder"
+      ],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "c1f60b24eff069d7a82a9e4fa9402ebfe572180e8d944128d274e201b2d60fbc",
+        "model": "local-coder",
+        "prompt_tokens": 6661,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 6270.912,
+          "predicted_n": 782,
+          "predicted_per_second": 124.5432881214088,
+          "predicted_per_token_ms": 8.029336747759283,
+          "prompt_ms": 2089.622,
+          "prompt_n": 6658,
+          "prompt_per_second": 3186.2221971246477,
+          "prompt_per_token_ms": 0.3138513066987083
+        },
+        "usage": {
+          "completion_tokens": 782,
+          "prompt_tokens": 6661,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 7443
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The first two entries in the directory listing are swapped while preserving all other entries in their original order.",
+      "attempt": 2,
+      "diagnostics": "Deterministic gates rejected the response:\n- missing public class FilesListGeneratedOrder",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is scoped to the default filesystem as specified in the conditions."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "missing public class FilesListGeneratedOrder"
+      ],
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "4b9940392e10b1a0032a400b373afbe14f32ff458b98d5cbb4386d79653825c0",
+        "model": "local-coder",
+        "prompt_tokens": 7301,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5954,
+          "predicted_ms": 5563.549,
+          "predicted_n": 692,
+          "predicted_per_second": 124.20129669029606,
+          "predicted_per_token_ms": 8.051445730824891,
+          "prompt_ms": 696.281,
+          "prompt_n": 1347,
+          "prompt_per_second": 1934.5637752574034,
+          "prompt_per_token_ms": 0.5169123979213066
+        },
+        "usage": {
+          "completion_tokens": 692,
+          "prompt_tokens": 7301,
+          "prompt_tokens_details": {
+            "cached_tokens": 5954
+          },
+          "total_tokens": 7993
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/generation-input.json",
+    "sha256": "33213a47cf1f48786d517d629d44577bd335735510cf70dd4877d9d1ebc1e943"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "251cd4d21d0e0bb0f611aab0d428213b3e49586d64977a20ca603b0fbdf3910b"
+  },
+  "entry_id": "files-list-orchestrated-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "4552486957043db7d9b51201806f9567baf584f3",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

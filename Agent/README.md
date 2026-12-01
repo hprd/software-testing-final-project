@@ -31,7 +31,7 @@ Use [CONTEXT-PREPARATION.md](CONTEXT-PREPARATION.md) for the standalone document
 
 The [Class working milestone](../experiments/class-ordering/README.md) adds an explicit assistant-reviewed development input, one live implementation assessment and an assistant-authored standalone return hook with passing scoped contract/security controls. Use its one-command runner to replay the executable witness. `--reviewed-input` preserves the original model answer and corrections while retaining all current evidence gates. Local Qwen did not generate the patch, and it is not integrated into NonDex.
 
-`code_perturbation.py` adds recorded Call 3 generation, Call 4 review and one bounded repair for the scoped Class case. It preserves exact Qwen files, excludes reference/control source from model input and shares a ten-request experiment ledger. [Commands](CONTEXT-PREPARATION.md#calls-3-and-4-for-the-scoped-class-experiment) describe separate generation, review and candidate compilation/execution. The [Qwen experiment](../experiments/class-ordering/QWEN-RESULTS.md) records an incomplete first attempt, a false acceptance by the critic and a repaired candidate whose transformer still fails. These are separate from the passing reference implementation.
+The historical Class experiment used `code_perturbation.py` for generation, a separate model review labeled Call 4, and one repair. Its commands remain available for replay. The default design now uses deterministic validation and one diagnostic-driven repair through the registry generator. [Historical Class commands](CONTEXT-PREPARATION.md#calls-3-and-4-for-the-scoped-class-experiment), [registry generation](#model-written-registry-entries).
 
 ## Documentation and perturbation review queue
 
@@ -284,6 +284,8 @@ Each run records per-request and end-to-end timings, machine load, slot and work
 
 ## Model-written registry entries
 
+For the two APIs with existing controls, start with the [review-gated extension command](../experiments/registry-generation/README.md#run-the-review-gated-pipeline). It connects documentation preparation, classification, source expansion, feasibility assessment and registry generation. The run records one request ledger and pauses for approval of the exact candidate before generation.
+
 `generate_registry_entry.py` has the local model write a registry entry's alternate
 behavior for an API that stock NonDex does not cover. The model receives the
 original documentation, the Call 1 facts and one selected alternative. It returns only:
@@ -296,7 +298,7 @@ Deterministic tooling owns everything else:
 - the gates: JSON shape, guard applicability, and a source policy rejecting randomness, clocks, IO, reflection, threads, NonDex internals and recursive target calls;
 - compilation, packaging, NonDex composition and the target's control suite.
 
-One repair request is allowed, built from the actual gate, compiler or control
+One repair request is allowed, built from actionable gate, compiler, composition or control
 diagnostics. Hand-written payloads for the same API are never sent.
 
 ```sh

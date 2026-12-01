@@ -4,16 +4,20 @@ This experiment has the local model, not the coding assistant, write the alterna
 
 ## Pipeline and who owns each stage
 
+The default design places implementation feasibility (Call 2) and contract review between classification and generation. This experiment invokes the registry generator separately with an explicit classification and selected alternative. It implements the default generation loop with concrete tool diagnostics and up to one repair. [Pipeline design](../../PROJECT_OVERVIEW.md#model-calls-and-execution).
+
 | Stage | Owner | Tool |
 | --- | --- | --- |
 | Documentation bundle for the exact API (Javadoc only, no implementation) | deterministic | `Agent/prepare_context.py --stage documentation`, with the fixtures in `fixtures/` |
 | Call 1: contract facts and proposed alternatives | **model** | `Agent/analyze_api.py`, which applies its quotation and passage-coverage gates |
 | Target facts: descriptor, invocation kind, return count, stock overlap | deterministic | `generate_registry_entry.py` (`javap`, stock instrumentation) |
-| Payload source and guard choice | **model** | `generate_registry_entry.py`, one request plus at most one repair |
+| Call 3: payload source and guard choice | **model** | `generate_registry_entry.py` |
 | Gates: JSON, guard vocabulary and applicability, source policy, compilation | deterministic | `generate_registry_entry.py` |
 | Composition, hook, seeded choice, counters | deterministic (NonDex) | `nondex_registry.py compose` → `ComposeMain` |
 | Controls | deterministic, written independently of any payload | `Agent/extensions/probes/*Probe.java` via `nondex_registry.py validate-entry` |
+| Repair when actionable diagnostics are available | **model** | `generate_registry_entry.py`, at most one additional generation request, then rerun the checks |
 | Subject tests | deterministic | `experiments/registry-extensions/run_subjects.py --registry … --candidate …` |
+| Admission review | independent reviewer | Passing candidates can be staged disabled with `generate_registry_entry.py admit`. Enabling requires review. |
 
 The model never receives the hand-written payloads (`HashtableKeysOrder`, `FilesListOrder`), the probe sources or the subject tests. The generated payload class names (`HashtableKeysGeneratedOrder`, `FilesListGeneratedOrder`) differ from the hand-written ones, so the two cannot be confused when composed.
 
@@ -48,3 +52,66 @@ python3.11 experiments/registry-extensions/run_subjects.py --case lang-hashtable
 ```
 
 Use `Files.list` analogously, with `FilesListFixture`, selector `java.nio.file.Files.list(java.nio.file.Path)`, target `java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;` and case `io-files`. If Call 1 fails its gates, the failure is kept. Generation can then proceed only from an explicitly reviewed classification (`--reviewed`), and the route is recorded.
+
+## Run the review-gated pipeline
+
+With the same prerequisites, select either `java.util.Hashtable.keys()` or `java.nio.file.Files.list(java.nio.file.Path)`. The command copies the corresponding fixture into the run directory and uses the pinned Java and Maven paths. A failing classification stops before expansion. The Files.list development profile uses `--batched --grounded-quotes` on a one-slot server. It selects numbered citations from the source and distinguishes permissions from guarantees. Use `--batched --target-prose` to replay the v17 prompt.
+
+```sh
+python3.11 Agent/extension_pipeline.py --target 'java.nio.file.Files.list(java.nio.file.Path)' \
+  --output experiments/registry-generation/build/extension-files-1 --batched --grounded-quotes \
+  --assessment-max-output-tokens 1200
+```
+
+On a one-slot 16K server, this gives Call 2 room for the Files.list implementation evidence and its response. The token check still stops the call if both do not fit. Call 1 uses its own batch and proposal limits.
+
+To resume a stopped classification, supply `--reviewed-classification PATH` with the same target and output. Use the [reviewed development format](../../Agent/CONTEXT-PREPARATION.md#gather-implementation-then-call-2) and bind it to this run's exact documentation and original classification. The same citation and coverage checks apply.
+
+If the selected alternative is eligible after assessment, the command writes `candidate-for-review.json` and prints its SHA-256. Inspect the selection, source, assessment and applicable guarantees. Record the reviewer, approved scope and digest in a JSON file with keys `reviewer`, `scope`, and `candidate_sha256`. Resume with the same target and output plus `--approval PATH`. Changing the bound evidence or supplying the wrong digest blocks generation.
+
+The shared `model-requests.json` ledger counts each inference request attempt, including batches and repair, against the default cap of ten. A passing generation leaves a staged registry in the run directory. Independent review still gates enabling an entry. [Recorded run and checks](RESULTS.md#review-gated-pipeline-and-fileslist-primitive).
+
+## Replay the Hashtable demo
+
+The [presentation progress](../../HANDOFF.md#presentation-progress) section links the saved payload, controls, and assertion log. To replay the subject comparison in the same checkout, use the local registry from its generation run. This uses Java and Maven only.
+
+```sh
+python3.11 experiments/registry-extensions/run_subjects.py \
+  --case lang-hashtable --runs 10 \
+  --registry experiments/registry-generation/build/pipeline-hashtable-2/generation/attempt-1/REGISTRY.generated.json \
+  --candidate hashtable-orchestrated-v1 \
+  --output experiments/registry-generation/build/pipeline-hashtable-subject-replay
+```
+
+[Resume results](RESULTS.md#lonestar6-resume).
+
+## Run the untuned File.list stock control
+
+The [frozen expectation](evidence/file-list-stock-reconstruction-1/expected-before-model.json) records the exact method, expected ordering variation, and contract checks before any model output. This trial deliberately overrides the existing-support routing to reconstruct a stock behavior. Use the pinned A100 server and Java toolchain. [Server restart](../../TACC-SETUP.md#restart-on-a-new-a100-allocation).
+
+```sh
+out=experiments/registry-generation/build/file-list-stock-reconstruction-1
+mkdir -p "$out"
+mapfile -t project_paths < <(PYTHONPATH=Agent python3.11 -c \
+  'import project_paths as p; print(p.JAVA_HOME, p.MAVEN, p.MAVEN_REPO, sep="\n")')
+python3.11 Agent/prepare_context.py --source experiments/registry-generation/fixtures/FileListFixture.java \
+  --select 'java.io.File.list()' --main-class FileListFixture --no-check-existing-support --offline \
+  --java-home "${project_paths[0]}" --maven "${project_paths[1]}" --maven-repo "${project_paths[2]}" \
+  --output "$out/preparation"
+docs=("$out"/preparation/bundles/*.json)
+python3.11 Agent/batched_call1.py --grounded-quotes --server-slots 1 \
+  --documentation "${docs[0]}" --output "$out/classification"
+```
+
+If classification reports `classification_proposal_requires_review` and `alternatives_found`, run feasibility against the same artifacts.
+
+```sh
+python3.11 Agent/expand_implementation.py --preparation "$out/preparation" \
+  --classification "$out/classification/result.json" --java-home "${project_paths[0]}" \
+  --output "$out/expansion"
+python3.11 Agent/analyze_api.py --documentation "${docs[0]}" --classification "$out/classification/result.json" \
+  --implementation "$out/expansion/implementation.json" --max-output-tokens 1200 \
+  --endpoint http://127.0.0.1:18080 --output "$out/assessment"
+```
+
+Score the first run against the frozen expectations for permitted ordering, base-name membership, special-link exclusions, empty and null results, and the security exception. Compare any proposed interception with the exact `File.list()` array-return hook and its three Java 11 stock audit seeds. Preserve rejected outputs and incomplete runs. The current generator rejects stock-instrumented targets, so the run ends at analysis or feasibility. [Stock hook and runtime audit](../../NonDex.wiki/verification/COVERAGE-MATRIX.md).

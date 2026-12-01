@@ -1,0 +1,121 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "diagnostics": "The previous response could not be used: Incomplete or truncated model response. It ended after 3000 tokens. Return the complete JSON object with short comments and no repeated text.",
+      "outcome": "response_unusable",
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18080",
+        "error": "Incomplete or truncated model response",
+        "finish_reason": "length",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "5d19ea4af0019fec443dae323b411484577f68528778d9bf15e0d05ab78f0e43",
+        "model": "local-coder",
+        "prompt_tokens": 5450,
+        "protocol": "registry-entry-generation-3",
+        "status": "error",
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 22291.887,
+          "predicted_n": 3000,
+          "predicted_per_second": 134.5332496975245,
+          "predicted_per_token_ms": 7.4331067022340775,
+          "prompt_ms": 1718.756,
+          "prompt_n": 5450,
+          "prompt_per_second": 3170.8980215923607,
+          "prompt_per_token_ms": 0.3153680733944954
+        },
+        "usage": {
+          "completion_tokens": 3000,
+          "prompt_tokens": 5450,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 8450
+        }
+      }
+    },
+    {
+      "alternative": "The stream elements are returned in reversed order compared to the original.",
+      "attempt": 2,
+      "diagnostics": "Deterministic gates rejected the response:\n- source policy: threads or locking",
+      "guard": {
+        "context_default_filesystem": true
+      },
+      "guard_reasons": {
+        "context_default_filesystem": "The alternative behavior is only applied to paths on the default filesystem, as specified in the selected alternative's conditions."
+      },
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "source policy: threads or locking"
+      ],
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18080",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "c7e64b6e695d1253ce81db09cb26121577669e4d2842b1c844251f66813e2081",
+        "model": "local-coder",
+        "prompt_tokens": 5510,
+        "protocol": "registry-entry-generation-3",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 5444,
+          "predicted_ms": 7007.477,
+          "predicted_n": 959,
+          "predicted_per_second": 136.71111585525006,
+          "predicted_per_token_ms": 7.314694154488517,
+          "prompt_ms": 71.654,
+          "prompt_n": 66,
+          "prompt_per_second": 921.0930303960702,
+          "prompt_per_token_ms": 1.0856666666666666
+        },
+        "usage": {
+          "completion_tokens": 959,
+          "prompt_tokens": 5510,
+          "prompt_tokens_details": {
+            "cached_tokens": 5444
+          },
+          "total_tokens": 6469
+        }
+      },
+      "unresolved": [
+        "The exact behavior of the underlying directory listing mechanism and whether it's truly deterministic or not in the default filesystem.",
+        "Whether the original Stream implementation guarantees that elements are fully consumed before closing, which affects how we handle the close() method."
+      ]
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/evidence/files-list-gpu-1/reviewed-input.json",
+    "sha256": "121b3fdb7f5b141a303a154ee9727396bd2df4d15f70e8ec9a0e79841b13bcdc"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/docs-v2/files-list/bundles/e9fbc792c2c38f736b8c.json",
+    "sha256": "a26ff04ccf306362674096b1c867ccb95c95ad3e3ed056fd7a9a52713aaa0218"
+  },
+  "entry_id": "files-list-generated-gpu-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "4552486957043db7d9b51201806f9567baf584f3",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-3",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "(Ljava/nio/file/Path;)Ljava/util/stream/Stream;",
+    "guard_context_type": "java.nio.file.Path",
+    "invocation": "static",
+    "name": "list",
+    "owner": "java/nio/file/Files",
+    "return_descriptor": "Ljava/util/stream/Stream;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Stream",
+    "stock_policy": "add_uncovered"
+  }
+}

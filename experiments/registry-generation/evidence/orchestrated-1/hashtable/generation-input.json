@@ -1,0 +1,314 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "keys() returns an enumeration of the keys in this hashtable",
+      "conditions": "Any call on a Hashtable",
+      "source": "doc1.p2",
+      "quote": "an enumeration of the keys in this hashtable."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The enumeration generates all the keys for which the table contains entries",
+      "conditions": "Inherited general contract of Dictionary.keys()",
+      "source": "doc9.p1",
+      "quote": "an Enumeration object is returned that will generate all the keys for which this dictionary contains entries"
+    },
+    {
+      "kind": "undefined_condition",
+      "promise": "If the table is structurally modified while enumerating, the results of enumerating are undefined",
+      "conditions": "Structural modification during enumeration",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The key enumeration is not fail-fast",
+      "conditions": "Modification after the enumeration is created",
+      "source": "doc4",
+      "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Successive nextElement calls return successive elements of the series",
+      "conditions": "Any Enumeration",
+      "source": "doc13",
+      "quote": "Successive calls to the nextElement method return successive elements of the series."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "hasMoreElements returns true if and only if at least one more element remains",
+      "conditions": "Any Enumeration",
+      "source": "doc17.p2",
+      "quote": "true if and only if this enumeration object contains at least one more element to provide; false otherwise."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "nextElement throws NoSuchElementException if no more elements exist",
+      "conditions": "After the last element",
+      "source": "doc18.p3",
+      "quote": "NoSuchElementException if no more elements exist."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The keys of the same unmodified table are enumerated in a different order",
+      "conditions": "The same unmodified plain Hashtable with two or more keys",
+      "outcomes": [
+        "keys() enumerates One then Two",
+        "keys() enumerates Two then One"
+      ],
+      "preserves": [
+        "every key for which the table has an entry is enumerated exactly once",
+        "no other objects are enumerated",
+        "hasMoreElements and nextElement keep their Enumeration contract, including NoSuchElementException after the last key"
+      ],
+      "why_allowed": "Inference from absence: neither Hashtable.keys() nor the inherited Dictionary.keys() contract promises any order; they require only that all keys are generated.",
+      "source": "",
+      "quote": ""
+    }
+  ],
+  "missing_information": [],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        3
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [
+        1
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc1.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc1.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc1.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc4",
+      "kind": "promise",
+      "facts": [
+        4
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc9.p1",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc9.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc9.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc9.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc12",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc13",
+      "kind": "promise",
+      "facts": [
+        5
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc14",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc15",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc16",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc17.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc17.p2",
+      "kind": "promise",
+      "facts": [
+        6
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc18.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc18.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc18.p3",
+      "kind": "promise",
+      "facts": [
+        7
+      ],
+      "reason": "Reviewed contract evidence for scoped ordering"
+    },
+    {
+      "source": "doc19.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc19.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc19.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc19.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    },
+    {
+      "source": "doc19.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Outside selected contract"
+    }
+  ],
+  "implementation_assessment": {
+    "alternative_number": 1,
+    "decision": "eligible_for_external_review",
+    "reason": "The alternative behavior - enumerating keys in a different order - is permitted by the documentation. The Hashtable.keys() method does not specify key ordering, only that all keys present at the time of the call will be enumerated. This aligns with doc1.p1 and doc9.p1 which state that an enumeration is returned containing all keys, without specifying their order. The implementation uses a hash table structure where entries are stored in buckets based on hash codes, and the Enumerator class iterates through these buckets, which can result in different orders depending on internal implementation details like bucket layout or traversal order. This behavior is consistent with the lack of ordering guarantees.",
+    "change_point": "The returned Enumeration object's iteration order can be changed by modifying how the Enumerator traverses the internal hash table structure. Specifically, changes to the traversal logic within the Enumerator class (which is instantiated in getEnumeration) would affect the order of keys returned by nextElement().",
+    "conditions": [
+      "The Hashtable instance must have two or more keys",
+      "The Hashtable must not be structurally modified during enumeration",
+      "The keys() method is called on an unmodified Hashtable"
+    ],
+    "tests": [
+      "Verify that all keys present in the Hashtable at the time of calling keys() are enumerated exactly once by the returned Enumeration",
+      "Confirm that no additional or missing keys appear in the enumeration sequence",
+      "Ensure that hasMoreElements() and nextElement() maintain their expected behavior (true until last element, throws NoSuchElementException after last element)",
+      "Validate that the enumeration is not fail-fast as per doc4 - modifications during enumeration do not cause exceptions but have undefined results"
+    ]
+  },
+  "generation_review": {
+    "reviewer": "coding assistant, development review",
+    "scope": "Stable Hashtable enumeration with two or more keys on pinned Java 11. Use only the fixed successful-return hook and a payload wrapping the original Enumeration. The provisional assessment suggested internal traversal edits, which are outside this scope. Mutation during enumeration remains undefined. This review authorizes a staged experiment."
+  }
+}

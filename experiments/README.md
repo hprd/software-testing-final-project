@@ -1,18 +1,20 @@
 # Experiments
 
-- [Class ordering reconstruction](class-ordering/README.md): reviewed input, live implementation assessment and a passing assistant-authored reference patch. The separate [Qwen generation/review evaluation](class-ordering/QWEN-RESULTS.md) preserves failed first/repair attempts and independent compiler/runtime diagnostics.
+## Model-generated extensions
 
-- [Batched Call 1](call1-batching/README.md): Call 1 split into small extraction requests plus one proposal, with recorded CPU timings. The sequential-versus-parallel measurement is planned for a TACC GPU.
+- **Model-written registry entries.** The model generates the payload and guard from a reviewed contract, and NonDex runs the controls and subject comparison. Hashtable completed this path. Files.list reached feasibility review with v19 and is awaiting approval for a new generation attempt. [Workflow](registry-generation/README.md) · [Latest results](registry-generation/RESULTS.md#lonestar6-resume)
+- **Batched Call 1.** Small extraction batches feed one proposal request. The Lonestar6 A100 matrix compared single-request analysis with batched analysis on one, two, and four slots. [Timing and evidence checks](call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026)
 
-- [Model-written registry entries](registry-generation/README.md): the local model writes the alternate behavior and guard for uncovered APIs. The Hashtable entry passes the controls and reproduces the Commons Lang order dependency (12/20, stock 0/20). Files.list has no working payload in three runs ([results](registry-generation/RESULTS.md)).
+## Reference perturbations and reconstruction
 
-- [Registry extensions through NonDex](registry-extensions/README.md): NonDex's registry support composes reviewed entries in `mvn nondex:nondex`. The Class reconstruction controls pass on NonDex's composer. New `Hashtable.keys()` and `Files.list(Path)` entries expose order dependencies in unchanged Commons Lang and Commons IO tests that stock NonDex passes ([results](registry-extensions/RESULTS.md)).
+- **Registry extensions through NonDex.** Hand-written Hashtable and Files.list entries supply reference payloads and controls for the registry-enabled Maven goal. The Class entry exercises replacement of an existing stock hook. [Registry experiments](registry-extensions/README.md) · [Results](registry-extensions/RESULTS.md)
+- **Class ordering reconstruction.** An assistant-authored reference patch and the model generation runs provide controls for reconstructing existing behavior. [Reconstruction](class-ordering/README.md) · [Model attempts and diagnostics](class-ordering/QWEN-RESULTS.md)
+- **Manual perturbations.** Standalone Hashtable and Files.list JDK patches, fixture controls, and stock NonDex comparisons establish scoped witnesses. [Manual experiments](manual-perturbations/README.md)
 
-- [Manual perturbations](manual-perturbations/README.md): the scoped Hashtable and Files.list JDK patches, controls, and stock NonDex test runs.
-- [Classifying nondeterministic specification](classifying-nondeterministic-specification/README.md): a live pilot of the existing `Agent/` API inventory, JDK documentation collection, and staged LLM review on Commons Lang's `StreamsTest#testOfEnumeration`.
+## Inventory and contract-analysis pilots
 
-- [Source-context extraction comparison](source-context-comparison/README.md): JavaParser and Spoon probes on the pinned JDK, with raw extracted source, documentation, resolution results, and setup limitations.
+- **Specification classification.** API inventory, JDK documentation collection, and staged model review on the Commons Lang Hashtable witness. [Pilot](classifying-nondeterministic-specification/README.md)
+- **Documentation-first reconstruction.** Separate Javadoc collection and five recorded Class classifications covering quotation checks, overlapping proposals, and missing guarantees. [Classification runs](documentation-first/README.md)
+- **Source-context extraction.** JavaParser and Spoon probes on the pinned JDK, with raw excerpts and resolution results. [Extraction comparison](source-context-comparison/README.md)
 
-- [Documentation-first reconstruction](documentation-first/README.md): separate Javadoc collection and five recorded Class.getDeclaredMethods() classifications. The latest passes JSON/plain-text quotation checks; overlapping proposals and missing guarantees remain review issues.
-
-Consult [NonDex.wiki/SUPPORTED-APIS.md](../NonDex.wiki/SUPPORTED-APIS.md) for authoritative NonDex coverage. Experiment results and model proposals do not automatically add supported APIs.
+[NonDex API support](../NonDex.wiki/SUPPORTED-APIS.md) is the authoritative coverage record. [Handoff](../HANDOFF.md#project-standing) records project status and next work.

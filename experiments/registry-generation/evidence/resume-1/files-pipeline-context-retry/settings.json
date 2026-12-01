@@ -1,0 +1,8 @@
+{
+  "target": "java.nio.file.Files.list(java.nio.file.Path)",
+  "entry_id": "files-list-source-spans-v19",
+  "alternative": 1,
+  "endpoint": "http://127.0.0.1:18080",
+  "model": "local-coder",
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10"
+}

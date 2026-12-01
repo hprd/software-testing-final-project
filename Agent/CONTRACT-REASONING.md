@@ -98,9 +98,9 @@ See [README.md](README.md) for commands, [LIVE-EVALUATION.md](LIVE-EVALUATION.md
 
 ## Current milestone and implementation handoff
 
-Preserve this reasoning procedure while completing the [smaller generation milestone](../PROJECT_OVERVIEW.md#immediate-next-steps-generated-helper-with-bounded-feedback). Use the [reviewed Class ordering proposal](../experiments/class-ordering/CONTRACT-REVIEW.md) as an explicitly assisted development input. The [helper feedback run](../experiments/class-ordering/QWEN-HELPER-RESULTS.md) preserves an initial and repair failure; it demonstrates the rejection path, not accepted generated support. Keep API interception deterministic; generate the behavior helper, compile it, run independent direct and instrumented-path controls, and permit one recorded repair from concrete diagnostics. Same-model approval cannot replace those checks. This milestone tests scoped implementation, not the reliability of automatic contract discovery.
+Use this reasoning procedure before the [default generation loop](../PROJECT_OVERVIEW.md#model-calls-and-execution). Preserve the source evidence, feasibility assessment, applicable guarantees and review provenance for the selected alternative. The registry generator keeps interception deterministic, generates the payload and guard, and uses tool checks to drive at most one repair. The scoped entry point handles the analysis handoff and records the review before generation. Keep the [reviewed Class ordering proposal](../experiments/class-ordering/CONTRACT-REVIEW.md) and [helper feedback results](../experiments/class-ordering/QWEN-HELPER-RESULTS.md) as scoped development evidence.
 
-The priorities below remain the broader analysis and evaluation backlog. They do not require completing all model/agent experiments before the scoped helper milestone. Material unresolved contract questions still block accepting a perturbation; preserve assumptions and review provenance, including the distinction between coding-assistant review and independent human review.
+Material unresolved contract questions block accepting a perturbation. Preserve assumptions and review provenance, including who performed the development review and whether independent human review is complete.
 
 ## Improvement and evaluation priorities
 

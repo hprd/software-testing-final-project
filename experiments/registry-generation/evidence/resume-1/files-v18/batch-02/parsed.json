@@ -1,0 +1,80 @@
+{
+  "passages": [
+    {
+      "source": "doc1.p9",
+      "reason": "This passage states a guarantee about the return value of the method.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The Stream describing the content of the directory",
+          "conditions": "When the method list is called on a directory path",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p10",
+      "reason": "This passage describes an exception that may be thrown, which is explicitly allowed as a specific optional exception.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "NotDirectoryException if the file could not otherwise be opened because it is not a directory",
+          "conditions": "When accessing the directory after this method has returned",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p11",
+      "reason": "This passage describes an exception that may be thrown when an I/O error occurs.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "IOException if an I/O error occurs when opening the directory",
+          "conditions": "When accessing the directory after this method has returned",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc1.p12",
+      "reason": "This passage describes a SecurityException that may be thrown under specific conditions.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory",
+          "conditions": "When a security manager is installed and read access to the directory is checked",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc2",
+      "reason": "This passage provides background information about the Stream interface but does not contain specific guarantees or permissions for this method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc3",
+      "reason": "This passage gives background information on primitive specializations of streams and is not directly related to the behavior of list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc4",
+      "reason": "This passage provides background information about how streams are lazy and how computation is performed only when a terminal operation is initiated.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc5",
+      "reason": "This passage gives background information on stream optimizations and side-effects, which is not directly related to the behavior of list.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

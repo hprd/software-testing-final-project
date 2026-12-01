@@ -157,9 +157,13 @@ Both expansion and assessment accept `--reviewed-input` for a record with status
 
 For standalone extraction research, `prepare_context.py --stage implementation` retains the earlier eager mode. Add `--return-path-only` to use the new heuristic. This explicit mode bypasses classification and must not be described as a model-approved expansion.
 
+## Default generation and validation
+
+After feasibility assessment and review of the selected contract, the default design uses Call 3 to generate a payload and guard. Tooling checks, compiles, composes and exercises the candidate. Actionable failure diagnostics can trigger one repair, with the same checks rerun on the revised payload. Independent review gates enabling a passing entry. The standalone registry generator implements this loop and currently takes the documentation, classification and selected alternative as explicit inputs. The scoped extension entry point connects Call 2 to generation through a candidate-bound approval. [Registry commands](README.md#model-written-registry-entries), [default design](../PROJECT_OVERVIEW.md#model-calls-and-execution).
+
 ## Calls 3 and 4 for the scoped Class experiment
 
-`code_perturbation.py` adds separate code-generation and code-review requests for the reviewed Class ordering case. It is a constrained synthesis experiment with specified helper/transformer interfaces, not a general API-code generator. It verifies the documentation/classification/implementation/assessment identity chain and supplies original documentation, every retained guarantee, the selected proposal, source excerpts, gaps, provisional Call 2 result and interface requirements. The reference helper, reference transformer and control sources are withheld.
+These are historical replay commands. `code_perturbation.py` uses separate code-generation and model-review requests for the reviewed Class ordering case and fixed helper/transformer interfaces. It verifies the documentation/classification/implementation/assessment identity chain and supplies original documentation, every retained guarantee, the selected proposal, source excerpts, gaps, provisional Call 2 result and interface requirements. The reference helper, reference transformer and control sources are withheld.
 
 Using the retained Class inputs from the project root:
 
@@ -214,6 +218,4 @@ python3.11 Agent/tests/test_contract_coverage.py
 
 The checks cover grouping, support defaults/bypass, source integrity, helper/native boundaries, docs/body isolation, inherited generic contracts, exact overloads, linked/package definitions, cache hit/rebasing/invalidation/corruption, conditional expansion, request separation, provenance/quotation gates and token-budget rejection. Model responses in interface tests are deterministic fakes, not evidence of classification accuracy.
 
-The legacy coordinator is unchanged by these standalone stages. Automated context-request fulfillment, a shared enforced multi-request budget, externally reviewed reference suites, code generation/verification, validated implementation caching and NonDex integration remain unfinished. Preserve all attempts and apply the [design's request budget](../PROJECT_OVERVIEW.md#6-control-request-counts-and-retries) manually until a coordinator enforces it.
-
-The next implementation milestone is [helper-only generation with bounded execution feedback](../PROJECT_OVERVIEW.md#immediate-next-steps-generated-helper-with-bounded-feedback). The two-file commands above retain the original experiment interface. The separate [helper feedback runner](../experiments/class-ordering/README.md#helper-only-bounded-feedback-experiment) implements the smaller loop, using a frozen assistant-reviewed contract, unchanged generated helper and deterministic interception.
+The legacy coordinator remains separate from these stages. Automated context-request fulfillment, independently reviewed reference suites and validated implementation caching remain open. The registry generator enforces one initial generation request and at most one repair. The [scoped extension entry point](../experiments/registry-generation/README.md#run-the-review-gated-pipeline) supplies the shared pipeline ledger.

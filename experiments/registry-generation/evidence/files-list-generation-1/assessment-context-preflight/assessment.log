@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/work/11161/hprasad/ls6/software-testing-final-project/Agent/analyze_api.py", line 357, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/work/11161/hprasad/ls6/software-testing-final-project/Agent/analyze_api.py", line 334, in main
+    if record['prompt_tokens']+a.max_output_tokens+64>a.context_window:raise ValueError('Request exceeds configured context budget')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Request exceeds configured context budget

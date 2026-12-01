@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "api": {
+    "id": "e9fbc792c2c38f736b8c",
+    "owner": "java.nio.file.Files",
+    "signature": "list(java.nio.file.Path)",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": [
+      "java.nio.file.Path"
+    ]
+  },
+  "status": "extracted_with_gaps",
+  "documentation": [
+    {
+      "id": "e595d5363d81e68f6509da1e",
+      "kind": "javadoc",
+      "symbol": "public static Stream<Path> list(Path dir) throws IOException",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 3648,
+      "end_line": 3697,
+      "sha256": "fe849163135dca866ec0dce7dff5522f95975b34dc354e738007fd8fe79f7f02",
+      "text": "    /**\n     * Return a lazily populated {@code Stream}, the elements of\n     * which are the entries in the directory.  The listing is not recursive.\n     *\n     * <p> The elements of the stream are {@link Path} objects that are\n     * obtained as if by {@link Path#resolve(Path) resolving} the name of the\n     * directory entry against {@code dir}. Some file systems maintain special\n     * links to the directory itself and the directory's parent directory.\n     * Entries representing these links are not included.\n     *\n     * <p> The stream is <i>weakly consistent</i>. It is thread safe but does\n     * not freeze the directory while iterating, so it may (or may not)\n     * reflect updates to the directory that occur after returning from this\n     * method.\n     *\n     * <p> The returned stream contains a reference to an open directory.\n     * The directory is closed by closing the stream.\n     *\n     * <p> Operating on a closed stream behaves as if the end of stream\n     * has been reached. Due to read-ahead, one or more elements may be\n     * returned after the stream has been closed.\n     *\n     * <p> If an {@link IOException} is thrown when accessing the directory\n     * after this method has returned, it is wrapped in an {@link\n     * UncheckedIOException} which will be thrown from the method that caused\n     * the access to take place.\n     *\n     * @apiNote\n     * This method must be used within a try-with-resources statement or similar\n     * control structure to ensure that the stream's open directory is closed\n     * promptly after the stream's operations have completed.\n     *\n     * @param   dir  The path to the directory\n     *\n     * @return  The {@code Stream} describing the content of the\n     *          directory\n     *\n     * @throws  NotDirectoryException\n     *          if the file could not otherwise be opened because it is not\n     *          a directory <i>(optional specific exception)</i>\n     * @throws  IOException\n     *          if an I/O error occurs when opening the directory\n     * @throws  SecurityException\n     *          In the case of the default provider, and a security manager is\n     *          installed, the {@link SecurityManager#checkRead(String) checkRead}\n     *          method is invoked to check read access to the directory.\n     *\n     * @see     #newDirectoryStream(Path)\n     * @since   1.8\n     */"
+    },
+    {
+      "id": "4c353416ec5ae446aa30897d",
+      "kind": "javadoc",
+      "symbol": " abstract boolean hasNext()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Iterator.java",
+      "start_line": 59,
+      "end_line": 65,
+      "sha256": "e15eef73b4b2a2e837aafa5f552de25853e7b6f67dca0ecefcbdfc3852924527",
+      "text": "    /**\n     * Returns {@code true} if the iteration has more elements.\n     * (In other words, returns {@code true} if {@link #next} would\n     * return an element rather than throwing an exception.)\n     *\n     * @return {@code true} if the iteration has more elements\n     */"
+    },
+    {
+      "id": "1bf1f1dde628bdb6a3df8f02",
+      "kind": "javadoc",
+      "symbol": "java.util.Iterator",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Iterator.java",
+      "start_line": 30,
+      "end_line": 57,
+      "sha256": "c12e32880b838f305bd38686ff559f7f9963e30816ff47b7f132480b34f57a66",
+      "text": "/**\n * An iterator over a collection.  {@code Iterator} takes the place of\n * {@link Enumeration} in the Java Collections Framework.  Iterators\n * differ from enumerations in two ways:\n *\n * <ul>\n *      <li> Iterators allow the caller to remove elements from the\n *           underlying collection during the iteration with well-defined\n *           semantics.\n *      <li> Method names have been improved.\n * </ul>\n *\n * <p>This interface is a member of the\n * <a href=\"{@docRoot}/java.base/java/util/package-summary.html#CollectionsFramework\">\n * Java Collections Framework</a>.\n *\n * @apiNote\n * An {@link Enumeration} can be converted into an {@code Iterator} by\n * using the {@link Enumeration#asIterator} method.\n *\n * @param <E> the type of elements returned by this iterator\n *\n * @author  Josh Bloch\n * @see Collection\n * @see ListIterator\n * @see Iterable\n * @since 1.2\n */"
+    },
+    {
+      "id": "3c075ebb59ff160e64e75903",
+      "kind": "javadoc",
+      "symbol": " abstract E next()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Iterator.java",
+      "start_line": 68,
+      "end_line": 73,
+      "sha256": "200fd452ce11ccd4764327fc3bd0f0b8d1e44d88d638423c35f53e0f466c011d",
+      "text": "    /**\n     * Returns the next element in the iteration.\n     *\n     * @return the next element in the iteration\n     * @throws NoSuchElementException if the iteration has no more elements\n     */"
+    },
+    {
+      "id": "1b03e6c2a5fcc4028b6676be",
+      "kind": "javadoc",
+      "symbol": " abstract S onClose(Runnable closeHandler)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/BaseStream.java",
+      "start_line": 140,
+      "end_line": 157,
+      "sha256": "fc5481f286b7dfc31ee2259b6a5ba42c4558e75cd25da7e2cec703581e53615e",
+      "text": "    /**\n     * Returns an equivalent stream with an additional close handler.  Close\n     * handlers are run when the {@link #close()} method\n     * is called on the stream, and are executed in the order they were\n     * added.  All close handlers are run, even if earlier close handlers throw\n     * exceptions.  If any close handler throws an exception, the first\n     * exception thrown will be relayed to the caller of {@code close()}, with\n     * any remaining exceptions added to that exception as suppressed exceptions\n     * (unless one of the remaining exceptions is the same exception as the\n     * first exception, since an exception cannot suppress itself.)  May\n     * return itself.\n     *\n     * <p>This is an <a href=\"package-summary.html#StreamOps\">intermediate\n     * operation</a>.\n     *\n     * @param closeHandler A task to execute when the stream is closed\n     * @return a stream with a handler that is run if the stream is closed\n     */"
+    },
+    {
+      "id": "f02f25094e6e15de4e8e391f",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.BaseStream",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/BaseStream.java",
+      "start_line": 37,
+      "end_line": 63,
+      "sha256": "a502a5769fd94069fe51bbcb017f58e2ee8512d738c7a3a7728c59c1414a1384",
+      "text": "/**\n * Base interface for streams, which are sequences of elements supporting\n * sequential and parallel aggregate operations.  The following example\n * illustrates an aggregate operation using the stream types {@link Stream}\n * and {@link IntStream}, computing the sum of the weights of the red widgets:\n *\n * <pre>{@code\n *     int sum = widgets.stream()\n *                      .filter(w -> w.getColor() == RED)\n *                      .mapToInt(w -> w.getWeight())\n *                      .sum();\n * }</pre>\n *\n * See the class documentation for {@link Stream} and the package documentation\n * for <a href=\"package-summary.html\">java.util.stream</a> for additional\n * specification of streams, stream operations, stream pipelines, and\n * parallelism, which governs the behavior of all stream types.\n *\n * @param <T> the type of the stream elements\n * @param <S> the type of the stream implementing {@code BaseStream}\n * @since 1.8\n * @see Stream\n * @see IntStream\n * @see LongStream\n * @see DoubleStream\n * @see <a href=\"package-summary.html\">java.util.stream</a>\n */"
+    },
+    {
+      "id": "3db53cbfb8195942f3f45328",
+      "kind": "javadoc",
+      "symbol": "public static Stream<T> stream(Spliterator<T> spliterator, boolean parallel)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/StreamSupport.java",
+      "start_line": 45,
+      "end_line": 66,
+      "sha256": "d76eb6b05573d29a06888cbae6847a39cf72055f606ffd6682652edacbf6f8f2",
+      "text": "    /**\n     * Creates a new sequential or parallel {@code Stream} from a\n     * {@code Spliterator}.\n     *\n     * <p>The spliterator is only traversed, split, or queried for estimated\n     * size after the terminal operation of the stream pipeline commences.\n     *\n     * <p>It is strongly recommended the spliterator report a characteristic of\n     * {@code IMMUTABLE} or {@code CONCURRENT}, or be\n     * <a href=\"../Spliterator.html#binding\">late-binding</a>.  Otherwise,\n     * {@link #stream(java.util.function.Supplier, int, boolean)} should be used\n     * to reduce the scope of potential interference with the source.  See\n     * <a href=\"package-summary.html#NonInterference\">Non-Interference</a> for\n     * more details.\n     *\n     * @param <T> the type of stream elements\n     * @param spliterator a {@code Spliterator} describing the stream elements\n     * @param parallel if {@code true} then the returned stream is a parallel\n     *        stream; if {@code false} the returned stream is a sequential\n     *        stream.\n     * @return a new sequential or parallel {@code Stream}\n     */"
+    },
+    {
+      "id": "4d50482b9c4114a4ad0c3944",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.StreamSupport",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/StreamSupport.java",
+      "start_line": 31,
+      "end_line": 39,
+      "sha256": "64fcb024d796ecdb9c5a9b1d1edbdd212bf699100f01df0114b6586764b64550",
+      "text": "/**\n * Low-level utility methods for creating and manipulating streams.\n *\n * <p>This class is mostly for library writers presenting stream views\n * of data structures; most static stream methods intended for end users are in\n * the various {@code Stream} classes.\n *\n * @since 1.8\n */"
+    },
+    {
+      "id": "236f4e377f4ef84a806b57fa",
+      "kind": "javadoc",
+      "symbol": "private static Runnable asUncheckedRunnable(Closeable c)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 104,
+      "end_line": 107,
+      "sha256": "d55b0b3bb3bc0dff256f691bd42efbc9a9261687ba67f97f967ec9d8f8234aa7",
+      "text": "    /**\n     * Convert a Closeable to a Runnable by converting checked IOException\n     * to UncheckedIOException\n     */"
+    },
+    {
+      "id": "a6a9da549a3ae0cc4f6b0b9b",
+      "kind": "javadoc",
+      "symbol": "public UncheckedIOException(IOException cause)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/UncheckedIOException.java",
+      "start_line": 52,
+      "end_line": 60,
+      "sha256": "c4cd2b5922bd6d74befb4623b54d7071baa1c9deba169eaa73f3b0ad1b320ae4",
+      "text": "    /**\n     * Constructs an instance of this class.\n     *\n     * @param   cause\n     *          the {@code IOException}\n     *\n     * @throws  NullPointerException\n     *          if the cause is {@code null}\n     */"
+    },
+    {
+      "id": "72b09f2ccb6a50dab99f40d7",
+      "kind": "javadoc",
+      "symbol": "java.io.UncheckedIOException",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/UncheckedIOException.java",
+      "start_line": 29,
+      "end_line": 33,
+      "sha256": "9716c26df154ebd357505d1fc0be62e7c35e79f78259a295c4dae5c48aee2783",
+      "text": "/**\n * Wraps an {@link IOException} with an unchecked exception.\n *\n * @since   1.8\n */"
+    },
+    {
+      "id": "b01cd75063ce716b085f3b4f",
+      "kind": "javadoc",
+      "symbol": "public static T requireNonNull(T obj)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Objects.java",
+      "start_line": 204,
+      "end_line": 218,
+      "sha256": "4de4925df773f4f018394b37255c405edb10a8865d19bf03835155d71b6f30be",
+      "text": "    /**\n     * Checks that the specified object reference is not {@code null}. This\n     * method is designed primarily for doing parameter validation in methods\n     * and constructors, as demonstrated below:\n     * <blockquote><pre>\n     * public Foo(Bar bar) {\n     *     this.bar = Objects.requireNonNull(bar);\n     * }\n     * </pre></blockquote>\n     *\n     * @param obj the object reference to check for nullity\n     * @param <T> the type of the reference\n     * @return {@code obj} if not {@code null}\n     * @throws NullPointerException if {@code obj} is {@code null}\n     */"
+    },
+    {
+      "id": "13e219dd2e9c23b09778e2f6",
+      "kind": "javadoc",
+      "symbol": "java.util.Objects",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Objects.java",
+      "start_line": 33,
+      "end_line": 55,
+      "sha256": "437edf99a92e8b88c43246be3eaa0dbb30b0c4083e086f2d8a3dc83ec7220262",
+      "text": "/**\n * This class consists of {@code static} utility methods for operating\n * on objects, or checking certain conditions before operation.  These utilities\n * include {@code null}-safe or {@code null}-tolerant methods for computing the\n * hash code of an object, returning a string for an object, comparing two\n * objects, and checking if indexes or sub-range values are out of bounds.\n *\n * @apiNote\n * Static methods such as {@link Objects#checkIndex},\n * {@link Objects#checkFromToIndex}, and {@link Objects#checkFromIndexSize} are\n * provided for the convenience of checking if values corresponding to indexes\n * and sub-ranges are out of bounds.\n * Variations of these static methods support customization of the runtime\n * exception, and corresponding exception detail message, that is thrown when\n * values are out of bounds.  Such methods accept a functional interface\n * argument, instances of {@code BiFunction}, that maps out-of-bound values to a\n * runtime exception.  Care should be taken when using such methods in\n * combination with an argument that is a lambda expression, method reference or\n * class that capture values.  In such cases the cost of capture, related to\n * functional interface allocation, may exceed the cost of checking bounds.\n *\n * @since 1.7\n */"
+    },
+    {
+      "id": "b3d8f639575de7ad1fb71036",
+      "kind": "javadoc",
+      "symbol": " static int fromCharacteristics(Spliterator<?> spliterator)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/StreamOpFlag.java",
+      "start_line": 719,
+      "end_line": 731,
+      "sha256": "1ed1faad721f0c3b6b32ec56ca7a556edfcdf868b34e5cd057ebcdff3ac5dca6",
+      "text": "    /**\n     * Converts a spliterator characteristic bit set to stream flags.\n     *\n     * @implSpec\n     * If the spliterator is naturally {@code SORTED} (the associated\n     * {@code Comparator} is {@code null}) then the characteristic is converted\n     * to the {@link #SORTED} flag, otherwise the characteristic is not\n     * converted.\n     *\n     * @param spliterator the spliterator from which to obtain characteristic\n     *        bit set.\n     * @return the stream flags.\n     */"
+    },
+    {
+      "id": "c8c11e3c01e4d6fe07c3974f",
+      "kind": "javadoc",
+      "symbol": " Head(Spliterator<?> source, int sourceFlags, boolean parallel)",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/ReferencePipeline.java",
+      "start_line": 631,
+      "end_line": 637,
+      "sha256": "e34a5afc8cb4b9f504083a8edb629f109966374aa7a51b83f912e8f1f2e758eb",
+      "text": "        /**\n         * Constructor for the source stage of a Stream.\n         *\n         * @param source {@code Spliterator} describing the stream source\n         * @param sourceFlags the source flags for the stream source, described\n         *                    in {@link StreamOpFlag}\n         */"
+    },
+    {
+      "id": "0420735c781b4c16580f22f2",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.ReferencePipeline.Head",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/ReferencePipeline.java",
+      "start_line": 610,
+      "end_line": 616,
+      "sha256": "afac8202debb5e75e40a6929ba47eb55ca93cee6ea80c91a5d5fc8578760cae1",
+      "text": "    /**\n     * Source stage of a ReferencePipeline.\n     *\n     * @param <E_IN> type of elements in the upstream source\n     * @param <E_OUT> type of elements in produced by this stage\n     * @since 1.8\n     */"
+    },
+    {
+      "id": "c88ec8583f3000380cb33012",
+      "kind": "javadoc",
+      "symbol": "public abstract void close() throws IOException",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/Closeable.java",
+      "start_line": 39,
+      "end_line": 51,
+      "sha256": "fcc133c4866f213c3dff3bd1df877c8b84deeaa181833a02939f94fdf41d0973",
+      "text": "    /**\n     * Closes this stream and releases any system resources associated\n     * with it. If the stream is already closed then invoking this\n     * method has no effect.\n     *\n     * <p> As noted in {@link AutoCloseable#close()}, cases where the\n     * close may fail require careful attention. It is strongly advised\n     * to relinquish the underlying resources and to internally\n     * <em>mark</em> the {@code Closeable} as closed, prior to throwing\n     * the {@code IOException}.\n     *\n     * @throws IOException if an I/O error occurs\n     */"
+    },
+    {
+      "id": "29857778da2f2498e58dbae8",
+      "kind": "javadoc",
+      "symbol": "java.io.Closeable",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/Closeable.java",
+      "start_line": 30,
+      "end_line": 36,
+      "sha256": "62bf47b05b0767f86a696301a96474a7517b88482ae483f3bceb263de4fd8618",
+      "text": "/**\n * A {@code Closeable} is a source or destination of data that can be closed.\n * The close method is invoked to release resources that the object is\n * holding (such as open files).\n *\n * @since 1.5\n */"
+    }
+  ],
+  "implementation": [
+    {
+      "id": "7b4856f77cf2009fa9c836e6",
+      "kind": "method",
+      "symbol": "public static Stream<Path> list(Path dir) throws IOException",
+      "reason": "Selected entry or dependency at depth 0",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 3698,
+      "end_line": 3737,
+      "sha256": "d6bed422106c13e290a0d4dc8056145e858566029fcddcf6c017bca73098f144",
+      "text": "    public static Stream<Path> list(Path dir) throws IOException {\n        DirectoryStream<Path> ds = Files.newDirectoryStream(dir);\n        try {\n            final Iterator<Path> delegate = ds.iterator();\n\n            // Re-wrap DirectoryIteratorException to UncheckedIOException\n            Iterator<Path> iterator = new Iterator<>() {\n                @Override\n                public boolean hasNext() {\n                    try {\n                        return delegate.hasNext();\n                    } catch (DirectoryIteratorException e) {\n                        throw new UncheckedIOException(e.getCause());\n                    }\n                }\n                @Override\n                public Path next() {\n                    try {\n                        return delegate.next();\n                    } catch (DirectoryIteratorException e) {\n                        throw new UncheckedIOException(e.getCause());\n                    }\n                }\n            };\n\n            Spliterator<Path> spliterator =\n                Spliterators.spliteratorUnknownSize(iterator, Spliterator.DISTINCT);\n            return StreamSupport.stream(spliterator, false)\n                                .onClose(asUncheckedRunnable(ds));\n        } catch (Error|RuntimeException e) {\n            try {\n                ds.close();\n            } catch (IOException ex) {\n                try {\n                    e.addSuppressed(ex);\n                } catch (Throwable ignore) {}\n            }\n            throw e;\n        }\n    }"
+    },
+    {
+      "id": "b2532efe08deac55107c1d27",
+      "kind": "method",
+      "symbol": " abstract boolean hasNext()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Iterator.java",
+      "start_line": 66,
+      "end_line": 66,
+      "sha256": "1bb49fd13e605347299c99384a2c179bc099c15d2e041af837a7264c79364e5b",
+      "text": "    boolean hasNext();"
+    },
+    {
+      "id": "c936a0e5823fa339ace7f36a",
+      "kind": "method",
+      "symbol": " abstract E next()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Iterator.java",
+      "start_line": 74,
+      "end_line": 74,
+      "sha256": "73f81544032dd75e0dcd53359d5c26bad9de745b94e5d152b4c0e64e426c72fd",
+      "text": "    E next();"
+    },
+    {
+      "id": "b8c492134035270a7be45bb4",
+      "kind": "method",
+      "symbol": " abstract S onClose(Runnable closeHandler)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/BaseStream.java",
+      "start_line": 158,
+      "end_line": 158,
+      "sha256": "730f3c9b4bb2942c4859b8e563c0e16981100a8f025ed215b14c579e2539779e",
+      "text": "    S onClose(Runnable closeHandler);"
+    },
+    {
+      "id": "5d7f5424d75d86df35defa53",
+      "kind": "method",
+      "symbol": "public static Stream<T> stream(Spliterator<T> spliterator, boolean parallel)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/StreamSupport.java",
+      "start_line": 67,
+      "end_line": 72,
+      "sha256": "a32db3a78aac63ab794f4a48a52e98343c27f9d8c130d995ebf754ee0c667663",
+      "text": "    public static <T> Stream<T> stream(Spliterator<T> spliterator, boolean parallel) {\n        Objects.requireNonNull(spliterator);\n        return new ReferencePipeline.Head<>(spliterator,\n                                            StreamOpFlag.fromCharacteristics(spliterator),\n                                            parallel);\n    }"
+    },
+    {
+      "id": "500914623c59bfb6eecd09c2",
+      "kind": "method",
+      "symbol": "private static Runnable asUncheckedRunnable(Closeable c)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 108,
+      "end_line": 116,
+      "sha256": "4eb523545cea0ce28713f33e667ce2282f29a1f02a99b6869a65530a4c67aaa6",
+      "text": "    private static Runnable asUncheckedRunnable(Closeable c) {\n        return () -> {\n            try {\n                c.close();\n            } catch (IOException e) {\n                throw new UncheckedIOException(e);\n            }\n        };\n    }"
+    },
+    {
+      "id": "58e1e58e86f366ebe76aeb6c",
+      "kind": "method",
+      "symbol": "public UncheckedIOException(IOException cause)",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/UncheckedIOException.java",
+      "start_line": 61,
+      "end_line": 63,
+      "sha256": "72b02bf6fbe04c8ff09998940c8b0fab5b39508ebe67047b42d9ab5f291d3531",
+      "text": "    public UncheckedIOException(IOException cause) {\n        super(Objects.requireNonNull(cause));\n    }"
+    },
+    {
+      "id": "ac7ae067e1601dea6bf3a294",
+      "kind": "method",
+      "symbol": "public static T requireNonNull(T obj)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Objects.java",
+      "start_line": 219,
+      "end_line": 224,
+      "sha256": "cf32d19acd7195558f8d4da9c6e3275286a24ecc9f8a73481b4c7621920c6c24",
+      "text": "    @ForceInline\n    public static <T> T requireNonNull(T obj) {\n        if (obj == null)\n            throw new NullPointerException();\n        return obj;\n    }"
+    },
+    {
+      "id": "9156775e808d244d590e7766",
+      "kind": "method",
+      "symbol": " static int fromCharacteristics(Spliterator<?> spliterator)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/StreamOpFlag.java",
+      "start_line": 732,
+      "end_line": 742,
+      "sha256": "e470800f5db57b6a0ef7f8dd561a99da8f457d35864ee9455bbeb6be268b3338",
+      "text": "    static int fromCharacteristics(Spliterator<?> spliterator) {\n        int characteristics = spliterator.characteristics();\n        if ((characteristics & Spliterator.SORTED) != 0 && spliterator.getComparator() != null) {\n            // Do not propagate the SORTED characteristic if it does not correspond\n            // to a natural sort order\n            return characteristics & SPLITERATOR_CHARACTERISTICS_MASK & ~Spliterator.SORTED;\n        }\n        else {\n            return characteristics & SPLITERATOR_CHARACTERISTICS_MASK;\n        }\n    }"
+    },
+    {
+      "id": "8b93e30d9c7d28e27211bd37",
+      "kind": "method",
+      "symbol": " Head(Spliterator<?> source, int sourceFlags, boolean parallel)",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/ReferencePipeline.java",
+      "start_line": 638,
+      "end_line": 641,
+      "sha256": "db8167e8ea3a94e44d7e3b9959006048473fa5bdb218819f5b595d6e0ef16474",
+      "text": "        Head(Spliterator<?> source,\n             int sourceFlags, boolean parallel) {\n            super(source, sourceFlags, parallel);\n        }"
+    },
+    {
+      "id": "03baec2f5cf94dc776f32fa6",
+      "kind": "method",
+      "symbol": "public abstract void close() throws IOException",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/Closeable.java",
+      "start_line": 52,
+      "end_line": 52,
+      "sha256": "35587d7bd9a9363f50f717d812f3b109c44a67868632d3284c7c24f0491d838b",
+      "text": "    public void close() throws IOException;"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.Files.newDirectoryStream(java.nio.file.Path)",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.DirectoryStream.iterator()",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.util.Iterator.hasNext()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.DirectoryIteratorException.getCause()",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.util.Iterator.next()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.DirectoryIteratorException.getCause()",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.util.Spliterators.spliteratorUnknownSize(java.util.Iterator<? extends T>, int)",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.util.stream.BaseStream.onClose(java.lang.Runnable)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.util.stream.StreamSupport.stream(java.util.Spliterator<T>, boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.Files.asUncheckedRunnable(java.io.Closeable)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.io.Closeable.close()",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.lang.Throwable.addSuppressed(java.lang.Throwable)",
+      "status": "deferred_root_nonreturn"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.nio.file.Files.Anonymous-25ec4a8c-99e1-4476-bc0e-dfcc8e911e63.Anonymous-25ec4a8c-99e1-4476-bc0e-dfcc8e911e63()",
+      "status": "no_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.io.UncheckedIOException.UncheckedIOException(java.io.IOException)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 3698,col 5)",
+      "target": "java.io.UncheckedIOException.UncheckedIOException(java.io.IOException)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamSupport.java:(line 67,col 5)",
+      "target": "java.util.Objects.requireNonNull(T)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamSupport.java:(line 67,col 5)",
+      "target": "java.util.stream.StreamOpFlag.fromCharacteristics(java.util.Spliterator<?>)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamSupport.java:(line 67,col 5)",
+      "target": "java.util.stream.ReferencePipeline.Head.Head(java.util.Spliterator<?>, int, boolean)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 108,col 5)",
+      "target": "java.io.Closeable.close()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/nio/file/Files.java:(line 108,col 5)",
+      "target": "java.io.UncheckedIOException.UncheckedIOException(java.io.IOException)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/io/UncheckedIOException.java:(line 61,col 5)",
+      "target": "java.util.Objects.requireNonNull(T)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/Objects.java:(line 219,col 5)",
+      "target": "java.lang.NullPointerException.NullPointerException()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.Spliterator.characteristics()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.Spliterator.getComparator()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.stream.StreamOpFlag.SPLITERATOR_CHARACTERISTICS_MASK",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.stream.StreamOpFlag.SPLITERATOR_CHARACTERISTICS_MASK",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.Spliterator.SORTED",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-v19-fit/preparation/source-archives/0/java.base/java/util/stream/StreamOpFlag.java:(line 732,col 5)",
+      "target": "java.util.Spliterator.SORTED",
+      "status": "field_source"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.nio.file.Files.newDirectoryStream(java.nio.file.Path)",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.nio.file.DirectoryStream.iterator()",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.nio.file.DirectoryIteratorException.getCause()",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.util.Spliterators.spliteratorUnknownSize(java.util.Iterator<? extends T>, int)",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.io.Closeable.close()",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "root_nonreturn_dependency_deferred",
+      "symbol": "java.lang.Throwable.addSuppressed(java.lang.Throwable)",
+      "reason": "Full entry point retained; dependency body deferred under original-execution-plus-return-interception scope"
+    },
+    {
+      "kind": "declaration_without_source",
+      "symbol": "java.nio.file.Files.Anonymous-25ec4a8c-99e1-4476-bc0e-dfcc8e911e63.Anonymous-25ec4a8c-99e1-4476-bc0e-dfcc8e911e63()",
+      "reason": "Binary/native or source lookup unavailable"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": " abstract boolean hasNext()",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": " abstract E next()",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": " abstract S onClose(Runnable closeHandler)",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.lang.NullPointerException.NullPointerException()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Spliterator.characteristics()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Spliterator.getComparator()",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.stream.StreamOpFlag.SPLITERATOR_CHARACTERISTICS_MASK",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Spliterator.SORTED",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "abstract_declaration",
+      "symbol": "public abstract void close() throws IOException",
+      "reason": "Concrete runtime implementation not established"
+    },
+    {
+      "kind": "contract_closure_unverified",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Linked/inherited/interface contracts are not automatically expanded"
+    },
+    {
+      "kind": "runtime_dispatch_unverified",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Static resolution does not establish every receiver/provider implementation"
+    },
+    {
+      "kind": "returned_object_behavior_unverified",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Returned-object and callback methods are not automatically selected"
+    },
+    {
+      "kind": "field_resolution_best_effort",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Only source-resolvable field references collected; declarations and initializers may be incomplete"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 80000,
+    "nodes": 11,
+    "included_chars": 14411
+  },
+  "selection_policy": "root_return_path",
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "implementation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "provenance": {
+    "documentation_sha256": "81fbca496a7fa682bd5fc47c02ce3ce4e6fcb16813e5dfa62e5eb45d7adff3ea",
+    "classification_sha256": "c2bc3845a0ed30ed7b046875d699ea7d8e1c2f0d9f12e0ea8d116f75735fe58f",
+    "backend_sources": {
+      "ApiDocumentation.java": "0f8333b3089f9d271efeef78f8429815a06b7020c423b4dddbb2e7c47320b153",
+      "ApiContext.java": "5c9e7ad37b191669ed1ca9bcae0fd6dbf3b91502f21c4a5594ebb2592442c830"
+    },
+    "scope": "Research expansion after provisional classification; not external contract approval"
+  },
+  "required_guarantees": [
+    {
+      "kind": "guarantee",
+      "promise": "Return a lazily populated Stream, the elements of which are the entries in the directory",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p1",
+      "quote": "Return a lazily populated Stream, the elements of which are the entries in the directory."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The listing is not recursive",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p1",
+      "quote": "The listing is not recursive."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p2",
+      "quote": "The elements of the stream are Path objects that are obtained as if by resolving the name of the directory entry against dir."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Some file systems maintain special links to the directory itself and the directory's parent directory",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p2",
+      "quote": "Some file systems maintain special links to the directory itself and the directory's parent directory."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Entries representing these links are not included",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p2",
+      "quote": "Entries representing these links are not included."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The stream is weakly consistent",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p3",
+      "quote": "The stream is weakly consistent."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "It is thread safe but does not freeze the directory while iterating",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p3",
+      "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+    },
+    {
+      "kind": "permission",
+      "promise": "it may (or may not) reflect updates to the directory that occur after returning from this method",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p3",
+      "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The returned stream contains a reference to an open directory",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p4",
+      "quote": "The returned stream contains a reference to an open directory."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The directory is closed by closing the stream",
+      "conditions": "When the method is invoked with a valid directory path",
+      "source": "doc1.p4",
+      "quote": "The directory is closed by closing the stream."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+      "conditions": "When the stream is closed",
+      "source": "doc1.p5",
+      "quote": "Operating on a closed stream behaves as if the end of stream has been reached."
+    },
+    {
+      "kind": "permission",
+      "promise": "one or more elements may be returned after the stream has been closed",
+      "conditions": "Due to read-ahead when the stream is closed",
+      "source": "doc1.p5",
+      "quote": "Due to read-ahead, one or more elements may be returned after the stream has been closed."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place",
+      "conditions": "When an IOException occurs during access after the method returns",
+      "source": "doc1.p6",
+      "quote": "If an IOException is thrown when accessing the directory after this method has returned, it is wrapped in an UncheckedIOException which will be thrown from the method that caused the access to take place."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The Stream describing the content of the directory",
+      "conditions": "When the method list is called on a directory path",
+      "source": "doc1.p9",
+      "quote": "@return The Stream describing the content of the directory"
+    },
+    {
+      "kind": "permission",
+      "promise": "The provider may optionally throw NotDirectoryException if the file could not otherwise be opened because it is not a directory",
+      "conditions": "When the file is not a directory",
+      "source": "doc1.p10",
+      "quote": "@throws NotDirectoryException if the file could not otherwise be opened because it is not a directory (optional specific exception)"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "IOException if an I/O error occurs when opening the directory",
+      "conditions": "When an I/O error occurs during directory opening",
+      "source": "doc1.p11",
+      "quote": "@throws IOException if an I/O error occurs when opening the directory"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory",
+      "conditions": "When a security manager is installed and read access to the directory is checked",
+      "source": "doc1.p12",
+      "quote": "@throws SecurityException In the case of the default provider, and a security manager is installed, the checkRead method is invoked to check read access to the directory."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The returned stream contains a reference to an open directory",
+      "conditions": "The directory is closed by closing the stream",
+      "source": "doc11",
+      "quote": "Generally, only streams whose source is an IO channel, such as those returned by Files#lines(Path), will require closing."
+    },
+    {
+      "kind": "permission",
+      "promise": "the resulting path",
+      "conditions": "when calling resolve on a path",
+      "source": "doc14.p4",
+      "quote": "@return the resulting path"
+    },
+    {
+      "kind": "permission",
+      "promise": "If the calling thread does not have permission to access the specified file, a SecurityException is thrown",
+      "conditions": "When SecurityManager.checkRead is invoked with a file that the calling thread does not have read permission for",
+      "source": "doc16.p5",
+      "quote": "@exception SecurityException if the calling thread does not have permission to access the specified file."
+    },
+    {
+      "kind": "permission",
+      "promise": "A NullPointerException is thrown if the file argument is null",
+      "conditions": "When SecurityManager.checkRead is invoked with a null file argument",
+      "source": "doc16.p6",
+      "quote": "@exception NullPointerException if the file argument is null."
+    },
+    {
+      "kind": "permission",
+      "promise": "Returns true if, and only if, this path is absolute",
+      "conditions": "When calling Path.isAbsolute() on a path object",
+      "source": "doc17.p3",
+      "quote": "@return true if, and only if, this path is absolute"
+    },
+    {
+      "kind": "permission",
+      "promise": "Returns a path representing the root component of this path, or null",
+      "conditions": "When calling Path.getRoot() on a path object",
+      "source": "doc18.p2",
+      "quote": "@return a path representing the root component of this path, or null"
+    }
+  ]
+}

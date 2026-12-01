@@ -32,6 +32,42 @@ def supplied_proposal(bundle):
             'missing_information':[]}
 
 
+def check_registry_references():
+    registry_experiment = ROOT.parent / 'experiments' / 'registry-generation'
+    for api in ('hashtable', 'files-list'):
+        bundle_path, = (registry_experiment / 'evidence' / 'docs-v2' / api / 'bundles').glob('*.json')
+        api_bundle = json.loads(bundle_path.read_text())
+        docs = {d['id']: d for d in m.model_documents(api_bundle['documentation'])}
+        reviewed = json.loads((registry_experiment / 'reviewed' / f'{api}.json').read_text())
+        facts = copy.deepcopy(reviewed['facts'])
+        for fact in facts:
+            fact['quote'] = docs[fact['source']]['text']
+        rows = []
+        for source in docs:
+            numbers = [i for i, fact in enumerate(facts, 1) if fact['source'] == source]
+            rows.append({'source': source, 'kind': 'promise' if numbers else 'background',
+                         'facts': numbers, 'reason': 'Supplied reference control'})
+        proposal = dict(reviewed, facts=facts, coverage=rows)
+        report = contract_coverage.report(proposal, api_bundle, docs, m.normalized)
+        if api == 'hashtable':
+            assert report['status'] == 'passed', report
+            facts[-1]['kind'] = 'permission'
+            docs['doc9.p1']['symbol'] = 'java.util.Hashtable.keys()'
+            report = contract_coverage.report(proposal, api_bundle, docs, m.normalized)
+            assert 'Reference contract text missing: all_dictionary_keys' in report['errors']
+            assert 'Required guarantee/condition evidence omitted: exhaustion_exception' in report['errors']
+        else:
+            exception = next(fact for fact in facts if fact['source'] == 'doc1.p10')
+            omission = 'Required guarantee/condition evidence omitted: optional_not_directory_exception'
+            # The historical review labeled the optional subtype a guarantee.
+            assert report['errors'] == [omission], report
+            exception['kind'] = 'permission'
+            assert contract_coverage.report(proposal, api_bundle, docs, m.normalized)['status'] == 'passed'
+            exception['promise'] = 'NotDirectoryException is thrown when the path is not a directory'
+            report = contract_coverage.report(proposal, api_bundle, docs, m.normalized)
+            assert omission in report['errors']
+
+
 if __name__=='__main__':
     good=supplied_proposal(bundle);m.validate_classification(good,bundle)
     docs={d['id']:d for d in m.model_documents(bundle['documentation'])}
@@ -74,4 +110,5 @@ if __name__=='__main__':
     m.validate_classification(historical,bundle,check_coverage=False,require_current_schema=False)
     result=contract_coverage.report(historical,bundle,docs,m.normalized)
     assert result['status']=='incomplete' and 'Missing coverage array' in result['errors']
+    check_registry_references()
     print('PASS: passage accounting, pinned nine-rule Class evidence, security branches, empty cases, unresolved/duplicate rejection and historical reuse gate; no semantic verification claimed')

@@ -4,6 +4,24 @@ Goal: run the local model on a GPU so model requests take seconds instead of the
 
 Check TACC's current user guides for exact queue names, module names and storage policies; they change. Names below are examples to verify.
 
+## Restart on a new A100 allocation
+
+Reuse the existing checkout on `$WORK`. Start with the [handoff checklist](HANDOFF.md#resume-after-restarting-lonestar6). For model work, run the following from the repository root on the new GPU compute node:
+
+```sh
+python3.11 Agent/project_paths.py
+nvidia-smi -L
+test -x local-llm/build-cuda/bin/llama-server
+test -s local-llm/models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
+module load cuda/12.8
+mkdir -p local-llm/logs
+tacc_restart_gpus=${CUDA_VISIBLE_DEVICES:-0}
+CUDA_VISIBLE_DEVICES="${tacc_restart_gpus%%,*}" BUILD_DIR=build-cuda GPU_LAYERS=99 PORT=18080 \
+  local-llm/serve.sh --verbose > "local-llm/logs/serve-gpu-${SLURM_JOB_ID}.log" 2>&1 &
+```
+
+Once the model loads, run `curl -fsS http://127.0.0.1:18080/health` on that node and check the log for `offloaded 49/49 layers to GPU`. The example selects the first GPU in Slurm's visibility list, or device 0 when no list is set. This uses one slot with a 16K context, matching the review-gated pipeline's batched option. Rebuild only if the existing binary is missing or incompatible. The working CUDA build used architecture 80 and `-DLLAMA_USE_PREBUILT_UI=OFF`.
+
 ## 1. Choose the system
 
 | System | CPU / GPU | Fit |
@@ -110,15 +128,8 @@ BUILD_DIR=build-cuda GPU_LAYERS=99 python3.11 experiments/call1-batching/run_mat
 
 ## Next steps
 
-Pick up from here; status details are in [HANDOFF.md](HANDOFF.md).
+The latest A100 run completed the staged Hashtable subject comparison and brought Files.list through Call 1 and Call 2 using one slot. The first GPU matrix measured a speedup with four slots for batched Call 1. [Resume results](experiments/registry-generation/RESULTS.md#lonestar6-resume), [matrix results](experiments/call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026).
 
-1. **Measure batched against single Call 1 on the GPU.** Run `experiments/call1-batching/run_matrix.py`: single `v13`, then batched on 1, 2 and 4 slots, for both APIs. Adopt parallel slots only if the measured end-to-end time is lower. Record wall time, tokens/s, per-request latency and output differences. CPU timings from `mario` are in [experiments/call1-batching/README.md](experiments/call1-batching/README.md) for reference only.
-2. **Run batched Call 1 `v16` live** on Hashtable and Files.list. `v16` forces `@return`/`@throws`/`@exception` passages to carry facts; it is implemented and tested offline but not yet run. Compare its facts with the reviewed inputs in `experiments/registry-generation/reviewed/`. `v15` passed the gate but found only 2 of the 7 reviewed Hashtable facts.
-3. **Consider reference records** for Hashtable and Files.list (`Agent/contracts/coverage/`, like `CLASS-DECLARED-METHODS.json`), built from the reviewed facts. The gate would then reject answers that omit required facts, and recall could be measured. They are development references reviewed by the assistant, never shown to the model. Tuning against them makes them development cases, not held-out evidence.
-4. **Files.list generation:** three CPU runs failed to produce a lazy, closeable reordered stream. Options:
-   - rerun on the GPU (same model, faster, but not a quality change);
-   - state the lazy-wrapper requirements explicitly in the generation request ("read entries only when traversal starts; register the original stream's close");
-   - give the model a reviewed lazy-reorder primitive and let it choose only the order;
-   - compare with a stronger model.
-5. **Independent review** of the generated `hashtable-keys-generated-v1` and the hand-written entries before setting any `"enabled": true`.
-6. **New APIs** beyond these two need a hand-written control probe in `Agent/extensions/probes/` and an entry in `TARGET_SUITES` in `Agent/nondex_registry.py` before a generated entry can be validated. Generating probes is future work.
+1. **Review the staged Hashtable payload** and its size guard independently before enabling it. [Handoff](HANDOFF.md#resume-after-restarting-lonestar6).
+2. **Review Files.list ordering before generation.** On a 16K server, launch the source-span profile with `--batched --grounded-quotes --assessment-max-output-tokens 1200`. Check the feasibility result and source against the resource, exception and thread-safety guarantees before approving Call 3. [Pipeline command](experiments/registry-generation/README.md#run-the-review-gated-pipeline).
+3. **Evaluate contract extraction beyond the two development targets.** Keep the tuned references separate from held-out evaluation. Repeat the latency measurements before choosing a default slot count. New targets need a control probe under `Agent/extensions/probes/` and a `TARGET_SUITES` entry in `Agent/nondex_registry.py` for registry validation.

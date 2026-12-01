@@ -1,0 +1,1251 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "e9fbc792c2c38f736b8c",
+    "owner": "java.nio.file.Files",
+    "signature": "list(java.nio.file.Path)",
+    "kind": "method_invocation",
+    "method_name": "list",
+    "parameter_types": [
+      "java.nio.file.Path"
+    ]
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "e595d5363d81e68f6509da1e",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 3648,
+      "end_line": 3697,
+      "sha256": "fe849163135dca866ec0dce7dff5522f95975b34dc354e738007fd8fe79f7f02",
+      "text": "    /**\n     * Return a lazily populated {@code Stream}, the elements of\n     * which are the entries in the directory.  The listing is not recursive.\n     *\n     * <p> The elements of the stream are {@link Path} objects that are\n     * obtained as if by {@link Path#resolve(Path) resolving} the name of the\n     * directory entry against {@code dir}. Some file systems maintain special\n     * links to the directory itself and the directory's parent directory.\n     * Entries representing these links are not included.\n     *\n     * <p> The stream is <i>weakly consistent</i>. It is thread safe but does\n     * not freeze the directory while iterating, so it may (or may not)\n     * reflect updates to the directory that occur after returning from this\n     * method.\n     *\n     * <p> The returned stream contains a reference to an open directory.\n     * The directory is closed by closing the stream.\n     *\n     * <p> Operating on a closed stream behaves as if the end of stream\n     * has been reached. Due to read-ahead, one or more elements may be\n     * returned after the stream has been closed.\n     *\n     * <p> If an {@link IOException} is thrown when accessing the directory\n     * after this method has returned, it is wrapped in an {@link\n     * UncheckedIOException} which will be thrown from the method that caused\n     * the access to take place.\n     *\n     * @apiNote\n     * This method must be used within a try-with-resources statement or similar\n     * control structure to ensure that the stream's open directory is closed\n     * promptly after the stream's operations have completed.\n     *\n     * @param   dir  The path to the directory\n     *\n     * @return  The {@code Stream} describing the content of the\n     *          directory\n     *\n     * @throws  NotDirectoryException\n     *          if the file could not otherwise be opened because it is not\n     *          a directory <i>(optional specific exception)</i>\n     * @throws  IOException\n     *          if an I/O error occurs when opening the directory\n     * @throws  SecurityException\n     *          In the case of the default provider, and a security manager is\n     *          installed, the {@link SecurityManager#checkRead(String) checkRead}\n     *          method is invoked to check read access to the directory.\n     *\n     * @see     #newDirectoryStream(Path)\n     * @since   1.8\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "e595d5363d81e68f6509da1e"
+    },
+    {
+      "id": "502eb964d32c592cb9feff6c",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 50,
+      "end_line": 67,
+      "sha256": "4c46ced9378193476c354065dc32a2e96eed832dad2e63a6cf2991480dc85780",
+      "text": "/**\n * A sequence of elements supporting sequential and parallel aggregate\n * operations.  The following example illustrates an aggregate operation using\n * {@link Stream} and {@link IntStream}:\n *\n * <pre>{@code\n *     int sum = widgets.stream()\n *                      .filter(w -> w.getColor() == RED)\n *                      .mapToInt(w -> w.getWeight())\n *                      .sum();\n * }</pre>\n *\n * In this example, {@code widgets} is a {@code Collection<Widget>}.  We create\n * a stream of {@code Widget} objects via {@link Collection#stream Collection.stream()},\n * filter it to produce a stream containing only the red widgets, and then\n * transform it into a stream of {@code int} values representing the weight of\n * each red widget. Then this stream is summed to produce a total weight.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "4c224dd6af0c8d7c3a1e1494",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 68,
+      "end_line": 72,
+      "sha256": "c52dbe405a6645e2f0445510e28934106cdf1df26c555197853eef5069111bef",
+      "text": " * <p>In addition to {@code Stream}, which is a stream of object references,\n * there are primitive specializations for {@link IntStream}, {@link LongStream},\n * and {@link DoubleStream}, all of which are referred to as \"streams\" and\n * conform to the characteristics and restrictions described here.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "94160339da86e0c6cc738e05",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 73,
+      "end_line": 84,
+      "sha256": "dc5d9f3ca7a4a14cbf057c4cdf7c654d3879093e669e9a9fb44bd96b0837b1f9",
+      "text": " * <p>To perform a computation, stream\n * <a href=\"package-summary.html#StreamOps\">operations</a> are composed into a\n * <em>stream pipeline</em>.  A stream pipeline consists of a source (which\n * might be an array, a collection, a generator function, an I/O channel,\n * etc), zero or more <em>intermediate operations</em> (which transform a\n * stream into another stream, such as {@link Stream#filter(Predicate)}), and a\n * <em>terminal operation</em> (which produces a result or side-effect, such\n * as {@link Stream#count()} or {@link Stream#forEach(Consumer)}).\n * Streams are lazy; computation on the source data is only performed when the\n * terminal operation is initiated, and source elements are consumed only\n * as needed.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "aa6568f2914275b3dec17fc1",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 85,
+      "end_line": 97,
+      "sha256": "d32461b2dc9619f57218581f4129af748ec0cd74aa604cd28d1ba975953fea92",
+      "text": " * <p>A stream implementation is permitted significant latitude in optimizing\n * the computation of the result.  For example, a stream implementation is free\n * to elide operations (or entire stages) from a stream pipeline -- and\n * therefore elide invocation of behavioral parameters -- if it can prove that\n * it would not affect the result of the computation.  This means that\n * side-effects of behavioral parameters may not always be executed and should\n * not be relied upon, unless otherwise specified (such as by the terminal\n * operations {@code forEach} and {@code forEachOrdered}). (For a specific\n * example of such an optimization, see the API note documented on the\n * {@link #count} operation.  For more detail, see the\n * <a href=\"package-summary.html#SideEffects\">side-effects</a> section of the\n * stream package documentation.)\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "2693c6477dbe9cc949ade58c",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 98,
+      "end_line": 107,
+      "sha256": "e67a7a8e8be4a89b76e293e2728f4744c7ffe07f7ae6751937cbc3edbe4722c6",
+      "text": " * <p>Collections and streams, while bearing some superficial similarities,\n * have different goals.  Collections are primarily concerned with the efficient\n * management of, and access to, their elements.  By contrast, streams do not\n * provide a means to directly access or manipulate their elements, and are\n * instead concerned with declaratively describing their source and the\n * computational operations which will be performed in aggregate on that source.\n * However, if the provided stream operations do not offer the desired\n * functionality, the {@link #iterator()} and {@link #spliterator()} operations\n * can be used to perform a controlled traversal.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "c487b01b7bc541e756b2efb6",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 108,
+      "end_line": 113,
+      "sha256": "b552dc7517e6c7695a42ea0c89f21f5795c3934bb3d203825c65aaa47499f39c",
+      "text": " * <p>A stream pipeline, like the \"widgets\" example above, can be viewed as\n * a <em>query</em> on the stream source.  Unless the source was explicitly\n * designed for concurrent modification (such as a {@link ConcurrentHashMap}),\n * unpredictable or erroneous behavior may result from modifying the stream\n * source while it is being queried.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "27f0b49eaeacd4efed6b3737",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 114,
+      "end_line": 125,
+      "sha256": "21463e71060beacdf562c23c71fa4274521c4ce61f2bb2e58f02dd9dc20c4e56",
+      "text": " * <p>Most stream operations accept parameters that describe user-specified\n * behavior, such as the lambda expression {@code w -> w.getWeight()} passed to\n * {@code mapToInt} in the example above.  To preserve correct behavior,\n * these <em>behavioral parameters</em>:\n * <ul>\n * <li>must be <a href=\"package-summary.html#NonInterference\">non-interfering</a>\n * (they do not modify the stream source); and</li>\n * <li>in most cases must be <a href=\"package-summary.html#Statelessness\">stateless</a>\n * (their result should not depend on any state that might change during execution\n * of the stream pipeline).</li>\n * </ul>\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "9d94226d1572d2061aede126",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 126,
+      "end_line": 131,
+      "sha256": "2bf458e2b8e7e8b137856762b9278425cea0a1f4c319348d3569f4285efdc21c",
+      "text": " * <p>Such parameters are always instances of a\n * <a href=\"../function/package-summary.html\">functional interface</a> such\n * as {@link java.util.function.Function}, and are often lambda expressions or\n * method references.  Unless otherwise specified these parameters must be\n * <em>non-null</em>.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "c72d02714a6b93964e95ce88",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 132,
+      "end_line": 139,
+      "sha256": "b05a59d52e4689e5c3ff0d768e7bf9b919088b8b4d9bcddc5d220f4f15a4408e",
+      "text": " * <p>A stream should be operated on (invoking an intermediate or terminal stream\n * operation) only once.  This rules out, for example, \"forked\" streams, where\n * the same source feeds two or more pipelines, or multiple traversals of the\n * same stream.  A stream implementation may throw {@link IllegalStateException}\n * if it detects that the stream is being reused. However, since some stream\n * operations may return their receiver rather than a new stream object, it may\n * not be possible to detect reuse in all cases.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "85a89919a868e72ee2fd7070",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 140,
+      "end_line": 149,
+      "sha256": "8c20f7b81db353e05751518cc9f0bfc2d52e817048a369fe6e7ead2e0047999c",
+      "text": " * <p>Streams have a {@link #close()} method and implement {@link AutoCloseable}.\n * Operating on a stream after it has been closed will throw {@link IllegalStateException}.\n * Most stream instances do not actually need to be closed after use, as they\n * are backed by collections, arrays, or generating functions, which require no\n * special resource management. Generally, only streams whose source is an IO channel,\n * such as those returned by {@link Files#lines(Path)}, will require closing. If a\n * stream does require closing, it must be opened as a resource within a try-with-resources\n * statement or similar control structure to ensure that it is closed promptly after its\n * operations have completed.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "cd9b27105eaca7aa140249f9",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 150,
+      "end_line": 159,
+      "sha256": "65a814794afdf8579e5f9d0d97374d748f02f270c6c6e43b61d15a25de2dd06f",
+      "text": " * <p>Stream pipelines may execute either sequentially or in\n * <a href=\"package-summary.html#Parallelism\">parallel</a>.  This\n * execution mode is a property of the stream.  Streams are created\n * with an initial choice of sequential or parallel execution.  (For example,\n * {@link Collection#stream() Collection.stream()} creates a sequential stream,\n * and {@link Collection#parallelStream() Collection.parallelStream()} creates\n * a parallel one.)  This choice of execution mode may be modified by the\n * {@link #sequential()} or {@link #parallel()} methods, and may be queried with\n * the {@link #isParallel()} method.\n *",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "4ab91f930d21dbcd94991ce3",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 160,
+      "end_line": 160,
+      "sha256": "36c3632c799ea66cbe9b49ebd4a8fe913992e05bc52bcc6f16e6791004247c79",
+      "text": " * @param <T> the type of the stream elements",
+      "contract_role": "return_protocol",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "318654b2d7c0b2a980971b31"
+    },
+    {
+      "id": "8877fe385f854d9b566e5773",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 467,
+      "end_line": 487,
+      "sha256": "d37525baf2f1243d2211f3a6f9401f672e1b2661aff5a24658fcb08d3d7e874f",
+      "text": "    /**\n     * Resolve the given path against this path.\n     *\n     * <p> If the {@code other} parameter is an {@link #isAbsolute() absolute}\n     * path then this method trivially returns {@code other}. If {@code other}\n     * is an <i>empty path</i> then this method trivially returns this path.\n     * Otherwise this method considers this path to be a directory and resolves\n     * the given path against this path. In the simplest case, the given path\n     * does not have a {@link #getRoot root} component, in which case this method\n     * <em>joins</em> the given path to this path and returns a resulting path\n     * that {@link #endsWith ends} with the given path. Where the given path has\n     * a root component then resolution is highly implementation dependent and\n     * therefore unspecified.\n     *\n     * @param   other\n     *          the path to resolve against this path\n     *\n     * @return  the resulting path\n     *\n     * @see #relativize\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "8877fe385f854d9b566e5773"
+    },
+    {
+      "id": "a2fffcd288ebff44accf5017",
+      "kind": "javadoc",
+      "symbol": "java.io.IOException",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/IOException.java",
+      "start_line": 28,
+      "end_line": 32,
+      "sha256": "bdc2eb58b34498d3f125bd6b5e57f93f90b200702758bc8a978de00104268b69",
+      "text": "/**\n * Signals that an I/O exception of some sort has occurred. This\n * class is the general class of exceptions produced by failed or\n * interrupted I/O operations.\n *",
+      "contract_role": "linked_type",
+      "category": "needed_definitions",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "8465d6cc9538162f1290a03c"
+    },
+    {
+      "id": "9db186e9186fa8d0d3ed22e1",
+      "kind": "javadoc",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 640,
+      "end_line": 659,
+      "sha256": "e55e732e29a9f4d0f03b627277f97cb13ed561a2866da0ce1aff5fddef1e2d5a",
+      "text": "    /**\n     * Throws a <code>SecurityException</code> if the\n     * calling thread is not allowed to read the file specified by the\n     * string argument.\n     * <p>\n     * This method calls <code>checkPermission</code> with the\n     * <code>FilePermission(file,\"read\")</code> permission.\n     * <p>\n     * If you override this method, then you should make a call to\n     * <code>super.checkRead</code>\n     * at the point the overridden method would normally throw an\n     * exception.\n     *\n     * @param      file   the system-dependent file name.\n     * @exception  SecurityException if the calling thread does not have\n     *             permission to access the specified file.\n     * @exception  NullPointerException if the <code>file</code> argument is\n     *             <code>null</code>.\n     * @see        #checkPermission(java.security.Permission) checkPermission\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "9db186e9186fa8d0d3ed22e1"
+    },
+    {
+      "id": "c7c7a3a97b8422a2987feacc",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 222,
+      "end_line": 229,
+      "sha256": "23bc1eaa7d2f8666beb8c9dba923b77a30109a6151f0439d55b061fed5fe41f1",
+      "text": "    /**\n     * Tells whether or not this path is absolute.\n     *\n     * <p> An absolute path is complete in that it doesn't need to be combined\n     * with other path information in order to locate a file.\n     *\n     * @return  {@code true} if, and only if, this path is absolute\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "c7c7a3a97b8422a2987feacc"
+    },
+    {
+      "id": "c133e58b0531c287995a5fd0",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.getRoot()",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 232,
+      "end_line": 238,
+      "sha256": "8c878d0053440ecd79befcb94af56da6f5282b693432ba411dac4a605ce24a16",
+      "text": "    /**\n     * Returns the root component of this path as a {@code Path} object,\n     * or {@code null} if this path does not have a root component.\n     *\n     * @return  a path representing the root component of this path,\n     *          or {@code null}\n     */",
+      "contract_role": "linked_method",
+      "category": "related_constraints",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "c133e58b0531c287995a5fd0"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "Path",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "Path#resolve(Path)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "IOException",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "*",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "SecurityManager#checkRead(String)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reference": "#newDirectoryStream(Path)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#stream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "LongStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "DoubleStream",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#filter(Predicate)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#count()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Stream#forEach(Consumer)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#count",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#iterator()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#spliterator()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "ConcurrentHashMap",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "java.util.function.Function",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IllegalStateException",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#close()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "AutoCloseable",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IllegalStateException",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Files#lines(Path)",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#stream()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "Collection#parallelStream()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#sequential()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#parallel()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "#isParallel()",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "IntStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "LongStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "DoubleStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "<a",
+      "kind": "see_also",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#StreamOps",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#SideEffects",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#NonInterference",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#Statelessness",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "../function/package-summary.html",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html#Parallelism",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.util.stream.Stream",
+      "reference": "package-summary.html",
+      "kind": "html_anchor",
+      "resolution": "not_followed",
+      "selection": "excluded",
+      "reason": "Link inside returned-type documentation; recorded, not expanded (relevance policy v2)"
+    },
+    {
+      "from": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reference": "#isAbsolute()",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reference": "#getRoot",
+      "kind": "inline_link",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "selected"
+    },
+    {
+      "from": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reference": "#endsWith",
+      "kind": "inline_link",
+      "resolution": "ambiguous",
+      "matches": 2,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reference": "#relativize",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.io.IOException",
+      "reference": "java.io.InputStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.io.IOException",
+      "reference": "java.io.OutputStream",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "reference": "#checkPermission(java.security.Permission)",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "e595d5363d81e68f6509da1e",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.stream.Stream",
+      "contract_role": "return_protocol",
+      "selection": "selected",
+      "excerpt_id": "318654b2d7c0b2a980971b31",
+      "reason": "Returned interface may impose protocol constraints"
+    },
+    {
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "8877fe385f854d9b566e5773",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.io.IOException",
+      "contract_role": "linked_type",
+      "selection": "selected",
+      "excerpt_id": "8465d6cc9538162f1290a03c",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "9db186e9186fa8d0d3ed22e1",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "c7c7a3a97b8422a2987feacc",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "symbol": "java.nio.file.Path.getRoot()",
+      "contract_role": "linked_method",
+      "selection": "selected",
+      "excerpt_id": "c133e58b0531c287995a5fd0",
+      "reason": "Direct method-contract link"
+    },
+    {
+      "candidate_id": "e595d5363d81e68f6509da1e",
+      "category": "target_contract",
+      "start_line": 3648,
+      "end_line": 3697,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "e595d5363d81e68f6509da1e"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 50,
+      "end_line": 67,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "502eb964d32c592cb9feff6c"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 68,
+      "end_line": 72,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "4c224dd6af0c8d7c3a1e1494"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 73,
+      "end_line": 84,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "94160339da86e0c6cc738e05"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 85,
+      "end_line": 97,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "aa6568f2914275b3dec17fc1"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 98,
+      "end_line": 107,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "2693c6477dbe9cc949ade58c"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 108,
+      "end_line": 113,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "c487b01b7bc541e756b2efb6"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 114,
+      "end_line": 125,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "27f0b49eaeacd4efed6b3737"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 126,
+      "end_line": 131,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "9d94226d1572d2061aede126"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 132,
+      "end_line": 139,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "c72d02714a6b93964e95ce88"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 140,
+      "end_line": 149,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "85a89919a868e72ee2fd7070"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 150,
+      "end_line": 159,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "cd9b27105eaca7aa140249f9"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 160,
+      "end_line": 160,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "4ab91f930d21dbcd94991ce3"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 161,
+      "end_line": 161,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 162,
+      "end_line": 162,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 163,
+      "end_line": 163,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 164,
+      "end_line": 164,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "318654b2d7c0b2a980971b31",
+      "category": "related_constraints",
+      "start_line": 165,
+      "end_line": 166,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "8877fe385f854d9b566e5773",
+      "category": "related_constraints",
+      "start_line": 467,
+      "end_line": 487,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "8877fe385f854d9b566e5773"
+    },
+    {
+      "candidate_id": "8465d6cc9538162f1290a03c",
+      "category": "needed_definitions",
+      "start_line": 28,
+      "end_line": 32,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "a2fffcd288ebff44accf5017"
+    },
+    {
+      "candidate_id": "8465d6cc9538162f1290a03c",
+      "category": "needed_definitions",
+      "start_line": 33,
+      "end_line": 33,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "8465d6cc9538162f1290a03c",
+      "category": "needed_definitions",
+      "start_line": 34,
+      "end_line": 34,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "8465d6cc9538162f1290a03c",
+      "category": "needed_definitions",
+      "start_line": 35,
+      "end_line": 35,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "8465d6cc9538162f1290a03c",
+      "category": "needed_definitions",
+      "start_line": 36,
+      "end_line": 37,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "9db186e9186fa8d0d3ed22e1",
+      "category": "related_constraints",
+      "start_line": 640,
+      "end_line": 659,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "9db186e9186fa8d0d3ed22e1"
+    },
+    {
+      "candidate_id": "c7c7a3a97b8422a2987feacc",
+      "category": "related_constraints",
+      "start_line": 222,
+      "end_line": 229,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "c7c7a3a97b8422a2987feacc"
+    },
+    {
+      "candidate_id": "c133e58b0531c287995a5fd0",
+      "category": "related_constraints",
+      "start_line": 232,
+      "end_line": 238,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "c133e58b0531c287995a5fd0"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "documentation_comment_absent",
+      "symbol": "java.nio.file.Files",
+      "reason": "No direct comment; applicable inherited documentation may still exist"
+    },
+    {
+      "kind": "return_protocol_members_deferred",
+      "symbol": "java.util.stream.Stream",
+      "reason": "More than eight declared methods; relevance selection requires review"
+    },
+    {
+      "kind": "documentation_comment_absent",
+      "symbol": "java.nio.file.Path",
+      "reason": "No direct comment; applicable inherited documentation may still exist"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "*",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#endsWith",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 9,
+    "included_chars": 11512,
+    "candidate_chars": 11767
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 23,
+    "misses": 18
+  },
+  "documentation_candidates": [
+    {
+      "id": "e595d5363d81e68f6509da1e",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Files.list(java.nio.file.Path)",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Files.java",
+      "start_line": 3648,
+      "end_line": 3697,
+      "sha256": "fe849163135dca866ec0dce7dff5522f95975b34dc354e738007fd8fe79f7f02",
+      "text": "    /**\n     * Return a lazily populated {@code Stream}, the elements of\n     * which are the entries in the directory.  The listing is not recursive.\n     *\n     * <p> The elements of the stream are {@link Path} objects that are\n     * obtained as if by {@link Path#resolve(Path) resolving} the name of the\n     * directory entry against {@code dir}. Some file systems maintain special\n     * links to the directory itself and the directory's parent directory.\n     * Entries representing these links are not included.\n     *\n     * <p> The stream is <i>weakly consistent</i>. It is thread safe but does\n     * not freeze the directory while iterating, so it may (or may not)\n     * reflect updates to the directory that occur after returning from this\n     * method.\n     *\n     * <p> The returned stream contains a reference to an open directory.\n     * The directory is closed by closing the stream.\n     *\n     * <p> Operating on a closed stream behaves as if the end of stream\n     * has been reached. Due to read-ahead, one or more elements may be\n     * returned after the stream has been closed.\n     *\n     * <p> If an {@link IOException} is thrown when accessing the directory\n     * after this method has returned, it is wrapped in an {@link\n     * UncheckedIOException} which will be thrown from the method that caused\n     * the access to take place.\n     *\n     * @apiNote\n     * This method must be used within a try-with-resources statement or similar\n     * control structure to ensure that the stream's open directory is closed\n     * promptly after the stream's operations have completed.\n     *\n     * @param   dir  The path to the directory\n     *\n     * @return  The {@code Stream} describing the content of the\n     *          directory\n     *\n     * @throws  NotDirectoryException\n     *          if the file could not otherwise be opened because it is not\n     *          a directory <i>(optional specific exception)</i>\n     * @throws  IOException\n     *          if an I/O error occurs when opening the directory\n     * @throws  SecurityException\n     *          In the case of the default provider, and a security manager is\n     *          installed, the {@link SecurityManager#checkRead(String) checkRead}\n     *          method is invoked to check read access to the directory.\n     *\n     * @see     #newDirectoryStream(Path)\n     * @since   1.8\n     */",
+      "contract_role": "method"
+    },
+    {
+      "id": "318654b2d7c0b2a980971b31",
+      "kind": "javadoc",
+      "symbol": "java.util.stream.Stream",
+      "reason": "Returned interface may impose protocol constraints",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/stream/Stream.java",
+      "start_line": 50,
+      "end_line": 166,
+      "sha256": "141baed0d2b452001d844fefcd276dccf974c98ca0a736c86deec6a921261a42",
+      "text": "/**\n * A sequence of elements supporting sequential and parallel aggregate\n * operations.  The following example illustrates an aggregate operation using\n * {@link Stream} and {@link IntStream}:\n *\n * <pre>{@code\n *     int sum = widgets.stream()\n *                      .filter(w -> w.getColor() == RED)\n *                      .mapToInt(w -> w.getWeight())\n *                      .sum();\n * }</pre>\n *\n * In this example, {@code widgets} is a {@code Collection<Widget>}.  We create\n * a stream of {@code Widget} objects via {@link Collection#stream Collection.stream()},\n * filter it to produce a stream containing only the red widgets, and then\n * transform it into a stream of {@code int} values representing the weight of\n * each red widget. Then this stream is summed to produce a total weight.\n *\n * <p>In addition to {@code Stream}, which is a stream of object references,\n * there are primitive specializations for {@link IntStream}, {@link LongStream},\n * and {@link DoubleStream}, all of which are referred to as \"streams\" and\n * conform to the characteristics and restrictions described here.\n *\n * <p>To perform a computation, stream\n * <a href=\"package-summary.html#StreamOps\">operations</a> are composed into a\n * <em>stream pipeline</em>.  A stream pipeline consists of a source (which\n * might be an array, a collection, a generator function, an I/O channel,\n * etc), zero or more <em>intermediate operations</em> (which transform a\n * stream into another stream, such as {@link Stream#filter(Predicate)}), and a\n * <em>terminal operation</em> (which produces a result or side-effect, such\n * as {@link Stream#count()} or {@link Stream#forEach(Consumer)}).\n * Streams are lazy; computation on the source data is only performed when the\n * terminal operation is initiated, and source elements are consumed only\n * as needed.\n *\n * <p>A stream implementation is permitted significant latitude in optimizing\n * the computation of the result.  For example, a stream implementation is free\n * to elide operations (or entire stages) from a stream pipeline -- and\n * therefore elide invocation of behavioral parameters -- if it can prove that\n * it would not affect the result of the computation.  This means that\n * side-effects of behavioral parameters may not always be executed and should\n * not be relied upon, unless otherwise specified (such as by the terminal\n * operations {@code forEach} and {@code forEachOrdered}). (For a specific\n * example of such an optimization, see the API note documented on the\n * {@link #count} operation.  For more detail, see the\n * <a href=\"package-summary.html#SideEffects\">side-effects</a> section of the\n * stream package documentation.)\n *\n * <p>Collections and streams, while bearing some superficial similarities,\n * have different goals.  Collections are primarily concerned with the efficient\n * management of, and access to, their elements.  By contrast, streams do not\n * provide a means to directly access or manipulate their elements, and are\n * instead concerned with declaratively describing their source and the\n * computational operations which will be performed in aggregate on that source.\n * However, if the provided stream operations do not offer the desired\n * functionality, the {@link #iterator()} and {@link #spliterator()} operations\n * can be used to perform a controlled traversal.\n *\n * <p>A stream pipeline, like the \"widgets\" example above, can be viewed as\n * a <em>query</em> on the stream source.  Unless the source was explicitly\n * designed for concurrent modification (such as a {@link ConcurrentHashMap}),\n * unpredictable or erroneous behavior may result from modifying the stream\n * source while it is being queried.\n *\n * <p>Most stream operations accept parameters that describe user-specified\n * behavior, such as the lambda expression {@code w -> w.getWeight()} passed to\n * {@code mapToInt} in the example above.  To preserve correct behavior,\n * these <em>behavioral parameters</em>:\n * <ul>\n * <li>must be <a href=\"package-summary.html#NonInterference\">non-interfering</a>\n * (they do not modify the stream source); and</li>\n * <li>in most cases must be <a href=\"package-summary.html#Statelessness\">stateless</a>\n * (their result should not depend on any state that might change during execution\n * of the stream pipeline).</li>\n * </ul>\n *\n * <p>Such parameters are always instances of a\n * <a href=\"../function/package-summary.html\">functional interface</a> such\n * as {@link java.util.function.Function}, and are often lambda expressions or\n * method references.  Unless otherwise specified these parameters must be\n * <em>non-null</em>.\n *\n * <p>A stream should be operated on (invoking an intermediate or terminal stream\n * operation) only once.  This rules out, for example, \"forked\" streams, where\n * the same source feeds two or more pipelines, or multiple traversals of the\n * same stream.  A stream implementation may throw {@link IllegalStateException}\n * if it detects that the stream is being reused. However, since some stream\n * operations may return their receiver rather than a new stream object, it may\n * not be possible to detect reuse in all cases.\n *\n * <p>Streams have a {@link #close()} method and implement {@link AutoCloseable}.\n * Operating on a stream after it has been closed will throw {@link IllegalStateException}.\n * Most stream instances do not actually need to be closed after use, as they\n * are backed by collections, arrays, or generating functions, which require no\n * special resource management. Generally, only streams whose source is an IO channel,\n * such as those returned by {@link Files#lines(Path)}, will require closing. If a\n * stream does require closing, it must be opened as a resource within a try-with-resources\n * statement or similar control structure to ensure that it is closed promptly after its\n * operations have completed.\n *\n * <p>Stream pipelines may execute either sequentially or in\n * <a href=\"package-summary.html#Parallelism\">parallel</a>.  This\n * execution mode is a property of the stream.  Streams are created\n * with an initial choice of sequential or parallel execution.  (For example,\n * {@link Collection#stream() Collection.stream()} creates a sequential stream,\n * and {@link Collection#parallelStream() Collection.parallelStream()} creates\n * a parallel one.)  This choice of execution mode may be modified by the\n * {@link #sequential()} or {@link #parallel()} methods, and may be queried with\n * the {@link #isParallel()} method.\n *\n * @param <T> the type of the stream elements\n * @since 1.8\n * @see IntStream\n * @see LongStream\n * @see DoubleStream\n * @see <a href=\"package-summary.html\">java.util.stream</a>\n */",
+      "contract_role": "return_protocol"
+    },
+    {
+      "id": "8877fe385f854d9b566e5773",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.resolve(java.nio.file.Path)",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 467,
+      "end_line": 487,
+      "sha256": "d37525baf2f1243d2211f3a6f9401f672e1b2661aff5a24658fcb08d3d7e874f",
+      "text": "    /**\n     * Resolve the given path against this path.\n     *\n     * <p> If the {@code other} parameter is an {@link #isAbsolute() absolute}\n     * path then this method trivially returns {@code other}. If {@code other}\n     * is an <i>empty path</i> then this method trivially returns this path.\n     * Otherwise this method considers this path to be a directory and resolves\n     * the given path against this path. In the simplest case, the given path\n     * does not have a {@link #getRoot root} component, in which case this method\n     * <em>joins</em> the given path to this path and returns a resulting path\n     * that {@link #endsWith ends} with the given path. Where the given path has\n     * a root component then resolution is highly implementation dependent and\n     * therefore unspecified.\n     *\n     * @param   other\n     *          the path to resolve against this path\n     *\n     * @return  the resulting path\n     *\n     * @see #relativize\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "8465d6cc9538162f1290a03c",
+      "kind": "javadoc",
+      "symbol": "java.io.IOException",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/io/IOException.java",
+      "start_line": 28,
+      "end_line": 37,
+      "sha256": "97772aa7fc889d08945040a4cf3e5ea487cfca1e23b15872c39dfb6085384f43",
+      "text": "/**\n * Signals that an I/O exception of some sort has occurred. This\n * class is the general class of exceptions produced by failed or\n * interrupted I/O operations.\n *\n * @author  unascribed\n * @see     java.io.InputStream\n * @see     java.io.OutputStream\n * @since   1.0\n */",
+      "contract_role": "linked_type"
+    },
+    {
+      "id": "9db186e9186fa8d0d3ed22e1",
+      "kind": "javadoc",
+      "symbol": "java.lang.SecurityManager.checkRead(java.lang.String)",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/lang/SecurityManager.java",
+      "start_line": 640,
+      "end_line": 659,
+      "sha256": "e55e732e29a9f4d0f03b627277f97cb13ed561a2866da0ce1aff5fddef1e2d5a",
+      "text": "    /**\n     * Throws a <code>SecurityException</code> if the\n     * calling thread is not allowed to read the file specified by the\n     * string argument.\n     * <p>\n     * This method calls <code>checkPermission</code> with the\n     * <code>FilePermission(file,\"read\")</code> permission.\n     * <p>\n     * If you override this method, then you should make a call to\n     * <code>super.checkRead</code>\n     * at the point the overridden method would normally throw an\n     * exception.\n     *\n     * @param      file   the system-dependent file name.\n     * @exception  SecurityException if the calling thread does not have\n     *             permission to access the specified file.\n     * @exception  NullPointerException if the <code>file</code> argument is\n     *             <code>null</code>.\n     * @see        #checkPermission(java.security.Permission) checkPermission\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "c7c7a3a97b8422a2987feacc",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.isAbsolute()",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 222,
+      "end_line": 229,
+      "sha256": "23bc1eaa7d2f8666beb8c9dba923b77a30109a6151f0439d55b061fed5fe41f1",
+      "text": "    /**\n     * Tells whether or not this path is absolute.\n     *\n     * <p> An absolute path is complete in that it doesn't need to be combined\n     * with other path information in order to locate a file.\n     *\n     * @return  {@code true} if, and only if, this path is absolute\n     */",
+      "contract_role": "linked_method"
+    },
+    {
+      "id": "c133e58b0531c287995a5fd0",
+      "kind": "javadoc",
+      "symbol": "java.nio.file.Path.getRoot()",
+      "reason": "Direct method-contract link",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/nio/file/Path.java",
+      "start_line": 232,
+      "end_line": 238,
+      "sha256": "8c878d0053440ecd79befcb94af56da6f5282b693432ba411dac4a605ce24a16",
+      "text": "    /**\n     * Returns the root component of this path as a {@code Path} object,\n     * or {@code null} if this path does not have a root component.\n     *\n     * @return  a path representing the root component of this path,\n     *          or {@code null}\n     */",
+      "contract_role": "linked_method"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "disabled"
+  },
+  "provenance": {
+    "java_version": "openjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/pipeline-files-list-generation-1/fixture/FilesListFixture.java",
+        "sha256": "1b4fe1f1528533317ed3d20a3cfbc30f3f428974cd2713b3a30940f1d4917b89"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "8cf227f130653d4fec050d78a314636949f2aa5fa19bdd10484a4a65fe113eeb",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "passages": [
+    {
+      "source": "doc14.p1",
+      "reason": "This passage describes a method that resolves paths, but does not directly relate to the behavior of Files.list. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p2",
+      "reason": "This passage explains how path resolution works in general, which is not directly relevant to the specific behavior of Files.list. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p3",
+      "reason": "This describes a parameter for Path.resolve, unrelated to Files.list's contract. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc14.p4",
+      "reason": "This describes the return value of Path.resolve, which is not relevant to Files.list. It is background information.",
+      "kind": "permission",
+      "facts": [
+        {
+          "kind": "permission",
+          "promise": "the resulting path",
+          "conditions": "when calling resolve on a path",
+          "quote": "1"
+        }
+      ]
+    },
+    {
+      "source": "doc15",
+      "reason": "This defines IOException, which is mentioned in the throws clause of Files.list but not directly described by this passage. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p1",
+      "reason": "This describes SecurityManager.checkRead, which is referenced in the throws clause of Files.list but not defined here. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p2",
+      "reason": "This explains how checkRead works internally, which is not directly relevant to Files.list's behavior. It is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc16.p3",
+      "reason": "This gives advice on overriding checkRead, which does not apply to the Files.list method itself. It is background information.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

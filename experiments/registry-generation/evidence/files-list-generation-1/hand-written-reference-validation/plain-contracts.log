@@ -1,0 +1,3 @@
+PAYLOAD_IO_TIMING original_findFirst_threw=false alternate_findFirst_threw=true
+PAYLOAD_READ_AHEAD findFirst_pulled=2 of 4
+PLAIN_PAYLOAD_CONTROLS_PASSED

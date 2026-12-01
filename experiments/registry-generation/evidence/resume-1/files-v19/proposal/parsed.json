@@ -1,0 +1,47 @@
+{
+  "status": "alternatives_found",
+  "alternatives": [
+    {
+      "behavior": "The order of elements in the returned Stream",
+      "conditions": "Same valid directory path input, with same directory contents and state",
+      "outcomes": [
+        "Stream containing entries in the order: file1.txt, file2.txt, file3.txt",
+        "Stream containing entries in the order: file3.txt, file1.txt, file2.txt"
+      ],
+      "preserves": [
+        "The stream is lazily populated",
+        "The listing is not recursive",
+        "All directory entries are represented as Path objects obtained by resolving against the directory",
+        "Entries representing special links to the directory itself and its parent are excluded",
+        "The stream is weakly consistent",
+        "The stream reflects updates that occur after returning from the method (but may or may not)",
+        "The returned stream contains a reference to an open directory",
+        "The directory is closed by closing the stream"
+      ],
+      "why_allowed": "The documentation does not specify an order for the elements in the returned Stream. The Stream interface allows for lazy evaluation and does not mandate a specific traversal order, which means different implementations or even the same implementation at different times could return elements in different orders.",
+      "source": "",
+      "quote": ""
+    },
+    {
+      "behavior": "Whether or not the stream reflects directory updates that occur after the method returns",
+      "conditions": "Same valid directory path input, with same directory contents and state",
+      "outcomes": [
+        "Stream does not reflect updates to the directory that occurred after the method returned",
+        "Stream reflects some or all updates to the directory that occurred after the method returned"
+      ],
+      "preserves": [
+        "The stream is lazily populated",
+        "The listing is not recursive",
+        "All directory entries are represented as Path objects obtained by resolving against the directory",
+        "Entries representing special links to the directory itself and its parent are excluded",
+        "The stream is weakly consistent",
+        "The returned stream contains a reference to an open directory",
+        "The directory is closed by closing the stream"
+      ],
+      "why_allowed": "The documentation explicitly states that the stream is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method. This directly allows for different behaviors regarding update visibility.",
+      "source": "doc1.p3",
+      "quote": "It is thread safe but does not freeze the directory while iterating, so it may (or may not) reflect updates to the directory that occur after returning from this method."
+    }
+  ],
+  "missing_information": []
+}

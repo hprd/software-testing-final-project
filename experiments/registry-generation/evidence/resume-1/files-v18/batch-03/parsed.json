@@ -1,0 +1,65 @@
+{
+  "passages": [
+    {
+      "source": "doc6",
+      "reason": "This passage explains the fundamental difference between collections and streams, but does not contain any specific guarantees or permissions about the Files.list method's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc7",
+      "reason": "This passage discusses how stream pipelines behave when the source is modified concurrently, which is relevant to the weakly consistent nature of the returned stream but not directly about Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc8",
+      "reason": "This passage discusses requirements for behavioral parameters in streams, such as non-interference and statelessness. These are general stream requirements and not specific to the Files.list method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc9",
+      "reason": "This passage states that stream parameters must be non-null, which is a general requirement for streams but not specific to Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc10",
+      "reason": "This passage discusses the restriction on operating on a stream more than once, which is a general stream constraint and not directly about Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc11",
+      "reason": "This passage explains that streams have a close() method and implement AutoCloseable, and that they should be closed after use. This is relevant to the Files.list method's behavior since it returns a stream that must be closed.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "The returned stream contains a reference to an open directory",
+          "conditions": "The directory is closed by closing the stream",
+          "quote": "4"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Operating on a closed stream behaves as if the end of stream has been reached",
+          "conditions": "Due to read-ahead, one or more elements may be returned after the stream has been closed",
+          "quote": "5"
+        }
+      ]
+    },
+    {
+      "source": "doc12",
+      "reason": "This passage discusses how streams can execute either sequentially or in parallel, which is a general property of streams and not specific to Files.list.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc13",
+      "reason": "This passage defines the generic type parameter for streams but does not contain any guarantees or permissions about Files.list's behavior.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

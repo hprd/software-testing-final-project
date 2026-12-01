@@ -1,0 +1,97 @@
+{
+  "passages": [
+    {
+      "source": "doc6",
+      "reason": "This passage explains the fundamental difference between collections and streams, but does not contain specific guarantees or permissions about the Files.list API behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc7",
+      "reason": "This passage discusses how stream pipelines behave when the source is modified concurrently, which relates to the weak consistency of the returned stream from Files.list but does not directly state guarantees or permissions about Files.list itself.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc8",
+      "reason": "This passage discusses requirements for behavioral parameters in streams, which is relevant to how operations on the returned stream from Files.list should behave but does not directly state guarantees or permissions about Files.list itself.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc9",
+      "reason": "This passage states that stream parameters must be non-null, which is relevant to the API contract of Files.list since it returns a Stream and its operations may require non-null parameters.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "Stream parameters must be non-null",
+          "conditions": "Unless otherwise specified these parameters must be non-null",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc10",
+      "reason": "This passage discusses the restriction on operating on a stream more than once, which is relevant to Files.list since it returns a Stream that should only be operated on once.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "A stream should be operated on only once",
+          "conditions": "A stream pipeline, like the \"widgets\" example above, can be viewed as a query on the stream source",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Operating on a stream after it has been closed will throw IllegalStateException",
+          "conditions": "Operating on a stream after it has been closed will throw IllegalStateException",
+          "quote": "2"
+        }
+      ]
+    },
+    {
+      "source": "doc11",
+      "reason": "This passage discusses the close() method and resource management for streams, which is directly relevant to Files.list since it returns a Stream that must be closed to release resources.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "Streams have a close() method and implement AutoCloseable",
+          "conditions": "Streams have a #close() method and implement AutoCloseable",
+          "quote": "1"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Most stream instances do not actually need to be closed after use",
+          "conditions": "Most stream instances do not actually need to be closed after use, as they are backed by collections, arrays, or generating functions, which require no special resource management",
+          "quote": "3"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "Streams whose source is an IO channel will require closing",
+          "conditions": "Generally, only streams whose source is an IO channel, such as those returned by Files#lines(Path), will require closing",
+          "quote": "4"
+        },
+        {
+          "kind": "guarantee",
+          "promise": "If a stream does require closing, it must be opened as a resource within a try-with-resources statement or similar control structure to ensure that it is closed promptly after its operations have completed",
+          "conditions": "If a stream does require closing, it must be opened as a resource within a try-with-resources statement or similar control structure to ensure that it is closed promptly after its operations have completed",
+          "quote": "5"
+        }
+      ]
+    },
+    {
+      "source": "doc12",
+      "reason": "This passage discusses the execution mode of streams (sequential or parallel), which is relevant to Files.list since it returns a Stream that can be executed in either mode.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc13",
+      "reason": "This passage provides a generic parameter description for streams, which is not specific to the Files.list API behavior.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

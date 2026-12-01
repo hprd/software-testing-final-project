@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Fake-endpoint test for batched Call 1 v15: pre-accounting, nested-row merge,
-duplicate handling and the unchanged coverage gate. No live model requests."""
+"""Fake-endpoint tests for batched Call 1 pre-accounting, merge and coverage."""
 import http.server
 import json
 from pathlib import Path
@@ -14,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'Agent'))
 import analyze_api  # noqa: E402
 
-BUNDLES = sorted((ROOT / 'experiments/registry-generation/build/docs-v2/hashtable/bundles').glob('*.json'))
+BUNDLES = sorted((ROOT / 'experiments/registry-generation/evidence/docs-v2/hashtable/bundles').glob('*.json'))
 
 
 class Fake(http.server.BaseHTTPRequestHandler):
@@ -64,6 +63,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
 class BatchedTest(unittest.TestCase):
     def test_merge_and_gate(self):
         server = http.server.HTTPServer(('127.0.0.1', 0), Fake)
+        self.addCleanup(server.server_close)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'run'
@@ -73,7 +73,8 @@ class BatchedTest(unittest.TestCase):
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
             server.shutdown()
             record = json.loads((out / 'result.json').read_text())
-        self.assertEqual(record['status'], 'classification_proposal_requires_review', proc.stdout + str(record.get('error')))
+        self.assertEqual(record['status'], 'error', proc.stdout)
+        self.assertIn('Required guarantee/condition evidence omitted: all_dictionary_keys', record['error'])
         parsed = record['parsed']
         bundle = analyze_api.load_documentation(BUNDLES[0])
         ids = [d['id'] for d in analyze_api.model_documents(bundle['documentation'])]
@@ -98,6 +99,20 @@ class SchemaTest(unittest.TestCase):
         self.assertEqual([b['properties']['kind']['enum'] for b in tag_row['anyOf']], [['promise', 'permission']])
         self.assertEqual(tag_row['anyOf'][0]['properties']['facts']['minItems'], 1)
         self.assertEqual(len(prose_row['anyOf']), 2)
+
+    def test_grounded_quotes_use_passage_local_source_spans(self):
+        import batched_call1
+        text = 'Returns a Stream.\nThe directory is closed by closing the stream.'
+        sentences, spans = batched_call1.source_spans(text)
+        self.assertEqual(sentences, ['Returns a Stream.', 'The directory is closed by closing the stream.'])
+        self.assertEqual(spans['1-2'], analyze_api.normalized(text))
+        _, exception = batched_call1.source_spans(
+            '@throws NotDirectoryException if the file is not a directory (optional specific exception)')
+        schema = batched_call1.batch_schema(['prose', 'tag'], ['tag'], {'prose': spans, 'tag': exception})
+        rows = schema['properties']['passages']['prefixItems']
+        quote_ids = [row['anyOf'][-1]['properties']['facts']['items']['properties']['quote']['enum']
+                     for row in rows]
+        self.assertEqual(quote_ids, [['1', '2', '1-2'], ['1']])
 
 
 if __name__ == '__main__':

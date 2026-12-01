@@ -1,0 +1,99 @@
+{
+  "documentation": "evidence/orchestrated-1/files-v16/preparation/bundles/e9fbc792c2c38f736b8c.json",
+  "documentation_sha256": "2210f2f0ced36b8df7e8554a4f869d6ec237225cd6e6d36bff5d6e0f4548c019",
+  "classification_sha256": "1e8e05c218b957d45df29c7fff9e70b40337fdf953c0b1e0013691ec0ef5fb49",
+  "reference_check": {
+    "status": "incomplete",
+    "errors": [
+      "Required guarantee/condition evidence omitted: lazy_nonrecursive_entries",
+      "Required guarantee/condition evidence omitted: paths_resolved_against_directory",
+      "Required guarantee/condition evidence omitted: special_links_excluded",
+      "Required guarantee/condition evidence omitted: weak_consistency",
+      "Required guarantee/condition evidence omitted: read_ahead_after_close",
+      "Required guarantee/condition evidence omitted: optional_not_directory_exception"
+    ],
+    "unaccounted_passages": [],
+    "unresolved_passages": [],
+    "reference": {
+      "status": "matched",
+      "name": "FILES-LIST.json",
+      "sha256": "eb26baf425c9984cec302f2d1f193d460e6f9a1de94c70a70b4db7ed0816bbd1",
+      "review": "Coding-assistant development reference based on experiments/registry-generation/reviewed/files-list.json and its pinned Javadoc bundle. Independent human review pending. Checks evidence and fact kinds; does not establish semantic entailment."
+    },
+    "requirements": [
+      {
+        "requirement": "lazy_nonrecursive_entries",
+        "expected": "Returns a lazily populated stream whose elements are the entries in the directory; the listing is not recursive",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "paths_resolved_against_directory",
+        "expected": "Each element is the entry name resolved against dir",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "special_links_excluded",
+        "expected": "Special links to the directory itself and its parent are not included",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "weak_consistency",
+        "expected": "The stream is weakly consistent and may or may not reflect directory updates made after the call",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "close_propagation",
+        "expected": "The stream holds an open directory, which is closed by closing the stream",
+        "evidence_available": true,
+        "evidence_covered_by_facts": true
+      },
+      {
+        "requirement": "closed_stream_end",
+        "expected": "Operating on a closed stream behaves as if the end of stream has been reached",
+        "evidence_available": true,
+        "evidence_covered_by_facts": true
+      },
+      {
+        "requirement": "read_ahead_after_close",
+        "expected": "Because of read-ahead, one or more elements may be returned after the stream is closed",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "traversal_io_exception",
+        "expected": "An IOException when accessing the directory after the call returns is wrapped in UncheckedIOException, thrown by the accessing method",
+        "evidence_available": true,
+        "evidence_covered_by_facts": true
+      },
+      {
+        "requirement": "optional_not_directory_exception",
+        "expected": "NotDirectoryException (optional specific exception) if the file could not be opened because it is not a directory",
+        "evidence_available": true,
+        "evidence_covered_by_facts": false
+      },
+      {
+        "requirement": "opening_io_exception",
+        "expected": "IOException if an I/O error occurs when opening the directory",
+        "evidence_available": true,
+        "evidence_covered_by_facts": true
+      },
+      {
+        "requirement": "security_check_read",
+        "expected": "SecurityException via checkRead when the default provider is used with a security manager that denies read access",
+        "evidence_available": true,
+        "evidence_covered_by_facts": true
+      }
+    ],
+    "semantic_validation": "not_established",
+    "all_facts_bind_every_alternative": true,
+    "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review"
+  },
+  "facts_invalid_quotation_numbers": [
+    11
+  ],
+  "alternatives_invalid_quotation_numbers": []
+}

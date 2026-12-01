@@ -1,0 +1,44 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-13-prefilled-coverage",
+  "status": "implementation_assessment_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "ebed895240335dea8f63ad5b67866ffad6e489728b63aa6ab6b81591a226586f",
+  "started_utc": "2026-12-01T09:09:29.551902+00:00",
+  "runner_sha256": "0c6b73cf8285ee6b6266bc40c748ceefbc0347e769904a23a8a1db49feae997b",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "1913b76fb63a482127a98f7355eee2f8094a78d16097f06bc1c47f62b733b756",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "87f31fe70d6f21e7c86cd49e50715d7d44b1882c0af4423aebd3ba24ec14c0c2",
+  "classification_sha256": "75c676290f2f6d3b67b940b1a419ddaf452a5c2f6da59c7c4ed1d6f0c40c2418",
+  "candidate_origin": "reviewed_development_input",
+  "candidate_schema": "typed_facts_two_outcomes",
+  "constrained_output": false,
+  "prompt_tokens": 9651,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "parsed": {
+    "reviews": [
+      {
+        "alternative_number": 1,
+        "decision": "eligible_for_external_review",
+        "reason": "The alternative behavior - enumerating keys in a different order - is permitted by the documentation. The Hashtable.keys() method does not specify key ordering, only that all keys present at the time of the call will be enumerated. This aligns with doc1.p1 and doc9.p1 which state that an enumeration is returned containing all keys, without specifying their order. The implementation uses a hash table structure where entries are stored in buckets based on hash codes, and the Enumerator class iterates through these buckets, which can result in different orders depending on internal implementation details like bucket layout or traversal order. This behavior is consistent with the lack of ordering guarantees.",
+        "change_point": "The returned Enumeration object's iteration order can be changed by modifying how the Enumerator traverses the internal hash table structure. Specifically, changes to the traversal logic within the Enumerator class (which is instantiated in getEnumeration) would affect the order of keys returned by nextElement().",
+        "conditions": [
+          "The Hashtable instance must have two or more keys",
+          "The Hashtable must not be structurally modified during enumeration",
+          "The keys() method is called on an unmodified Hashtable"
+        ],
+        "tests": [
+          "Verify that all keys present in the Hashtable at the time of calling keys() are enumerated exactly once by the returned Enumeration",
+          "Confirm that no additional or missing keys appear in the enumeration sequence",
+          "Ensure that hasMoreElements() and nextElement() maintain their expected behavior (true until last element, throws NoSuchElementException after last element)",
+          "Validate that the enumeration is not fail-fast as per doc4 - modifications during enumeration do not cause exceptions but have undefined results"
+        ]
+      }
+    ],
+    "missing_information": []
+  },
+  "schema_and_evidence_checks": "passed"
+}

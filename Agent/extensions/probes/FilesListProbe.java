@@ -6,6 +6,7 @@ import edu.illinois.nondex.extensions.ExtensionRuntime;
 import edu.illinois.nondex.shuffling.ControlNondeterminism;
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.lang.reflect.Method;
 import java.net.URI;
 import java.nio.file.*;
@@ -48,8 +49,54 @@ public final class FilesListProbe {
     static List<Path> swapped(List<Path> l) { List<Path> r = new ArrayList<>(l); if (r.size() >= 2) Collections.swap(r, 0, 1); return r; }
     static int fds() { return new File("/proc/self/fd").list().length; }
 
+    static void resourceControls(Path first) {
+        AtomicInteger closes = new AtomicInteger();
+        Stream<Path> untouched = Stream.<Path>generate(() -> {
+            throw new AssertionError("closed without traversal");
+        }).onClose(closes::incrementAndGet);
+        Stream<Path> wrapper = perturbRaw(untouched);
+        wrapper.close();
+        wrapper.close();
+        check(closes.get() == 1, "close before traversal must reach source exactly once");
+
+        UncheckedIOException error = new UncheckedIOException(new IOException("second read"));
+        try (Stream<Path> wrapped = perturbRaw(failingSecondRead(first, error))) {
+            wrapped.collect(Collectors.toList());
+            throw new AssertionError("full traversal swallowed I/O failure");
+        } catch (UncheckedIOException actual) {
+            check(actual == error, "traversal I/O failure changed");
+        }
+
+        boolean originalFailed = firstReadFailed(failingSecondRead(first, error), error);
+        boolean alternateFailed = firstReadFailed(perturbRaw(failingSecondRead(first, error)), error);
+        check(!originalFailed, "unwrapped first read should succeed");
+        System.out.println("PAYLOAD_IO_TIMING original_findFirst_threw=" + originalFailed
+                + " alternate_findFirst_threw=" + alternateFailed);
+    }
+
+    static Stream<Path> failingSecondRead(Path first, UncheckedIOException error) {
+        AtomicInteger reads = new AtomicInteger();
+        return Stream.generate(() -> {
+            if (reads.getAndIncrement() == 0) {
+                return first;
+            }
+            throw error;
+        });
+    }
+
+    static boolean firstReadFailed(Stream<Path> source, UncheckedIOException expected) {
+        try (Stream<Path> stream = source) {
+            check(stream.findFirst().isPresent(), "first read lost the available entry");
+            return false;
+        } catch (UncheckedIOException actual) {
+            check(actual == expected, "first-read I/O failure changed");
+            return true;
+        }
+    }
+
     static void contracts(boolean plain) throws Exception {
         Path a = Paths.get("a"), b = Paths.get("b"), c = Paths.get("c");
+        resourceControls(a);
         check(perturbRaw(Stream.empty()).count() == 0, "payload empty");
         check(perturb(Stream.of(a)).equals(Arrays.asList(a)), "payload singleton");
         List<Path> dup = Arrays.asList(a, b, b, c);
@@ -65,6 +112,7 @@ public final class FilesListProbe {
         Stream<Path> wrapped = perturbRaw(counted);
         check(pulled.get() == 0, "payload traversed at construction (Files.list is lazily populated)");
         wrapped.findFirst().get();
+        check(pulled.get() <= 2, "first-pair experiment exceeded two reads on findFirst(): " + pulled.get());
         System.out.println("PAYLOAD_READ_AHEAD findFirst_pulled=" + pulled.get() + " of 4");
         wrapped.close();
         check(closed.get() == 1, "close did not propagate");
@@ -110,6 +158,8 @@ public final class FilesListProbe {
         System.out.println("PAIRED_CROSS_LISTING_WITNESS_PASSED first=" + first.get(0).getFileName() + " second=" + second.get(0).getFileName());
     }
     static void bypass() throws Exception {
+        check(Boolean.getBoolean("probe.guard.context_default_filesystem"),
+                "the Files.list experiment requires context_default_filesystem=true");
         Path zip = Files.createTempDirectory("registry-zipfs").resolve("fixture.zip");
         try (FileSystem fs = FileSystems.newFileSystem(URI.create("jar:" + zip.toUri()), Collections.singletonMap("create", "true"))) {
             for (int i = 0; i < 3; i++) Files.write(fs.getPath("/z" + i), new byte[] {1});
@@ -118,10 +168,9 @@ public final class FilesListProbe {
             long eligible = e().eligible, fallback = e().fallback;
             List<Path> original = list(fs.getPath("/"), ExtensionEntry.MODE_FORCE_ORIGINAL), alternate = list(fs.getPath("/"), ExtensionEntry.MODE_FORCE_ALTERNATE);
             check(original.size() == 3 && counts(original).equals(counts(alternate)), "non-default filesystem contents changed");
-            if (System.getProperty("probe.guard.context_default_filesystem") != null) {
-                check(original.equals(alternate), "non-default filesystem changed under default-filesystem guard");
-                check(e().eligible == eligible && e().fallback - fallback == 2, "non-default filesystem must take the original path");
-            }
+            check(original.equals(alternate), "non-default filesystem changed under default-filesystem guard");
+            check(e().eligible == eligible && e().fallback - fallback == 2,
+                    "non-default filesystem must take the original path");
         }
         System.out.println("BYPASS_CONTROLS_PASSED");
     }

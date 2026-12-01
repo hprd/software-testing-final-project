@@ -1,0 +1,17 @@
+{
+  "status": "implementation_context_prepared",
+  "api": {
+    "id": "0c02b6f6f84325ac3625",
+    "owner": "java.util.Hashtable",
+    "signature": "keys()",
+    "kind": "method_invocation",
+    "method_name": "keys",
+    "parameter_types": []
+  },
+  "classification_sha256": "75c676290f2f6d3b67b940b1a419ddaf452a5c2f6da59c7c4ed1d6f0c40c2418",
+  "documentation_sha256": "ebed895240335dea8f63ad5b67866ffad6e489728b63aa6ab6b81591a226586f",
+  "implementation_sha256": "87f31fe70d6f21e7c86cd49e50715d7d44b1882c0af4423aebd3ba24ec14c0c2",
+  "implementation_excerpts": 6,
+  "gaps": 8,
+  "llm_requests": 0
+}

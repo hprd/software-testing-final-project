@@ -74,11 +74,15 @@ def report(parsed, bundle, docs, normalize):
     reference, identity = expectation(bundle)
     checks = []
     if reference:
-        target_sources = {key for key, d in docs.items() if d['symbol'] == reference['api']}
         for requirement in reference['requirements']:
+            symbol = requirement.get('source_symbol', reference['api'])
+            target_sources = {key for key, d in docs.items() if d['symbol'] == symbol}
             spans = [normalize(s) for s in requirement['evidence']]
             available = all(any(s in normalize(docs[key]['text']) for key in target_sources) for s in spans)
+            fact_kinds = requirement.get('fact_kinds')
             eligible = [f for i, f in enumerate(facts, 1) if f['source'] in target_sources and
+                        (fact_kinds is None or f['kind'] in fact_kinds) and
+                        any(s in normalize(f['quote']) for s in spans) and
                         any(row.get('kind') in requirement.get('allowed_kinds', ['promise']) and i in row.get('facts', [])
                             for row in rows if isinstance(row,dict) and isinstance(row.get('facts'),list))]
             quoted = available and all(any(s in normalize(f['quote']) for f in eligible) for s in spans)
