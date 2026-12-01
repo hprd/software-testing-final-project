@@ -1,0 +1,303 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "promise": "The API returns an array of Method objects representing all declared methods of the class or interface, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+      "conditions": "When the Class object represents a type with declared methods",
+      "source": "doc1.p1",
+      "quote": "Returns an array containing Method objects reflecting all the declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+    },
+    {
+      "promise": "If multiple declared methods have the same name and parameter types but different return types, the returned array contains a Method object for each such method",
+      "conditions": "When the Class object represents a type with overloaded methods having same signature but different return types",
+      "source": "doc1.p2",
+      "quote": "If this Class object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a Method object for each such method."
+    },
+    {
+      "promise": "The returned array does not include a Method object for the class initialization method <clinit>",
+      "conditions": "When the Class object represents a type that has a class initialization method",
+      "source": "doc1.p3",
+      "quote": "If this Class object represents a type that has a class initialization method <clinit>, then the returned array does not have a corresponding Method object."
+    },
+    {
+      "promise": "The returned array has length 0 if the Class object represents a class or interface with no declared methods",
+      "conditions": "When the Class object represents a class or interface with no declared methods",
+      "source": "doc1.p4",
+      "quote": "If this Class object represents a class or interface with no declared methods, then the returned array has length 0."
+    },
+    {
+      "promise": "The returned array has length 0 if the Class object represents an array type, a primitive type, or void",
+      "conditions": "When the Class object represents an array type, a primitive type, or void",
+      "source": "doc1.p5",
+      "quote": "If this Class object represents an array type, a primitive type, or void, then the returned array has length 0."
+    },
+    {
+      "promise": "The elements in the returned array are not sorted and are not in any particular order",
+      "conditions": "When the Class object represents a type with declared methods",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    },
+    {
+      "promise": "The API returns an array of Method objects representing all the declared methods of this class",
+      "conditions": "When the Class object represents a type with declared methods",
+      "source": "doc1.p7",
+      "quote": "@return  the array of Method objects representing all the declared methods of this class"
+    },
+    {
+      "promise": "The API throws SecurityException if a security manager is present and access to declared members is denied",
+      "conditions": "When a security manager is present and access conditions are not met",
+      "source": "doc1.p8",
+      "quote": "@throws  SecurityException If a security manager, s, is present and any of the following conditions is met: the caller's class loader is not the same as the class loader of this class and invocation of s.checkPermission method with RuntimePermission(\"accessDeclaredMembers\") denies access to the declared methods within this class the caller's class loader is not the same as or an ancestor of the class loader for the current class and invocation of s.checkPackageAccess() denies access to the package of this class"
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The order of Method objects in the returned array can vary between calls or JVM implementations",
+      "conditions": "When the Class object represents a type with declared methods",
+      "preserves": [
+        "The API returns an array containing Method objects reflecting all the declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+        "If this Class object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a Method object for each such method",
+        "If this Class object represents a type that has a class initialization method <clinit>, then the returned array does not have a corresponding Method object",
+        "If this Class object represents a class or interface with no declared methods, then the returned array has length 0",
+        "If this Class object represents an array type, a primitive type, or void, then the returned array has length 0",
+        "The elements in the returned array are not sorted and are not in any particular order",
+        "The API returns an array of Method objects representing all the declared methods of this class",
+        "The API throws SecurityException if a security manager is present and access to declared members is denied"
+      ],
+      "why_allowed": "The documentation explicitly states that the elements in the returned array are not sorted and are not in any particular order, which allows for different ordering as long as all required methods are included.",
+      "source": "doc1.p6",
+      "quote": "The elements in the returned array are not sorted and are not in any particular order."
+    }
+  ],
+  "missing_information": [],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [1],
+      "reason": "This passage defines what methods are included in the returned array"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [2],
+      "reason": "This passage describes how overloaded methods with same signature but different return types are handled"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "promise",
+      "facts": [3],
+      "reason": "This passage specifies that <clinit> is excluded from the returned array"
+    },
+    {
+      "source": "doc1.p4",
+      "kind": "promise",
+      "facts": [4],
+      "reason": "This passage defines behavior for classes with no declared methods"
+    },
+    {
+      "source": "doc1.p5",
+      "kind": "promise",
+      "facts": [5],
+      "reason": "This passage defines behavior for array types, primitive types and void"
+    },
+    {
+      "source": "doc1.p6",
+      "kind": "permission",
+      "facts": [6],
+      "reason": "This passage explicitly allows variation in ordering of elements in the returned array"
+    },
+    {
+      "source": "doc1.p7",
+      "kind": "promise",
+      "facts": [7],
+      "reason": "This passage specifies what is returned by the API"
+    },
+    {
+      "source": "doc1.p8",
+      "kind": "exception",
+      "facts": [8],
+      "reason": "This passage defines when SecurityException is thrown"
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage provides background information about Class objects but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes how Class objects are constructed but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc4",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage explains how Class methods expose characteristics but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes nestmates and nesting but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives an example of using Class objects but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage shows how to get Class objects for named types but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc8",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage explains the generic type parameter of Class but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes SecurityManager.checkPackageAccess but is not directly related to getDeclaredMethods behavior"
+    },
+    {
+      "source": "doc9.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage explains when checkPackageAccess is called during class loading but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes how checkPackageAccess checks package access but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives implementation guidance for checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes module restrictions in checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage documents the parameter of checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p7",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes when SecurityException is thrown by checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p8",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage documents NullPointerException for null package name in checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage references related methods to checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage references Security.getProperty for checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc9.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage references checkPermission in checkPackageAccess but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc10.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes SecurityManager.checkPermission but is not directly related to getDeclaredMethods behavior"
+    },
+    {
+      "source": "doc10.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage explains how checkPermission calls AccessController but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc10.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage documents the parameter of checkPermission but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc10.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes when SecurityException is thrown by checkPermission but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc10.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage documents NullPointerException for null permission in checkPermission but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc10.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives version information for checkPermission but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc11.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes getPlatformClassLoader but is not directly related to getDeclaredMethods behavior"
+    },
+    {
+      "source": "doc11.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives implementation note for getPlatformClassLoader but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc11.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage specifies return value of getPlatformClassLoader but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc11.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes when SecurityException is thrown by getPlatformClassLoader but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc11.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives version information for getPlatformClassLoader but does not contain any API guarantees or permissions"
+    },
+    {
+      "source": "doc11.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage references JPMS specification for getPlatformClassLoader but does not contain any API guarantees or permissions"
+    }
+  ]
+}

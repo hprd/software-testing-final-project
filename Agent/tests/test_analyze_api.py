@@ -17,19 +17,27 @@ doc={'id':'d1','symbol':'Example.f()','contract_role':'method','text':text,
 bundle={'stage':'documentation','api':{'id':'a','owner':'Example','signature':'f()'},'documentation':[doc],'implementation':[], 'reference_edges':[{'audit_only':'not model context'}], 'gaps':[],
         'provenance':{'java_version':'Temurin 11.0.33+10','input_source_hashes':['audit-only-hash']}}
 parsed={'status':'alternatives_found',
-        'facts':[{'promise':'returns X','conditions':'all valid inputs','source':'doc1','quote':text}],
-        'alternatives':[{'behavior':'one order or another order','conditions':'valid input','preserves':['returns X'],
+        'facts':[{'kind':'guarantee','promise':'returns X','conditions':'all valid inputs','source':'doc1','quote':text}],
+        'alternatives':[{'behavior':'one order or another order','conditions':'valid input','outcomes':['[X,Y]','[Y,X]'],'preserves':['returns X'],
                          'why_allowed':'order freedom','source':'doc1','quote':text}], 'missing_information':[],
         'coverage':[{'source':'doc1','kind':'promise','facts':[1],'reason':'States the result contract'}]}
-parsed['facts'].append({'promise':'No order is promised','conditions':'All valid inputs','source':'doc1','quote':'in any order.'})
+parsed['facts'].append({'kind':'no_guarantee','promise':'No order is promised','conditions':'All valid inputs','source':'doc1','quote':'in any order.'})
 parsed['coverage'][0]['facts']=[1,2]
 m.validate_classification(parsed,bundle)
-for change in ['quote','source','preserves','status']:
+for kind in ('guarantee','permission','no_guarantee','undefined_condition','unspecified_condition'):
+ sample=copy.deepcopy(parsed);sample['facts'][0]['kind']=kind
+ m.validate_classification(sample,bundle)  # Structural acceptance is not semantic endorsement.
+for change in ['quote','source','preserves','status','fact_kind','missing_outcomes','same_outcomes','extra_outcome','empty_outcome']:
  bad=copy.deepcopy(parsed)
  if change=='quote':bad['facts'][0]['quote']='Returns X in a fixed order.'
  elif change=='source':bad['alternatives'][0]['source']='invented'
  elif change=='preserves':bad['alternatives'][0]['preserves']=[]
- else:bad['status']='none_found'
+ elif change=='status':bad['status']='none_found'
+ elif change=='fact_kind':bad['facts'][0]['kind']='invented'
+ elif change=='missing_outcomes':bad['alternatives'][0].pop('outcomes')
+ elif change=='same_outcomes':bad['alternatives'][0]['outcomes']=['same',' SAME ']
+ elif change=='extra_outcome':bad['alternatives'][0]['outcomes']=['a','b','c']
+ else:bad['alternatives'][0]['outcomes']=['a','']
  try:m.validate_classification(bad,bundle)
  except ValueError:pass
  else:raise AssertionError(change+' was not rejected')
@@ -77,7 +85,10 @@ for changed in (plain.replace('not change','change'),plain.replace('List<T>','Li
 evidence=ROOT.parent/'experiments/documentation-first/evidence'
 saved=json.loads((evidence/'classification-4/result.json').read_text())['parsed']
 saved_bundle=json.loads((evidence/'selection-preparation/bundles/4e63fb7351743955ccbc.json').read_text())
-m.validate_classification(saved,saved_bundle,check_coverage=False)
+m.validate_classification(saved,saved_bundle,check_coverage=False,require_current_schema=False)
+try:m.validate_classification(saved,saved_bundle,check_coverage=False)
+except ValueError:pass
+else:raise AssertionError('Historical facts without current kind/outcome fields passed the live gate')
 
 with tempfile.TemporaryDirectory() as tmp:
  tmp=Path(tmp);path=tmp/'documentation.json';path.write_text(json.dumps(bundle))

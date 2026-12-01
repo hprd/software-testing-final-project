@@ -1,0 +1,29 @@
+# Project progress: LLM-assisted flaky-test discovery
+
+Last updated: November 30, 2026.
+
+The project is building a workflow that uses an LLM to help extend NonDex to APIs whose specifications permit more than one valid behavior. The intended result is to expose tests that depend on a particular permitted behavior, while preserving the API's actual guarantees. General LLM-generated NonDex support is not yet implemented.
+
+## What works today
+
+- **Project and API analysis:** the prototype can inventory Java API calls, prepare versioned documentation, and ask the local model to identify guarantees and possible variation. A newer documentation-first path collects bounded linked and inherited context and checks source quotations and passage accounting.
+- **Two manually scoped witnesses:** a Hashtable enumeration-order patch exposed an order-sensitive assertion in an unchanged Commons Lang test. A separate `Files.list()` patch exposed a cross-listing order dependency in an unchanged Commons IO test. The experiments recorded passing baselines and controls, the expected patched failures, and passing unpatched rechecks. These are standalone research fixtures, not LLM-generated NonDex extensions. See [manual perturbations](experiments/manual-perturbations/README.md).
+- **Stock NonDex comparison:** the selected Apache tests passed in recorded stock NonDex runs, while a deliberately order-dependent HashSet control was detected. These results do not by themselves prove which paths NonDex instruments; the authoritative coverage and its limits are in [SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md).
+- **Evidence gates:** documentation analysis checks response structure, quotations and accounting for selected source passages. A source-pinned Class reconstruction control also checks evidence for nine groups of documented requirements. A passing check is not proof that the model interpreted a contract correctly.
+
+## Current LLM findings
+
+The local model can identify useful behavior, such as order that is not guaranteed, but it still omits or misclassifies requirements. On a `Class.getDeclaredMethods()` control, the latest completed return-focused run identified both documented empty-result cases and gave two possible ordering outcomes. It labeled a required result property and a security exception as permissions, and left three passages unaccounted for. The coverage gate rejected the result before any implementation assessment. The [saved run](experiments/documentation-first/evidence/classification-9/result.json) and [coverage report](experiments/documentation-first/evidence/classification-9/coverage-check.json) contain the full evidence.
+
+The earlier [HashSet reconstruction benchmark](Agent/evaluation/nondex-hashset/RESULTS.md) also exposed a false positive: the model accepted an iterator removing an element other than the last one returned. Separate model roles did not correct the mistake. That benchmark and its reviewers are development tools, not a requirement for every future model call; its answer key still needs independent human review.
+
+The current analyzer requests atomic source-backed facts with categories and conditions, and two distinct example outcomes for each proposed variation. Automated checks reject malformed categories, quotations, missing passage coverage and malformed outcome pairs. They do **not** prove a claim follows from a quotation, that all applicable documentation was collected, or that the proposed outcomes are valid. The current Class control is a development case, not a held-out accuracy estimate.
+
+## What remains
+
+1. Improve extraction of return guarantees and conditional exception branches, and evaluate the model against the unchanged reconstruction controls without weakening the evidence gates.
+2. Independently review the reference cases, resolve ambiguous benchmark scenarios, and measure both missed guarantees and false candidates on held-out APIs.
+3. Trace proposed variations to concrete project uses and assertions. An API's permitted variation alone is not evidence that a test depends on a particular result.
+4. Develop and validate contract-preserving perturbations and integration code for NonDex, then evaluate confirmed findings, false positives, runtime and manual effort across reproducible subjects.
+
+The operational details, exact commands and most recent results are in [HANDOFF.md](HANDOFF.md). [CONTRACT-REASONING.md](Agent/CONTRACT-REASONING.md) describes the intended documentation-analysis procedure and its limits.
