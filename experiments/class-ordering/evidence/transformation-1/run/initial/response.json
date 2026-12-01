@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"files\": [\n    {\n      \"path\": \"java/lang/ClassOrderingTransformation.java\",\n      \"content\": \"package java.lang;\\n\\nimport java.lang.reflect.Method;\\n\\npublic final class ClassOrderingTransformation {\\n    public static Method[] perturb(Method[] result) {\\n        if (result == null || result.length <= 1) {\\n            return result;\\n        }\\n        for (int i = 0; i < result.length / 2; i++) {\\n            Method temp = result[i];\\n            result[i] = result[result.length - 1 - i];\\n            result[result.length - 1 - i] = temp;\\n        }\\n        return result;\\n    }\\n}\"\n    }\n  ],\n  \"explanation\": \"This implementation fulfills the requirements by providing a static method `perturb` that reverses the order of elements in a Method array in place. It preserves all Method references and their multiplicity, handles empty and singleton arrays correctly (no-op), and does not introduce any external dependencies or instrumentation. The transformation is deterministic and aligns with the contract that order is unspecified.\",\n  \"unresolved\": []\n}"
+      }
+    }
+  ],
+  "created": 1796092618,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 250,
+    "prompt_tokens": 7806,
+    "total_tokens": 8056,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-ajBHdDWHVo2lgw8uPqHYZ0cEHR08lUvn",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 7806,
+    "prompt_ms": 122093.643,
+    "prompt_per_token_ms": 15.640999615680245,
+    "prompt_per_second": 63.934532611169615,
+    "predicted_n": 250,
+    "predicted_ms": 47309.212,
+    "predicted_per_token_ms": 189.99683534136545,
+    "predicted_per_second": 5.263245559871088
+  }
+}

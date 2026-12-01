@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 203, in <module>
+    main()
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 188, in main
+    java('baseline-recheck', helpers, 'order', baseline_file)
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 111, in java
+    return run(label, [home/'bin/java', '--patch-module', 'java.base='+str(patch),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 107, in run
+    raise RuntimeError(label + ' failed; inspect ' + str(out / (label + '.log')))
+RuntimeError: baseline-recheck failed; inspect /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-recheck.log

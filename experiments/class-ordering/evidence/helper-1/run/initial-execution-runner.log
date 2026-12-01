@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 191, in <module>
+    main()
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 152, in main
+    run('direct-helper-controls',[home/'bin/java','--patch-module','java.base='+str(helpers),
+  File "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/run.py", line 105, in run
+    raise RuntimeError(label + ' failed; inspect ' + str(out / (label + '.log')))
+RuntimeError: direct-helper-controls failed; inspect /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/direct-helper-controls.log

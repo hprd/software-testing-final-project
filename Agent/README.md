@@ -221,3 +221,54 @@ To run the two passes from the overall coordinator **before** the existing stage
 Place these options before `--baseline` if starting a fresh inventory. Without `--normative-source-kind`, all supplied passage types are processed. `normative-manifest.json` links the two-pass output for each selected group; a missing, failed or incomplete two-pass result blocks that group's later staged review. `--normative-limit` limits API groups and defaults to one. The later staged reviewer runs independently and does **not** consume or treat the audited statements as verified facts. An auditor saying `supported` is still a model judgment. The separately registered experiment remains a manually scoped fixture, not a generated implementation from these statements.
 
 The normative reviewer includes conservative triage flags for an undefined-result passage categorized as a prohibition and for conditional wording with an empty conditions field. These flags can produce false alarms and cannot establish that unflagged statements are correct.
+
+The scoped [helper feedback experiment](../experiments/class-ordering/README.md#helper-only-bounded-feedback-experiment)
+uses `helper_feedback.py`: a frozen reviewed Class proposal, helper-only generation,
+compiler/direct/instrumented controls and at most one diagnostic-driven repair.
+Its interception is deterministic tooling, and passing controls still require a
+separate source review. It is independent of the legacy coordinator and does not
+establish general automatic contract discovery or NonDex integration.
+
+The preferred Class synthesis control is now `helper_feedback.py --transformation-only`:
+only `perturb(Method[])` is generated. Applicability, counters, interception and
+validation remain deterministic. See [the transformation results](../experiments/class-ordering/QWEN-TRANSFORMATION-RESULTS.md)
+for the unchanged Qwen candidate, corrected same-JVM witness and separate source
+review. Known behavior primitives should normally be reused without generation.
+
+## External registry planner and composer
+
+`extension_registry.py` stages the reviewed Class transformation with unchanged
+NonDex. It makes no model calls and writes fresh output directories. Run from
+the repository root, choosing an unused output root:
+
+```sh
+python3.11 Agent/extension_registry.py plan \
+  --registry Agent/contracts/extensions/CLASS-ORDERING.example.json \
+  --candidate class-declared-methods-reversal-v1 \
+  --output experiments/class-ordering/build/registry-demo/plan
+python3.11 Agent/extension_registry.py build \
+  --plan experiments/class-ordering/build/registry-demo/plan/result.json \
+  --output experiments/class-ordering/build/registry-demo/build
+python3.11 Agent/extension_registry.py validate \
+  --build experiments/class-ordering/build/registry-demo/build/result.json \
+  --output experiments/class-ordering/build/registry-demo/validation
+python3.11 -m unittest Agent.tests.test_extension_registry -v
+```
+
+The planner accepts `--java-home`, `--instrumenter`, `--runtime` and `--asm-dir`.
+Defaults use this workspace's pinned Temurin 11.0.33+10, unchanged NonDex
+2.2.5-SNAPSHOT instrumentation/common JARs, and local ASM 9.9 modules
+(`asm`, `asm-tree`, `asm-util`, `asm-analysis`). Nothing is downloaded. Other
+workspaces must supply equivalent paths; registry JDK/source hashes must match.
+The first receiver-name guard requires `java.lang.Class`; methods must be
+concrete instance methods with no arguments and one reference-array return.
+
+The build emits `augmented.jar`, generated deterministic adapter source,
+unchanged copied transformation source, a class manifest and result receipt.
+It rejects stale hashes, wrong descriptors/counts, unreviewed evidence and
+implicit stock overlap. `validate` launches isolated Java fixture processes
+with the augmented artifact plus unchanged runtime in one module patch and
+records their exact commands, logs and NonDex reports. It currently validates
+only Class.getDeclaredMethods, not arbitrary subjects or the stock Maven goal.
+See [the report](../experiments/class-ordering/REGISTRY-RESULTS.md) for provenance,
+checks and remaining work. An explicit staged candidate is not production admission.

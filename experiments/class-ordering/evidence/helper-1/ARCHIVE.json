@@ -1,0 +1,9 @@
+{
+  "original_run_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1",
+  "omitted": "Rebuildable .class files; their hashes remain in execution receipts.",
+  "relative_paths": "Raw run/contract-review.json preserves paths relative to the original build directory. Use the top-level contract-review.json for fresh reproduction.",
+  "live_model_requests": 2,
+  "source_review": "source-review.json",
+  "input_audit": "input-audit.json",
+  "fresh_classification_or_implementation_assessment_requests": 0
+}

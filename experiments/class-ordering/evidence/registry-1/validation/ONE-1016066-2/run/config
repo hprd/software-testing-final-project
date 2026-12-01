@@ -1,0 +1,11 @@
+nondexFilter=java\.base/java\.lang\.Class\.getDeclaredMethods.*
+nondexMode=ONE
+nondexSeed=1016066
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-3/validation/ONE-1016066-2
+nondexJarDir=.nondex
+nondexExecid=run
+nondexLogging=OFF
+test=

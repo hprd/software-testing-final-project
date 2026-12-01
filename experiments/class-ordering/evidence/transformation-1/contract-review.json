@@ -1,0 +1,170 @@
+{
+  "status": "assistant_reviewed_for_scoped_development",
+  "reviewer": "Codex coding assistant; not independent human validation",
+  "api": "java.lang.Class.getDeclaredMethods()",
+  "scope": "Temurin 11.0.33+10, exact successful-return hook; Class names starting with orderfixture.; single-threaded fixture execution; fixed reversal only.",
+  "artifacts": {
+    "documentation": {
+      "path": "../run-1/preparation/bundles/4e63fb7351743955ccbc.json",
+      "sha256": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5"
+    },
+    "classification": {
+      "path": "../helper-1/contract/result.json",
+      "sha256": "2110d1b6e3621a6f169ae290de2e4eb31ed47938a345559c3c797db5586992da"
+    },
+    "implementation": {
+      "path": "../run-1/expansion/implementation.json",
+      "sha256": "ecbfbc4237b101716ca483fa519e6518cbd469f4ad6cc79f86bf65e8cd0a9a59"
+    },
+    "prior_assessment": {
+      "path": "../run-1/assessment/result.json",
+      "sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb"
+    }
+  },
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "verified_implementation": [
+    {
+      "id": "769e6050c5bb2216e90c23d9",
+      "symbol": "public Method[] getDeclaredMethods() throws SecurityException",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 2303,
+      "end_line": 2310,
+      "sha256": "a8a1f2830e2fe2c657516b6d535949f8f9304c97f0d02f73e220ff7363a9f846"
+    },
+    {
+      "id": "4af22f6c3997bf02638127d1",
+      "symbol": "private static Method[] copyMethods(Method[] arg)",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 3387,
+      "end_line": 3394,
+      "sha256": "b8de8211c7630f0622bbbadaf3477abb8dfd2c04509cc459965ecc6889d332af"
+    },
+    {
+      "id": "a95f49983a1b29dd9fe5f10a",
+      "symbol": "private Method[] privateGetDeclaredMethods(boolean publicOnly)",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 3158,
+      "end_line": 3175,
+      "sha256": "a22176f32ece03d9d59d47eaa6901efb278d50b0af0daa850e79c6de7a125848"
+    },
+    {
+      "id": "d4bbe27c9890deeb8ebc79c1",
+      "symbol": "private static ReflectionFactory getReflectionFactory()",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 3508,
+      "end_line": 3516,
+      "sha256": "ed49baef3b58c67faf8089cd0eb9d9395591484c4b2caf4003ac3b7a39b19c55"
+    },
+    {
+      "id": "13d6563746189afd7624eac2",
+      "symbol": "public Method copyMethod(Method arg)",
+      "entry": "java.base/jdk/internal/reflect/ReflectionFactory.java",
+      "start_line": 365,
+      "end_line": 367,
+      "sha256": "a6f91a0bc6960ad6b6f25ed0e51333acbb7fdcbf7c65709d3a690703bf5c9cb6"
+    },
+    {
+      "id": "27793b92edae64d736e63fb2",
+      "symbol": "private ReflectionData<T> reflectionData()",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 2973,
+      "end_line": 2985,
+      "sha256": "39778366f9d3892684a1ee4f0e4a8e4c53723ab26e22245db7eeb6734065419f"
+    },
+    {
+      "id": "ce7e50e086309630a860669b",
+      "symbol": "public static Method[] filterMethods(Class<?> containingClass, Method[] methods)",
+      "entry": "java.base/jdk/internal/reflect/Reflection.java",
+      "start_line": 271,
+      "end_line": 277,
+      "sha256": "f25e4a2ab2253b41df2b3f086bf95774603caa20b4b24f5634016ed8f6450411"
+    },
+    {
+      "id": "8d52d018be235f1d83c58c75",
+      "symbol": "private native Method[] getDeclaredMethods0(boolean publicOnly)",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 3406,
+      "end_line": 3406,
+      "sha256": "6afb38f3d2a2fc45f400557968e15a90b612157d10aab89c3fce5e5e608bda9f"
+    },
+    {
+      "id": "3a0d947a2edebaef67e6404a",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/working-milestone-1/preparation/source-archives/0/java.base/java/lang/Class.java:(line 2950,col 9)",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 2950,
+      "end_line": 2950,
+      "sha256": "f8091a6a6dd805e042fb362ccda932b61b17add7eceea66962de544e6a4e100c"
+    },
+    {
+      "id": "e38f606d6caed81ecf74ae3f",
+      "symbol": "/misc/scratch/hkp423/software-testing-final-project/Agent/results/docs-first/working-milestone-1/preparation/source-archives/0/java.base/java/lang/Class.java:(line 2944,col 9)",
+      "entry": "java.base/java/lang/Class.java",
+      "start_line": 2944,
+      "end_line": 2944,
+      "sha256": "a8c433bfe37abbad9187b69579bbf5ef533f2ef7175544fb2eca295035184214"
+    }
+  ],
+  "decisions": [
+    {
+      "rule": "same valid input and two outcomes",
+      "finding": "Same Class declaring alpha and beta; [alpha,beta] and [beta,alpha] preserve result membership. No new receiver/type identity freedom is inferred."
+    },
+    {
+      "rule": "contents, exclusions, empty cases",
+      "finding": "Original retrieval/filter/copy instructions run unchanged; helper only swaps returned array slots. Include access levels and bridge/distinct-return methods, exclude inherited methods and initializers, retain empty/singleton results."
+    },
+    {
+      "rule": "security branches",
+      "finding": "Separate facts now express member permission denial and package denial, each with security-manager and class-loader conditions. Original caller-sensitive checks remain before the successful-return hook; denied calls cannot invoke helper."
+    },
+    {
+      "rule": "cache and reflection object isolation",
+      "finding": "copyMethods allocates a new array and copies Methods. Hook runs after that copy; it does not mutate privateGetDeclaredMethods cached roots or change access flags."
+    },
+    {
+      "rule": "interception",
+      "finding": "Deterministic Transform.java matches exact array descriptor; adds receiver then helper call immediately before the single ARETURN, preserves annotations/instructions and requires exactly one hook."
+    },
+    {
+      "rule": "provisional prior assessment",
+      "finding": "Reuse actual source excerpts and historical Call 2 as provisional background only. New 19-fact reviewed input splits the formerly combined security fact; no new model assessment is claimed."
+    }
+  ],
+  "limitations": [
+    "Assistant-authored scope and oracles, not independent human adjudication or automatic contract discovery.",
+    "Documentation closure is bounded; helper and source-specific review do not prove all possible contracts or execution paths.",
+    "No class redefinition, concurrency, native-body validation, resource-exhaustion equivalence or all security-manager configurations.",
+    "Existing-support reconstruction using standalone java.base patching; no new NonDex support or real subject bug claim."
+  ],
+  "generation_policy": "Generate only ClassOrderingTransformation.perturb(Method[]). The adapter owns exact package selection and counters; the existing deterministic transformer owns API interception.",
+  "deterministic_tools": {
+    "adapter": {
+      "path": "../../src-deterministic/java/lang/ClassOrderingWitness.java",
+      "sha256": "dd6817498d6812cf92342ca4cecaef8b97f07238f2bbb58eb2262c15059228df"
+    },
+    "transformer": {
+      "path": "../../src/Transform.java",
+      "sha256": "a7186477f1d5d46648b7c1027745d16ad07951c39aefeb7705d2a903682cd637"
+    },
+    "execution_runner": {
+      "path": "../../run.py",
+      "sha256": "3e84c3b2b3facdae4041a348461901c661fd9aedf6ac4d8f0e3d00fdd464262d"
+    },
+    "feedback_runner": {
+      "path": "../../../../Agent/helper_feedback.py",
+      "sha256": "11122c742c84cb561b439d30a8919eb940ab1872150c7762886be645b4dc344e"
+    },
+    "adapter_controls": {
+      "path": "../../src/orderfixture/DirectControls.java",
+      "sha256": "adb6273bf59c10dfdc7ebfd7651511f768b820b23289e6e76e0095bdef944366"
+    },
+    "transformation_controls": {
+      "path": "../../src/orderfixture/TransformationControls.java",
+      "sha256": "cda6c205ca96f7d64637b75f61e17a8bb650fb444b1a53505190e096165ff395"
+    },
+    "api_controls": {
+      "path": "../../src/orderfixture/Controls.java",
+      "sha256": "068bb1171c306f693ed15a6b9e7a6a5ed759a009d3dbb75c856d75bcf095f0ca"
+    }
+  }
+}

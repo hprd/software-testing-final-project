@@ -1,0 +1,15 @@
+{
+  "stage": "helper_generation",
+  "status": "generated_requires_execution",
+  "protocol": "class-helper-feedback-1",
+  "model": "local-coder",
+  "input_sha256": "bd56c81eeea81d5239fa441e837b75c8a9f6d6d7c6e2dec60c175d1d78bce6e1",
+  "model_requests": 1,
+  "attempt_kind": "initial",
+  "reference_helper_supplied": false,
+  "transformer_source_supplied": false,
+  "control_source_supplied": false,
+  "prompt_tokens": 7830,
+  "helper_sha256": "5caaed18bea4442d84339867c156ab7de75784cbac35c02e080fc054ba05d23d",
+  "unresolved": []
+}

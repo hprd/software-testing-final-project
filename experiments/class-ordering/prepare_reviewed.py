@@ -47,9 +47,20 @@ def main():
         if target or helper:
             promise, conditions = promises[int(ident.split('.p')[1]) - 1] if target else (
                 doc['text'], 'When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.')
-            facts.append(dict(kind='no_guarantee' if ident == 'doc1.p6' else 'guarantee', promise=promise, conditions=conditions, source=ident, quote=doc['text']))
+            first_fact = len(facts) + 1
+            if ident == 'doc1.p8':
+                branches = [
+                    ('Throw SecurityException when declared-member access is denied.',
+                     'A security manager is present; the caller class loader differs from the target class loader; checkPermission with RuntimePermission("accessDeclaredMembers") denies access.'),
+                    ('Throw SecurityException when package access is denied.',
+                     'A security manager is present; the caller class loader is neither the same as nor an ancestor of the target class loader; checkPackageAccess denies access to the target package.'),
+                ]
+                for promise, conditions in branches:
+                    facts.append(dict(kind='guarantee', promise=promise, conditions=conditions, source=ident, quote=doc['text']))
+            else:
+                facts.append(dict(kind='no_guarantee' if ident == 'doc1.p6' else 'guarantee', promise=promise, conditions=conditions, source=ident, quote=doc['text']))
             coverage.append(dict(source=ident, kind='permission' if ident == 'doc1.p6' else 'promise',
-                                 facts=[len(facts)], reason='Assistant-reviewed target rule or conditional security-helper requirement.'))
+                                 facts=list(range(first_fact, len(facts)+1)), reason='Assistant-reviewed target rule or conditional security-helper requirement.'))
         else:
             reason = ('General Class definitions/examples and type parameter; the change only permutes an already returned array.'
                       if ident in {'doc2','doc3','doc4','doc5','doc6','doc7','doc8'} else
@@ -79,7 +90,7 @@ def main():
                       original_documentation_sha256=sha(original_doc),
                       corrections=['Merge the two overlapping ordering proposals and remove class-loader/loading-time identity claims.',
                                    'Add explicit no-declared-method and array/primitive/void empty-result guarantees.',
-                                   'Restore security-manager applicability and both complete exception branches; retain supplied helper constraints conditionally.',
+                                   'Extract each security-manager exception branch as a separate atomic guarantee; retain supplied helper constraints conditionally.',
                                    'Rebind quotations to current paragraph IDs after verifying identical documentation text; explain background passage applicability.',
                                    'Supply a concrete two-outcome example and require preservation of original invocation, exceptions and cache isolation.']))
     (a.output / 'result.json').write_text(json.dumps(record, indent=2) + '\n')

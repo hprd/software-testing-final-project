@@ -1,0 +1,380 @@
+{
+  "status": "inconclusive",
+  "experiment": "class-declared-methods-ordering-reconstruction",
+  "started_utc": "2026-12-01T02:36:58.671882+00:00",
+  "commands": {
+    "java-version": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.116,
+      "log": "java-version.log"
+    },
+    "compile-helper": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/java",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/java/lang/ClassOrderingWitness.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/java/lang/ClassOrderingTransformation.java"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.568,
+      "log": "compile-helper.log"
+    },
+    "compile-transform": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "-cp",
+        "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/tools",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/Transform.java"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.667,
+      "log": "compile-transform.log"
+    },
+    "compile-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/orderfixture/Controls.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/orderfixture/IsolatedTarget.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/orderfixturex/Outside.java"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.867,
+      "log": "compile-controls.log"
+    },
+    "compile-direct-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/orderfixture/DirectControls.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/src/orderfixture/TransformationControls.java"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.667,
+      "log": "compile-direct-controls.log"
+    },
+    "direct-transformation-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.TransformationControls"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.218,
+      "log": "direct-transformation-controls.log"
+    },
+    "direct-helper-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.DirectControls"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.225,
+      "log": "direct-helper-controls.log"
+    },
+    "transform": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/tools:/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+        "Transform",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.167,
+      "log": "transform.log"
+    },
+    "baseline-snapshot": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "snapshot",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-order.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "baseline-snapshot.log"
+    },
+    "baseline-order-test": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "order",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-order.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "baseline-order-test.log"
+    },
+    "baseline-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "controls",
+        "unmodified"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.217,
+      "log": "baseline-controls.log"
+    },
+    "baseline-member-denial": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "members"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.217,
+      "log": "baseline-member-denial.log"
+    },
+    "baseline-package-denial": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "package",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes/orderfixture/IsolatedTarget.class"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "baseline-package-denial.log"
+    },
+    "perturbed-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "controls",
+        "patched"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.266,
+      "log": "perturbed-controls.log"
+    },
+    "perturbed-member-denial": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "members"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "perturbed-member-denial.log"
+    },
+    "perturbed-package-denial": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "package",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes/orderfixture/IsolatedTarget.class"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "perturbed-package-denial.log"
+    },
+    "perturbed-snapshot": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "snapshot",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/perturbed-order.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "perturbed-snapshot.log"
+    },
+    "perturbed-order-test": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/patched",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "order",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-order.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "perturbed-order-test.log"
+    },
+    "baseline-recheck": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/classes",
+        "orderfixture.Controls",
+        "order",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-order.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.216,
+      "log": "baseline-recheck.log"
+    }
+  },
+  "implementation_author": "local-coder; unchanged generated helper with deterministic assistant-authored instrumentation",
+  "local_model_generated_code": true,
+  "nondex_modified": false,
+  "scope": "Standalone return hook; orderfixture classes only; pinned Java 11; single-threaded controls",
+  "limitations": [
+    "Existing-support reconstruction, not new API coverage or a NonDex integration.",
+    "Constructed order-dependent consumer, not a newly discovered subject bug.",
+    "No class redefinition, concurrent execution, resource-exhaustion or native-body validation.",
+    "Fixed reversal exercises one alternative; not seeded or exhaustive exploration."
+  ],
+  "generation_sha256": "1b9b35c7841d965b23bb4692902b7c84327769c50e80935a307d1fed5153af02",
+  "generated_helper_sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+  "reference_helper_used": false,
+  "deterministic_transformer_used": true,
+  "deterministic_guard_and_counters": true,
+  "source_review": "required_separately_before_acceptance",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "jdk_modules_sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae",
+  "java_binary_sha256": "325f7cdb36d978d6bb44758e885cfae0119fc66ab516e7a0209fa250a4cd1d0b",
+  "asm_sha256": "03d99a74ad1ee5c71334ef67437f4ef4fe3488caa7c96d8645abc73c8e2017d4",
+  "runner_sha256": "3e84c3b2b3facdae4041a348461901c661fd9aedf6ac4d8f0e3d00fdd464262d",
+  "fixture_sources": {
+    "src/Transform.java": "a7186477f1d5d46648b7c1027745d16ad07951c39aefeb7705d2a903682cd637",
+    "src/java/lang/ClassOrderingTransformation.java": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+    "src/java/lang/ClassOrderingWitness.java": "dd6817498d6812cf92342ca4cecaef8b97f07238f2bbb58eb2262c15059228df",
+    "src/orderfixture/Controls.java": "068bb1171c306f693ed15a6b9e7a6a5ed759a009d3dbb75c856d75bcf095f0ca",
+    "src/orderfixture/DirectControls.java": "adb6273bf59c10dfdc7ebfd7651511f768b820b23289e6e76e0095bdef944366",
+    "src/orderfixture/IsolatedTarget.java": "ef397f839d47c915f815d5c9b71641bd3a3d95f9571740d6a01657bfa215545e",
+    "src/orderfixture/TransformationControls.java": "cda6c205ca96f7d64637b75f61e17a8bb650fb444b1a53505190e096165ff395",
+    "src/orderfixturex/Outside.java": "3ff6dfc066baa4cf1f85abcd4fb34a1ec85aafcc8e18d8c6a7833366ba08bf1b"
+  },
+  "error": "baseline-recheck failed; inspect /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1/initial-execution/baseline-recheck.log",
+  "artifacts": {
+    "baseline-controls.log": "8e4a4a462bf2861ecf03bb7f0a88c3319ed7c84bcb1d271792be185d80d2d3a9",
+    "baseline-member-denial.log": "fe05f1ecadec5f2ad49bc4fac5422026ccba156f8ff08da953f927850a9fdd8a",
+    "baseline-order-test.log": "d278d39f84120d0bcb022012f645ea2222f4ccf77645ab835424d798f0d90153",
+    "baseline-order.txt": "b2df7b4834ccc34dace30ba09e47e0d211a45359b477b31e3456d1a483788e39",
+    "baseline-package-denial.log": "3f70b63c41a0cdc4ffd1029e93777dfee64c027dde4ede80a2d5dfedfcd3ce08",
+    "baseline-recheck.log": "19c3a6809c91be6ac93dfebb22e93318d3ca243ecdc495cb54e835d61d105ac8",
+    "baseline-snapshot.log": "40ebc51c333dd03c2d8a258e0fac2ca90e3e81b59e292c7358661ed8b2041641",
+    "classes/orderfixture/Controls$Bridge.class": "af0e8603d81f954d15f1b83fd10597edf843bd43d58e34f9223b6f05cf8cbf54",
+    "classes/orderfixture/Controls$Contract.class": "38ba72b9329e9f64c3e3c2526497d97089de564be1ad0c371b9629f9b4fbd181",
+    "classes/orderfixture/Controls$Deny.class": "13bf5f6fc71725b77d39c4283f3edec4100793b24f3bf21446f9c878ef0df35f",
+    "classes/orderfixture/Controls$Empty.class": "88a6c3e2bd41c1c95cadc83524bd200e029b4d3930696ec2f28315eab0aca187",
+    "classes/orderfixture/Controls$EmptyInterface.class": "08ec9f6fce11c2f7da0719a3c9fda46c1f951fd283396806f1ad90b9e7eb200c",
+    "classes/orderfixture/Controls$Generic.class": "292c86beba6519256640a4ea7cb47841a0fe39c9533ac45df8dc3a5528059816",
+    "classes/orderfixture/Controls$IsolatedLoader.class": "840472678356890a56a87b406d764a76e2ba6859c530a7b0f5ede48c59742816",
+    "classes/orderfixture/Controls$Parent.class": "037755eee1d5d497a095fe3bc57c531326e1e219265a9932e1a779bffc3d20be",
+    "classes/orderfixture/Controls$Singleton.class": "402e9949f284f30e56717b0725cddc64f7d77515738387b5d971b89dca18387e",
+    "classes/orderfixture/Controls$Subject.class": "37c5706adf105fbdc0598ab7ba8a072ec9bb2f4e6f4f772aae4d181d375932cf",
+    "classes/orderfixture/Controls.class": "99e9c0788865b1a4545cff021133994d6556513b8f2be51695a4919a3971ab3d",
+    "classes/orderfixture/DirectControls.class": "fbd3a8dc98a13eb26e4e073bba3ff5cf477f86b0e8c995051f76841a7d8da6b5",
+    "classes/orderfixture/IsolatedTarget.class": "d597ff540939cb05b53d585498e03a88d4565844ae6076b095689dc7729d043b",
+    "classes/orderfixture/TransformationControls.class": "601b45b3039fa9a9a91e953ee66fa91de39a7813fac73e902a37510d9cd9d1ee",
+    "classes/orderfixturex/Outside.class": "15de109488181c7ce1dd8c754bc14e859a8a5bd3a6d0b01f1f9d5aa9a5676f44",
+    "compile-controls.log": "271021166e341a0fbc205b747b8b8962ceccb0578bd1d9cd25e693b3506534ad",
+    "compile-direct-controls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-helper.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-transform.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "direct-helper-controls.log": "101c7f90798eb070f48cf062e3ae3aa3efbd04d2348e3e4d2ad23b99827a510a",
+    "direct-transformation-controls.log": "5ee049fb68d2030bd242c10ce418ca63ea22dc4420a47465d9a16cc2440a1d3e",
+    "helper-only/java/lang/ClassOrderingTransformation.class": "f77f44f722984e88e29f6a2409cb6edfe01680eb41bfe5cd43909c6d35f94d50",
+    "helper-only/java/lang/ClassOrderingWitness.class": "1344ca4f612667100ea0ac669e3c4b560d4e4e31f6132c05227d7fc63b7eec33",
+    "java-version.log": "d275680204b375c8b4bb899e13564d7d548cd189d454dd455eef484bc5dabd2d",
+    "patched/java/lang/Class.class": "ccfe57bf9c5f30074a8e7d63e96baf81c2955ea94ee956eaf13b50b18a4e22ff",
+    "patched/java/lang/ClassOrderingTransformation.class": "f77f44f722984e88e29f6a2409cb6edfe01680eb41bfe5cd43909c6d35f94d50",
+    "patched/java/lang/ClassOrderingWitness.class": "1344ca4f612667100ea0ac669e3c4b560d4e4e31f6132c05227d7fc63b7eec33",
+    "perturbed-controls.log": "baceea1139f1bca9f138b13c59a725f073483699158a3a176db007daf6c7f0a1",
+    "perturbed-member-denial.log": "fe05f1ecadec5f2ad49bc4fac5422026ccba156f8ff08da953f927850a9fdd8a",
+    "perturbed-order-test.log": "b418ba2336adbe2f390dcd9d531d7d22b915994f3e10e7495cedf36f0cdf2d94",
+    "perturbed-order.txt": "cb955656177433c6f336cbffef0c0ff183e540a2cb95fa56f36ecc919e26d982",
+    "perturbed-package-denial.log": "3f70b63c41a0cdc4ffd1029e93777dfee64c027dde4ede80a2d5dfedfcd3ce08",
+    "perturbed-snapshot.log": "40ebc51c333dd03c2d8a258e0fac2ca90e3e81b59e292c7358661ed8b2041641",
+    "src/Transform.java": "a7186477f1d5d46648b7c1027745d16ad07951c39aefeb7705d2a903682cd637",
+    "src/java/lang/ClassOrderingTransformation.java": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+    "src/java/lang/ClassOrderingWitness.java": "dd6817498d6812cf92342ca4cecaef8b97f07238f2bbb58eb2262c15059228df",
+    "src/orderfixture/Controls.java": "068bb1171c306f693ed15a6b9e7a6a5ed759a009d3dbb75c856d75bcf095f0ca",
+    "src/orderfixture/DirectControls.java": "adb6273bf59c10dfdc7ebfd7651511f768b820b23289e6e76e0095bdef944366",
+    "src/orderfixture/IsolatedTarget.java": "ef397f839d47c915f815d5c9b71641bd3a3d95f9571740d6a01657bfa215545e",
+    "src/orderfixture/TransformationControls.java": "cda6c205ca96f7d64637b75f61e17a8bb650fb444b1a53505190e096165ff395",
+    "src/orderfixturex/Outside.java": "3ff6dfc066baa4cf1f85abcd4fb34a1ec85aafcc8e18d8c6a7833366ba08bf1b",
+    "tools/Transform$1$1.class": "410ed068ab8275fe978c57ddd6edabc8039f4cc50d06fc1cbfba2f47f31af8be",
+    "tools/Transform$1.class": "faada5739884a29b6da9571ab20b16666e0476691d8300754167dc02b658c459",
+    "tools/Transform.class": "10927bfce61d2e2646a2f4f57d4f67270b3cbebb467828d9659c880b379eb69f",
+    "transform.log": "80c7943de3a9d9116141381a6576fdac172988b6ad58c502156a6217f62bf070"
+  }
+}

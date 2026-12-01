@@ -1,0 +1,18 @@
+test_exact_replacement_preserves_other_methods (Agent.tests.test_extension_registry.BytecodeCompositionTests.test_exact_replacement_preserves_other_methods) ... ok
+test_hook_count_mismatch_is_rejected (Agent.tests.test_extension_registry.BytecodeCompositionTests.test_hook_count_mismatch_is_rejected) ... ok
+test_uncovered_policy_rejects_stock_overlap (Agent.tests.test_extension_registry.BytecodeCompositionTests.test_uncovered_policy_rejects_stock_overlap) ... ok
+test_wrong_overload_is_rejected (Agent.tests.test_extension_registry.BytecodeCompositionTests.test_wrong_overload_is_rejected) ... ok
+test_rejects_duplicate_id (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_duplicate_id) ... ok
+test_rejects_hash_valid_but_unbound_review (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_hash_valid_but_unbound_review) ... ok
+test_rejects_implicit_production_admission (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_implicit_production_admission) ... ok
+test_rejects_prefix_without_package_boundary (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_prefix_without_package_boundary) ... ok
+test_rejects_receiver_type_without_guard_template (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_receiver_type_without_guard_template) ... ok
+test_rejects_stale_source (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_stale_source) ... ok
+test_rejects_tampered_plan (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_tampered_plan) ... ok
+test_rejects_wrong_helper_signature (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_rejects_wrong_helper_signature) ... ok
+test_reviewed_disabled_entry_resolves (Agent.tests.test_extension_registry.RegistryAdmissionTests.test_reviewed_disabled_entry_resolves) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.535s
+
+OK

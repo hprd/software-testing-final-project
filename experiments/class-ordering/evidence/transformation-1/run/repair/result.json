@@ -1,0 +1,16 @@
+{
+  "generated_source_path": "java/lang/ClassOrderingTransformation.java",
+  "stage": "helper_generation",
+  "status": "interrupted",
+  "protocol": "class-helper-feedback-3-transformation",
+  "model": "local-coder",
+  "input_sha256": "867a22dc0999714b5e70f61b1cb927526bd49b630a4944a26c967e38a72b6cb4",
+  "model_requests": 1,
+  "attempt_kind": "repair",
+  "reference_helper_supplied": false,
+  "transformer_source_supplied": false,
+  "control_source_supplied": false,
+  "prompt_tokens": 11939,
+  "reason": "Cancelled after identifying a cross-JVM order-stability assumption in the deterministic harness; no model code repair was needed.",
+  "interruption_recorded_by": "Codex controller after KeyboardInterrupt; no completed response received"
+}

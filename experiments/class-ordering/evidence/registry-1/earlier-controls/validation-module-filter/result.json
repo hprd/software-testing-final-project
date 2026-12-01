@@ -1,0 +1,162 @@
+{
+  "artifact": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/augmented.jar",
+    "sha256": "a9ce5045787527e300ae9f5eccc816a06ffc8236d345f624650b8f78020fef60"
+  },
+  "artifacts": {
+    "classes/orderfixture/IsolatedTarget.class": "d597ff540939cb05b53d585498e03a88d4565844ae6076b095689dc7729d043b",
+    "classes/orderfixture/RegistryProbe$Bridge.class": "2f4a69011d5a7dbcf4c9b9d1d8eddcd3bfb4e8c82ec1c0fe4d546ab9519ee4a6",
+    "classes/orderfixture/RegistryProbe$Contract.class": "8ef92b8b4f13e8d1bce5ad5dc08b779a2231df7e26f47a3c15ea9b1693a91a4e",
+    "classes/orderfixture/RegistryProbe$Deny.class": "7f8ade168ee352fca3e4bae107bb578edbb12adbaaff43166937aa0092803ae7",
+    "classes/orderfixture/RegistryProbe$Empty.class": "0c0a802c3e180e65b387ea70ead63254b1123ef07cf48ac8929be097f5cea828",
+    "classes/orderfixture/RegistryProbe$EmptyInterface.class": "7bc5ecf1c2ecc15c5ab336d29054d06dc3a576afb9c63d511029620fe248d68d",
+    "classes/orderfixture/RegistryProbe$Generic.class": "4173e2f95c7f0320eceedf96317d22026ec46ab640021c27fe4f9be9fc1f671a",
+    "classes/orderfixture/RegistryProbe$IsolatedLoader.class": "081bde872ab58d279713114e4204d97914b54ef141145008698b034e76027cff",
+    "classes/orderfixture/RegistryProbe$Parent.class": "86bee1670d0b3e6809be6179dde9fccb2e426bd74e44b24352c30fa6540ba1be",
+    "classes/orderfixture/RegistryProbe$Subject.class": "4f18589731e95a84ed70482897482ea40128a911c1595163bef3cd0eba5b1692",
+    "classes/orderfixture/RegistryProbe.class": "69f49021ba06cb44325830e14d7b1c82fa0bf4694f6d01827513c98c0851657a",
+    "compile-probe.log": "8a14d339631c0bb2aba828b411e91b4f99cee4c402d6bf07fae98a5cb323f9dd",
+    "members.log": "78438f118dec4336876c5495d5a69d875cd91230686b6b2bb15deaea8e27a033",
+    "paired.log": "33807ba39154e3787200b34aa717e8cc0a1e79338a2ba2699537cf32d2ae504d",
+    "paired/run/config": "c73dbc3606ac474abde8205b4de4de87827eb69be770fbdefe916cd671bea0de",
+    "paired/run/invocations": "0a1dbb43474b4675c4d7af6ed968d3aac238e6ac0da6a6a43c0c64c990a2847d",
+    "plain.log": "f47f98795e92c31919fa55cef5f746e6efb4c814c69d8fd239ed35cb6b1a2522",
+    "source/orderfixture/IsolatedTarget.java": "ef397f839d47c915f815d5c9b71641bd3a3d95f9571740d6a01657bfa215545e",
+    "source/orderfixture/RegistryProbe.java": "5b26dc08b99a5f39bce9ffe6ca1e1d59c04cae3b7b2430b7c299f870f063e0ca",
+    "stock.log": "7bd7c960f63d700b714564bd1e5337df33ea90e639536f18320fd1a9416820be",
+    "stock/run/config": "bfe60d61396878bbce5b16a345d683f9fee70b3348b5b25bae82750b6f9d4f3b",
+    "stock/run/invocations": "43aa26288faa66f147b7789bec5dcbc89371276340dd4d93206c11a4b812b9f5"
+  },
+  "build": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/result.json",
+    "sha256": "e6b8ef6ccef9545cc8d4dc87d3109a0f91da539aa5d8eadeb4629c1f746579fc"
+  },
+  "commands": {
+    "members": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xverify:all",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/augmented.jar:/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.extensions.runtime=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexFilter=.*",
+        "-DnondexStart=0",
+        "-DnondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/members",
+        "-DnondexExecid=run",
+        "-DnondexLogging=OFF",
+        "-Dprobe.excluded=false",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/classes",
+        "orderfixture.RegistryProbe",
+        "members"
+      ],
+      "exit_code": null,
+      "log": "members.log"
+    },
+    "paired": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xverify:all",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/augmented.jar:/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.extensions.runtime=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexFilter=java\\.base/java\\.lang\\.Class\\.getDeclaredMethods.*",
+        "-DnondexStart=0",
+        "-DnondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/paired",
+        "-DnondexExecid=run",
+        "-DnondexLogging=OFF",
+        "-Dprobe.excluded=false",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/classes",
+        "orderfixture.RegistryProbe",
+        "paired"
+      ],
+      "exit_code": 0,
+      "log": "paired.log"
+    },
+    "plain": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xverify:all",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/compiled:/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.extensions.runtime=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexFilter=NONE",
+        "-DnondexStart=0",
+        "-DnondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/plain",
+        "-DnondexExecid=run",
+        "-DnondexLogging=OFF",
+        "-Dprobe.excluded=false",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/classes",
+        "orderfixture.RegistryProbe",
+        "plain"
+      ],
+      "exit_code": 0,
+      "log": "plain.log"
+    },
+    "stock": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "-Xverify:all",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/plan/stock.jar:/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/build/compiled:/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.extensions.runtime=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexFilter=java\\.base/java\\.lang\\.Class\\.getDeclaredMethods.*",
+        "-DnondexStart=0",
+        "-DnondexDir=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/stock",
+        "-DnondexExecid=run",
+        "-DnondexLogging=OFF",
+        "-Dprobe.excluded=false",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/classes",
+        "orderfixture.RegistryProbe",
+        "stock"
+      ],
+      "exit_code": 0,
+      "log": "stock.log"
+    }
+  },
+  "decisions": {},
+  "error": "members failed: /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-1/validation-module-filter/members.log",
+  "limitations": [
+    "Staged Class reconstruction, not new API coverage or stock Maven-plugin integration.",
+    "Single-threaded pinned Java 11 fixture controls; no broad subject/other-JDK validation.",
+    "Seed replay is conditional on the same opportunity trace, not identical reflection order across JVMs."
+  ],
+  "model_requests": 0,
+  "production_admission": false,
+  "runtime": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+    "sha256": "8ca02d4e75ae5df05b75ef46942693e5d804109432966fe371846fce0502b0b8"
+  },
+  "status": "failed"
+}

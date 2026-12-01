@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "Live initial and repair helper/response texts identical, raw response metadata retained separately",
+    "Archived generated source and inputs match generation receipts",
+    "Both attempts stop at direct scope controls before transform/API execution",
+    "Exactly two new model requests; no source edits or reference-helper replacement",
+    "Original execution-runner snapshots match both execution receipts",
+    "All 164 historical reference/full-patch evidence hashes unchanged",
+    "Post-run diagnostic replay rejects unchanged helper with named receiver and expected/actual counts"
+  ],
+  "tests": [
+    "test_helper_feedback.py: real compile/log-driven repair and integrated/security controls; negative behavior, compile-only, tampering, budget and deterministic-tooling stop",
+    "test_generated_execution.py: existing full-patch compiler/review/source-selection regressions",
+    "test_code_perturbation.py: legacy request and provenance/budget controls",
+    "test_reviewed_input.py and test_contract_coverage.py: reviewed-input schema/provenance and contract evidence gates"
+  ]
+}

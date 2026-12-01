@@ -1,0 +1,36 @@
+{
+  "status": "rejected_for_scope",
+  "reviewer": "Codex coding assistant; not independent human review",
+  "loop_sha256": "defcc7aa4be4aacfd828473ac041e90c91fe757349421439e4c884b97793aef2",
+  "contract_review_sha256": "4a12491bb36ec82694bbf406a6b097edd9f7cced471177b8e10c031475addd03",
+  "model_generated_sources_edited": false,
+  "reference_helper_substituted": false,
+  "attempts": [
+    {
+      "name": "initial",
+      "helper_sha256": "5caaed18bea4442d84339867c156ab7de75784cbac35c02e080fc054ba05d23d",
+      "generation_sha256": "d2db229626a41f151d443733b4416653b774ab7d8897e8fa6e9d7e280a77b067",
+      "execution_sha256": "1413fa73931deccdd4bb69ccb9b42ae1cbcea246d1258ed7199d4647811355fa",
+      "decision": "reject",
+      "reason": "startsWith(\"orderfixture\") includes orderfixturex, violating the frozen exact orderfixture. scope guard.",
+      "observations": [
+        "Compiles; swaps array slots in place and preserves references for selected arrays.",
+        "Direct checks for lengths 0,1,2,3,4,9 completed before the out-of-scope check failed.",
+        "No transformer execution or instrumented API/security/baseline-recheck evidence exists for either live attempt."
+      ]
+    },
+    {
+      "name": "repair",
+      "helper_sha256": "5caaed18bea4442d84339867c156ab7de75784cbac35c02e080fc054ba05d23d",
+      "generation_sha256": "810de12c5bf7e17369f28df4dbe9efd065afb9052438694bb09a7e263a224fa3",
+      "execution_sha256": "5e0932af3c4f5aea37511e973033ea425c615dd495654a1b6a351c7deb6af254",
+      "decision": "reject",
+      "reason": "startsWith(\"orderfixture\") includes orderfixturex, violating the frozen exact orderfixture. scope guard.",
+      "observations": [
+        "Compiles; swaps array slots in place and preserves references for selected arrays.",
+        "Direct checks for lengths 0,1,2,3,4,9 completed before the out-of-scope check failed.",
+        "No transformer execution or instrumented API/security/baseline-recheck evidence exists for either live attempt."
+      ]
+    }
+  ]
+}

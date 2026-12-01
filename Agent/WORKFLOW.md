@@ -6,6 +6,14 @@ The standalone [documentation-first flow](CONTEXT-PREPARATION.md) now separates 
 
 The separate [Class generation experiment](../experiments/class-ordering/QWEN-RESULTS.md) adds `code_perturbation.py` generation/review calls for an explicitly reviewed design and fixed helper/transformer interfaces. It keeps the reference patch withheld, retains unchanged generated files and permits one recorded repair. A partial response can be reviewed as failed evidence but cannot be executed as a complete candidate. Model approval does not substitute for structural gates, source inspection or compiler/runtime checks. This scoped experiment does not extend the legacy coordinator or establish a general generated-code execution path.
 
+The newer [helper-only experiment](../experiments/class-ordering/README.md#helper-only-bounded-feedback-experiment)
+uses an explicitly frozen assistant-reviewed contract and deterministic interception.
+`helper_feedback.py` permits at most two generation requests: initial and one repair
+from actual compiler/control failures. Direct controls precede instrumented API,
+security and baseline-recheck controls. Automatic success is only
+`checks_passed_requires_source_review`; actual generated-source inspection remains
+a separate acceptance step. This path does not require a same-model critic.
+
 The compiler-grouped API queue routes directly to per-API contract extraction, variation proposals, and adversarial review; the coordinator does not ask the model to reproduce the inventory. Call-site samples remain inventory metadata.
 
 1. **Subject baseline and inventory** (`run.py`). Record the project revision, tracked changes, toolchain, command and baseline outcome. Inventory calls with javac. Output call sites and diagnostics. A failure to execute a test, unresolved owner/signature, incomplete source scope, or approximate classpath is an explicit limitation. A failed baseline must not be attributed to perturbation.
@@ -36,3 +44,37 @@ For newly prepared documentation, `coverage.json` records the generated `jdk-doc
 ## Two-pass normative task
 
 `normative_review.py` first extracts source-attributed normative statements from each selected source chunk. Once all extractions finish, a separate pass audits each statement's wording, conditions, scope and proposed kind, and checks for omissions in that chunk. Each pass is a call to the same model. Missing linked or inherited sources, boundaries between chunks, extraction errors and output caps prevent a completeness guarantee. `requires_human_review` means the responses passed structural checks, not that all statements are correct or complete. The coordinator's optional normative gate blocks later staged review on incomplete responses, audit omissions, unsupported or unclear statement/kind judgments, or a model warning that more statements may exist, but does not treat the audit as ground truth or feed its claims into the staged review.
+
+The preferred scoped synthesis mode is now `helper_feedback.py --transformation-only`:
+deterministic tooling owns applicability, counters and interception; generated code
+owns only `perturb(Method[])`. Frozen tooling hashes accompany the reviewed input.
+Direct transformation checks precede adapter boundary checks and the existing
+instrumented/API/security/recheck controls. Reuse known reviewed primitives in
+normal operation; the reversal-generation call is an evaluation control. The
+[overview policy](../PROJECT_OVERVIEW.md#deterministic-tooling-first) assigns ordinary
+inventory, collection, build, execution and validation work to deterministic tools.
+
+For unspecified-order reconstruction, compare order in a paired same-JVM witness
+(adapter disabled/enabled/disabled), not across fresh JVMs. Keep separate
+unpatched membership/security controls. Baseline command failures stop as
+`inconclusive_tooling_failure`; they are not sent for model repair. The raw run
+that exposed this harness defect remains distinct from the corrected replay.
+
+The staged integration boundary is the [external registry companion](../PROJECT_OVERVIEW.md#8-integrate-through-an-external-registry-and-unchanged-nondex).
+`extension_registry.py plan` checks the registry, pinned inputs and actual stock
+bytecode; `build` compiles unchanged reviewed behavior and composes an augmented
+artifact; `validate` runs the separate Class control suite with unchanged NonDex
+runtime. All three stages are deterministic and make zero model calls. These
+commands remain separate from the legacy coordinator and helper feedback loop.
+
+The disabled [Class example](contracts/extensions/CLASS-ORDERING.example.json)
+requires explicit `--candidate` selection. Stage results are `staged_plan_ready`,
+`staged_artifact_ready_requires_validation`, then
+`integrated_controls_passed_requires_review`. None grants production admission.
+The source review is assistant-authored, not independently human adjudicated.
+Default additions reject stock overlap; Class reconstruction explicitly replaces
+one stock shuffle so the original and external behavior do not both apply.
+Disabled or ineligible calls restore stock behavior. Fixture force modes are
+separate from that switch. Stock Maven goals do not consume this registry.
+See [commands](README.md#external-registry-planner-and-composer) and
+[results and limits](../experiments/class-ordering/REGISTRY-RESULTS.md).

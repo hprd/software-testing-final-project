@@ -1,0 +1,210 @@
+{
+  "status": "failed_after_bounded_attempts",
+  "protocol": "class-helper-feedback-1",
+  "contract_review_sha256": "efd07a6767c324ed90e28084c4f5ea48ad0e0d37fcffb3ce855e6a5279d60a67",
+  "original_review_sha256": "4a12491bb36ec82694bbf406a6b097edd9f7cced471177b8e10c031475addd03",
+  "attempts": [
+    {
+      "directory": "initial",
+      "generation_sha256": "d2db229626a41f151d443733b4416653b774ab7d8897e8fa6e9d7e280a77b067",
+      "passed": false,
+      "feedback": {
+        "status": "inconclusive",
+        "error": "direct-helper-controls failed; inspect /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/direct-helper-controls.log",
+        "commands": {
+          "java-version": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+              "-version"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.116,
+            "log": "java-version.log"
+          },
+          "compile-helper": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/java",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/helper-only",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/java/lang/ClassOrderingWitness.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.567,
+            "log": "compile-helper.log"
+          },
+          "compile-transform": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "-cp",
+              "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/tools",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/Transform.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.617,
+            "log": "compile-transform.log"
+          },
+          "compile-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/helper-only",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/classes",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/orderfixture/Controls.java",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/orderfixture/IsolatedTarget.java",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/orderfixturex/Outside.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.817,
+            "log": "compile-controls.log"
+          },
+          "compile-direct-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/helper-only",
+              "-cp",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/classes",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/classes",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/src/orderfixture/DirectControls.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.617,
+            "log": "compile-direct-controls.log"
+          },
+          "direct-helper-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/helper-only",
+              "-cp",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/initial-execution/classes",
+              "orderfixture.DirectControls"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "seconds": 0.216,
+            "log": "direct-helper-controls.log"
+          }
+        },
+        "logs": {
+          "direct-helper-controls": "Exception in thread \"main\" java.lang.AssertionError: out-of-scope diagnostic counters changed incorrectly\n\tat orderfixture.DirectControls.check(DirectControls.java:9)\n\tat orderfixture.DirectControls.main(DirectControls.java:31)\n"
+        }
+      }
+    },
+    {
+      "directory": "repair",
+      "generation_sha256": "810de12c5bf7e17369f28df4dbe9efd065afb9052438694bb09a7e263a224fa3",
+      "passed": false,
+      "feedback": {
+        "status": "inconclusive",
+        "error": "direct-helper-controls failed; inspect /misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/direct-helper-controls.log",
+        "commands": {
+          "java-version": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+              "-version"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.116,
+            "log": "java-version.log"
+          },
+          "compile-helper": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/java",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/helper-only",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/java/lang/ClassOrderingWitness.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.517,
+            "log": "compile-helper.log"
+          },
+          "compile-transform": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "-cp",
+              "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/tools",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/Transform.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.617,
+            "log": "compile-transform.log"
+          },
+          "compile-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/helper-only",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/classes",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/orderfixture/Controls.java",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/orderfixture/IsolatedTarget.java",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/orderfixturex/Outside.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.824,
+            "log": "compile-controls.log"
+          },
+          "compile-direct-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/helper-only",
+              "-cp",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/classes",
+              "-d",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/classes",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/src/orderfixture/DirectControls.java"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "seconds": 0.586,
+            "log": "compile-direct-controls.log"
+          },
+          "direct-helper-controls": {
+            "argv": [
+              "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+              "--patch-module",
+              "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/helper-only",
+              "-cp",
+              "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/helper-1/repair-execution/classes",
+              "orderfixture.DirectControls"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "seconds": 0.216,
+            "log": "direct-helper-controls.log"
+          }
+        },
+        "logs": {
+          "direct-helper-controls": "Exception in thread \"main\" java.lang.AssertionError: out-of-scope diagnostic counters changed incorrectly\n\tat orderfixture.DirectControls.check(DirectControls.java:9)\n\tat orderfixture.DirectControls.main(DirectControls.java:31)\n"
+        }
+      }
+    }
+  ],
+  "started_utc": "2026-12-01T02:11:04.414702+00:00",
+  "reference_helper_used": false,
+  "deterministic_instrumentation": true,
+  "nondex_integration": false,
+  "model_requests": 2,
+  "seconds": 269.823
+}

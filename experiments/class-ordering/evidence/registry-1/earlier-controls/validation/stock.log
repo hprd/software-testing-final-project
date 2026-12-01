@@ -1,0 +1,6 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+Exception in thread "main" java.lang.AssertionError: filter/range attribution mismatch: 0
+	at orderfixture.RegistryProbe.check(RegistryProbe.java:24)
+	at orderfixture.RegistryProbe.trace(RegistryProbe.java:96)
+	at orderfixture.RegistryProbe.main(RegistryProbe.java:141)

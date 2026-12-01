@@ -27,10 +27,12 @@ def main():
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--assessment', type=Path, help='Optional evidence link; a model verdict does not authorize execution')
     p.add_argument('--generation', type=Path, help='Use unchanged Call 3 files instead of the reference implementation')
+    p.add_argument('--helper-generation', type=Path, help='Unchanged helper-only output; deterministic reviewed transformer, no model critic gate')
     p.add_argument('--code-review', type=Path, help='Call 4 result bound to this exact generation')
     p.add_argument('--compile-only', action='store_true', help='Compile candidate files without running the transformer or patched JVM')
     p.add_argument('--timeout', type=int, default=60)
     a = p.parse_args()
+    if a.generation and a.helper_generation: p.error('Choose full generation or helper generation')
     generated_sources = generation = None
     if a.generation:
         sys.path.insert(0,str(HERE.parents[1]/'Agent'))
@@ -43,6 +45,12 @@ def main():
                     review.get('decision') != 'accept_for_execution' or
                     review.get('input_artifacts',{}).get('generation') != digest(a.generation/'result.json')):
                 raise ValueError('Code review does not accept this exact generation')
+    if a.helper_generation:
+        sys.path.insert(0,str(HERE.parents[1]/'Agent'))
+        from helper_feedback import candidate
+        generation, helper_bytes = candidate(a.helper_generation)
+        generated_sources = {generation.get('generated_source_path','java/lang/ClassOrderingWitness.java'): helper_bytes.decode('utf-8')}
+    transformation_only = bool(a.helper_generation and generation.get('generated_source_path') == 'java/lang/ClassOrderingTransformation.java')
     home, asm, out = a.java_home.resolve(), a.asm.resolve(), a.output.resolve()
     if digest(home / 'lib/src.zip') != SOURCE_SHA256:
         raise ValueError('This witness requires the reviewed Temurin 11.0.33+10 source archive')
@@ -64,6 +72,13 @@ def main():
                       local_model_generated_code=True, generation_sha256=digest(a.generation/'result.json'),
                       generated_files=generation['generated_files'], reference_source_used=False,
                       code_review_sha256=digest(a.code_review) if a.code_review else None)
+
+    if a.helper_generation:
+        result.update(implementation_author=generation['model']+'; unchanged generated helper with deterministic assistant-authored instrumentation',
+                      local_model_generated_code=True, generation_sha256=digest(a.helper_generation/'result.json'),
+                      generated_helper_sha256=generation['helper_sha256'], reference_helper_used=False,
+                      deterministic_transformer_used=True, deterministic_guard_and_counters=transformation_only,
+                      source_review='required_separately_before_acceptance')
 
     def save():
         (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
@@ -116,44 +131,76 @@ def main():
             # Copy only the independent controls. Do not fall back to reference code.
             shutil.copytree(HERE/'src/orderfixture',out/'src/orderfixture')
             shutil.copytree(HERE/'src/orderfixturex',out/'src/orderfixturex')
+            if a.helper_generation:
+                shutil.copyfile(HERE/'src/Transform.java',out/'src/Transform.java')
+                if transformation_only:
+                    target=out/'src/java/lang/ClassOrderingWitness.java';target.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(HERE/'src-deterministic/java/lang/ClassOrderingWitness.java',target)
             for name,content in generated_sources.items():
                 path=out/'src'/name;path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_bytes(content.encode('utf-8'))
-                if digest(path) != generation['generated_files'][name]:
+                wanted = generation['helper_sha256'] if a.helper_generation else generation['generated_files'][name]
+                if digest(path) != wanted:
                     raise ValueError('Candidate changed while preparing execution')
         result['fixture_sources'] = {str(f.relative_to(out)): digest(f) for f in sorted((out/'src').rglob('*.java'))}
         helpers, patched, classes, tools = [out/name for name in ('helper-only', 'patched', 'classes', 'tools')]
+        helper_files=[out/'src/java/lang/ClassOrderingWitness.java']
+        if transformation_only: helper_files.append(out/'src/java/lang/ClassOrderingTransformation.java')
         run('compile-helper', [home/'bin/javac', '--patch-module', 'java.base='+str(out/'src/java'),
-                               '-d', helpers, out/'src/java/lang/ClassOrderingWitness.java'])
+                               '-d', helpers, *helper_files])
         shutil.copytree(helpers, patched)
         run('compile-transform', [home/'bin/javac', '-cp', asm, '-d', tools, out/'src/Transform.java'])
         run('compile-controls', [home/'bin/javac', '--patch-module', 'java.base='+str(helpers), '-d', classes,
                                  out/'src/orderfixture/Controls.java', out/'src/orderfixture/IsolatedTarget.java',
                                  out/'src/orderfixturex/Outside.java'])
+        if a.helper_generation:
+            run('compile-direct-controls', [home/'bin/javac','--patch-module','java.base='+str(helpers),
+                '-cp',classes,'-d',classes,out/'src/orderfixture/DirectControls.java',
+                *([out/'src/orderfixture/TransformationControls.java',out/'src/orderfixture/PairedControls.java'] if transformation_only else [])])
         if a.compile_only:
             result['status']='compiled_without_execution'
             print(json.dumps({'status':result['status']}))
             return
+        if transformation_only:
+            run('direct-transformation-controls',[home/'bin/java','--patch-module','java.base='+str(helpers),
+                '-cp',classes,'orderfixture.TransformationControls'])
+        if a.helper_generation:
+            run('direct-helper-controls',[home/'bin/java','--patch-module','java.base='+str(helpers),
+                '-cp',classes,'orderfixture.DirectControls'])
         run('transform', [home/'bin/java', '-cp', str(tools)+os.pathsep+str(asm), 'Transform', patched])
-        baseline_file, perturbed_file = out/'baseline-order.txt', out/'perturbed-order.txt'
-        java('baseline-snapshot', helpers, 'snapshot', baseline_file)
-        java('baseline-order-test', helpers, 'order', baseline_file)
-        java('baseline-controls', helpers, 'controls', 'unmodified')
-        java('baseline-member-denial', helpers, 'members')
-        java('baseline-package-denial', helpers, 'package', classes/'orderfixture/IsolatedTarget.class')
-        java('perturbed-controls', patched, 'controls', 'patched')
-        java('perturbed-member-denial', patched, 'members')
-        java('perturbed-package-denial', patched, 'package', classes/'orderfixture/IsolatedTarget.class')
-        java('perturbed-snapshot', patched, 'snapshot', perturbed_file)
-        baseline = baseline_file.read_text().splitlines()
-        perturbed = perturbed_file.read_text().splitlines()
-        if len(baseline) != 4 or perturbed != list(reversed(baseline)) or perturbed == baseline:
-            raise AssertionError('Hook did not produce the exact reversed method sequence')
-        code, text = java('perturbed-order-test', patched, 'order', baseline_file, required=False)
-        if code != 1 or 'java.lang.AssertionError: EXPECTED_ORDER_DEPENDENCY' not in text:
-            raise AssertionError('Expected exact constructed order-dependent assertion failure')
-        java('baseline-recheck', helpers, 'order', baseline_file)
-        java('baseline-controls-recheck', helpers, 'controls', 'unmodified')
+        if transformation_only:
+            # Only guaranteed properties may be compared across JVMs. Ordering
+            # baseline/perturbation/recheck must share one cached Class instance.
+            java('baseline-controls', helpers, 'controls', 'unmodified')
+            java('baseline-member-denial', helpers, 'members')
+            java('baseline-package-denial', helpers, 'package', classes/'orderfixture/IsolatedTarget.class')
+            java('perturbed-controls', patched, 'controls', 'patched')
+            java('perturbed-member-denial', patched, 'members')
+            java('perturbed-package-denial', patched, 'package', classes/'orderfixture/IsolatedTarget.class')
+            run('same-jvm-order-witness',[home/'bin/java','--patch-module','java.base='+str(patched),
+                '-cp',classes,'orderfixture.PairedControls'])
+            java('baseline-controls-recheck', helpers, 'controls', 'unmodified')
+            result['order_comparison_scope']='same JVM and cached Class; deterministic adapter disabled/enabled/disabled'
+        else:
+            baseline_file, perturbed_file = out/'baseline-order.txt', out/'perturbed-order.txt'
+            java('baseline-snapshot', helpers, 'snapshot', baseline_file)
+            java('baseline-order-test', helpers, 'order', baseline_file)
+            java('baseline-controls', helpers, 'controls', 'unmodified')
+            java('baseline-member-denial', helpers, 'members')
+            java('baseline-package-denial', helpers, 'package', classes/'orderfixture/IsolatedTarget.class')
+            java('perturbed-controls', patched, 'controls', 'patched')
+            java('perturbed-member-denial', patched, 'members')
+            java('perturbed-package-denial', patched, 'package', classes/'orderfixture/IsolatedTarget.class')
+            java('perturbed-snapshot', patched, 'snapshot', perturbed_file)
+            baseline = baseline_file.read_text().splitlines()
+            perturbed = perturbed_file.read_text().splitlines()
+            if len(baseline) != 4 or perturbed != list(reversed(baseline)) or perturbed == baseline:
+                raise AssertionError('Hook did not produce the exact reversed method sequence')
+            code, text = java('perturbed-order-test', patched, 'order', baseline_file, required=False)
+            if code != 1 or 'java.lang.AssertionError: EXPECTED_ORDER_DEPENDENCY' not in text:
+                raise AssertionError('Expected exact constructed order-dependent assertion failure')
+            java('baseline-recheck', helpers, 'order', baseline_file)
+            java('baseline-controls-recheck', helpers, 'controls', 'unmodified')
         result.update(status='confirmed_scoped_order_dependency', exact_reversal=True,
                       contract_controls='passed', both_security_branches='passed_unmodified_and_patched',
                       baseline_recheck='passed', expected_constructed_failure=True)

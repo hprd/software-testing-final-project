@@ -1,0 +1,4 @@
+orderfixture.Controls$Subject#delta[]:void:2:bridge=false:synthetic=false
+orderfixture.Controls$Subject#gamma[]:void:0:bridge=false:synthetic=false
+orderfixture.Controls$Subject#beta[]:void:4:bridge=false:synthetic=false
+orderfixture.Controls$Subject#alpha[]:void:1:bridge=false:synthetic=false

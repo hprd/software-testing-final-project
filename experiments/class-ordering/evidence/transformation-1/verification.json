@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "historical_artifact_counts": {
+    "run-1": 56,
+    "qwen-1": 108,
+    "helper-1": 87
+  },
+  "checks": [
+    "Qwen initial response source matches generation receipt and corrected replay byte for byte",
+    "Original v3 run is preserved as inconclusive; repair cancelled without a completed candidate",
+    "Corrected paired review, eight deterministic tools and execution snapshots match recorded hashes",
+    "Same-JVM result is exactly reversed; disabled recheck equals baseline",
+    "Direct transformation and adapter controls, API contract controls and both security branches pass",
+    "Two inference requests issued, one completed and one cancelled; zero inference in corrected replay",
+    "No source modification or reference transformation substitution; fixture/tooling source withheld",
+    "All 251 earlier manifest entries unchanged"
+  ],
+  "tests": [
+    "test_transformation_feedback.py: wrong transformation rejection, diagnostic repair, deterministic adapter and same-JVM/API/security controls",
+    "test_helper_feedback.py: legacy repair/tampering/budget/compile-only checks; transformer and baseline failures stop without repair",
+    "test_generated_execution.py and test_code_perturbation.py: existing source/critic/provenance/budget regressions"
+  ]
+}

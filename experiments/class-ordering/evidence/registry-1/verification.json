@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "model_requests": 0,
+  "production_admission": false,
+  "integration_status": "integrated_controls_passed_requires_review",
+  "cases": 23,
+  "companion_tests": 13,
+  "upstream_maven": "BUILD SUCCESS; two instrumentation tests skipped",
+  "nondex_revision": "f1f407ce3e026f597567e7d96ee08cb08875690f",
+  "nondex_tracked_diff": "",
+  "generated_source_sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+  "augmented_sha256": "63eed7097f991bcb3f0c8c9a12a7190e191ef220b4bb055c6b846a674be57caf",
+  "repeat_build_identical": true,
+  "untouched_stock_entries": 30,
+  "unrelated_class_methods_verified": 138,
+  "scope": "Temurin 11.0.33+10; Class reconstruction fixture; existing support, not new API coverage",
+  "provenance": "Qwen transformation unchanged; companion and controls authored by coding assistant; no independent human review",
+  "unchanged_historical_artifacts": {
+    "run-1": 56,
+    "qwen-1": 108,
+    "helper-1": 87,
+    "transformation-1": 110
+  }
+}

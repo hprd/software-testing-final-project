@@ -1,0 +1,16 @@
+{
+  "generated_path": "java/lang/ClassOrderingTransformation.java",
+  "withheld": {
+    "reference_helper": true,
+    "deterministic_adapter": true,
+    "transformer": true,
+    "array_controls": true,
+    "api_controls": true
+  },
+  "original_adapter_source_withheld": true,
+  "facts": 19,
+  "requests": 2,
+  "completed_responses": 1,
+  "repair_response_present": false,
+  "source_unchanged_in_replay": true
+}

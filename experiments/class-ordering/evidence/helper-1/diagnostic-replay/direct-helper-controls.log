@@ -1,0 +1,5 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+Exception in thread "main" java.lang.AssertionError: out-of-scope guard violated for receiver=orderfixturex.Outside; prefix must be literal orderfixture. including trailing dot; expected calls=7 actual=7; expected reversals=4 actual=5
+	at orderfixture.DirectControls.check(DirectControls.java:9)
+	at orderfixture.DirectControls.main(DirectControls.java:31)

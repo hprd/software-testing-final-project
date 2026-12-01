@@ -1,0 +1,78 @@
+{
+  "schema_version": "external-nondex-registry-design-1",
+  "status": "staged_example_requires_explicit_candidate_selection",
+  "nondex_revision": "f1f407ce3e026f597567e7d96ee08cb08875690f",
+  "compatibility": {
+    "jdk": "Temurin 11.0.33+10",
+    "modules_sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae",
+    "source_archive_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "supported_modules": [
+      "java.base"
+    ]
+  },
+  "entries": [
+    {
+      "id": "class-declared-methods-reversal-v1",
+      "enabled": false,
+      "validation_state": "standalone_validated_not_integrated",
+      "target": {
+        "module": "java.base",
+        "owner": "java/lang/Class",
+        "name": "getDeclaredMethods",
+        "descriptor": "()[Ljava/lang/reflect/Method;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_array_return_v1",
+        "expected_target_methods": 1,
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "receiver_name_prefix": "orderfixture.",
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "kind": "java_static_result_transform",
+        "owner": "java/lang/ClassOrderingTransformation",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+        "source": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+          "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_permutation_v1",
+        "outcomes": [
+          "original",
+          "alternate"
+        ]
+      },
+      "stock_conflict": {
+        "policy": "replace_exact_stock_hook",
+        "expected_callee": {
+          "owner": "edu/illinois/nondex/shuffling/ControlNondeterminism",
+          "name": "shuffle",
+          "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;"
+        },
+        "expected_matches": 1,
+        "when_disabled_or_outside_guard": "stock"
+      },
+      "evidence": {
+        "contract_review": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+          "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+        },
+        "source_review": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/source-review.json",
+          "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+        },
+        "standalone_execution": {
+          "path": "../../../experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+          "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+        },
+        "integration_execution": null
+      }
+    }
+  ]
+}

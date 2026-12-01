@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"files\": [\n    {\n      \"path\": \"java/lang/ClassOrderingWitness.java\",\n      \"content\": \"package java.lang;\\n\\nimport java.lang.reflect.Method;\\n\\npublic final class ClassOrderingWitness {\\n    public static long calls = 0L;\\n    public static long reversals = 0L;\\n\\n    public static Method[] reverse(Method[] result, Class<?> receiver) {\\n        calls++;\\n        if (result == null || result.length < 2 || !receiver.getName().startsWith(\\\"orderfixture\\\")) {\\n            return result;\\n        }\\n        reversals++;\\n        for (int i = 0; i < result.length / 2; i++) {\\n            Method temp = result[i];\\n            result[i] = result[result.length - 1 - i];\\n            result[result.length - 1 - i] = temp;\\n        }\\n        return result;\\n    }\\n}\"\n    }\n  ],\n  \"explanation\": \"The implementation satisfies the requirements by providing a witness class that tracks calls and reversals. It reverses the array in place only when the receiver's name starts with \\\"orderfixture\\\" and the array has at least two elements, preserving all Method object references and multiplicities. Empty or singleton arrays are left unchanged, and the same array reference is returned as required.\",\n  \"unresolved\": []\n}"
+      }
+    }
+  ],
+  "created": 1796091237,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 296,
+    "prompt_tokens": 7830,
+    "total_tokens": 8126,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-ZqKoBN1cTY1KU3LVZfRWSWV1TlAWjyxG",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 7830,
+    "prompt_ms": 119645.051,
+    "prompt_per_token_ms": 15.280338569604087,
+    "prompt_per_second": 65.44357609910668,
+    "predicted_n": 296,
+    "predicted_ms": 53429.884,
+    "predicted_per_token_ms": 181.11825084745763,
+    "predicted_per_second": 5.521254734522725
+  }
+}

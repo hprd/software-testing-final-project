@@ -1,0 +1,16 @@
+{
+  "generated_source_path": "java/lang/ClassOrderingTransformation.java",
+  "stage": "helper_generation",
+  "status": "generated_requires_execution",
+  "protocol": "class-helper-feedback-3-transformation",
+  "model": "local-coder",
+  "input_sha256": "bf289f0a1e9044cfa6d2f1ee9309a2135ad79873ef5cabf83a0e7992599521ae",
+  "model_requests": 1,
+  "attempt_kind": "initial",
+  "reference_helper_supplied": false,
+  "transformer_source_supplied": false,
+  "control_source_supplied": false,
+  "prompt_tokens": 7806,
+  "helper_sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+  "unresolved": []
+}

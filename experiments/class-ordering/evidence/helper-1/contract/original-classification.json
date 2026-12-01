@@ -1,0 +1,73 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-9-plain-text-distinct-behaviors",
+  "status": "classification_proposal_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "b39093779df6fe47638c6bb1610ad7afea21851529bfa51fc19305b944bbcd89",
+  "started_utc": "2026-11-30T09:44:39.907711+00:00",
+  "runner_sha256": "f5c32d96842ab709cf853836f0b5a0ae7e1bb3fd57a9571452e5227038a09416",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "a17df7f26383f5950d86c11e5ef2d090edc84b34072b7f47bcf0d849de726ec3",
+  "prompt_tokens": 2703,
+  "max_output_tokens": 2800,
+  "model_requests": 1,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "promise": "The returned array contains Method objects reflecting all declared methods of the class or interface, including public, protected, default (package) access, and private methods, but excluding inherited methods",
+        "conditions": "When the Class object represents a type with declared methods",
+        "source": "doc1",
+        "quote": "Returns an array containing Method objects reflecting all the declared methods of the class or interface represented by this Class object, including public, protected, default (package) access, and private methods, but excluding inherited methods."
+      },
+      {
+        "promise": "If multiple declared methods have the same name and parameter types but different return types, the returned array includes a Method object for each such method",
+        "conditions": "When the Class object represents a type with overloaded methods having same signature but different return types",
+        "source": "doc1",
+        "quote": "If this Class object represents a type that has multiple declared methods with the same name and parameter types, but different return types, then the returned array has a Method object for each such method."
+      },
+      {
+        "promise": "The returned array does not include a Method object for the class initialization method <clinit>",
+        "conditions": "When the Class object represents a type that has a class initialization method",
+        "source": "doc1",
+        "quote": "If this Class object represents a type that has a class initialization method <clinit>, then the returned array does not have a corresponding Method object."
+      },
+      {
+        "promise": "The elements in the returned array are not sorted and are not in any particular order",
+        "conditions": "Always, for all valid inputs",
+        "source": "doc1",
+        "quote": "The elements in the returned array are not sorted and are not in any particular order."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of Method objects in the returned array can vary between different invocations or implementations",
+        "conditions": "When the same Class object is used to call getDeclaredMethods() multiple times, or when different JVMs or class loaders are involved",
+        "preserves": [
+          "All declared methods are included",
+          "Inherited methods are excluded",
+          "The <clinit> method is excluded",
+          "The array length is correct for the number of declared methods"
+        ],
+        "why_allowed": "The documentation explicitly states that the elements in the returned array are not sorted and are not in any particular order, which allows for different ordering as long as all required elements are present.",
+        "source": "doc1",
+        "quote": "The elements in the returned array are not sorted and are not in any particular order."
+      },
+      {
+        "behavior": "Different Class objects representing the same type may return arrays with different orders of Method objects",
+        "conditions": "When two Class objects represent the same class or interface but are loaded by different class loaders or at different times",
+        "preserves": [
+          "All declared methods are included",
+          "Inherited methods are excluded",
+          "The <clinit> method is excluded",
+          "The array length is correct for the number of declared methods"
+        ],
+        "why_allowed": "While the documentation does not directly state that different Class objects can have different orders, it allows for variation in ordering and does not mandate consistency across class loaders or loading times. This implies that such variation is acceptable.",
+        "source": "",
+        "quote": ""
+      }
+    ],
+    "missing_information": []
+  },
+  "schema_and_evidence_checks": "passed"
+}

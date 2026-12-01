@@ -1,0 +1,12 @@
+{
+  "original_run_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1",
+  "replay_root": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/transformation-1-replay",
+  "raw_run_status": "inconclusive_harness_failure; original run preserved, repair interrupted",
+  "accepted_source": "run/initial/src/java/lang/ClassOrderingTransformation.java",
+  "completed_model_requests": 1,
+  "cancelled_model_requests": 1,
+  "new_model_requests_for_paired_replay": 0,
+  "path_note": "Raw run/contract-review.json paths are relative to the original build location. Top-level paired-contract-review.json is for fresh runs with current tools.",
+  "binary_note": "Rebuildable .class files omitted; original execution receipts retain their hashes.",
+  "snapshots": "run/runner-snapshot retains v3 pre-fix tools; paired-tools contains corrected v4 tools."
+}

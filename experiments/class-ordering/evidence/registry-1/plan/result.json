@@ -1,0 +1,161 @@
+{
+  "asm": [
+    {
+      "path": "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+      "sha256": "03d99a74ad1ee5c71334ef67437f4ef4fe3488caa7c96d8645abc73c8e2017d4"
+    },
+    {
+      "path": "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.jar",
+      "sha256": "42178f3775c9c63f9e5e1446747d29b4eca4d91bd6e75e5c43cfa372a47d38c6"
+    },
+    {
+      "path": "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm-util/9.9/asm-util-9.9.jar",
+      "sha256": "3842e13cfe324ee9ab7cdc4914be9943541ead397c17e26daf0b8a755bede717"
+    },
+    {
+      "path": "/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.jar",
+      "sha256": "6a15d28e8bd29ba4fd5bca4baf9b50e8fba2d7b51fbf78cfa0c875a7214c678b"
+    }
+  ],
+  "fingerprint": "a2e511ede279985712f65ba8e90a0c6cb68491f63ed7da52bc86449d1552f688",
+  "inputs": {
+    "instrumenter": {
+      "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-SNAPSHOT.jar",
+      "sha256": "f2a06c75c69c402970de0cc4872a621714c214c7a2abf0f761a82705221123a0"
+    },
+    "java": {
+      "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+      "sha256": "325f7cdb36d978d6bb44758e885cfae0119fc66ab516e7a0209fa250a4cd1d0b"
+    },
+    "java_tool": {
+      "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/extensions/RegistryInstrumenter.java",
+      "sha256": "00d073f5634f394d5f5598f8d94f17ee4f65d624ded8d0e05cba9df5ea8f0b51"
+    },
+    "javac": {
+      "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+      "sha256": "39901c4cb80bc3de884ca80af8f5192e076d3744af71ff2fd6cbbbebe88c306b"
+    },
+    "modules": {
+      "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/modules",
+      "sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae"
+    },
+    "python_tool": {
+      "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/extension_registry.py",
+      "sha256": "56c7330bdd8180302353e139064eb4a94c4cdf06e5c2c78ddc525a9e43d08b45"
+    },
+    "runtime": {
+      "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+      "sha256": "8ca02d4e75ae5df05b75ef46942693e5d804109432966fe371846fce0502b0b8"
+    },
+    "sources": {
+      "path": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+      "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+    }
+  },
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex_revision": "f1f407ce3e026f597567e7d96ee08cb08875690f",
+  "production_admission": false,
+  "protocol": "external-nondex-composer-1",
+  "registry": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/Agent/contracts/extensions/CLASS-ORDERING.example.json",
+    "sha256": "f745399268414d9035e413c3b9d750d4186f633a4d153f37094583af4289d3c0"
+  },
+  "selected": [
+    {
+      "adapter": "edu/illinois/nondex/extensions/runtime/E04902f6321d3c565",
+      "artifacts": {
+        "contract_review": {
+          "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+          "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+        },
+        "source": {
+          "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+          "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+        },
+        "source_review": {
+          "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/source-review.json",
+          "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+        },
+        "standalone_execution": {
+          "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+          "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+        }
+      },
+      "entry": {
+        "behavior": {
+          "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+          "kind": "java_static_result_transform",
+          "name": "perturb",
+          "owner": "java/lang/ClassOrderingTransformation",
+          "source": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        },
+        "choice": {
+          "adapter": "nondex_two_marker_permutation_v1",
+          "outcomes": [
+            "original",
+            "alternate"
+          ]
+        },
+        "enabled": false,
+        "evidence": {
+          "contract_review": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+            "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+          },
+          "integration_execution": null,
+          "source_review": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/source-review.json",
+            "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+          },
+          "standalone_execution": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+            "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+          }
+        },
+        "guard": {
+          "minimum_result_length": 2,
+          "receiver_name_prefix": "orderfixture."
+        },
+        "hook": {
+          "expected_return_hooks": 1,
+          "expected_target_methods": 1,
+          "template": "successful_reference_array_return_v1"
+        },
+        "id": "class-declared-methods-reversal-v1",
+        "stock_conflict": {
+          "expected_callee": {
+            "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+            "name": "shuffle",
+            "owner": "edu/illinois/nondex/shuffling/ControlNondeterminism"
+          },
+          "expected_matches": 1,
+          "policy": "replace_exact_stock_hook",
+          "when_disabled_or_outside_guard": "stock"
+        },
+        "target": {
+          "descriptor": "()[Ljava/lang/reflect/Method;",
+          "invocation": "instance",
+          "module": "java.base",
+          "name": "getDeclaredMethods",
+          "owner": "java/lang/Class"
+        },
+        "validation_state": "standalone_validated_not_integrated"
+      },
+      "inspection": {
+        "all_nondex_calls": 1,
+        "method_count": 1,
+        "returns": 1,
+        "stock_hooks": 1
+      }
+    }
+  ],
+  "status": "staged_plan_ready",
+  "stock": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-3/plan/stock.jar",
+    "sha256": "b135481016034c6aece9591312bb925609e9556be0d8bcaf961a031c8137d794"
+  }
+}

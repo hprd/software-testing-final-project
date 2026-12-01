@@ -1,0 +1,14 @@
+{
+  "contract_review_sha256": "44ed7f5d1a4d6063b1e964f1113a1d45efaf249ab59f66d56924134ec1ba610f",
+  "max_requests": 2,
+  "requests": [
+    {
+      "attempt": "initial",
+      "input_sha256": "bf289f0a1e9044cfa6d2f1ee9309a2135ad79873ef5cabf83a0e7992599521ae"
+    },
+    {
+      "attempt": "repair",
+      "input_sha256": "867a22dc0999714b5e70f61b1cb927526bd49b630a4944a26c967e38a72b6cb4"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "behavior_validated_for_scope",
+  "reviewer": "Codex coding assistant; not independent human validation",
+  "accepted_candidate": "initial",
+  "generation_receipt_sha256": "1b9b35c7841d965b23bb4692902b7c84327769c50e80935a307d1fed5153af02",
+  "transformation_sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca",
+  "frozen_contract_review_sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6",
+  "replay_execution_sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9",
+  "original_run_status": "inconclusive_harness_failure; unnecessary repair interrupted; original run not relabeled successful",
+  "model_source_edited": false,
+  "reference_helper_substituted": false,
+  "new_model_requests_for_replay": 0,
+  "source_findings": [
+    "The generated class has only perturb(Method[]), a null/length guard, a bounded swap loop, and return of the supplied array.",
+    "For n>=2 each i<n/2 swaps i and n-1-i exactly once; the middle of an odd array is unchanged. This is exact in-place reversal for every valid non-null array.",
+    "Each assignment moves an existing Method reference; no additions, removals, deduplication, reflection calls, flag mutations or external dependencies occur.",
+    "Empty/singleton arrays are returned unchanged; null handling is outside the API successful-result precondition and does not widen it.",
+    "No receiver parameter, package guard, counters, ASM or interception exists in generated source. Deterministic adapter/transformer own these.",
+    "Paired baseline, exact reversal and disabled recheck share one JVM and cached Class; original security checks remain before the successful-return hook."
+  ],
+  "validation": {
+    "direct_transformation": "passed",
+    "adapter_scope_and_counters": "passed",
+    "api_contract_controls": "passed",
+    "security": "both denial branches passed baseline and patched, hook_delta=0",
+    "same_jvm_witness": "unchanged Controls.order assertion passes disabled, fails enabled, passes disabled",
+    "cache_isolation": "passed"
+  },
+  "limitations": [
+    "Existing-support reconstruction, not new NonDex coverage or integration.",
+    "Constructed fixture; no newly discovered subject bug or general contract-discovery reliability claim.",
+    "Fixed reversal, pinned Java 11, single-threaded fixtures; no resource-exhaustion/native/redefinition/concurrency/all-security-configurations validation.",
+    "Qwen completed one initial response; a second request was mistakenly issued for a deterministic harness failure, then cancelled. No completed repair candidate exists."
+  ]
+}

@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: out-of-scope diagnostic counters changed incorrectly
+	at orderfixture.DirectControls.check(DirectControls.java:9)
+	at orderfixture.DirectControls.main(DirectControls.java:31)

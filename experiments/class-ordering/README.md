@@ -57,8 +57,93 @@ python3.11 Agent/analyze_api.py \
 
 Start the [local server](../../local-llm/README.md) before assessment. The recorded milestone used a separate server on port 18081. The normal candidate route still accepts only model classifications that pass current evidence/coverage checks. `--reviewed-input` explicitly selects assisted development and retains quotation, passage coverage, source-version and nine-rule Class-reference checks. A reviewed candidate is rejected without the flag, and an ordinary model record is rejected as a reviewed input.
 
-`prepare_reviewed.py` verifies that fresh selected documentation matches the historical reconstruction text. It preserves attempt 5's answer, consolidates overlapping ordering proposals, removes unsupported type-identity claims, restores omitted empty-result/security conditions, and records 18 facts. The reviewer is the coding assistant; this is not independent human validation or automatic discovery. Call 2 receives the original answer, correction explanations, reviewed proposal, complete guarantees and actual source excerpts. Native and deferred dependencies remain explicit gaps.
+`prepare_reviewed.py` verifies that fresh selected documentation matches the historical reconstruction text. It preserves attempt 5's answer, consolidates overlapping ordering proposals, removes unsupported type-identity claims, restores omitted empty-result/security conditions, and now records 19 typed facts with the two security-denial branches separated. The historical reference run retained its original 18-fact input. The reviewer is the coding assistant; this is not independent human validation or automatic discovery. Call 2 receives the original answer, correction explanations, reviewed proposal, complete guarantees and actual source excerpts. Native and deferred dependencies remain explicit gaps.
 
 See [RESULTS.md](RESULTS.md) for the selected run and evidence. OpenJDK/Temurin source excerpts retain the upstream [license](../source-context-comparison/evidence/JDK-LICENSE.txt), [additional information](../source-context-comparison/evidence/JDK-ADDITIONAL-LICENSE-INFO.txt) and [assembly exception](../source-context-comparison/evidence/JDK-ASSEMBLY-EXCEPTION.txt).
 
 Fresh `prepare_reviewed.py` output now includes typed facts and two concrete outcomes. Historical `evidence/run-1/reviewed/result.json` remains unchanged; replaying that older input through expansion, assessment or generation requires both `--reviewed-input` and `--legacy-reviewed-schema`. New inputs use the stricter schema by default. See the [next milestone](../../PROJECT_OVERVIEW.md#immediate-next-steps-generated-helper-with-bounded-feedback) for helper-only generation; the retained generator still requests both helper and transformer.
+
+## Helper-only bounded feedback experiment
+
+[QWEN-HELPER-RESULTS.md](QWEN-HELPER-RESULTS.md) records the live initial/repair failure and subsequent diagnostic improvements; neither Qwen helper was accepted.
+
+[CONTRACT-REVIEW.md](CONTRACT-REVIEW.md) records the scoped review and remaining gaps.
+`Agent/helper_feedback.py` sends only the helper task to Qwen. `Transform.java`
+is deterministic assistant-authored tooling; its source and the reference helper
+are withheld from generation. The loop permits an initial request and one repair,
+using actual compiler/control logs. Passing checks leaves a separate source-review
+requirement; no same-model critic can approve a candidate for final acceptance.
+
+With the local Qwen server on port 18081, from the project root:
+
+```sh
+python3.11 Agent/helper_feedback.py \
+  --contract-review experiments/class-ordering/evidence/helper-1/contract-review.json \
+  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --output experiments/class-ordering/build/new-helper-run
+```
+
+Every run requires a fresh directory. Frozen review paths and evidence hashes are
+checked, and the current classification schema remains required. The historical
+Call 2 and source bundle are explicitly reused, with a fresh assistant review
+of the split security facts; this is not a new model assessment or an automatically
+repaired Call 1 result. The generator preserves exact output and returns no ASM.
+`run.py --helper-generation GENERATION` compiles that unchanged helper, runs direct
+controls, then exercises it with the deterministic hook and existing witness.
+
+`python3.11 Agent/tests/test_helper_feedback.py` uses a fake endpoint but real Java
+compilation and runtime controls to check failure feedback, one repair, budget
+exhaustion, source tampering and the separate source-review boundary. It makes no
+live model calls.
+
+## Transformation-only generation with deterministic selection
+
+[QWEN-TRANSFORMATION-RESULTS.md](QWEN-TRANSFORMATION-RESULTS.md) records the validated unchanged initial Qwen transformation and the corrected same-JVM replay.
+
+The current preferred synthesis experiment moves the guard and counters to
+`src-deterministic/java/lang/ClassOrderingWitness.java`. Qwen supplies only
+`java.lang.ClassOrderingTransformation.perturb(Method[])`. The existing transformer
+calls the deterministic adapter, which bypasses out-of-scope and length-less-than-two
+results before calling generated code. New `TransformationControls` check the
+transformation independently; `DirectControls` check the adapter's exact package
+boundary and counters. Existing API/security/attribution controls then run unchanged.
+
+```sh
+python3.11 Agent/helper_feedback.py \
+  --contract-review experiments/class-ordering/evidence/transformation-1/paired-contract-review.json \
+  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --output experiments/class-ordering/build/new-transformation-run \
+  --transformation-only
+```
+
+The review freezes deterministic tooling as well as contract evidence. Changed
+source or tools require a fresh attributed review; new runs cannot silently reuse
+an incompatible frozen receipt. Use original snapshots to reproduce historical
+runs. `python3.11 Agent/tests/test_transformation_feedback.py` exercises a compiling
+wrong transformation, diagnostic-driven repair and the full instrumented controls
+with a fake endpoint and real Java execution. No live model is used by that test.
+
+This is a controlled generation evaluation of an elementary known primitive.
+Normal support should reuse a reviewed transformation when available; reserve
+LLM work for unknown contracts/variations or behavior requiring new implementation.
+
+The current transformation route compares ordering with a deterministic adapter
+switch in **one JVM**: disabled baseline, enabled perturbation, disabled recheck.
+It runs the existing `Controls.order` consumer unchanged and catches its expected
+failure only in the enabled phase. Separate unpatched/patched JVMs still check
+contract properties and security denials; their incidental orders are never
+compared. The earlier cross-JVM order oracle was invalid and is retained only as
+historical evidence. Baseline failures now stop the loop as inconclusive tooling
+failures rather than consuming a model repair. The original frozen receipt is
+preserved; use `paired-contract-review.json` with the current tools.
+
+## External registry integration
+
+The deterministic planner, artifact composer and isolated NonDex runtime controls
+are implemented. The accepted transformation is unchanged; no new model calls
+or NonDex edits were needed. See [REGISTRY-RESULTS.md](REGISTRY-RESULTS.md) for
+23 passing runtime cases, 13 companion tests, exact artifacts, preserved failures,
+reproduction and remaining subject-launcher work. This Class reconstruction
+adds no new stock API coverage and remains explicitly staged for review.

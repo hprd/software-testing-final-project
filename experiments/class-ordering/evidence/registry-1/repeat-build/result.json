@@ -1,0 +1,135 @@
+{
+  "artifact": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-3/repeat-build/augmented.jar",
+    "sha256": "63eed7097f991bcb3f0c8c9a12a7190e191ef220b4bb055c6b846a674be57caf"
+  },
+  "class_manifest": {
+    "edu/illinois/nondex/extensions/runtime/E04902f6321d3c565.class": "b271306967d43f438162342abbd20db953eabca86e68806668fe7974bd10adfe",
+    "java/io/File.class": "56dc407eb38970a224f61c6b573fb40d945dddda769eddca10fa51a8f07a370d",
+    "java/io/File.class.md5": "364fb38df8713f6ddc3cf2050135aded66bc521fdd008a3ebb882cfcc3cf886e",
+    "java/lang/Class.class": "bc8bd21f581e74723308923d7eae0fc54dbf57b5d4850d6a17f080ee33629bea",
+    "java/lang/Class.class.md5": "edf831f063d1edc421de19fa922572eaf4f3541cf8dfcc93d350fdd52bb51add",
+    "java/lang/ClassOrderingTransformation.class": "f77f44f722984e88e29f6a2409cb6edfe01680eb41bfe5cd43909c6d35f94d50",
+    "java/lang/reflect/Field.class": "bcd2839d771603e1be1524219596bf356d1405feaf870d57b3aed6e2fc0c0779",
+    "java/lang/reflect/Field.class.md5": "06d7c42226aedfb5f3777cc2c76736c368c83a7deb7b8f4ce22d47eb8d463e19",
+    "java/lang/reflect/Method.class": "596b2c2c496cd759b8d53ebd4f5731986318533cfd0545da5898150714f79802",
+    "java/lang/reflect/Method.class.md5": "6c19562c8fc487f75fd439bb3105d875530a9ae6b7e3c0e95108bc8979735e8b",
+    "java/text/BreakIterator.class": "cf0005c5fa0f8e8ae1aafdec48fdc7a761cfc076b56cbb35491794d8d24617b8",
+    "java/text/BreakIterator.class.md5": "e475ad92266d930bde83bbdbe89fef5f78c3ade21332f03266fc04b7db9e3227",
+    "java/text/Collator.class": "9ce289bbde212afb412a84f7b77cde1a7b4fa766b8b2222a47490ea96e8499db",
+    "java/text/Collator.class.md5": "aa4d6b4c576dc77ccb627b5457b95466759fb99092d7862fb150e0edd952f964",
+    "java/text/DateFormat.class": "888e4ca95d8d4c0c087d236fba7d239ada21a9ccf81414aef9aefb5249f7fec0",
+    "java/text/DateFormat.class.md5": "7449ea6cb0a9f23c47b3448ba4cc7f726be15e8e1969569f4b25f01e41b06ad6",
+    "java/text/DateFormatSymbols.class": "7b8641f3ad142fde65cc84c7a209c8a9dbbf2df89d6dfa230f2753ac1aabef0a",
+    "java/text/DateFormatSymbols.class.md5": "022cbd620c13066a4eb0c5f21df3f633a1c5e1a0f40da4ce9803e32d5336b6fb",
+    "java/util/HashMap$HashIterator$HashIteratorShuffler.class": "a296184051609a02b2bc0685684d2ad2b8d59a5024782ae6a931b2388b721d10",
+    "java/util/HashMap$HashIterator.class": "de9ea54f95d2fceae29bf45a8c9f8dd82cd598b2b2a78a057fdae4de72055528",
+    "java/util/HashMap$HashIterator.class.md5": "65b81a454b2c16c05329441e209f8c1e61e5eb500588530379803ef94fa2edaa",
+    "java/util/IdentityHashMap$IdentityHashMapIterator.class": "75cf7d456e2d903cf01ab30ef89552073c9d1df85c242e5c756d759b6aa3113d",
+    "java/util/IdentityHashMap$IdentityHashMapIterator.class.md5": "9eef5d5a96907861ebd4804a26866f802e7ec6bd629deb5d35918146c819c694",
+    "java/util/PriorityQueue$Itr.class": "71de1b1753c05c71df3c9af1a12b2789d066031d7a81f1ffc33f7257c97a4a7a",
+    "java/util/PriorityQueue$Itr.class.md5": "6f0f94d6d4067fc5d8d00bef8c5067df1385a34013a0fa43faa528e6a86a5caa",
+    "java/util/PriorityQueue.class": "90efe7ec39c04b9a95b0195cce5c59ba52f1058607ee917c3408ad7f631577b7",
+    "java/util/PriorityQueue.class.md5": "08b947580c64737c4278ee55506b73061cef8dc5e400b3a22e9c878f30e7aded",
+    "java/util/WeakHashMap$HashIterator.class": "3c1f41567bac653b3a96614620c7d232792ebbfb21dd578ce8eefb874f4a63ee",
+    "java/util/WeakHashMap$HashIterator.class.md5": "e934c3cd137c51c9b905e94fb849492190982d8bbd4446cbc3c2235f727bdb31",
+    "java/util/concurrent/ConcurrentHashMap$Traverser.class": "79c9d682fb65773b31acc11bf441021b1e6f8822f98b038c45ce14de458c720a",
+    "java/util/concurrent/ConcurrentHashMap$Traverser.class.md5": "77423b4541ca5e24fc402f7a0086f3c9d726852ae9574d6e5e6d472091c1f0d7",
+    "java/util/concurrent/PriorityBlockingQueue.class": "b233cf224c18410f643f2817a819e003b0e08931264c527b25f6c277a5e861fa",
+    "java/util/concurrent/PriorityBlockingQueue.class.md5": "9e6277a3ddaddf615109e3fdf44b6e42bded17d99a7d4890d9f7b71d5f57ef04"
+  },
+  "entries": [
+    {
+      "adapter": "edu/illinois/nondex/extensions/runtime/E04902f6321d3c565",
+      "adapter_source_sha256": "53a4ed579065b6377e6f38db7bf758ae64ca729b9d4cb0b4211ea276d5760347",
+      "entry": {
+        "behavior": {
+          "descriptor": "([Ljava/lang/reflect/Method;)[Ljava/lang/reflect/Method;",
+          "kind": "java_static_result_transform",
+          "name": "perturb",
+          "owner": "java/lang/ClassOrderingTransformation",
+          "source": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/run/initial/src/java/lang/ClassOrderingTransformation.java",
+            "sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+          }
+        },
+        "choice": {
+          "adapter": "nondex_two_marker_permutation_v1",
+          "outcomes": [
+            "original",
+            "alternate"
+          ]
+        },
+        "enabled": false,
+        "evidence": {
+          "contract_review": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/paired-contract-review.json",
+            "sha256": "ea419eae45374221c7f728efd87efb5f77324c71f6ef98246e93d655f87a91f6"
+          },
+          "integration_execution": null,
+          "source_review": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/source-review.json",
+            "sha256": "6bd6839d9098f15cc47d87283f1ca25d3101bcff364692013182e1e5a2865989"
+          },
+          "standalone_execution": {
+            "path": "../../../experiments/class-ordering/evidence/transformation-1/replay-initial/result.json",
+            "sha256": "02a898a3f645b18592f2a3469cb63228ce419a01c26a19361b70188eca2f2ca9"
+          }
+        },
+        "guard": {
+          "minimum_result_length": 2,
+          "receiver_name_prefix": "orderfixture."
+        },
+        "hook": {
+          "expected_return_hooks": 1,
+          "expected_target_methods": 1,
+          "template": "successful_reference_array_return_v1"
+        },
+        "id": "class-declared-methods-reversal-v1",
+        "stock_conflict": {
+          "expected_callee": {
+            "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+            "name": "shuffle",
+            "owner": "edu/illinois/nondex/shuffling/ControlNondeterminism"
+          },
+          "expected_matches": 1,
+          "policy": "replace_exact_stock_hook",
+          "when_disabled_or_outside_guard": "stock"
+        },
+        "target": {
+          "descriptor": "()[Ljava/lang/reflect/Method;",
+          "invocation": "instance",
+          "module": "java.base",
+          "name": "getDeclaredMethods",
+          "owner": "java/lang/Class"
+        },
+        "validation_state": "standalone_validated_not_integrated"
+      },
+      "id": "class-declared-methods-reversal-v1",
+      "inspection": {
+        "extension_hooks": 1,
+        "remaining_stock_hooks": 0,
+        "unrelated_methods_verified": 138
+      },
+      "source_sha256": "e2f5978327c9bca230a24d14e55edf5cea061876082dbb300f556f10f5c663ca"
+    }
+  ],
+  "fingerprint": "a2e511ede279985712f65ba8e90a0c6cb68491f63ed7da52bc86449d1552f688",
+  "java_home": "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "plan": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-3/plan/result.json",
+    "sha256": "857f4fb2a8d0ffde2e8346ffdc486f0cd333683f20f5f9e345f79eab8472e386"
+  },
+  "production_admission": false,
+  "runtime": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-SNAPSHOT.jar",
+    "sha256": "8ca02d4e75ae5df05b75ef46942693e5d804109432966fe371846fce0502b0b8"
+  },
+  "status": "staged_artifact_ready_requires_validation",
+  "stock": {
+    "path": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/registry-3/plan/stock.jar",
+    "sha256": "b135481016034c6aece9591312bb925609e9556be0d8bcaf961a031c8137d794"
+  },
+  "untouched_stock_entries": 30
+}
