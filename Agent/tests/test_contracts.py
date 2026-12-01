@@ -1,7 +1,8 @@
+import sys as _sys, pathlib as _pathlib; _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1])); import project_paths  # noqa: E402
 import hashlib, importlib.util, io, json, pathlib, sys, tempfile, unittest.mock
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('contracts',ROOT/'contracts_deep_dive.py'); mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-JAVA='/misc/scratch/aab5473/testing-tools/temurin-jdk21'
+JAVA=str(project_paths.JAVA21_HOME)
 with tempfile.TemporaryDirectory() as td:
  root=pathlib.Path(td); inv=root/'calls.jsonl'; out=root/'out'
  calls=[{'owner':'java.util.Hashtable','signature':'keys()','kind':'method_invocation','resolved':True,'file':'Example.java','line':4,'expression':'t.keys()'}, {'owner':'external.X','signature':'x()','kind':'method_invocation','resolved':True,'file':'Example.java','line':5}, {'resolved':False,'kind':'method_invocation','file':'Example.java','line':6}]

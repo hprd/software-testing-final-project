@@ -18,13 +18,11 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 TOOLS=Path(__file__).resolve().parent/'extensions'
 VERSION='external-nondex-composer-1'
-DEFAULT_HOME=Path('/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10')
-REPO=Path('/misc/scratch/hkp423/testing-tools/maven-repository')
-DEFAULT_ASM=REPO/'org/ow2/asm'
+from project_paths import ASM_DIR as DEFAULT_ASM, JAVA_HOME as DEFAULT_HOME, MAVEN_REPO as REPO, STOCK_NONDEX_JARS
 # v1 is bound to the stock NonDex f1f407c build. NonDex/ is now a tracked project copy that
 # includes generic registry support, so the pinned stock JARs are kept separately and
 # identified by hash instead of by a submodule revision.
-STOCK_JARS=Path('/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c')
+STOCK_JARS=STOCK_NONDEX_JARS
 DEFAULT_INSTR=STOCK_JARS/'nondex-instrumentation-2.2.5-SNAPSHOT.jar'
 DEFAULT_RUNTIME=STOCK_JARS/'nondex-common-2.2.5-SNAPSHOT.jar'
 PINNED_STOCK_SHA256={'instrumenter':'f2a06c75c69c402970de0cc4872a621714c214c7a2abf0f761a82705221123a0',

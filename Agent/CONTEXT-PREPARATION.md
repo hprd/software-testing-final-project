@@ -32,7 +32,7 @@ python3.11 Agent/prepare_context.py \
   --main-class DeclaredMethodsFixture
 ```
 
-`documentation` is the default stage. The tested JDK is locally available at `/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10`. The command requires Python 3.11 and Java 11. `--offline` requires the JavaParser 3.28.2/Gson dependencies to be populated in the selected Maven repository. Build with Maven against `Agent/context-extractor/pom.xml` using `compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`.
+`documentation` is the default stage. The tested JDK is expected at `../testing-tools/source-context-comparison/jdk-11.0.33+10`, relative to the repository root (override with `PROJECT_TOOLS` or `PROJECT_JAVA_HOME`; see `Agent/project_paths.py`). The command requires Python 3.11 and Java 11. `--offline` requires the JavaParser 3.28.2/Gson dependencies to be populated in the selected Maven repository. Build with Maven against `Agent/context-extractor/pom.xml` using `compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt`.
 
 `--check-existing-support` defaults **on**. Reconstruction uses `--no-check-existing-support`; compiler inventory still runs. The initial matcher skips only recorded, directly instrumented, zero-argument `java.lang.Class` array methods on the exact audited JDK/source scope after checking the NonDex revision, source hashes and probe evidence. It reads [wiki verification evidence](../NonDex.wiki/SUPPORTED-APIS.md). Other methods, paths, dimensions and mismatched runtimes remain `coverage_unknown`. General coverage matching and reuse of validated extensions remain future work.
 
@@ -173,8 +173,8 @@ After reviewing the actual files, run the independent controls with the candidat
 
 ```sh
 python3.11 experiments/class-ordering/run.py \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
-  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm ../testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
   --generation experiments/class-ordering/build/new-generation \
   --code-review experiments/class-ordering/build/new-review/result.json \
   --output experiments/class-ordering/build/new-generated-execution

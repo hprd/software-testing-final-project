@@ -30,9 +30,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'Agent'))
 from nondex_registry import nondex_identity  # noqa: E402
-JAVA_HOME = Path('/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10')
-MAVEN = Path('/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn')
-REPO = Path('/misc/scratch/hkp423/testing-tools/maven-repository')
+from project_paths import JAVA_HOME, MAVEN, MAVEN_REPO as REPO  # noqa: E402
 REGISTRY = ROOT / 'Agent/contracts/extensions/REGISTRY.json'
 PLUGIN = 'edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex'
 CASES = {

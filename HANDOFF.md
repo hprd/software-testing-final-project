@@ -20,7 +20,7 @@ This is the operational status document: completed work, evidence, limitations, 
 - **NonDex is now a tracked project directory, not a submodule (November 30):** at the user's request, `NonDex/` was imported as ordinary files from local branch `registry-extensions` (`1c5f015`). All 233 tracked files are blob-identical, including two JARs that upstream force-tracks. [NonDex/LOCAL-COPY.md](NonDex/LOCAL-COPY.md) records the upstream base `f1f407c`, the project commits `c9bcd54`/`1c5f015`, and the generic-only change rule. No fork or `.gitmodules` entry is needed; the old branch history remains in the local `.git/modules/NonDex`.
   - **Tooling:** nothing reads NonDex's Git revision any more.
     - `nondex_registry.py` and `run_subjects.py` record the project commit, a tracked-change flag and a content digest of `NonDex/`.
-    - The v1 companion verifies the pinned stock JARs by hash (backed up in `/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c/`), so its 13 tests run again.
+    - The v1 companion verifies the pinned stock JARs by hash (backed up in `../testing-tools/nondex-stock-f1f407c/`, configurable as `PROJECT_STOCK_NONDEX_JARS`), so its 13 tests run again.
     - `prepare_context.py`'s existing-support check matches NonDex source content against recorded stock-equivalent audits. This also fixes a regression: since `c9bcd54`, the check had reported coverage as unknown, because the registry change edited three audited sources.
   - **Verified on the committed tree `3a8804c`:**
     - The verifier reproduced the stock audit exactly on Java 8 and 11, with 92/92 upstream tests passing; the results are archived as `NonDex.wiki/verification/java{8,11}-registry-results.json`.

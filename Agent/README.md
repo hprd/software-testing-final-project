@@ -7,13 +7,13 @@ Requirements: Python 3.8+, a JDK with `javac` (tested on 21), and a Maven cache 
 Example (the baseline command must be last):
 
 ```bash
-cd /misc/scratch/aab5473/software-testing-final-project
+cd software-testing-final-project   # the repository root
 python3.11 Agent/run.py search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/commons-lang \
-  --baseline /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  -o -B -Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository \
+  --baseline ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  -o -B -Dmaven.repo.local=../testing-tools/maven-repository \
   '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
@@ -40,7 +40,7 @@ Run the contract-preparation stage after an inventory:
 ```bash
 python3.11 Agent/contracts_deep_dive.py \
   --inventory Agent/results/commons-lang/calls.jsonl \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
+  --java-home ../testing-tools/temurin-jdk21 \
   --output Agent/results/contracts
 ```
 
@@ -82,11 +82,11 @@ This may make three model calls. Successful results are retained and skipped on 
 ```sh
 python3.11 Agent/pipeline.py \
   --project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/full-pipeline \
-  --baseline /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  -o -B -Dmaven.repo.local=/misc/scratch/aab5473/testing-tools/maven-repository \
+  --baseline ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  -o -B -Dmaven.repo.local=../testing-tools/maven-repository \
   '-Dtest=StreamsTest#testOfEnumeration' test
 ```
 
@@ -144,9 +144,9 @@ The scorer reports the confusion matrix and missing cases; failed or unavailable
 ```sh
 python3.11 Agent/experiment.py --proposal hashtable-keys-two-key-reversal \
   --project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  --maven-repo ../testing-tools/maven-repository \
   --output Agent/results/my-hashtable-experiment --timeout 900
 python3.11 Agent/tests/test_experiment.py
 ```
@@ -166,9 +166,9 @@ python3.11 Agent/pipeline.py \
   --select 'java.util.Hashtable.keys()' --limit 1 \
   --experiment hashtable-keys-two-key-reversal \
   --experiment-project search/sources/commons-lang \
-  --java-home /misc/scratch/aab5473/testing-tools/temurin-jdk21 \
-  --maven /misc/scratch/aab5473/testing-tools/apache-maven-3.9.9/bin/mvn \
-  --maven-repo /misc/scratch/aab5473/testing-tools/maven-repository \
+  --java-home ../testing-tools/temurin-jdk21 \
+  --maven ../testing-tools/apache-maven-3.9.9/bin/mvn \
+  --maven-repo ../testing-tools/maven-repository \
   --experiment-timeout 900
 ```
 
@@ -306,7 +306,7 @@ be validated. Results: [experiments/registry-generation](../experiments/registry
 
 This earlier route uses the pinned stock NonDex `f1f407c` JARs, verified by hash
 (`extension_registry.PINNED_STOCK_SHA256`). They are kept outside `NonDex/` in
-`/misc/scratch/hkp423/testing-tools/nondex-stock-f1f407c/`; pass `--instrumenter`
+`../testing-tools/nondex-stock-f1f407c/` (`PROJECT_STOCK_NONDEX_JARS`); pass `--instrumenter`
 and `--runtime` elsewhere. Its tests skip when those JARs are absent.
 
 

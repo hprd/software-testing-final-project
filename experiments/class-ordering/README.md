@@ -10,8 +10,8 @@ From the project root, run:
 
 ```sh
 python3.11 experiments/class-ordering/run.py \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
-  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm ../testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
   --output experiments/class-ordering/build/new-run
 ```
 
@@ -43,7 +43,7 @@ python3.11 Agent/expand_implementation.py \
   --preparation PREPARATION \
   --classification experiments/class-ordering/build/reviewed/result.json \
   --reviewed-input \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
   --output experiments/class-ordering/build/expansion
 
 python3.11 Agent/analyze_api.py \
@@ -79,8 +79,8 @@ With the local Qwen server on port 18081, from the project root:
 ```sh
 python3.11 Agent/helper_feedback.py \
   --contract-review experiments/class-ordering/evidence/helper-1/contract-review.json \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
-  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm ../testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
   --output experiments/class-ordering/build/new-helper-run
 ```
 
@@ -112,8 +112,8 @@ boundary and counters. Existing API/security/attribution controls then run uncha
 ```sh
 python3.11 Agent/helper_feedback.py \
   --contract-review experiments/class-ordering/evidence/transformation-1/paired-contract-review.json \
-  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
-  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --java-home ../testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm ../testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
   --output experiments/class-ordering/build/new-transformation-run \
   --transformation-only
 ```

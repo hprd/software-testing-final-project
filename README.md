@@ -28,6 +28,25 @@ this from the project root:
 git submodule update --init --recursive
 ```
 
+## Tool locations
+
+Paths inside the repository are relative to its root. External tools are expected in one folder,
+`testing-tools/`, next to the checkout:
+
+```text
+<parent>/software-testing-final-project/      this repository
+<parent>/testing-tools/
+    source-context-comparison/jdk-11.0.33+10/  pinned Temurin JDK 11
+    apache-maven-3.9.9/                         Maven
+    maven-repository/                           offline Maven repository
+    nondex-stock-f1f407c/                       pinned stock NonDex JARs (v1 companion only)
+```
+
+To use other locations, set `PROJECT_TOOLS` (the whole folder) or individual variables
+(`PROJECT_JAVA_HOME`, `PROJECT_MAVEN`, `PROJECT_MAVEN_REPO`, `PROJECT_STOCK_NONDEX_JARS`,
+`PROJECT_JAVA21_HOME`). `python3.11 Agent/project_paths.py` prints the resolved paths and whether
+each exists. The local model's weights and build live under `local-llm/` (see its README).
+
 ## Pull project updates
 
 From the project root:

@@ -4,6 +4,7 @@
 # Generated binaries and build files
 /local-llm/build/
 /local-llm/build.*/
+/local-llm/build-*/
 
 # Runtime files, caches, and local settings
 /local-llm/cache/

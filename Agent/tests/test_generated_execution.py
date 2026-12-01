@@ -1,4 +1,5 @@
 """Real compiler checks: generated-source selection never falls back to the reference."""
+import sys as _sys, pathlib as _pathlib; _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1])); import project_paths  # noqa: E402
 import hashlib
 import json
 import os
@@ -7,8 +8,8 @@ import subprocess
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
-JAVA=Path(os.environ.get('CONTEXT_TEST_JAVA_HOME','/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10'))
-ASM=Path(os.environ.get('CONTEXT_TEST_ASM','/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar'))
+JAVA=Path(os.environ.get('CONTEXT_TEST_JAVA_HOME',str(project_paths.JAVA_HOME)))
+ASM=Path(os.environ.get('CONTEXT_TEST_ASM',str(project_paths.ASM_JAR)))
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 helper='''package java.lang;
 public final class ClassOrderingWitness {
