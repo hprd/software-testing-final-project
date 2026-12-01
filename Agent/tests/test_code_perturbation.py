@@ -13,7 +13,7 @@ import code_perturbation as m
 EVIDENCE = ROOT/'experiments/class-ordering/evidence/run-1'
 inputs = [
     '--documentation',str(EVIDENCE/'preparation/bundles/4e63fb7351743955ccbc.json'),
-    '--classification',str(EVIDENCE/'reviewed/result.json'),'--reviewed-input',
+    '--classification',str(EVIDENCE/'reviewed/result.json'),'--reviewed-input','--legacy-reviewed-schema',
     '--implementation',str(EVIDENCE/'expansion/implementation.json'),
     '--assessment',str(EVIDENCE/'assessment/result.json'),
 ]

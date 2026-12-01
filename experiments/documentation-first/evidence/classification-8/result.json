@@ -1,0 +1,17 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-12-return-contract",
+  "status": "interrupted",
+  "model": "local-coder",
+  "documentation_sha256": "b39093779df6fe47638c6bb1610ad7afea21851529bfa51fc19305b944bbcd89",
+  "started_utc": "2026-11-30T22:01:16.830485+00:00",
+  "runner_sha256": "77b8459dbd815e169cd6fbfe390a4f4a921753195b11b0921e7b80cae0ef59d0",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "prompt_tokens": 4173,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "interruption_reason": "Stopped at user request while waiting for model response; no completed response or classification."
+}

@@ -19,12 +19,12 @@ with tempfile.TemporaryDirectory() as temporary:
     bundle = dict(stage='documentation', api=dict(id='a', owner='Example', signature='f()'),
                   documentation=[part], implementation=[], gaps=[])
     document = root/'documentation.json';m.write(document, bundle)
-    parsed = dict(status='alternatives_found', facts=[dict(promise='Return every value.', conditions='Successful call.',
-                  source='doc1', quote=text)], alternatives=[dict(behavior='[A,B] or [B,A]', conditions='Two values.',
+    parsed = dict(status='alternatives_found', facts=[dict(kind='guarantee', promise='Return every value.', conditions='Successful call.',
+                  source='doc1', quote=text)], alternatives=[dict(outcomes=['[A,B]', '[B,A]'], behavior='[A,B] or [B,A]', conditions='Two values.',
                   preserves=['Every value'], why_allowed='Order unspecified.', source='doc1', quote=text)],
                   missing_information=[], coverage=[dict(source='doc1', kind='promise', facts=[1], reason='Return contract.')])
     original = root/'original.json'
-    m.write(original, dict(stage='classification', parsed=dict(status='none_found', facts=[], alternatives=[])))
+    m.write(original, dict(stage='classification', prompt_version='extension-v2-docs-first-9-plain-text-distinct-behaviors', parsed=dict(status='none_found', facts=[], alternatives=[])))
     candidate = root/'reviewed.json'
     record = dict(status='reviewed_development_input', documentation_sha256=m.sha(document), parsed=parsed,
                   development_review=dict(reviewer='Test reviewer', scope='Explicit test development input.',
@@ -42,6 +42,31 @@ with tempfile.TemporaryDirectory() as temporary:
 
     rejected(record, flag=False)
     assert m.load_candidate(candidate, document, bundle, True) == record
+    legacy = copy.deepcopy(record)
+    legacy['parsed']['facts'][0].pop('kind')
+    legacy['parsed']['alternatives'][0].pop('outcomes')
+    rejected(legacy)  # Reviewed inputs also require the current schema by default.
+    m.write(candidate, legacy)
+    assert m.load_candidate(candidate, document, bundle, True, True) == legacy
+    try: m.load_candidate(candidate, document, bundle, False, True)
+    except ValueError: pass
+    else: raise AssertionError('Legacy replay without reviewed input accepted')
+    saved_original = original.read_bytes()
+    updated = json.loads(saved_original)
+    updated['prompt_version'] = m.VERSION
+    m.write(original, updated)
+    legacy['development_review']['original_classification_sha256'] = m.sha(original)
+    m.write(candidate, legacy)
+    try: m.load_candidate(candidate, document, bundle, True, True)
+    except ValueError: pass
+    else: raise AssertionError('Current model evidence accepted as historical replay')
+    original.write_bytes(saved_original)
+    legacy['development_review']['original_classification_sha256'] = m.sha(original)
+    legacy['parsed']['coverage'] = []
+    m.write(candidate, legacy)
+    try: m.load_candidate(candidate, document, bundle, True, True)
+    except ValueError: pass
+    else: raise AssertionError('Legacy replay bypassed coverage')
     bad = copy.deepcopy(record);bad['parsed']['coverage'] = [];rejected(bad)
     bad = copy.deepcopy(record);bad['documentation_sha256'] = 'wrong';rejected(bad)
     bad = copy.deepcopy(record);bad['development_review']['corrections'] = [];rejected(bad)

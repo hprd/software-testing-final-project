@@ -40,13 +40,14 @@ def main():
     p.add_argument('--preparation',required=True,type=Path);p.add_argument('--classification',required=True,type=Path)
     p.add_argument('--java-home',required=True,type=Path);p.add_argument('--output',required=True,type=Path)
     p.add_argument('--reviewed-input',action='store_true',help='Explicit assisted-development input; retain all evidence gates')
+    p.add_argument('--legacy-reviewed-schema',action='store_true',help='Explicit historical reviewed-input replay only')
     p.add_argument('--api-id');p.add_argument('--max-depth',type=int,default=2);p.add_argument('--max-nodes',type=int,default=24);p.add_argument('--max-chars',type=int,default=80000)
     a=p.parse_args();prep=a.preparation.resolve();manifest=json.loads((prep/'manifest.json').read_text())
     if manifest.get('status')!='preparation_complete' or manifest['settings'].get('stage')!='documentation':raise ValueError('Completed documentation preparation required')
     choices=[b for b in manifest['bundles'] if a.api_id is None or Path(b['bundle']).stem==a.api_id]
     if len(choices)!=1:raise ValueError('Select exactly one API with --api-id')
     document=prep/choices[0]['bundle'];bundle=load_documentation(document)
-    result=load_candidate(a.classification,document,bundle,a.reviewed_input)
+    result=load_candidate(a.classification,document,bundle,a.reviewed_input,a.legacy_reviewed_schema)
     if result['parsed']['status']!='alternatives_found':raise ValueError('No candidate; implementation gathering skipped')
     config=json.loads((prep/(bundle['api']['id']+'.request.json')).read_text())
     verify_sources(prep,manifest,config)
@@ -67,7 +68,9 @@ def main():
                             'backend_sources':{x.name:digest(x) for x in (BACKEND/'src/main/java').glob('*.java')},
                             'scope':'Research expansion after provisional classification; not external contract approval'}
     expanded['required_guarantees']=result['parsed']['facts']
-    if a.reviewed_input: expanded['provenance']['candidate_origin']='reviewed_development_input'
+    if a.reviewed_input:
+        expanded['provenance']['candidate_origin']='reviewed_development_input'
+        expanded['provenance']['candidate_schema']='legacy_reviewed_replay' if a.legacy_reviewed_schema else 'typed_facts_two_outcomes'
     write(a.output/'implementation.json',expanded)
     write(a.output/'manifest.json',{'status':'implementation_context_prepared','api':bundle['api'],'classification_sha256':digest(a.classification),
                                   'documentation_sha256':digest(document),'implementation_sha256':digest(a.output/'implementation.json'),

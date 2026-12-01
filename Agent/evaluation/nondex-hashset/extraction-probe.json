@@ -1,0 +1,103 @@
+{
+  "input_sha256": "05400c3fa5fd253e919d3533f57ba7b960a5cbf18affcac2cceb02c4048477fe",
+  "source_ids": [
+    "H1",
+    "H2",
+    "I2"
+  ],
+  "prompt": "Extract atomic statements from every supplied source. Return one JSON object with {\"statements\":[{\"source_id\":\"...\",\"claim\":\"...\",\"category\":\"obligation|prohibition|permission|no_guarantee|unspecified_condition|advice_or_context|unclear\",\"condition\":\"...\",\"quote\":\"exact substring\"}],\"unprocessed_source_ids\":[],\"unknowns\":[]}. A source may contain multiple statements. Separate an optional operation, its required behavior if supported, its conditions and its exceptions. Preserve unspecified versus undefined. Treat implementation details as context. Quote exact source text including Javadoc markup. Do not infer missing guarantees or propose alternatives. List any source you cannot fully process.",
+  "model": "local-coder",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "status": "invalid_requires_review",
+  "response": {
+    "raw": "{\n  \"statements\": [\n    {\n      \"source_id\": \"H1\",\n      \"claim\": \"This class implements the {@code Set} interface, backed by a hash table (actually a {@code HashMap} instance).\",\n      \"category\": \"obligation\",\n      \"condition\": \"\",\n      \"quote\": \"This class implements the {@code Set} interface, backed by a hash table (actually a {@code HashMap} instance)\"\n    },\n    {\n      \"source_id\": \"H1\",\n      \"claim\": \"It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time.\",\n      \"category\": \"no_guarantee\",\n      \"condition\": \"\",\n      \"quote\": \"It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time\"\n    },\n    {\n      \"source_id\": \"H1\",\n      \"claim\": \"This class permits the {@code null} element.\",\n      \"category\": \"permission\",\n      \"condition\": \"\",\n      \"quote\": \"This class permits the {@code null} element\"\n    },\n    {\n      \"source_id\": \"H2\",\n      \"claim\": \"Returns an iterator over the elements in this set. The elements are returned in no particular order.\",\n      \"category\": \"obligation\",\n      \"condition\": \"\",\n      \"quote\": \"Returns an iterator over the elements in this set.  The elements are returned in no particular order.\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"Removes from the underlying collection the last element returned by this iterator (optional operation).\",\n      \"category\": \"obligation\",\n      \"condition\": \"This method can be called only once per call to {@link #next}.\",\n      \"quote\": \"Removes from the underlying collection the last element returned by this iterator (optional operation).  This method can be called only once per call to {@link #next}.\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"The behavior of an iterator is unspecified if the underlying collection is modified while the iteration is in progress in any way other than by calling this method, unless an overriding class has specified a concurrent modification policy.\",\n      \"category\": \"unspecified_condition\",\n      \"condition\": \"unless an overriding class has specified a concurrent modification policy\",\n      \"quote\": \"The behavior of an iterator is unspecified if the underlying collection is modified while the iteration is in progress in any way other than by calling this method, unless an overriding class has specified a concurrent modification policy.\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"The behavior of an iterator is unspecified if this method is called after a call to the {@link #forEachRemaining forEachRemaining} method.\",\n      \"category\": \"unspecified_condition\",\n      \"condition\": \"\",\n      \"quote\": \"The behavior of an iterator is unspecified if this method is called after a call to the {@link #forEachRemaining forEachRemaining} method.\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"The default implementation throws an instance of {@link UnsupportedOperationException} and performs no other action.\",\n      \"category\": \"advice_or_context\",\n      \"condition\": \"\",\n      \"quote\": \"The default implementation throws an instance of {@link UnsupportedOperationException} and performs no other action.\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"The {@code remove} operation is not supported by this iterator.\",\n      \"category\": \"prohibition\",\n      \"condition\": \"\",\n      \"quote\": \"throws UnsupportedOperationException if the {@code remove} operation is not supported by this iterator\"\n    },\n    {\n      \"source_id\": \"I2\",\n      \"claim\": \"The {@code next} method has not yet been called, or the {@code remove} method has already been called after the last call to the {@code next} method.\",\n      \"category\": \"prohibition\",\n      \"condition\": \"\",\n      \"quote\": \"throws IllegalStateException if the {@code next} method has not yet been called, or the {@code remove} method has already been called after the last call to the {@code next} method\"\n    }\n  ],\n  \"unprocessed_source_ids\": [],\n  \"unknowns\": []\n}",
+    "parsed": {
+      "statements": [
+        {
+          "source_id": "H1",
+          "claim": "This class implements the {@code Set} interface, backed by a hash table (actually a {@code HashMap} instance).",
+          "category": "obligation",
+          "condition": "",
+          "quote": "This class implements the {@code Set} interface, backed by a hash table (actually a {@code HashMap} instance)"
+        },
+        {
+          "source_id": "H1",
+          "claim": "It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time.",
+          "category": "no_guarantee",
+          "condition": "",
+          "quote": "It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time"
+        },
+        {
+          "source_id": "H1",
+          "claim": "This class permits the {@code null} element.",
+          "category": "permission",
+          "condition": "",
+          "quote": "This class permits the {@code null} element"
+        },
+        {
+          "source_id": "H2",
+          "claim": "Returns an iterator over the elements in this set. The elements are returned in no particular order.",
+          "category": "obligation",
+          "condition": "",
+          "quote": "Returns an iterator over the elements in this set.  The elements are returned in no particular order."
+        },
+        {
+          "source_id": "I2",
+          "claim": "Removes from the underlying collection the last element returned by this iterator (optional operation).",
+          "category": "obligation",
+          "condition": "This method can be called only once per call to {@link #next}.",
+          "quote": "Removes from the underlying collection the last element returned by this iterator (optional operation).  This method can be called only once per call to {@link #next}."
+        },
+        {
+          "source_id": "I2",
+          "claim": "The behavior of an iterator is unspecified if the underlying collection is modified while the iteration is in progress in any way other than by calling this method, unless an overriding class has specified a concurrent modification policy.",
+          "category": "unspecified_condition",
+          "condition": "unless an overriding class has specified a concurrent modification policy",
+          "quote": "The behavior of an iterator is unspecified if the underlying collection is modified while the iteration is in progress in any way other than by calling this method, unless an overriding class has specified a concurrent modification policy."
+        },
+        {
+          "source_id": "I2",
+          "claim": "The behavior of an iterator is unspecified if this method is called after a call to the {@link #forEachRemaining forEachRemaining} method.",
+          "category": "unspecified_condition",
+          "condition": "",
+          "quote": "The behavior of an iterator is unspecified if this method is called after a call to the {@link #forEachRemaining forEachRemaining} method."
+        },
+        {
+          "source_id": "I2",
+          "claim": "The default implementation throws an instance of {@link UnsupportedOperationException} and performs no other action.",
+          "category": "advice_or_context",
+          "condition": "",
+          "quote": "The default implementation throws an instance of {@link UnsupportedOperationException} and performs no other action."
+        },
+        {
+          "source_id": "I2",
+          "claim": "The {@code remove} operation is not supported by this iterator.",
+          "category": "prohibition",
+          "condition": "",
+          "quote": "throws UnsupportedOperationException if the {@code remove} operation is not supported by this iterator"
+        },
+        {
+          "source_id": "I2",
+          "claim": "The {@code next} method has not yet been called, or the {@code remove} method has already been called after the last call to the {@code next} method.",
+          "category": "prohibition",
+          "condition": "",
+          "quote": "throws IllegalStateException if the {@code next} method has not yet been called, or the {@code remove} method has already been called after the last call to the {@code next} method"
+        }
+      ],
+      "unprocessed_source_ids": [],
+      "unknowns": []
+    }
+  },
+  "validation_errors": [
+    "statement 0: invalid quotation",
+    "statement 1: invalid quotation",
+    "statement 2: invalid quotation",
+    "statement 3: invalid quotation",
+    "statement 4: invalid quotation",
+    "statement 5: invalid quotation",
+    "statement 6: invalid quotation",
+    "statement 7: invalid quotation",
+    "statement 8: invalid quotation",
+    "statement 9: invalid quotation"
+  ]
+}

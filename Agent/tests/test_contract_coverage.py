@@ -18,14 +18,14 @@ def supplied_proposal(bundle):
     for doc in docs:
         background=doc['text'].startswith(('@see','@since','@author','@jls','@version'))
         if not background:
-            facts.append({'promise':doc['text'],'conditions':'All conditions in the quoted passage apply',
+            facts.append({'kind':'guarantee','promise':doc['text'],'conditions':'All conditions in the quoted passage apply',
                           'source':doc['id'],'quote':doc['text']})
         coverage.append({'source':doc['id'],'kind':'background' if background else 'promise',
                          'facts':[] if background else [len(facts)],
                          'reason':'Explicitly supplied test evidence; not an LLM classification'})
     order=next(d for d in docs if 'not in any' in m.normalized(d['text']))
     return {'status':'alternatives_found','facts':facts,'coverage':coverage,
-            'alternatives':[{'behavior':'Method order may be A,B or B,A','conditions':'Two distinguishable methods',
+            'alternatives':[{'behavior':'Method order may be A,B or B,A','conditions':'Two distinguishable methods','outcomes':['[A, B]','[B, A]'],
                              'preserves':['Every extracted guarantee remains binding'],
                              'why_allowed':'Ordering unspecified','source':order['id'],
                              'quote':'The elements in the returned array are not sorted and are not in any particular order.'}],
@@ -71,7 +71,7 @@ if __name__=='__main__':
     # Latest actual model output is still valid old-schema evidence, but cannot
     # satisfy the new coverage protocol by being silently reused.
     historical=json.loads((evidence/'classification-5/result.json').read_text())['parsed']
-    m.validate_classification(historical,bundle,check_coverage=False)
+    m.validate_classification(historical,bundle,check_coverage=False,require_current_schema=False)
     result=contract_coverage.report(historical,bundle,docs,m.normalized)
     assert result['status']=='incomplete' and 'Missing coverage array' in result['errors']
     print('PASS: passage accounting, pinned nine-rule Class evidence, security branches, empty cases, unresolved/duplicate rejection and historical reuse gate; no semantic verification claimed')

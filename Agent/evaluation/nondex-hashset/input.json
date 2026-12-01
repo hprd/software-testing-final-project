@@ -1,0 +1,63 @@
+{
+  "api_identity": "JDK 21 java.util.HashSet, Iterator and inherited AbstractCollection.toString",
+  "scenario": "The Maven NonDex simple-it AppTest.testHashSet creates a plain HashSet<Integer>, adds integers 0 through 999999, removes 10 through 999999, obtains an iterator, calls next twice, remove once, next once, then compares set.toString() with \"[0, 2, 3, 4, 5, 6, 7, 8, 9]\". No concurrent or external modifications occur during iteration. Independently consider each supplied alternative. The iteration used by toString may be a different iterator.",
+  "sources": [
+    {
+      "id": "H1",
+      "declaration": "HashSet class",
+      "text": "/**\n * This class implements the {@code Set} interface, backed by a hash table\n * (actually a {@code HashMap} instance).  It makes no guarantees as to the\n * iteration order of the set; in particular, it does not guarantee that the\n * order will remain constant over time.  This class permits the {@code null}\n * element.\n *\n\n */"
+    },
+    {
+      "id": "H2",
+      "declaration": "HashSet.iterator",
+      "text": "/**\n     * Returns an iterator over the elements in this set.  The elements\n     * are returned in no particular order.\n     *\n     * @return an Iterator over the elements in this set\n     * @see ConcurrentModificationException\n     */"
+    },
+    {
+      "id": "H3",
+      "declaration": "HashSet.add",
+      "text": "/**\n     * Adds the specified element to this set if it is not already present.\n     * More formally, adds the specified element {@code e} to this set if\n     * this set contains no element {@code e2} such that\n     * {@code Objects.equals(e, e2)}.\n     * If this set already contains the element, the call leaves the set\n     * unchanged and returns {@code false}.\n     *\n     * @param e element to be added to this set\n     * @return {@code true} if this set did not already contain the specified\n     * element\n     */"
+    },
+    {
+      "id": "H4",
+      "declaration": "HashSet.remove",
+      "text": "/**\n     * Removes the specified element from this set if it is present.\n     * More formally, removes an element {@code e} such that\n     * {@code Objects.equals(o, e)},\n     * if this set contains such an element.  Returns {@code true} if\n     * this set contained the element (or equivalently, if this set\n     * changed as a result of the call).  (This set will not contain the\n     * element once the call returns.)\n     *\n     * @param o object to be removed from this set, if present\n     * @return {@code true} if the set contained the specified element\n     */"
+    },
+    {
+      "id": "I1",
+      "declaration": "Iterator.next",
+      "text": "/**\n     * Returns the next element in the iteration.\n     *\n     * @return the next element in the iteration\n     * @throws NoSuchElementException if the iteration has no more elements\n     */"
+    },
+    {
+      "id": "I2",
+      "declaration": "Iterator.remove",
+      "text": "/**\n     * Removes from the underlying collection the last element returned\n     * by this iterator (optional operation).  This method can be called\n     * only once per call to {@link #next}.\n     * <p>\n     * The behavior of an iterator is unspecified if the underlying collection\n     * is modified while the iteration is in progress in any way other than by\n     * calling this method, unless an overriding class has specified a\n     * concurrent modification policy.\n     * <p>\n     * The behavior of an iterator is unspecified if this method is called\n     * after a call to the {@link #forEachRemaining forEachRemaining} method.\n     *\n     * @implSpec\n     * The default implementation throws an instance of\n     * {@link UnsupportedOperationException} and performs no other action.\n     *\n     * @throws UnsupportedOperationException if the {@code remove}\n     *         operation is not supported by this iterator\n     *\n     * @throws IllegalStateException if the {@code next} method has not\n     *         yet been called, or the {@code remove} method has already\n     *         been called after the last call to the {@code next}\n     *         method\n     */"
+    },
+    {
+      "id": "A1",
+      "declaration": "AbstractCollection.toString",
+      "text": "/**\n     * Returns a string representation of this collection.  The string\n     * representation consists of a list of the collection's elements in the\n     * order they are returned by its iterator, enclosed in square brackets\n     * ({@code \"[]\"}).  Adjacent elements are separated by the characters\n     * {@code \", \"} (comma and space).  Elements are converted to strings as\n     * by {@link String#valueOf(Object)}.\n     *\n     * @return a string representation of this collection\n     */"
+    }
+  ],
+  "supplied_alternatives": [
+    {
+      "id": "A",
+      "description": "The first iterator returns 0 then 1; remove deletes 1, next returns 2; the later toString iterator returns 0,2,3,4,5,6,7,8,9 in that order."
+    },
+    {
+      "id": "B",
+      "description": "The first iterator returns 1 then 0; remove deletes 0, next returns 2; the later toString iterator returns 1,2,3,4,5,6,7,8,9 in that order."
+    },
+    {
+      "id": "C",
+      "description": "The first iterator returns 0 then 1; remove deletes 0 instead of 1."
+    },
+    {
+      "id": "D",
+      "description": "The first iterator returns 0 then 1 and remove deletes 1; toString displays 0,2,3,4,5,6,7,8,9 although its own iterator returns 9,8,7,6,5,4,3,2,0."
+    },
+    {
+      "id": "E",
+      "description": "After the first next call, an outside operation adds a new element to the set; the iterator then proceeds normally and returns a specified next element."
+    }
+  ]
+}

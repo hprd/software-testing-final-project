@@ -47,7 +47,7 @@ def main():
         if target or helper:
             promise, conditions = promises[int(ident.split('.p')[1]) - 1] if target else (
                 doc['text'], 'When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.')
-            facts.append(dict(promise=promise, conditions=conditions, source=ident, quote=doc['text']))
+            facts.append(dict(kind='no_guarantee' if ident == 'doc1.p6' else 'guarantee', promise=promise, conditions=conditions, source=ident, quote=doc['text']))
             coverage.append(dict(source=ident, kind='permission' if ident == 'doc1.p6' else 'promise',
                                  facts=[len(facts)], reason='Assistant-reviewed target rule or conditional security-helper requirement.'))
         else:
@@ -60,6 +60,7 @@ def main():
     order = next(d for d in docs if d['id'] == 'doc1.p6')
     parsed = dict(status='alternatives_found', facts=facts, coverage=coverage,
         alternatives=[dict(
+            outcomes=['[alpha, beta]', '[beta, alpha]'],
             behavior='For the same Class and a successful result containing methods alpha and beta, return [alpha, beta] or [beta, alpha] by reversing the complete returned array.',
             conditions='After the original getDeclaredMethods invocation completes successfully; only reorder its caller-owned result, preserving every Method object and multiplicity. Leave empty and singleton results unchanged.',
             preserves=['All declared methods and access levels, including bridges and distinct return types',

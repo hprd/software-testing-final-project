@@ -16,6 +16,8 @@ This document describes the project design and general roadmap. Read [HANDOFF.md
 
 Use `Class.getDeclaredMethods()` array ordering as the first reconstruction target because its documentation, fixture and extraction infrastructure are already available. This reconstructs existing support; it does not add new NonDex coverage. Consult [the authoritative coverage document](NonDex.wiki/SUPPORTED-APIS.md) before selecting a subsequent uncovered API.
 
+The next generation attempt should follow [generated helper with bounded feedback](#immediate-next-steps-generated-helper-with-bounded-feedback): deterministic interception, helper-only synthesis, execution diagnostics and one recorded repair. The two-file generator remains the previous experiment interface until that smaller mode is implemented. [Aryan's contract reasoning workflow](Agent/CONTRACT-REASONING.md) remains the analysis guide.
+
 ### Model calls and execution
 
 1. **Call 1 extracts guarantees and proposes variations.** Input is applicable documentation; output is promises/conditions, proposed observable alternatives and missing information.
@@ -426,6 +428,25 @@ Reuse existing Java source-analysis frameworks for parsing and reference resolut
 
 The first deliverable is a small set of versioned, manually reviewed source bundles and a prompt format that embeds their full selected text. A successful preparation stage supplies inspectable evidence and explicit gaps; it does not guarantee that all applicable source or contracts have been found.
 
+## Immediate next steps: generated helper with bounded feedback
+
+For the next working milestone, keep API interception in deterministic, reviewed tooling and give Qwen a smaller generation task: implement the behavior applied at that hook. For the Class reconstruction, reuse a successful-return hook for the exact `getDeclaredMethods:()[Ljava/lang/reflect/Method;` signature. Preserve the original invocation, security checks, exceptions and cache/copy path. Qwen generates the scoped array-reordering helper; it does not need to generate ASM for each proposal. The existing full helper-plus-transformer generation experiment remains historical evidence; this smaller generation mode and its automatic loop still need implementation.
+
+Keep [the contract reasoning workflow](Agent/CONTRACT-REASONING.md) as the analysis procedure. Call 1 extracts typed facts and candidate variations with two concrete outcomes. Call 2 examines the selected proposal against original documentation and implementation sources and identifies feasibility, guards and gaps. Both produce provisional judgments. Record explicit review and corrections before treating a proposal as the fixed development scope.
+
+Then implement this bounded loop:
+
+1. **Prepare the smaller generation request.** Supply the selected variation, typed facts and applicability conditions, original supporting documentation/source, unresolved gaps and an exact helper interface. Keep the reference helper and independent control source withheld. Retain every source fact, interpreting permissions and absence of guarantees according to their kinds rather than as obligations.
+2. **Compile the unchanged generated helper.** Preserve the raw response and extracted source. Reject malformed, incomplete or out-of-scope output. Compiler diagnostics are a failed attempt, not a successful perturbation.
+3. **Run helper controls, then the instrumented API.** Check exact elements/references and multiplicity, empty/singleton behavior and guard boundaries directly. Through the deterministic hook, verify activation, exclusions, bridges/distinct return types, repeated-call/cache isolation and both documented security-denial branches. Prove a permitted changed result as well as passing invariants.
+4. **Supply concrete failure feedback.** Send the compiler errors or failing assertions and relevant logs, together with the unchanged requirements, original evidence and previous generated source. Distinguish a helper defect from an instrumentation or harness defect; fix deterministic tooling separately and record its new version.
+5. **Allow one repair initially.** Use fresh directories for the initial attempt and repair. Preserve every request, response, source hash, tool version and diagnostic; enforce a shared request/time budget. Do not silently edit model output, substitute the reference helper or weaken controls to make an attempt pass.
+6. **Accept only within the reviewed scope.** Require source review, compilation, direct controls and instrumented-path checks. An optional same-model critic can suggest problems but cannot establish acceptance. Stop and report failure or inconclusive results when checks fail or the budget is exhausted.
+
+After a helper passes, reproduce the unchanged witness's baseline, perturbed behavior and unpatched recheck. Record that this is a constructed reconstruction control. Seeded NonDex integration, activation/regression checks and coverage updates follow as a separate milestone; a standalone patch does not add NonDex support.
+
+For now, retain the current local model and extraction tooling. Stronger-model comparisons, broader agent development, contract-extraction experiments and independently reviewed held-out evaluation remain follow-up work. Aryan's workflow and benchmark are preserved for those steps; its multiple reasoning roles are development tools, not a required eight-call architecture. This ordering prioritizes one executable scoped result without claiming reliable automatic contract discovery.
+
 ## General roadmap
 
 This is the intended order of work. It builds on the existing `Agent/` documentation-to-LLM analysis and variation-proposal infrastructure; those stages do not need to be recreated. Executable perturbation generation and general NonDex integration are separate milestones. Completion, reliability limitations, and experimental results belong in [HANDOFF.md](HANDOFF.md), rather than being duplicated here.
@@ -435,7 +456,7 @@ This is the intended order of work. It builds on the existing `Agent/` documenta
 3. **Try an LLM-proposed perturbation for an unsupported API.** Use the existing proposal stage, then develop the missing implementation and validation connection. Preserve the model's original proposal, human corrections, implementation provenance, validation controls, and test results. Distinguish a suggestion from executable, integrated support; running the prewritten Hashtable fixture does not demonstrate implementation of a model proposal.
 4. **Build the automated input preparation around NonDex.** Accept a Java project/test selection, extract method calls and overloads, compare against actual tool coverage, and collect applicable documentation and implementation context. Reuse and improve the existing `Agent/` inventory and documentation infrastructure where appropriate.
 5. **Connect the prepared inputs to the existing LLM invocation stages.** Extend the current coordinator into the NonDex workflow so that coverage filtering and input preparation lead to model analysis without manual per-API setup. Reuse the existing model requests for structured evidence, variations, constraints, and inconclusive outcomes; evaluate and improve their reliability.
-6. **Automate implementation and validation.** Generate behavior and interception code, compile it, check invariants and applicability, and revise or reject invalid candidates. Preserve the evidence and human interventions.
+6. **Automate implementation and validation.** Start with generated behavior helpers and deterministic reviewed interception, following the bounded feedback loop above. Compile, check invariants and applicability, and revise or reject invalid candidates. Broader interception generation can be evaluated later. Preserve the evidence and human interventions.
 7. **Integrate accepted support into NonDex.** Add reproducible seeded perturbations, reuse accepted additions, and exercise both existing and newly supported paths on the input tests.
 8. **Evaluate the complete workflow.** Separate existing-API reconstruction from new coverage, freeze subject revisions and independently reviewed cases, report failures and exclusions, and measure automation quality and manual effort.
 9. **Extend to ChaosAPI after the NonDex workflow is established.** Adapt the behavior models, interception, and validation to its environmental, random, and timing strategies.
