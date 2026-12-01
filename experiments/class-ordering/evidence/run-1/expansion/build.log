@@ -1,0 +1,23 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< research.nondex:api-context-extractor >----------------
+[INFO] Building api-context-extractor 0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-context-extractor ---
+[INFO] skip non existing resourceDirectory /misc/scratch/hkp423/software-testing-final-project/Agent/context-extractor/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ api-context-extractor ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- dependency:3.8.1:build-classpath (default-cli) @ api-context-extractor ---
+[INFO] Skipped writing classpath file '/misc/scratch/hkp423/software-testing-final-project/Agent/context-extractor/target/classpath.txt'.  No changes found.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.499 s
+[INFO] Finished at: 2026-11-30T18:25:38-06:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,39 @@
+{
+  "reviewer": "Codex coding assistant",
+  "independent_human_validation": false,
+  "generation_sha256": "f9628f4071db2707ebd072ac95688279f4cdb1929091ccc0a99aef6f4ea9b0d6",
+  "candidate_source_sha256": {
+    "java/lang/ClassOrderingWitness.java": "acb727004b5f190c82076b46f3ada0f800ca7b08516fedf5d768f65a31f31141",
+    "Transform.java": "aa81a2a44d462f41dca68fe7b9093d04bf62489bda2b9a9a37f03266184cd523"
+  },
+  "files_edited": false,
+  "helper_scope_fix_observed": true,
+  "helper_direct_controls": "passed",
+  "compilation": "helper, transformer and independent controls compile unchanged",
+  "source_findings": [
+    {
+      "kind": "observed_runtime_failure",
+      "line": 12,
+      "finding": "Reads a relative java/lang/Class.class filesystem path instead of retrieving the running java.base module resource. Fresh-directory execution throws NoSuchFileException."
+    },
+    {
+      "kind": "static_mismatch",
+      "line": 18,
+      "finding": "Selects scalar descriptor ()Ljava/lang/reflect/Method; rather than actual array descriptor ()[Ljava/lang/reflect/Method;. No exact target match/hook count assertion exists."
+    },
+    {
+      "kind": "latent_stack_error",
+      "line": 26,
+      "finding": "After ALOAD 0, DUP leaves [result,this,this]. The helper expects [Method[],Class], so this insertion would have the wrong argument types and leave an extra stack element if reached. Wrong descriptor prevents reaching it on this input."
+    },
+    {
+      "kind": "static_interface_mismatch",
+      "line": 37,
+      "finding": "Treats args[0] as a full output filename. The required interface passes a root directory and expects java/lang/Class.class beneath it."
+    }
+  ],
+  "complete_generated_perturbation": "failed; no patched JVM executed",
+  "further_repairs_allowed": false,
+  "nonDex_integration": "not_attempted_invalid_candidate",
+  "recommended_followup": "Separate behavior synthesis from instrumentation: reuse a reviewed deterministic transformer scaffold and evaluate Qwen-generated helper logic, with attribution explicit."
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Partial helper diagnostic only; unmodified Class, no generated transformer or full perturbation.",
+  "generation_sha256": "f9628f4071db2707ebd072ac95688279f4cdb1929091ccc0a99aef6f4ea9b0d6",
+  "helper_sha256": "acb727004b5f190c82076b46f3ada0f800ca7b08516fedf5d768f65a31f31141",
+  "commands": {
+    "compile-helper": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/src",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/helper-only",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/src/java/lang/ClassOrderingWitness.java"
+      ],
+      "exit_code": 0
+    },
+    "compile-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/javac",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/helper-only",
+        "-d",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/classes",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/src/orderfixture/Controls.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/src/orderfixture/IsolatedTarget.java",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/src/orderfixturex/Outside.java"
+      ],
+      "exit_code": 0
+    },
+    "direct-helper-controls": {
+      "argv": [
+        "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+        "--patch-module",
+        "java.base=/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/helper-only",
+        "-cp",
+        "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-helper-diagnostics/classes",
+        "orderfixture.Controls",
+        "controls",
+        "unmodified"
+      ],
+      "exit_code": 0
+    }
+  },
+  "runner_sha256": "b2d23bfd4e4c0a638f078a17baf8b58fdc7f84a50d92bca86a02dbbcaaa35a8c",
+  "control_sources": {
+    "src/orderfixture/Controls.java": "068bb1171c306f693ed15a6b9e7a6a5ed759a009d3dbb75c856d75bcf095f0ca",
+    "src/orderfixture/IsolatedTarget.java": "ef397f839d47c915f815d5c9b71641bd3a3d95f9571740d6a01657bfa215545e",
+    "src/orderfixturex/Outside.java": "3ff6dfc066baa4cf1f85abcd4fb34a1ec85aafcc8e18d8c6a7833366ba08bf1b"
+  },
+  "helper_compilation": "passed",
+  "direct_controls_exit_code": 0,
+  "observed_scope_boundary_failure": false,
+  "complete_generated_perturbation": false
+}

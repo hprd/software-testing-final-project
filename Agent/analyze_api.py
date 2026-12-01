@@ -181,11 +181,33 @@ def load_documentation(path):
     return bundle
 
 
+def load_candidate(path, document, bundle, reviewed_input=False):
+    """Keep assisted development inputs distinct without relaxing evidence gates."""
+    previous = json.loads(path.read_text())
+    expected = 'reviewed_development_input' if reviewed_input else 'classification_proposal_requires_review'
+    if previous.get('status') != expected or previous.get('documentation_sha256') != sha(document):
+        raise ValueError('Candidate status/documentation mismatch; reviewed inputs require --reviewed-input')
+    if reviewed_input:
+        review = previous.get('development_review', {})
+        require_text(review, ('reviewer', 'scope'))
+        if not strings(review.get('corrections')) or not review['corrections']:
+            raise ValueError('Reviewed input must describe its corrections')
+        original = path.parent / review['original_classification']
+        if sha(original) != review['original_classification_sha256']:
+            raise ValueError('Original model classification changed')
+        saved = json.loads(original.read_text())
+        if saved.get('stage') != 'classification' or not isinstance(saved.get('parsed'), dict):
+            raise ValueError('Original classification evidence missing')
+    validate_classification(previous['parsed'], bundle)
+    return previous
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--documentation', required=True, type=Path)
     p.add_argument('--implementation', type=Path)
     p.add_argument('--classification', type=Path)
+    p.add_argument('--reviewed-input', action='store_true', help='Explicit assisted-development candidate; all quotation/coverage checks still apply')
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--endpoint', default='http://127.0.0.1:8080')
     p.add_argument('--model', default='local-coder')
@@ -194,15 +216,14 @@ def main():
     p.add_argument('--max-output-tokens', type=int, default=4096)
     a = p.parse_args()
     if bool(a.implementation) != bool(a.classification): p.error('Implementation and classification must be supplied together')
+    if a.reviewed_input and not a.classification: p.error('--reviewed-input requires implementation assessment')
     bundle = load_documentation(a.documentation)
     stage = 'implementation_assessment' if a.implementation else 'classification'
     payload = classification_input(bundle, recorded_java_version(bundle, a.documentation))
     classification = implementation = None
     if a.implementation:
-        previous = json.loads(a.classification.read_text())
-        if previous.get('status') != 'classification_proposal_requires_review' or previous.get('documentation_sha256') != sha(a.documentation):
-            raise ValueError('Classification is invalid or belongs to different documentation')
-        classification = previous['parsed'];validate_classification(classification, bundle)
+        previous = load_candidate(a.classification, a.documentation, bundle, a.reviewed_input)
+        classification = previous['parsed']
         if classification['status'] != 'alternatives_found': raise ValueError('No candidate eligible for implementation research')
         implementation = json.loads(a.implementation.read_text())
         if implementation.get('stage') != 'implementation' or implementation['api'] != bundle['api'] or not implementation.get('implementation'):
@@ -217,6 +238,11 @@ def main():
                        implementation=[{k: p[k] for k in ('id', 'symbol', 'text') if k in p} for p in implementation['implementation']],
                        implementation_documentation=model_documents(implementation.get('documentation', []), 'helper_doc'),
                        implementation_limitations=model_limitations(implementation['gaps']), output_structure=ASSESS_SHAPE)
+        if a.reviewed_input:
+            review = previous['development_review']
+            payload['development_review'] = {k: review[k] for k in ('reviewer', 'scope', 'corrections')}
+            payload['original_model_classification'] = json.loads(
+                (a.classification.parent / review['original_classification']).read_text())['parsed']
     out = a.output;out.mkdir(parents=True, exist_ok=False)
     record = {'stage':stage, 'prompt_version':VERSION, 'status':'in_progress', 'model':a.model,
               'documentation_sha256':sha(a.documentation),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -225,6 +251,7 @@ def main():
     record['coverage_checker_sha256'] = sha(Path(contract_coverage.__file__))
     record['passage_splitter_sha256'] = sha(Path(documentation_selection.__file__))
     if a.implementation:record.update(implementation_sha256=sha(a.implementation), classification_sha256=sha(a.classification))
+    if a.reviewed_input: record['candidate_origin'] = 'reviewed_development_input'
     write(out/'result.json', record)
     source_map = {model['id']: original for model, original in model_entries(bundle['documentation'])}
     if implementation:

@@ -1,0 +1,14 @@
+{
+  "model_decision": "accept_for_execution",
+  "review_status": "rejected_by_structural_gate",
+  "guarantee_rows": 17,
+  "required_guarantees": 18,
+  "assistant_findings": [
+    "Model accepted missing instrumentation and claimed valid bytecode/hook placement although no transformer existed.",
+    "Model reported no issues despite the observed exact package-prefix violation.",
+    "Guarantee accounting omits one row and later reasons do not align with the supplied guarantee numbers.",
+    "Some reasons assert unprovided native behavior or attribute class-initializer exclusion to filtering without supporting implementation evidence."
+  ],
+  "execution_authorized_by_this_review": false,
+  "repair_feedback_use": "Raw invalid review is supplied as failed feedback with its validation error, alongside deterministic missing-file and runtime scope-control findings. It is not treated as an approval."
+}

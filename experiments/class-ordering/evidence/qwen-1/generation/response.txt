@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "path": "java/lang/ClassOrderingWitness.java",
+      "content": "package java.lang;\n\nimport java.lang.reflect.Method;\n\npublic final class ClassOrderingWitness {\n    public static long calls = 0L;\n    public static long reversals = 0L;\n\n    public static Method[] reverse(Method[] result, Class<?> receiver) {\n        calls++;\n        if (result != null && result.length >= 2 && receiver.getName().startsWith(\"orderfixture\")) {\n            reversals++;\n            for (int i = 0; i < result.length / 2; i++) {\n                Method temp = result[i];\n                result[i] = result[result.length - 1 - i];\n                result[result.length - 1 - i] = temp;\n            }\n        }\n        return result;\n    }\n}"
+    }
+  ],
+  "explanation": "The implementation introduces a witness class `ClassOrderingWitness` that tracks calls and reversals. The `reverse` method checks if the receiver's name starts with \"orderfixture\" and the result has at least two elements, then reverses the array in place. It increments counters appropriately and returns the same array object. This is designed to be used by the ASM transformer to intercept the return of `getDeclaredMethods()`.\n\nThe change points to the original source are:\n- The `reverse` method is added to `ClassOrderingWitness` (ID: 769e6050c5bb2216e90c23d9)\n- The counter increment logic is placed at the start of `reverse` (ID: 769e6050c5bb2216e90c23d9)\n\nThe implementation preserves all original guarantees including security checks, caller identity, exceptions, annotations, native retrieval, filtering and cache behavior. It does not replace the original API body but implements a successful-return interception.",
+  "unresolved": [
+    "SecurityManager#checkPermission: Missing/ambiguous documentation reference; relevance requires review",
+    "RuntimePermission: Resolved reference not expanded"
+  ]
+}

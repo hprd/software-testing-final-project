@@ -1,0 +1,29 @@
+{
+  "prior_assessment_sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+  "prior_requests": 1,
+  "requests": [
+    {
+      "stage": "code_generation",
+      "output": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/generation",
+      "input_sha256": "2436acf09af40507fe7f8cd370f55ce27445fde8c22dd18ca7b74ee4f1be7fcd"
+    },
+    {
+      "stage": "code_review",
+      "attempt_kind": null,
+      "output": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/review-initial",
+      "input_sha256": "184d2136e11430b5a2af69f942edda9c5399f6e05369d058589b1b5b3c16cde6"
+    },
+    {
+      "stage": "code_generation",
+      "attempt_kind": "repair",
+      "output": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair",
+      "input_sha256": "3a62e28250d8d8cecb6be2b596c5edd6c9949c1b5ef137f8975a3f5272b41b16"
+    },
+    {
+      "stage": "code_review",
+      "attempt_kind": null,
+      "output": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/review-repair",
+      "input_sha256": "a956f7c7cdf04442ca2c19bd886c24379df036be991e62a5b6449a61814d2da1"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "code_generation",
+  "status": "error",
+  "protocol": "class-code-generation-review-1",
+  "model": "local-coder",
+  "runner_sha256": "f55b9b923a477a8b013d982de62336c0e05f839b29dca358505854f82c21cf6d",
+  "input_sha256": "2436acf09af40507fe7f8cd370f55ce27445fde8c22dd18ca7b74ee4f1be7fcd",
+  "input_artifacts": {
+    "documentation": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5",
+    "classification": "3cf2b0214b79ac995bf1cd68ceaafcbc61cf58f30db7b41dc2e490c36fc96bc0",
+    "implementation": "ecbfbc4237b101716ca483fa519e6518cbd469f4ad6cc79f86bf65e8cd0a9a59",
+    "assessment": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb"
+  },
+  "prior_assessment_sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+  "reference_source_supplied": false,
+  "started_utc": "2026-12-01T00:46:21.996403+00:00",
+  "model_requests": 1,
+  "semantic_validation": "not_established",
+  "prompt_tokens": 7596,
+  "max_output_tokens": 4096,
+  "error": "Exactly two source files required"
+}

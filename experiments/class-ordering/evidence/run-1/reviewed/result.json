@@ -1,0 +1,436 @@
+{
+  "status": "reviewed_development_input",
+  "stage": "classification",
+  "documentation_sha256": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5",
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "promise": "All declared methods at every access level are included; inherited methods are excluded.",
+        "conditions": "A successful call on a class or interface.",
+        "source": "doc1.p1",
+        "quote": "Returns an array containing Method objects reflecting all the\ndeclared methods of the class or interface represented by this Class object, including public, protected, default (package)\naccess, and private methods, but excluding inherited methods."
+      },
+      {
+        "promise": "Include each declared method even when names and parameter types coincide but return types differ.",
+        "conditions": "The type declares such methods, including compiler-generated bridges.",
+        "source": "doc1.p2",
+        "quote": "If this Class object represents a type that has multiple\ndeclared methods with the same name and parameter types, but different\nreturn types, then the returned array has a Method object for\neach such method."
+      },
+      {
+        "promise": "Do not return a Method for <clinit>.",
+        "conditions": "The type has a class initialization method.",
+        "source": "doc1.p3",
+        "quote": "If this Class object represents a type that has a class\ninitialization method <clinit>, then the returned array does\nnot have a corresponding Method object."
+      },
+      {
+        "promise": "Return an empty array.",
+        "conditions": "The represented class or interface has no declared methods.",
+        "source": "doc1.p4",
+        "quote": "If this Class object represents a class or interface with no\ndeclared methods, then the returned array has length 0."
+      },
+      {
+        "promise": "Return an empty array.",
+        "conditions": "The represented type is an array, primitive or void.",
+        "source": "doc1.p5",
+        "quote": "If this Class object represents an array type, a primitive\ntype, or void, then the returned array has length 0."
+      },
+      {
+        "promise": "No particular order is guaranteed; preserve the other result requirements.",
+        "conditions": "A successful result; a visible reversal requires at least two distinct methods.",
+        "source": "doc1.p6",
+        "quote": "The elements in the returned array are not sorted and are not in any\nparticular order."
+      },
+      {
+        "promise": "Return the array of declared Method objects.",
+        "conditions": "Successful completion.",
+        "source": "doc1.p7",
+        "quote": "@return  the array of Method objects representing all the\n         declared methods of this class"
+      },
+      {
+        "promise": "Preserve SecurityException and both caller-loader/accessDeclaredMembers and caller-loader/package-denial branches.",
+        "conditions": "A security manager is present and either complete condition branch in the quotation holds. Keep the original caller-sensitive invocation and checks.",
+        "source": "doc1.p8",
+        "quote": "@throws  SecurityException\n         If a security manager, s, is present and any of the\n         following conditions is met:\n\n         \n\n\n         \n the caller's class loader is not the same as the\n         class loader of this class and invocation of\n         s.checkPermission method with\n         RuntimePermission(\"accessDeclaredMembers\")\n         denies access to the declared methods within this class\n\n         \n the caller's class loader is not the same as or an\n         ancestor of the class loader for the current class and\n         invocation of s.checkPackageAccess() denies access to the package\n         of this class"
+      },
+      {
+        "promise": "Throws a SecurityException if the calling thread is not allowed\nto access the specified package.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p1",
+        "quote": "Throws a SecurityException if the calling thread is not allowed\nto access the specified package."
+      },
+      {
+        "promise": "This method checks if the specified package starts with or equals\nany of the packages in the package.access Security Property.\nAn implementation may also check the package against an additional\nlist of restricted packages as noted below. If the package is restricted,\n#checkPermission(Permission) is called with a\nRuntimePermission(\"accessClassInPackage.\"+pkg) permission.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p3",
+        "quote": "This method checks if the specified package starts with or equals\nany of the packages in the package.access Security Property.\nAn implementation may also check the package against an additional\nlist of restricted packages as noted below. If the package is restricted,\n#checkPermission(Permission) is called with a\nRuntimePermission(\"accessClassInPackage.\"+pkg) permission."
+      },
+      {
+        "promise": "If this method is overridden, then super.checkPackageAccess\nshould be called as the first line in the overridden method.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p4",
+        "quote": "If this method is overridden, then super.checkPackageAccess\nshould be called as the first line in the overridden method."
+      },
+      {
+        "promise": "@implNote\nThis implementation also restricts all non-exported packages of modules\nloaded by the platform class loader or its ancestors. A \"non-exported package\"\nrefers to a package that is not exported to all modules. Specifically,\nit refers to a package that either is not exported at all by its\ncontaining module or is exported in a qualified fashion by its\ncontaining module.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p5",
+        "quote": "@implNote\nThis implementation also restricts all non-exported packages of modules\nloaded by the platform class loader or its ancestors. A \"non-exported package\"\nrefers to a package that is not exported to all modules. Specifically,\nit refers to a package that either is not exported at all by its\ncontaining module or is exported in a qualified fashion by its\ncontaining module."
+      },
+      {
+        "promise": "@throws     SecurityException  if the calling thread does not have\n            permission to access the specified package.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p7",
+        "quote": "@throws     SecurityException  if the calling thread does not have\n            permission to access the specified package."
+      },
+      {
+        "promise": "@throws     NullPointerException if the package name argument is\n            null.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc9.p8",
+        "quote": "@throws     NullPointerException if the package name argument is\n            null."
+      },
+      {
+        "promise": "Throws a SecurityException if the requested\naccess, specified by the given permission, is not permitted based\non the security policy currently in effect.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc10.p1",
+        "quote": "Throws a SecurityException if the requested\naccess, specified by the given permission, is not permitted based\non the security policy currently in effect."
+      },
+      {
+        "promise": "This method calls AccessController.checkPermission\nwith the given permission.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc10.p2",
+        "quote": "This method calls AccessController.checkPermission\nwith the given permission."
+      },
+      {
+        "promise": "@exception SecurityException if access is not permitted based on\n           the current security policy.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc10.p4",
+        "quote": "@exception SecurityException if access is not permitted based on\n           the current security policy."
+      },
+      {
+        "promise": "@exception NullPointerException if the permission argument is\n           null.",
+        "conditions": "When this documented security helper is invoked; preserve original checks and their arguments without replacing or moving them.",
+        "source": "doc10.p5",
+        "quote": "@exception NullPointerException if the permission argument is\n           null."
+      }
+    ],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          2
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "promise",
+        "facts": [
+          3
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "promise",
+        "facts": [
+          4
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "promise",
+        "facts": [
+          5
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "permission",
+        "facts": [
+          6
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p7",
+        "kind": "promise",
+        "facts": [
+          7
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p8",
+        "kind": "promise",
+        "facts": [
+          8
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc1.p9",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc1.p10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc1.p11",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "General Class definitions/examples and type parameter; the change only permutes an already returned array."
+      },
+      {
+        "source": "doc9.p1",
+        "kind": "promise",
+        "facts": [
+          9
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc9.p3",
+        "kind": "promise",
+        "facts": [
+          10
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p4",
+        "kind": "promise",
+        "facts": [
+          11
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p5",
+        "kind": "promise",
+        "facts": [
+          12
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc9.p7",
+        "kind": "promise",
+        "facts": [
+          13
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p8",
+        "kind": "promise",
+        "facts": [
+          14
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc9.p9",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc9.p10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc9.p11",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc10.p1",
+        "kind": "promise",
+        "facts": [
+          15
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc10.p2",
+        "kind": "promise",
+        "facts": [
+          16
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc10.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc10.p4",
+        "kind": "promise",
+        "facts": [
+          17
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc10.p5",
+        "kind": "promise",
+        "facts": [
+          18
+        ],
+        "reason": "Assistant-reviewed target rule or conditional security-helper requirement."
+      },
+      {
+        "source": "doc10.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Navigation/release/parameter metadata or class-loading background; no additional target-result permission inferred."
+      },
+      {
+        "source": "doc11.p1",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      },
+      {
+        "source": "doc11.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      },
+      {
+        "source": "doc11.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      },
+      {
+        "source": "doc11.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      },
+      {
+        "source": "doc11.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      },
+      {
+        "source": "doc11.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "The platform-class-loader getter is not replaced or introduced by this perturbation; its own result/access contract remains untouched."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "For the same Class and a successful result containing methods alpha and beta, return [alpha, beta] or [beta, alpha] by reversing the complete returned array.",
+        "conditions": "After the original getDeclaredMethods invocation completes successfully; only reorder its caller-owned result, preserving every Method object and multiplicity. Leave empty and singleton results unchanged.",
+        "preserves": [
+          "All declared methods and access levels, including bridges and distinct return types",
+          "Inherited methods, constructors and <clinit> remain excluded",
+          "Empty-result rules, caller/security checks, exceptions and shared internal caches",
+          "All extracted guarantees apply; no class-loader/type-identity change is proposed"
+        ],
+        "why_allowed": "The target contract explicitly leaves array order unspecified. A permutation preserves every result element; no new type-identity or independent class-loader freedom is asserted.",
+        "source": "doc1.p6",
+        "quote": "The elements in the returned array are not sorted and are not in any\nparticular order."
+      }
+    ],
+    "missing_information": [
+      "Documentation linkage is bounded rather than complete. Review the exact Java return/copy path and caller-sensitive security checks before implementing the hook; native bodies remain outside this experiment."
+    ]
+  },
+  "model_requests": 0,
+  "semantic_validation": "assistant_reviewed_for_scoped_development_not_independent_human_validation",
+  "development_review": {
+    "reviewer": "Codex coding assistant",
+    "scope": "Pinned Class.getDeclaredMethods array-ordering reconstruction. Explicit manual assistance; not automatic discovery.",
+    "original_classification": "original-classification.json",
+    "original_classification_sha256": "e0efeb409cdc3ab4b3a35685a0383b87f311c694b1ab21a07478b4aa4d479911",
+    "original_documentation_sha256": "b39093779df6fe47638c6bb1610ad7afea21851529bfa51fc19305b944bbcd89",
+    "corrections": [
+      "Merge the two overlapping ordering proposals and remove class-loader/loading-time identity claims.",
+      "Add explicit no-declared-method and array/primitive/void empty-result guarantees.",
+      "Restore security-manager applicability and both complete exception branches; retain supplied helper constraints conditionally.",
+      "Rebind quotations to current paragraph IDs after verifying identical documentation text; explain background passage applicability.",
+      "Supply a concrete two-outcome example and require preservation of original invocation, exceptions and cache isolation."
+    ]
+  }
+}

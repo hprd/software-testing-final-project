@@ -1,5 +1,7 @@
 # Experiments
 
+- [Class ordering reconstruction](class-ordering/README.md): reviewed input, live implementation assessment and a passing assistant-authored reference patch. The separate [Qwen generation/review evaluation](class-ordering/QWEN-RESULTS.md) preserves failed first/repair attempts and independent compiler/runtime diagnostics.
+
 - [Manual perturbations](manual-perturbations/README.md): the scoped Hashtable and Files.list JDK patches, controls, and stock NonDex test runs.
 - [Classifying nondeterministic specification](classifying-nondeterministic-specification/README.md): a live pilot of the existing `Agent/` API inventory, JDK documentation collection, and staged LLM review on Commons Lang's `StreamsTest#testOfEnumeration`.
 

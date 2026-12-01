@@ -1,0 +1,6 @@
+yp_bind_client_create_v3: RPC: Unknown host
+yp_bind_client_create_v3: RPC: Unknown host
+Exception in thread "main" java.lang.AssertionError: package-prefix boundary violated: orderfixturex is outside orderfixture.
+	at orderfixture.Controls.check(Controls.java:52)
+	at orderfixture.Controls.controls(Controls.java:137)
+	at orderfixture.Controls.main(Controls.java:69)

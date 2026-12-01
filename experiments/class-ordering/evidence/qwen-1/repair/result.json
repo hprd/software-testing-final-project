@@ -1,0 +1,30 @@
+{
+  "stage": "code_generation",
+  "status": "generated_requires_review",
+  "protocol": "class-code-generation-review-3",
+  "model": "local-coder",
+  "runner_sha256": "905041b49d61e78d452a1ef2896848906bf0572c8ae875d907d147815a5051e0",
+  "input_sha256": "3a62e28250d8d8cecb6be2b596c5edd6c9949c1b5ef137f8975a3f5272b41b16",
+  "input_artifacts": {
+    "documentation": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5",
+    "classification": "3cf2b0214b79ac995bf1cd68ceaafcbc61cf58f30db7b41dc2e490c36fc96bc0",
+    "implementation": "ecbfbc4237b101716ca483fa519e6518cbd469f4ad6cc79f86bf65e8cd0a9a59",
+    "assessment": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+    "repair_of": "c443245141fd1df4489398902be8138cee89efc8554a3dae0948e3e68068b612",
+    "feedback": "75351903cd85335d67fe13f680c0d084e771ad54dd3835631132d44653da54ef",
+    "diagnostics": "009d6583d2fa363fed2a9d6b6d1f4d702ed5ed1f67dca628c8850db3bb4f3773",
+    "diagnostic_log": "ab4d533a689098814682234fe12325ebd5b8ef9579c70590d7e8c0523d39648b"
+  },
+  "prior_assessment_sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+  "reference_source_supplied": false,
+  "started_utc": "2026-12-01T01:00:25.224532+00:00",
+  "model_requests": 1,
+  "semantic_validation": "not_established",
+  "attempt_kind": "repair",
+  "prompt_tokens": 9138,
+  "max_output_tokens": 4096,
+  "generated_files": {
+    "java/lang/ClassOrderingWitness.java": "acb727004b5f190c82076b46f3ada0f800ca7b08516fedf5d768f65a31f31141",
+    "Transform.java": "aa81a2a44d462f41dca68fe7b9093d04bf62489bda2b9a9a37f03266184cd523"
+  }
+}

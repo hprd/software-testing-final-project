@@ -126,9 +126,49 @@ With several prepared APIs, select one using `--api-id`. The expander checks ori
 
 The initial source policy retains the full entry method but expands only its return-expression calls/fields at depth zero; other root dependencies are recorded as deferred. Helpers below those calls are expanded mechanically within budgets. This supports investigating interception after normal execution, preserving the original security checks. It is a root-level heuristic, **not** a backward program slice or demonstrated completeness rule. `getDeclaredMethods()` includes `copyMethods`, `privateGetDeclaredMethods`, associated state and explicit native boundaries. Native C/C++ remains deliberately absent.
 
-Call 2 receives original documentation/constraints, source snippets, helper documentation and implementation gaps. It must assess every candidate, map guarantees to source, and return `reject`, `needs_context` or `eligible_for_external_review`. The runner binds expansion to the original documentation and classification hashes. No verdict authorizes code generation or claims verification. Live Call 2 has not run on this fixture. The latest first-pass proposal passes structural/quotation gates but still needs review of duplicate ideas, omitted guarantees and applicability; deterministic tests exercise the second-call interface with explicitly supplied proposals.
+Call 2 receives original documentation/constraints, source snippets, helper documentation and implementation gaps. It must assess every candidate, map guarantees to source, and return `reject`, `needs_context` or `eligible_for_external_review`. The runner binds expansion to the original documentation and classification hashes. No verdict authorizes code generation or claims verification. The [Class working milestone](../experiments/class-ordering/RESULTS.md) now includes one live Call 2 on an explicitly assistant-reviewed development input and a separately assistant-authored standalone patch. Its high-level favorable judgment did not map all guarantees to source or cite implementation excerpt IDs; the source review and runtime checks are recorded separately. This does not repair or replace the historical first-pass answers.
+
+Both expansion and assessment accept `--reviewed-input` for a record with status `reviewed_development_input`, bound to the exact documentation and carrying reviewer, scope, corrections and a hash-checked original classification. The option is required for this assisted route. Quotation, coverage, source-version and known-reference checks still run. Assessment supplies the unchanged original model classification alongside the corrected proposal and full guarantees, and records `candidate_origin`. This is a development input, not model-only success or independent human validation. See [preparation and commands](../experiments/class-ordering/README.md#reproduce-the-assisted-analysis).
 
 For standalone extraction research, `prepare_context.py --stage implementation` retains the earlier eager mode. Add `--return-path-only` to use the new heuristic. This explicit mode bypasses classification and must not be described as a model-approved expansion.
+
+## Calls 3 and 4 for the scoped Class experiment
+
+`code_perturbation.py` adds separate code-generation and code-review requests for the reviewed Class ordering case. It is a constrained synthesis experiment with specified helper/transformer interfaces, not a general API-code generator. It verifies the documentation/classification/implementation/assessment identity chain and supplies original documentation, every retained guarantee, the selected proposal, source excerpts, gaps, provisional Call 2 result and interface requirements. The reference helper, reference transformer and control sources are withheld.
+
+Using the retained Class inputs from the project root:
+
+```sh
+python3.11 Agent/code_perturbation.py --stage generate \
+  --documentation experiments/class-ordering/evidence/run-1/preparation/bundles/4e63fb7351743955ccbc.json \
+  --classification experiments/class-ordering/evidence/run-1/reviewed/result.json --reviewed-input \
+  --implementation experiments/class-ordering/evidence/run-1/expansion/implementation.json \
+  --assessment experiments/class-ordering/evidence/run-1/assessment/result.json \
+  --output experiments/class-ordering/build/new-generation \
+  --ledger experiments/class-ordering/build/new-model-requests.json
+
+python3.11 Agent/code_perturbation.py --stage review \
+  --generation experiments/class-ordering/build/new-generation \
+  --output experiments/class-ordering/build/new-review \
+  --ledger experiments/class-ordering/build/new-model-requests.json
+```
+
+These examples expect a local server on port 18081; `--endpoint` overrides it. The runner preserves exact requests, actual templated token counts, model metadata, raw responses (including truncated output), parsed results, source bytes and runner snapshots. It extracts exactly two named files without formatting or repairs. A review rejects changed source and requires a row for every guarantee; response validation does not establish that those judgments are correct. Calls 3 and 4 use the same model. The single-process experiment ledger counts the prior Call 2 plus every new inference attempt against ten requests; it is not a concurrent multi-process scheduler or a ledger for unrelated historical runs.
+
+After reviewing the actual files, run the independent controls with the candidate:
+
+```sh
+python3.11 experiments/class-ordering/run.py \
+  --java-home /misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 \
+  --asm /misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar \
+  --generation experiments/class-ordering/build/new-generation \
+  --code-review experiments/class-ordering/build/new-review/result.json \
+  --output experiments/class-ordering/build/new-generated-execution
+```
+
+The generated-source route copies only independent controls from the fixture and uses the unchanged Qwen helper/transformer. It never falls back to reference code. Without `--generation`, the runner retains its reference mode. `--compile-only` permits diagnostic compilation without running the transformer or a patched JVM, including when a review rejects the candidate. Full generated execution requires an accepting Call 4 receipt bound to that exact generation, plus external source inspection; model acceptance alone is not validation. All work occurs in new output directories. Compiler/runtime failures and any repair remain separate recorded outcomes.
+
+An incomplete response remains a failed generation. Call 4 can review its preserved partial files without making it executable. One repair request may use that original output and the recorded review as feedback; it must return both complete files in a new directory. The ledger blocks a second repair. Successful extraction of a repaired candidate does not erase the first failure.
 
 ## Budgets and verification
 

@@ -1,0 +1,21 @@
+{
+  "scope": "Execution of unchanged compiled transformer in a fresh directory; no patched JVM or reference transformer.",
+  "generation_sha256": "f9628f4071db2707ebd072ac95688279f4cdb1929091ccc0a99aef6f4ea9b0d6",
+  "source_sha256": {
+    "java/lang/ClassOrderingWitness.java": "acb727004b5f190c82076b46f3ada0f800ca7b08516fedf5d768f65a31f31141",
+    "Transform.java": "aa81a2a44d462f41dca68fe7b9093d04bf62489bda2b9a9a37f03266184cd523"
+  },
+  "compiled_transform_sha256": "3ad77ed9b2f83ded1a20b3743136b25a44688261afdced6e7566b5739b594ff5",
+  "compilation_receipt_sha256": "e3ace1cc99aa0f9651d43e4ab4a074a0a856aeef03ca77f5095c6c4651398b77",
+  "argv": [
+    "/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10/bin/java",
+    "-cp",
+    "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-compilation/tools:/misc/scratch/hkp423/testing-tools/maven-repository/org/ow2/asm/asm/9.9/asm-9.9.jar",
+    "Transform",
+    "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-transform-diagnostics/patched"
+  ],
+  "cwd": "/misc/scratch/hkp423/software-testing-final-project/experiments/class-ordering/build/qwen-1/repair-transform-diagnostics",
+  "exit_code": 1,
+  "observed_missing_input_file": true,
+  "patched_class_created": false
+}

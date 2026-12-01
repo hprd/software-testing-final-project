@@ -1,0 +1,20 @@
+{
+  "stage": "code_review",
+  "status": "code_review_requires_external_validation",
+  "protocol": "class-code-generation-review-3",
+  "model": "local-coder",
+  "runner_sha256": "68ce15a11c7c8eb91a522d9063f0007945a31c631b2b6a60d42b0d271ae3ac8f",
+  "input_sha256": "a956f7c7cdf04442ca2c19bd886c24379df036be991e62a5b6449a61814d2da1",
+  "input_artifacts": {
+    "generation": "f9628f4071db2707ebd072ac95688279f4cdb1929091ccc0a99aef6f4ea9b0d6",
+    "generation_input": "3a62e28250d8d8cecb6be2b596c5edd6c9949c1b5ef137f8975a3f5272b41b16"
+  },
+  "prior_assessment_sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+  "reference_source_supplied": false,
+  "started_utc": "2026-12-01T01:13:27.698772+00:00",
+  "model_requests": 1,
+  "semantic_validation": "not_established",
+  "prompt_tokens": 9114,
+  "max_output_tokens": 3000,
+  "decision": "accept_for_execution"
+}

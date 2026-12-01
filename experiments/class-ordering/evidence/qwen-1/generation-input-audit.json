@@ -1,0 +1,12 @@
+{
+  "reference_files_supplied": false,
+  "control_sources_supplied": false,
+  "candidate_interface_specification_supplied": true,
+  "reviewed_manual_requirements_supplied": true,
+  "guarantee_count": 18,
+  "documentation_units": 41,
+  "original_implementation_excerpts": 10,
+  "input_sha256": "2436acf09af40507fe7f8cd370f55ce27445fde8c22dd18ca7b74ee4f1be7fcd",
+  "method": "Runner reads only the four explicitly pinned documentation/classification/implementation/assessment artifacts. Actual original-source excerpt IDs/symbols are retained in input.json.",
+  "scope": "Constrained code synthesis for one reviewed reversal design, not autonomous variation discovery or an unassisted model comparison."
+}

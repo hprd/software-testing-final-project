@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 import hashlib
 from prepare_context import BACKEND, digest, write, validate_excerpts
-from analyze_api import load_documentation, validate_classification
+from analyze_api import load_documentation, load_candidate
 
 
 def verify_sources(preparation, manifest, config):
@@ -39,16 +39,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--preparation',required=True,type=Path);p.add_argument('--classification',required=True,type=Path)
     p.add_argument('--java-home',required=True,type=Path);p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--reviewed-input',action='store_true',help='Explicit assisted-development input; retain all evidence gates')
     p.add_argument('--api-id');p.add_argument('--max-depth',type=int,default=2);p.add_argument('--max-nodes',type=int,default=24);p.add_argument('--max-chars',type=int,default=80000)
     a=p.parse_args();prep=a.preparation.resolve();manifest=json.loads((prep/'manifest.json').read_text())
     if manifest.get('status')!='preparation_complete' or manifest['settings'].get('stage')!='documentation':raise ValueError('Completed documentation preparation required')
-    result=json.loads(a.classification.read_text())
-    if result.get('status')!='classification_proposal_requires_review':raise ValueError('No structurally valid classification')
     choices=[b for b in manifest['bundles'] if a.api_id is None or Path(b['bundle']).stem==a.api_id]
     if len(choices)!=1:raise ValueError('Select exactly one API with --api-id')
     document=prep/choices[0]['bundle'];bundle=load_documentation(document)
-    if result['documentation_sha256']!=digest(document):raise ValueError('Classification/documentation mismatch')
-    validate_classification(result['parsed'],bundle)
+    result=load_candidate(a.classification,document,bundle,a.reviewed_input)
     if result['parsed']['status']!='alternatives_found':raise ValueError('No candidate; implementation gathering skipped')
     config=json.loads((prep/(bundle['api']['id']+'.request.json')).read_text())
     verify_sources(prep,manifest,config)
@@ -69,6 +67,7 @@ def main():
                             'backend_sources':{x.name:digest(x) for x in (BACKEND/'src/main/java').glob('*.java')},
                             'scope':'Research expansion after provisional classification; not external contract approval'}
     expanded['required_guarantees']=result['parsed']['facts']
+    if a.reviewed_input: expanded['provenance']['candidate_origin']='reviewed_development_input'
     write(a.output/'implementation.json',expanded)
     write(a.output/'manifest.json',{'status':'implementation_context_prepared','api':bundle['api'],'classification_sha256':digest(a.classification),
                                   'documentation_sha256':digest(document),'implementation_sha256':digest(a.output/'implementation.json'),

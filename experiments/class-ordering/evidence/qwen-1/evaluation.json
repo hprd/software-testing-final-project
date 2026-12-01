@@ -1,0 +1,104 @@
+{
+  "overall_outcome": "full_qwen_perturbation_failed_after_single_repair",
+  "implementation_attribution": "Both repaired Java files are unchanged local Qwen output; reference patch remains separate.",
+  "reference_source_supplied": false,
+  "control_source_supplied": false,
+  "assistant_edits_to_qwen_java": 0,
+  "new_model_requests": 4,
+  "prior_call_2_requests": 1,
+  "repair_attempts": 1,
+  "calls": [
+    {
+      "stage": "generation",
+      "protocol": "class-code-generation-review-1",
+      "status": "error",
+      "decision": null,
+      "usage": {
+        "completion_tokens": 474,
+        "prompt_tokens": 7596,
+        "total_tokens": 8070,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "seconds": 225.037,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "review-initial",
+      "protocol": "class-code-generation-review-2",
+      "status": "error",
+      "decision": null,
+      "usage": {
+        "completion_tokens": 1202,
+        "prompt_tokens": 7893,
+        "total_tokens": 9095,
+        "prompt_tokens_details": {
+          "cached_tokens": 103
+        }
+      },
+      "seconds": 364.066,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "repair",
+      "protocol": "class-code-generation-review-3",
+      "status": "generated_requires_review",
+      "decision": null,
+      "usage": {
+        "completion_tokens": 863,
+        "prompt_tokens": 9138,
+        "total_tokens": 10001,
+        "prompt_tokens_details": {
+          "cached_tokens": 7548
+        }
+      },
+      "seconds": 208.548,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "review-repair",
+      "protocol": "class-code-generation-review-3",
+      "status": "code_review_requires_external_validation",
+      "decision": "accept_for_execution",
+      "usage": {
+        "completion_tokens": 1341,
+        "prompt_tokens": 9114,
+        "total_tokens": 10455,
+        "prompt_tokens_details": {
+          "cached_tokens": 3189
+        }
+      },
+      "seconds": 386.168,
+      "finish_reason": "stop"
+    }
+  ],
+  "first_attempt": {
+    "outcome": "incomplete_and_scope_defect",
+    "files": 1,
+    "helper_compilation": "passed",
+    "scope_boundary_control": "failed",
+    "review_false_acceptance": true,
+    "review_validation": "failed_17_of_18_rows"
+  },
+  "repaired_attempt": {
+    "files": 2,
+    "source_compilation": "passed",
+    "helper_direct_controls": "passed",
+    "review_decision": "accept_for_execution",
+    "review_structural_validation": "passed_18_of_18_rows",
+    "review_false_acceptance": true,
+    "transformer": "failed_NoSuchFileException",
+    "normal_harness_status": "inconclusive",
+    "patched_jvm_executed": false,
+    "complete_generated_perturbation": false,
+    "client_dependency": "inconclusive",
+    "nondex_integration": false
+  },
+  "protocol_changes": [
+    "Repair output shape explicitly lists both filenames; initial instructions already required both.",
+    "Review inputs/shape explicitly enumerate 18 guarantee numbers after initial count failure.",
+    "Final review omits previous repair feedback and old critic verdict."
+  ],
+  "next_recommendation": "Deterministic reviewed instrumentation plus separately evaluated Qwen helper synthesis."
+}

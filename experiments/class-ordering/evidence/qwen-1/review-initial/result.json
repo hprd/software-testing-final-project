@@ -1,0 +1,20 @@
+{
+  "stage": "code_review",
+  "status": "error",
+  "protocol": "class-code-generation-review-2",
+  "model": "local-coder",
+  "runner_sha256": "cd92c4106b2db2f9a9f8316152e00b894c6611305fc9a957af404803ddb75136",
+  "input_sha256": "184d2136e11430b5a2af69f942edda9c5399f6e05369d058589b1b5b3c16cde6",
+  "input_artifacts": {
+    "generation": "c443245141fd1df4489398902be8138cee89efc8554a3dae0948e3e68068b612",
+    "generation_input": "2436acf09af40507fe7f8cd370f55ce27445fde8c22dd18ca7b74ee4f1be7fcd"
+  },
+  "prior_assessment_sha256": "84b918588613e58618832b7a3f241ae0e42907e82def5d6d0754d21392c858bb",
+  "reference_source_supplied": false,
+  "started_utc": "2026-12-01T00:53:11.423534+00:00",
+  "model_requests": 1,
+  "semantic_validation": "not_established",
+  "prompt_tokens": 7893,
+  "max_output_tokens": 3000,
+  "error": "Every guarantee needs a review row"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "implementation_context_prepared",
+  "api": {
+    "id": "4e63fb7351743955ccbc",
+    "owner": "java.lang.Class",
+    "signature": "getDeclaredMethods()",
+    "kind": "method_invocation",
+    "method_name": "getDeclaredMethods",
+    "parameter_types": []
+  },
+  "classification_sha256": "3cf2b0214b79ac995bf1cd68ceaafcbc61cf58f30db7b41dc2e490c36fc96bc0",
+  "documentation_sha256": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5",
+  "implementation_sha256": "ecbfbc4237b101716ca483fa519e6518cbd469f4ad6cc79f86bf65e8cd0a9a59",
+  "implementation_excerpts": 10,
+  "gaps": 27,
+  "llm_requests": 0
+}

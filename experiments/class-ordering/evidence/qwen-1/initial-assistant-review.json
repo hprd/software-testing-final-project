@@ -1,0 +1,14 @@
+{
+  "first_attempt": "incomplete_and_scope_defect",
+  "model_source_edited": false,
+  "full_candidate_generated": false,
+  "helper_compilation": "passed",
+  "runtime_observation": "Unchanged helper fails exact package-prefix boundary direct control.",
+  "findings": [
+    "Transform.java omitted; no API interception code exists in this answer.",
+    "Helper checks startsWith(\"orderfixture\") rather than startsWith(\"orderfixture.\").",
+    "Answer claims interception and complete guarantee preservation without supplying a transformer.",
+    "Explanation attributes newly generated helper to original API excerpt ID; that excerpt contains the original API body, not this helper."
+  ],
+  "repair_protocol_change": "Output example now explicitly lists both required filenames. Instructions still require the same two files; original failure and original request retained."
+}

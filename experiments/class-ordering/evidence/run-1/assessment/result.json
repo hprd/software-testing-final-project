@@ -1,0 +1,47 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-10-contract-coverage",
+  "status": "implementation_assessment_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "9e90d46a7ef6eecb0e1a57049561f06a223602b2bf3c20e980e31795d8d904f5",
+  "started_utc": "2026-12-01T00:26:04.454501+00:00",
+  "runner_sha256": "c60cf9adafa5efdc53cbeebeca4ea70daa153d71160ac2c72c1a1e2e85ba278e",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "5a37744775eba05b08ca8f5222e0f027ce10aa262a1990191422530db63839ff",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "ecbfbc4237b101716ca483fa519e6518cbd469f4ad6cc79f86bf65e8cd0a9a59",
+  "classification_sha256": "3cf2b0214b79ac995bf1cd68ceaafcbc61cf58f30db7b41dc2e490c36fc96bc0",
+  "candidate_origin": "reviewed_development_input",
+  "prompt_tokens": 11330,
+  "max_output_tokens": 2400,
+  "model_requests": 1,
+  "parsed": {
+    "reviews": [
+      {
+        "alternative_number": 1,
+        "decision": "eligible_for_external_review",
+        "reason": "The alternative behavior of reversing the order of elements in the returned array is permitted by doc1.p6, which explicitly states that the elements are not sorted and not in any particular order. This change preserves all required contents and guarantees while only altering the sequence of Method objects.",
+        "change_point": "After the original getDeclaredMethods() invocation completes successfully, the returned array can be reversed to produce [beta, alpha] instead of [alpha, beta].",
+        "conditions": [
+          "The original getDeclaredMethods() call must succeed and return an array with at least two distinct Method objects.",
+          "The reversal operation must only affect the order of elements in the caller-owned result array; empty or singleton results remain unchanged.",
+          "All Method objects in the original array must be preserved exactly once in the reversed array."
+        ],
+        "tests": [
+          "Verify that a class with multiple declared methods returns an array containing all those methods, regardless of order.",
+          "Confirm that reversing the array does not alter the identity or properties of any Method object within it.",
+          "Ensure that classes without declared methods still return empty arrays after reversal (no-op).",
+          "Validate that classes with only one declared method return the same single element in a potentially different position (but still valid).",
+          "Check that security exceptions are preserved under both original and reversed array scenarios."
+        ]
+      }
+    ],
+    "missing_information": [
+      "Documentation linkage is bounded rather than complete. Review the exact Java return/copy path and caller-sensitive security checks before implementing the hook; native bodies remain outside this experiment.",
+      "SecurityManager#checkPermission: Missing/ambiguous documentation reference; relevance requires review",
+      "RuntimePermission: Resolved reference not expanded"
+    ]
+  },
+  "schema_and_evidence_checks": "passed"
+}

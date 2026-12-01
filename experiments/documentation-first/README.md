@@ -2,7 +2,7 @@
 
 This experiment exercises separate documentation collection and first-call classification on `Class.getDeclaredMethods()`, an API already supported by NonDex. It is a reconstruction control, not a new API discovery or integration. Existing-support filtering was explicitly disabled; see [authoritative coverage](../../NonDex.wiki/SUPPORTED-APIS.md).
 
-Five live attempts are preserved. The latest uses plain-text selected contracts and explicit distinct-behavior instructions. It identifies ordering freedom and passes JSON/quotation checks, but still overlaps ordering proposals and omits supplied constraints. Its [full transcript](TRANSCRIPT-5.md) is saved separately from prior attempts. No live implementation assessment or generated perturbation followed.
+Five live attempts are preserved. The latest uses plain-text selected contracts and explicit distinct-behavior instructions. It identifies ordering freedom and passes JSON/quotation checks, but still overlaps ordering proposals and omits supplied constraints. Its [full transcript](TRANSCRIPT-5.md) is saved separately from prior attempts. Those uncorrected attempts did not proceed to implementation. The later [Class working milestone](../class-ordering/RESULTS.md) preserves the original answer, records explicit assistant corrections, runs a live implementation assessment and checks an assistant-authored standalone patch.
 
 Read [RESULTS.md](RESULTS.md) for observed outcomes and [context-preparation instructions](../../Agent/CONTEXT-PREPARATION.md) for current commands. The new standalone stages do not replace the legacy coordinator.
 

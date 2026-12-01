@@ -1,0 +1,17 @@
+{
+  "tests": [
+    {
+      "command": "python3.11 Agent/tests/test_code_perturbation.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.11 Agent/tests/test_generated_execution.py",
+      "exit_code": 0
+    }
+  ],
+  "reference_boundary_suite": "passed; receipt in reference-boundary-control/result.json",
+  "generated_normal_harness": "failed at transformation as recorded; not counted as a passing test",
+  "model_tests_are_mocked": true,
+  "compiler_and_runtime_diagnostics_are_real": true,
+  "full_generated_patch_validation": false
+}

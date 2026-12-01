@@ -10,6 +10,71 @@ Finding additional flaky tests is an important outcome. The main research contri
 
 This document describes the project design and general roadmap. Read [HANDOFF.md](HANDOFF.md) for current status, limitations, directory meanings, and reproduction instructions. The current milestone has established manual ordering witnesses and exercised the existing inventory/documentation/LLM pipeline on a known test. Reliable classification, generated perturbations, and integration remain unfinished; the handoff and [experiment index](experiments/README.md) record the outcomes and evidence.
 
+## Immediate working milestone
+
+**Priority set November 30, 2026: get one small perturbation working with the current tools before expanding the architecture.** Keep Qwen, llama.cpp, javac and JavaParser. Use one API, one behavior, one pinned JDK and one executable fixture. Model comparisons, collector replacements and a general agent can follow once this route works.
+
+Use `Class.getDeclaredMethods()` array ordering as the first reconstruction target because its documentation, fixture and extraction infrastructure are already available. This reconstructs existing support; it does not add new NonDex coverage. Consult [the authoritative coverage document](NonDex.wiki/SUPPORTED-APIS.md) before selecting a subsequent uncovered API.
+
+### Model calls and execution
+
+1. **Call 1 extracts guarantees and proposes variations.** Input is applicable documentation; output is promises/conditions, proposed observable alternatives and missing information.
+2. **Call 2 assesses implementation feasibility.** Input adds a selected proposal, the complete guarantees and actual implementation context. Output identifies a possible change point, guards, tests and missing context, with a provisional reject/needs-context/eligible-for-review decision. Eligibility does not establish legality.
+3. **Call 3 generates perturbation code.** Input contains the reviewed design, guarantees, original documentation/source and required helper/instrumentation interfaces. Output is candidate code, not an executed change. The coding-assistant-authored Class patch is a reference implementation and must be withheld from this generation input to measure Qwen's contribution.
+4. **Call 4 reviews generated code.** The planned reviewer checks the actual candidate against its requirements and source context. A model review remains provisional.
+
+Compilation, contract controls, patched test execution and baseline rechecks are program/tool stages after generation and review. They perform and evaluate the perturbation. The Class reconstruction uses explicit assistant corrections before Call 2. Its [reference implementation evidence](experiments/class-ordering/RESULTS.md) and [Qwen generation/review evaluation](experiments/class-ordering/QWEN-RESULTS.md) remain separate. A failed generation or an invalid repair is an evaluation outcome; it must not be replaced with reference code and reported as model success.
+
+### Shortest path to an executable result
+
+1. **Fix the scope and contract.** Select only the ordering alternative. Review the pinned method/type documentation and existing Class guarantee reference, including contents, exclusions, empty results and applicable security exceptions. Keep the original model output unchanged. Store any consolidated proposal or corrected guarantees separately, with the corrections and reviewer identified. A manually completed contract is an explicit assisted-development input, not evidence of automatic discovery.
+2. **Exercise implementation expansion and Call 2.** Supply the original proposal and original documentation, plus any separately attributed reviewed corrections and the complete guarantee record. Use the existing [documentation-first commands](Agent/CONTEXT-PREPARATION.md). If the first-pass coverage gate rejects the model answer, preserve that rejection; use a clearly identified reviewed input through an explicit development route rather than silently making the old answer pass. Add only the interface support needed to represent that input. Native boundaries remain explicit; resolve a gap only if it affects the proposed interception or its guarantees.
+3. **Implement one small perturbation.** Prefer a reviewed array-permutation helper and a narrow hook after successful execution of the original method. Let the model fill a constrained helper/adapter shape where useful. Preserve the original invocation and caller/security context, exception path, method contents and multiplicities. Inspect copying and caches so reordering does not mutate shared internal state. A fixed reversal is enough for the first standalone witness; seeded exploration belongs in the integration step.
+4. **Run meaningful controls.** Check ordinary classes, classes with no declared methods, arrays, primitives and `void`; compare method identities/signatures and multiplicities, check exclusions and exercise applicable access-denial conditions on the pinned JDK. Confirm that the hook actually executes, leaves unsuccessful calls alone and can produce a different order for a multi-method fixture. A sorted or membership-based consumer should still pass. A deliberately order-dependent consumer may fail under the alternate order; label that fixture as constructed rather than a newly discovered subject bug.
+5. **Package the demonstration, then integrate.** Provide one command and saved evidence for baseline, perturbation controls, the expected order-dependent failure and an unperturbed recheck. This is a working standalone milestone. Subsequently connect the helper to a staged NonDex build, use its seeded choices, verify activation and rerun relevant regressions. Record reconstruction separately from new support.
+
+The first deliverable is an executable patch with scoped contract checks and reproducible results. Record model requests, failures, manual corrections and remaining gaps. Passing those controls supports the stated scope; it does not prove compliance for every context.
+
+### Work to defer
+
+Do not make a new model, an extra security-extraction call, a new parser, whole-JDK call graphs, native-source traversal, autonomous source discovery or a general agent framework prerequisites for this milestone. Revisit one when a concrete failure blocks the small demonstration. In particular, broad prompt tuning should not repeatedly delay the first implementation attempt: preserve classification failures and complete the necessary contract review explicitly.
+
+## Pipeline assessment and alternatives
+
+The documentation-first split is useful: documentation establishes permitted behavior, while implementation context identifies a feasible change point. Keep those responsibilities separate. The current second-call prompt performs implementation assessment and explicitly requests no code; code generation and review are subsequent stages. See [analyze_api.py](Agent/analyze_api.py) and [the stage boundaries](Agent/CONTEXT-PREPARATION.md).
+
+The [recorded reconstruction attempts](experiments/documentation-first/RESULTS.md) show that recognizing ordering freedom does not ensure complete guarantees or distinct proposals. Earlier [reliability experiments](Agent/evaluation/ITERATION-LOG.md) also show that multiple roles using the same model can share errors. Quotation matching and passage accounting check evidence handling, but cannot establish correct interpretation. Treat security as part of the full contract alongside exceptions, state, aliasing, laziness, resources and relationships across calls. Two independently legal implementation choices do not necessarily permit switching between them on every invocation.
+
+### Model selection and task allocation
+
+Keep the installed Qwen3-Coder-30B-A3B-Instruct Q4_K_M configuration as a reproducible baseline. Its local runtime uses CPU inference and a configured 16K context; see [model provenance and runtime](local-llm/README.md). The publisher supplies [tool-calling examples](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct), but tool support does not demonstrate contract-analysis reliability.
+
+After the executable milestone, compare the current combined extraction/proposal request with separate extraction and proposal requests and a stronger reasoning-oriented model using identical evidence. A separate security/guarantee pass is an optional experiment, not a default prerequisite. The current evidence does not isolate model capability, quantization, prompt design or context selection as the cause of failures.
+
+Use independently reviewed positive, negative and conditional cases, with development cases separate from held-out cases. Compare missed guarantees, invalid or repeated alternatives, abstentions, manual correction effort, latency and cost. Measure discovery separately from judging a supplied proposal. For generated patches, also measure build success, contract-control results, actual hook activation and subject-test outcomes. Different-model agreement remains a judgment rather than verification.
+
+### Tools that can replace or strengthen individual stages
+
+| Stage | Tool or approach | Suggested use and boundary |
+| --- | --- | --- |
+| Documentation parsing and references | JDK [DocTrees](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/DocTrees.html) and [Javadoc/Doclet facilities](https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html) | Evaluate structured comments and symbol links if custom Javadoc handling becomes a blocker. Applicable inherited contracts and interpretation still need explicit handling. Use facilities compatible with the analyzed JDK. |
+| Dependency source retrieval | Maven [dependency:sources](https://maven.apache.org/plugins/maven-dependency-plugin/sources-mojo.html) | Retrieve available sources for resolved dependency versions; verify their identity and report missing artifacts. |
+| Source extraction and transformation | JavaParser or [Spoon](https://spoon.gforge.inria.fr/) | Retain JavaParser initially. The [local comparison](experiments/source-context-comparison/RESULTS.md) found both viable on its inspected targets; changing libraries does not by itself solve relevance or runtime dispatch. |
+| Possible implementation targets | [SootUp call graphs](https://soot-oss.github.io/SootUp/latest/callgraph-cha-rta/) | Consider class-hierarchy or rapid-type analysis when virtual dispatch blocks collection. Call graphs do not establish complete runtime paths or native behavior. |
+| Some prose-to-contract translation | [Toradocu](https://github.com/albertogoffi/toradocu) and [Jdoctor](https://homes.cs.washington.edu/~mernst/pubs/comments-specs-issta2018.pdf) | Evaluate as non-LLM baselines for supported Javadoc statements and executable specifications. They do not solve arbitrary specification-freedom discovery. |
+| Explicit contract verification | [OpenJML](https://www.openjml.org/) | Consider verification of a small helper against a reviewed JML contract. Correctly formalizing the API requirements remains a separate obligation. |
+| Perturbation generation | Reviewed templates | Start with array permutations. Generate ordinary code mechanically once applicability is established; later families need their own guards and controls. |
+
+For ordering, preserve element multiplicities rather than checking only set equality. Materialized arrays are a useful initial family because buffering an enumeration or stream can change laziness, timing, side effects and resource behavior. The [source-context comparison](experiments/source-context-comparison/RESULTS.md) illustrates why direct call traversal also misses behavior invoked later on returned objects.
+
+### A bounded agent after the first demonstration
+
+An agent would add a feedback loop around the model: request exact documentation or source, draft a constrained patch, compile it, inspect failed controls and revise. It would improve access to evidence and execution feedback; role names alone do not add that capability.
+
+Expose narrow tools for exact-symbol documentation, inherited requirements, methods/initializers/overrides, isolated patch application, compilation and selected controls. The existing Python runner can host the loop. [Qwen Code](https://github.com/QwenLM/qwen-code) is an alternative coding-agent harness to evaluate; compatibility with the pinned local server must be tested. A framework change is optional.
+
+Apply the existing [request budget](#6-control-request-counts-and-retries): at most two context-expansion rounds and one implementation-repair attempt within ten total requests per API run. Save retrieved evidence and invalidate dependent conclusions after changes. Leave unresolved applicability inconclusive. Independently reviewed constraints and executable controls remain necessary even when an agent can retrieve more context.
+
 ## Terminology
 
 - **Underdetermined specification / specification-permitted variability:** the contract allows multiple observable behaviors. An implementation can behave repeatably while still leaving other implementations free to behave differently. An unspecified iteration order is an example; random behavior is not required.

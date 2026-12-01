@@ -1,0 +1,27 @@
+{
+  "scope": "Observed checks from this milestone; no independent human contract validation",
+  "tests": [
+    {
+      "command": "python3.11 Agent/tests/test_analyze_api.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.11 Agent/tests/test_contract_coverage.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.11 Agent/tests/test_reviewed_input.py",
+      "exit_code": 0
+    },
+    {
+      "command": "CONTEXT_TEST_JAVA_HOME=/misc/scratch/hkp423/testing-tools/source-context-comparison/jdk-11.0.33+10 CONTEXT_TEST_MAVEN=/misc/scratch/hkp423/testing-tools/apache-maven-3.9.9/bin/mvn CONTEXT_TEST_MAVEN_REPO=/misc/scratch/hkp423/testing-tools/maven-repository python3.11 Agent/tests/test_documentation.py",
+      "exit_code": 0
+    }
+  ],
+  "python_syntax": "passed",
+  "execution_status": "confirmed_scoped_order_dependency",
+  "live_assessment_status": "implementation_assessment_requires_review",
+  "local_model_requests_this_milestone": 1,
+  "retention": "Selected text/log/JSON evidence retained; generated binaries/extracted JDK tree are reproducible and hashed in original receipts.",
+  "new_document_local_links": 20
+}
