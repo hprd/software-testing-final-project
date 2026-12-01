@@ -1,0 +1,59 @@
+{
+  "passages": [
+    {
+      "source": "doc1.p1",
+      "reason": "This passage describes the behavior and usage of the keys() method, including what happens if the hashtable is modified during enumeration. It explains the contract but does not state a guarantee or permission about specific outcomes.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc1.p2",
+      "reason": "This passage explicitly states what the method returns, which is an enumeration of the keys in the hashtable. This is a clear guarantee about the return value.",
+      "kind": "promise",
+      "facts": [
+        {
+          "kind": "guarantee",
+          "promise": "an enumeration of the keys in this hashtable",
+          "conditions": "when the method keys() is called",
+          "quote": "@return  an enumeration of the keys in this hashtable."
+        }
+      ]
+    },
+    {
+      "source": "doc2",
+      "reason": "This passage provides general information about the Hashtable class, including its implementation details and performance characteristics. It does not make specific guarantees or permissions about the keys() method's behavior.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc3",
+      "reason": "This passage shows an example of how to retrieve values from a Hashtable using get(). It is illustrative and does not make any guarantees or permissions about the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc4",
+      "reason": "This passage discusses the fail-fast behavior of iterators and enumerations in Hashtable. It explains that enumerations returned by keys() are not fail-fast, which is a background detail about how the enumeration behaves under modification.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc5",
+      "reason": "This passage discusses the limitations of fail-fast behavior and states that it cannot be guaranteed in the presence of unsynchronized concurrent modification. It is background information about iterator behavior, not directly related to keys().",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc6",
+      "reason": "This passage discusses the evolution of Hashtable and its synchronization characteristics. It provides context about the class but does not make specific guarantees or permissions about the keys() method.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc7",
+      "reason": "This passage is a generic type parameter declaration for the Map interface and does not provide any information about the behavior of the keys() method.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

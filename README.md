@@ -7,6 +7,7 @@ This project explores using LLMs to automate adding Java API perturbation suppor
 - [Immediate working milestone](PROJECT_OVERVIEW.md#immediate-working-milestone): shortest path to a working perturbation, with [pipeline suggestions and tool alternatives](PROJECT_OVERVIEW.md#pipeline-assessment-and-alternatives).
 - [HANDOFF.md](HANDOFF.md): current progress, latest work, limitations, directory guide, next steps, and reproduction details.
 - [Agent/README.md](Agent/README.md): commands for the research prototype.
+- [TACC-SETUP.md](TACC-SETUP.md): running on a TACC GPU node, plus the current next steps.
 - [NonDex API support](NonDex.wiki/SUPPORTED-APIS.md): audited coverage of the pinned tool.
 
 ## Clone the project

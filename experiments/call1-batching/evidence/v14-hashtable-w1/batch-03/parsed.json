@@ -1,0 +1,126 @@
+{
+  "facts": [
+    {
+      "kind": "permission",
+      "promise": "The returned object implements the Enumeration interface",
+      "conditions": "When Hashtable.keys() is called",
+      "source": "doc9.p4",
+      "quote": "@see     java.util.Enumeration"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Every key in the hashtable is associated with at most one value",
+      "conditions": "When Hashtable is used as a Dictionary",
+      "source": "doc10",
+      "quote": "Every key and every value is an object. In any one Dictionary object, every key is associated with at most one value."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The equals method should be used by implementations to decide if two keys are the same",
+      "conditions": "When Hashtable is used as a Dictionary",
+      "source": "doc11",
+      "quote": "As a rule, the equals method should be used by implementations of this class to decide if two keys are the same."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "Whether the returned Enumeration is modifiable or not",
+      "conditions": "When Hashtable.keys() is called",
+      "source": "doc12",
+      "quote": "NOTE: This class is obsolete.  New implementations should implement the Map interface, rather than extending this class."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "Successive calls to nextElement return successive elements of the series",
+      "conditions": "When using the Enumeration returned by Hashtable.keys()",
+      "source": "doc13",
+      "quote": "Successive calls to the nextElement method return successive elements of the series."
+    },
+    {
+      "kind": "permission",
+      "promise": "The order of keys in the enumeration is unspecified",
+      "conditions": "When Hashtable.keys() is called",
+      "source": "doc14",
+      "quote": "For example, to print all elements of a Vector<E> v:\n\n  for (Enumeration<E> e = v.elements(); e.hasMoreElements();)\n      System.out.println(e.nextElement());"
+    },
+    {
+      "kind": "guarantee",
+      "promise": "The Enumeration can be used to enumerate through the keys of a hashtable",
+      "conditions": "When using the Enumeration returned by Hashtable.keys()",
+      "source": "doc15",
+      "quote": "Methods are provided to enumerate through the elements of a vector, the keys of a hashtable, and the values in a hashtable."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "Whether the Enumeration returned by Hashtable.keys() supports the remove operation",
+      "conditions": "When using the Enumeration returned by Hashtable.keys()",
+      "source": "doc16",
+      "quote": "The functionality of this interface is duplicated by the Iterator interface.  In addition, Iterator adds an optional remove operation, and has shorter method names."
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc9.p4",
+      "kind": "background",
+      "facts": [
+        1
+      ],
+      "reason": "This passage refers to the Enumeration interface which is related to the return type of Hashtable.keys() but does not directly specify a behavior or requirement for the method itself"
+    },
+    {
+      "source": "doc10",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "This passage guarantees that every key in any Dictionary object is associated with at most one value, which is relevant to the contract of Hashtable.keys()"
+    },
+    {
+      "source": "doc11",
+      "kind": "promise",
+      "facts": [
+        3
+      ],
+      "reason": "This passage guarantees that implementations should use equals method to determine if two keys are the same, which is a requirement for the behavior of Hashtable.keys()"
+    },
+    {
+      "source": "doc12",
+      "kind": "background",
+      "facts": [
+        4
+      ],
+      "reason": "This passage notes that Dictionary is obsolete but does not specify any guarantee or permission about the behavior of Hashtable.keys()"
+    },
+    {
+      "source": "doc13",
+      "kind": "promise",
+      "facts": [
+        5
+      ],
+      "reason": "This passage guarantees how Enumeration works, which directly affects the behavior of the returned object from Hashtable.keys()"
+    },
+    {
+      "source": "doc14",
+      "kind": "permission",
+      "facts": [
+        6
+      ],
+      "reason": "This passage shows an example using Enumeration but does not specify order, implying it's unspecified"
+    },
+    {
+      "source": "doc15",
+      "kind": "promise",
+      "facts": [
+        7
+      ],
+      "reason": "This passage guarantees that the Enumeration can be used to enumerate keys of a hashtable, which is directly relevant to Hashtable.keys()"
+    },
+    {
+      "source": "doc16",
+      "kind": "background",
+      "facts": [
+        8
+      ],
+      "reason": "This passage discusses Iterator vs Enumeration but does not specify behavior for the remove operation in Enumeration returned by Hashtable.keys()"
+    }
+  ]
+}

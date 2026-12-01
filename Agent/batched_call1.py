@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Batched Call 1 (prompt v14): per-batch fact extraction, then one proposal request.
+"""Batched Call 1 (prompt v15): per-batch fact extraction, then one proposal request.
 
 The single-request Call 1 in analyze_api.py (v13) asks one response to extract every
 fact, account for every passage and propose alternatives. This variant splits that:
 
+0. Deterministic pre-accounting: passages that are only a navigation/version tag
+   (@see, @since, @author, @version, @serial*) are recorded as background with a
+   stated reason and are not sent to the model.
 1. Batch requests: each gets the exact target method's own contract passages as
-   read-only context, plus a batch of passages (default 8) to account for. It returns
-   facts from its batch and exactly one coverage row per batch passage (JSON schema
-   enforced by the server). Batches are independent and may run concurrently.
-2. Deterministic merge: facts are concatenated and renumbered; coverage fact numbers
-   are remapped.
+   read-only context, plus a batch of passages (default 8). It returns one row per
+   batch passage with that passage's facts nested inside the row. The server-enforced
+   schema makes background/unclear rows carry no facts and promise/permission rows
+   carry at least one, so a row cannot contradict itself and every fact belongs to
+   exactly one passage. Batches are independent and may run concurrently.
+2. Deterministic merge: each fact's source is its row's passage; facts are numbered
+   globally; exact duplicates within one passage (same kind and normalized statement)
+   are merged and recorded. Same-statement facts from different passages are kept,
+   because each is a separate citation, and are counted for review.
 3. Proposal request: all merged facts plus the documentation; it returns status,
    alternatives and missing information only.
 
@@ -31,22 +38,26 @@ import urllib.request
 import analyze_api
 import contract_coverage
 
-VERSION = 'extension-v2-docs-first-14-batched'
+VERSION = 'extension-v2-docs-first-16-batched-contract-tags'
+CONTRACT_TAG = re.compile(r'^\s*@(return|throws|exception)\b')
+NAVIGATION_TAG = re.compile(r'^\s*@(see|since|author|version|serial|serialData|serialField)\b')
 BATCH = '''This request covers ONE BATCH of the API's documentation. "context" holds the target method's own contract for
-understanding only; do not account for or cite it unless its IDs also appear in passage_table.
-For each passage in passage_table, in order, return exactly one coverage row (the output format enforces this), and
-extract facts only from those passages:
-- facts: source-backed statements relevant to what must stay the same or may change about the API's result. Give one
-  atomic statement, kind and precise applicability condition per fact. Use guarantee for required contents,
+understanding only; do not account for it unless its IDs also appear in passage_table.
+Return one row per passage in passage_table, in order (the output format enforces this). In each row:
+- kind: promise if the passage states a requirement on the API's result or behavior; permission if it explicitly
+  allows a choice; background if it explains, gives an example, describes implementation, or refers elsewhere; unclear
+  if you cannot decide.
+- facts: the source-backed statements from THIS passage only. A background or unclear row has an empty facts list
+  (the output format enforces this); a promise or permission row has at least one fact. Most passages are
+  background. An empty facts list is a normal, correct answer: never invent a fact to fill a row, and never turn an
+  example, implementation note or recommendation into a fact.
+- Each fact is one atomic statement with its kind and precise condition. Use guarantee for required contents,
   exclusions, ordering, empty cases, relationships, exceptions and conditions; permission for an explicitly allowed
   choice; no_guarantee for an explicitly unguaranteed property; undefined_condition for documented undefined results;
   unspecified_condition for a documented condition under which behavior is unspecified. A sentence such as
-  "Returns X" or "@return X" states a guarantee, not a permission. Every @throws or @exception clause is a guarantee
-  with its condition. Do not treat an implementation note or example as an API-wide guarantee.
-- coverage: for each batch passage use promise for a requirement, permission for an allowed choice, background for
-  explanatory material, or unclear. In facts, list the numbers (counting from 1 within THIS response) of the facts
-  you extracted from that passage; a fact may only be listed on the row of the passage it cites. A promise row must
-  list at least one fact. Do not label a requirement as background to avoid extracting it.
+  "Returns X" or "@return X" states a guarantee. Every @throws or @exception clause is a guarantee with its condition.
+  Only state what the passage itself says; do not claim an order, mutability or other property is unspecified unless
+  the passage says so.
 Do not propose alternative behaviors in this step.''' + '\n' + analyze_api.QUOTATION_RULES
 PROPOSE = '''The facts below were extracted from the supplied documentation in earlier steps and are numbered from 1.
 Using them and the documentation, decide whether the API allows alternative observable behaviors for the same valid
@@ -63,18 +74,40 @@ fine. One proposal describes one thing that may change; merge entries about the 
 changes for the same valid input and context. Do not contradict a guarantee (for example, a required exception).''' + '\n' + analyze_api.QUOTATION_RULES
 
 
-def fact_schema(ids):
+def nested_fact_schema():
     text = {'type': 'string'}
-    return {'type': 'object', 'additionalProperties': False, 'required': ['kind', 'promise', 'conditions', 'source', 'quote'],
+    return {'type': 'object', 'additionalProperties': False, 'required': ['kind', 'promise', 'conditions', 'quote'],
             'properties': {'kind': {'enum': ['guarantee', 'permission', 'no_guarantee', 'undefined_condition', 'unspecified_condition']},
-                           'promise': text, 'conditions': text, 'source': {'enum': list(ids)}, 'quote': text}}
+                           'promise': text, 'conditions': text, 'quote': text}}
 
 
-def batch_schema(ids):
-    full = analyze_api.classification_schema(ids)
-    return {'type': 'object', 'additionalProperties': False, 'required': ['facts', 'coverage'],
-            'properties': {'facts': {'type': 'array', 'items': fact_schema(ids), 'maxItems': 24},
-                           'coverage': full['properties']['coverage']}}
+def batch_schema(ids, contract_tags=()):
+    """One row per batch passage; a row's facts are nested and must agree with its kind.
+
+    v16: passages that are @return/@throws/@exception clauses state the contract, so their
+    rows may only be promise or permission and must carry at least one fact.
+    """
+    text = {'type': 'string'}
+
+    def row(ident):
+        common = {'source': {'const': ident}, 'reason': text}
+        empty = {'type': 'object', 'additionalProperties': False, 'required': ['source', 'kind', 'facts', 'reason'],
+                 'properties': dict(common, kind={'enum': ['background', 'unclear']}, facts={'type': 'array', 'maxItems': 0})}
+        branches = [] if ident in contract_tags else [empty]
+        return {'anyOf': branches + [
+            {'type': 'object', 'additionalProperties': False, 'required': ['source', 'kind', 'facts', 'reason'],
+             'properties': dict(common, kind={'enum': ['promise', 'permission']},
+                                facts={'type': 'array', 'items': nested_fact_schema(), 'minItems': 1, 'maxItems': 8})}]}
+    return {'type': 'object', 'additionalProperties': False, 'required': ['passages'],
+            'properties': {'passages': {'type': 'array', 'prefixItems': [row(i) for i in ids],
+                                        'minItems': len(ids), 'maxItems': len(ids)}}}
+
+
+BATCH_SHAPE = {'passages': [{'source': 'Passage ID from passage_table', 'kind': 'promise | permission | background | unclear',
+                             'facts': [{'kind': 'guarantee | permission | no_guarantee | undefined_condition | unspecified_condition',
+                                        'promise': 'What the source states', 'conditions': 'When this statement applies',
+                                        'quote': 'Exact supporting text from this passage'}],
+                             'reason': 'What this passage contributes, or why it is background/unclear'}]}
 
 
 def proposal_schema(ids):
@@ -144,15 +177,20 @@ def main():
     base = analyze_api.classification_input(bundle, analyze_api.recorded_java_version(bundle, a.documentation))
     docs = base['documentation']
     ids = [d['id'] for d in docs]
+    pre = {d['id']: {'source': d['id'], 'kind': 'background', 'facts': [],
+                     'reason': 'Navigation/version tag; accounted deterministically (no requirement)'}
+           for d in docs if NAVIGATION_TAG.match(d['text']) and len(d['text'].splitlines()) == 1}
+    model_ids = [i for i in ids if i not in pre]
     target_symbol = bundle['api']['owner'] + '.' + bundle['api']['signature']
     context = [d for d in docs if d['symbol'] == target_symbol]
-    batches = [ids[i:i + a.batch_size] for i in range(0, len(ids), a.batch_size)]
+    batches = [model_ids[i:i + a.batch_size] for i in range(0, len(model_ids), a.batch_size)]
     out = a.output
     out.mkdir(parents=True, exist_ok=False)
     record = {'prompt_version': VERSION, 'status': 'in_progress', 'model': a.model, 'documentation_sha256': analyze_api.sha(a.documentation),
               'runner_sha256': analyze_api.sha(Path(__file__)), 'analyzer_sha256': analyze_api.sha(Path(analyze_api.__file__)),
               'batch_size': a.batch_size, 'batches': len(batches), 'workers': a.workers, 'server_slots': a.server_slots,
-              'passages': len(ids), 'loadavg_start': os.getloadavg(), 'semantic_validation': 'not_established',
+              'passages': len(ids), 'deterministic_background': sorted(pre),
+              'forced_contract_tags': sorted(d['id'] for d in docs if CONTRACT_TAG.match(d['text']) and d['id'] not in pre), 'loadavg_start': os.getloadavg(), 'semantic_validation': 'not_established',
               'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
     analyze_api.write(out / 'result.json', record)
     client = Client(a.endpoint, a.model, a.timeout, a.context_window, out)
@@ -166,18 +204,31 @@ def main():
                        'context': [d for d in context if d['id'] not in batch_ids],
                        'documentation': [d for d in docs if d['id'] in batch_ids], 'passage_table': batch_ids,
                        'guarantee_checklist': contract_coverage.CHECKLIST,
-                       'output_structure': {k: analyze_api.CLASSIFY_SHAPE[k] for k in ('facts', 'coverage')}}
-            return client.call(f'batch-{index + 1:02d}', BATCH, payload, batch_schema(batch_ids), a.batch_max_tokens)
+                       'output_structure': BATCH_SHAPE}
+            tags = [d['id'] for d in payload['documentation'] if CONTRACT_TAG.match(d['text'])]
+            return client.call(f'batch-{index + 1:02d}', BATCH, payload, batch_schema(batch_ids, tags), a.batch_max_tokens)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=a.workers) as pool:
             results = list(pool.map(run_batch, range(len(batches))))
         record['batch_phase_seconds'] = round(time.time() - started, 2)
-        facts, coverage = [], []
-        for part in results:
-            offset = len(facts)
-            facts.extend(part['facts'])
-            for row in part['coverage']:
-                coverage.append(dict(row, facts=[n + offset for n in row['facts'] if isinstance(n, int) and 1 <= n <= len(part['facts'])]))
+        rows = {r['source']: r for part in results for r in part['passages']}
+        rows.update(pre)
+        facts, coverage, merged, seen_text = [], [], [], {}
+        for ident in ids:
+            row = rows[ident]
+            numbers, local = [], {}
+            for f in row['facts']:
+                key = (f['kind'], analyze_api.normalized(f['promise']).casefold())
+                if key in local:
+                    merged.append(dict(source=ident, promise=f['promise']))
+                    continue
+                facts.append(dict(kind=f['kind'], promise=f['promise'], conditions=f['conditions'], source=ident, quote=f['quote']))
+                local[key] = len(facts)
+                numbers.append(len(facts))
+                seen_text.setdefault(key[1], set()).add(ident)
+            coverage.append(dict(source=ident, kind=row['kind'], facts=numbers, reason=row['reason']))
+        record['merged_exact_duplicates'] = merged
+        record['same_statement_across_passages'] = {k: sorted(v) for k, v in seen_text.items() if len(v) > 1}
         proposal_start = time.time()
         proposal = client.call('proposal', PROPOSE,
                                {'api': base['api'], 'java_version': base['java_version'], 'documentation': docs,

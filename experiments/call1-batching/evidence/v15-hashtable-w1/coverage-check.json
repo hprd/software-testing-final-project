@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "errors": [],
+  "unaccounted_passages": [],
+  "unresolved_passages": [],
+  "reference": {
+    "status": "no_reference",
+    "api": "java.util.Hashtable.keys()"
+  },
+  "requirements": [],
+  "semantic_validation": "not_established",
+  "all_facts_bind_every_alternative": true,
+  "overlap_review": "Exact duplicates rejected separately; paraphrased overlap requires review"
+}

@@ -1,0 +1,22 @@
+{
+  "passages": [
+    {
+      "source": "doc19.p2",
+      "reason": "This passage explains the purpose and usage of the asIterator() method but does not provide any information about Hashtable.keys(). It gives an example of how to use asIterator() for adapting Enumeration to Iterator, which is unrelated to the contract of Hashtable.keys(). Therefore, it is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc19.p3",
+      "reason": "This passage describes the default implementation of asIterator() but does not provide any information about Hashtable.keys(). It details how the Iterator is implemented in terms of Enumeration methods, which is unrelated to the contract or behavior of Hashtable.keys(). Therefore, it is background information.",
+      "kind": "background",
+      "facts": []
+    },
+    {
+      "source": "doc19.p4",
+      "reason": "This passage describes what asIterator() returns but does not provide any information about Hashtable.keys(). It states that the method returns an Iterator representing the remaining elements of the Enumeration, which is unrelated to the contract of Hashtable.keys(). Therefore, it is background information.",
+      "kind": "background",
+      "facts": []
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """Real preparation checks: inventory grouping, support bypass, and source integrity."""
+import sys as _sys, pathlib as _pathlib; _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1])); import project_paths  # noqa: E402
 import importlib.util
 import json
 import os
@@ -11,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 spec = importlib.util.spec_from_file_location('prepare_context', ROOT / 'prepare_context.py')
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-JAVA = Path(os.environ['CONTEXT_TEST_JAVA_HOME'])
-MAVEN = os.environ.get('CONTEXT_TEST_MAVEN', 'mvn')
-REPO = os.environ.get('CONTEXT_TEST_MAVEN_REPO')
+JAVA = Path(os.environ.get('CONTEXT_TEST_JAVA_HOME', str(project_paths.JAVA_HOME)))
+MAVEN = os.environ.get('CONTEXT_TEST_MAVEN', str(project_paths.MAVEN))
+REPO = os.environ.get('CONTEXT_TEST_MAVEN_REPO', str(project_paths.MAVEN_REPO))
 
 # Repeated resolved calls share a group; unresolved calls retain their identities.
 base = dict(owner='Example', signature='f()', kind='method_invocation', method_name='f',

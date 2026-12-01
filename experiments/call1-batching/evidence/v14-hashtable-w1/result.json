@@ -1,0 +1,704 @@
+{
+  "prompt_version": "extension-v2-docs-first-14-batched",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "3972adfca840c684a3706869b05989c9d34a04cc0857ad1269b052e97a293ab5",
+  "runner_sha256": "3b6cc33b5e6dbf4953f49e776dd9f99cb87da252b8b30d140d72a25dbbc69c64",
+  "analyzer_sha256": "670feea0de1d501a699bde2bfd071087b75def7fb97e8fc09d50593cb712bd4d",
+  "batch_size": 8,
+  "batches": 5,
+  "workers": 1,
+  "server_slots": 1,
+  "passages": 34,
+  "loadavg_start": [
+    19.75,
+    33.22,
+    35.66
+  ],
+  "semantic_validation": "not_established",
+  "started_utc": "2026-12-01T07:13:34.722049+00:00",
+  "batch_phase_seconds": 496.0,
+  "proposal_seconds": 126.27,
+  "total_seconds": 622.28,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "Returns an enumeration of the keys in this hashtable",
+        "conditions": "The method is called on a Hashtable instance",
+        "source": "doc1.p1",
+        "quote": "Returns an enumeration of the keys in this hashtable."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned object supports the Enumeration interface",
+        "conditions": "The method is called on a Hashtable instance",
+        "source": "doc1.p1",
+        "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined",
+        "conditions": "The hashtable is structurally modified during enumeration",
+        "source": "doc1.p1",
+        "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Returns an enumeration of the keys in this hashtable",
+        "conditions": "The method is called on a Hashtable instance",
+        "source": "doc1.p2",
+        "quote": "@return  an enumeration of the keys in this hashtable."
+      },
+      {
+        "kind": "permission",
+        "promise": "The order of keys in the returned enumeration is unspecified",
+        "conditions": "The method is called on a Hashtable instance",
+        "source": "doc1.p1",
+        "quote": "Returns an enumeration of the keys in this hashtable."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "Whether the returned enumeration supports the remove operation",
+        "conditions": "The method is called on a Hashtable instance",
+        "source": "doc1.p1",
+        "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+      },
+      {
+        "kind": "undefined_condition",
+        "promise": "Behavior when the hashtable is structurally modified during enumeration",
+        "conditions": "The hashtable is structurally modified while enumerating over the keys",
+        "source": "doc1.p1",
+        "quote": "If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned object is an enumeration of the keys in this hashtable",
+        "conditions": "When the keys() method is called on a Hashtable instance",
+        "source": "doc4",
+        "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+      },
+      {
+        "kind": "permission",
+        "promise": "The order of keys in the enumeration is not specified",
+        "conditions": "When enumerating over the keys returned by keys() method",
+        "source": "doc4",
+        "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "Whether the enumeration supports the remove operation",
+        "conditions": "When using the Enumeration returned by keys() method",
+        "source": "doc4",
+        "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+      },
+      {
+        "kind": "undefined_condition",
+        "promise": "Results of enumerating over keys when the hashtable is structurally modified during enumeration",
+        "conditions": "If the hashtable is structurally modified while enumerating over the keys returned by keys() method",
+        "source": "doc4",
+        "quote": "The Enumerations returned by Hashtable's keys and elements methods are not fail-fast; if the Hashtable is structurally modified at any time after the enumeration is created then the results of enumerating are undefined."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned object is an enumeration of the keys in this dictionary",
+        "conditions": "When the keys() method is called on a Dictionary instance",
+        "source": "doc9.p1",
+        "quote": "Returns an enumeration of the keys in this dictionary. The general contract for the keys method is that an Enumeration object is returned that will generate all the keys for which this dictionary contains entries."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The returned object is an enumeration of the keys in this dictionary",
+        "conditions": "When the keys() method is called on a Dictionary instance",
+        "source": "doc9.p2",
+        "quote": "@return  an enumeration of the keys in this dictionary."
+      },
+      {
+        "kind": "permission",
+        "promise": "The returned object implements the Enumeration interface",
+        "conditions": "When Hashtable.keys() is called",
+        "source": "doc9.p4",
+        "quote": "@see     java.util.Enumeration"
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Every key in the hashtable is associated with at most one value",
+        "conditions": "When Hashtable is used as a Dictionary",
+        "source": "doc10",
+        "quote": "Every key and every value is an object. In any one Dictionary object, every key is associated with at most one value."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The equals method should be used by implementations to decide if two keys are the same",
+        "conditions": "When Hashtable is used as a Dictionary",
+        "source": "doc11",
+        "quote": "As a rule, the equals method should be used by implementations of this class to decide if two keys are the same."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "Whether the returned Enumeration is modifiable or not",
+        "conditions": "When Hashtable.keys() is called",
+        "source": "doc12",
+        "quote": "NOTE: This class is obsolete.  New implementations should implement the Map interface, rather than extending this class."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Successive calls to nextElement return successive elements of the series",
+        "conditions": "When using the Enumeration returned by Hashtable.keys()",
+        "source": "doc13",
+        "quote": "Successive calls to the nextElement method return successive elements of the series."
+      },
+      {
+        "kind": "permission",
+        "promise": "The order of keys in the enumeration is unspecified",
+        "conditions": "When Hashtable.keys() is called",
+        "source": "doc14",
+        "quote": "For example, to print all elements of a Vector<E> v:\n\n  for (Enumeration<E> e = v.elements(); e.hasMoreElements();)\n      System.out.println(e.nextElement());"
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The Enumeration can be used to enumerate through the keys of a hashtable",
+        "conditions": "When using the Enumeration returned by Hashtable.keys()",
+        "source": "doc15",
+        "quote": "Methods are provided to enumerate through the elements of a vector, the keys of a hashtable, and the values in a hashtable."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "Whether the Enumeration returned by Hashtable.keys() supports the remove operation",
+        "conditions": "When using the Enumeration returned by Hashtable.keys()",
+        "source": "doc16",
+        "quote": "The functionality of this interface is duplicated by the Iterator interface.  In addition, Iterator adds an optional remove operation, and has shorter method names."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Tests if this enumeration contains more elements",
+        "conditions": "When calling hasMoreElements on an Enumeration returned by Hashtable.keys()",
+        "source": "doc17.p1",
+        "quote": "Tests if this enumeration contains more elements."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Returns true if and only if this enumeration object contains at least one more element to provide; false otherwise",
+        "conditions": "When calling hasMoreElements on an Enumeration returned by Hashtable.keys()",
+        "source": "doc17.p2",
+        "quote": "@return  true if and only if this enumeration object\n          contains at least one more element to provide;\n         false otherwise."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Returns the next element of this enumeration if this enumeration object has at least one more element to provide",
+        "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys()",
+        "source": "doc18.p1",
+        "quote": "Returns the next element of this enumeration if this enumeration\nobject has at least one more element to provide."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Returns the next element of this enumeration",
+        "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys() and there is a next element",
+        "source": "doc18.p2",
+        "quote": "@return     the next element of this enumeration."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Throws NoSuchElementException if no more elements exist",
+        "conditions": "When calling nextElement on an Enumeration returned by Hashtable.keys() and there are no more elements",
+        "source": "doc18.p3",
+        "quote": "@exception  NoSuchElementException  if no more elements exist."
+      },
+      {
+        "kind": "permission",
+        "promise": "Returns an Iterator that traverses the remaining elements covered by this enumeration",
+        "conditions": "When calling asIterator on an Enumeration returned by Hashtable.keys()",
+        "source": "doc19.p1",
+        "quote": "Returns an Iterator that traverses the remaining elements\ncovered by this enumeration. Traversal is undefined if any methods\nare called on this enumeration after the call to asIterator."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "The default implementation returns an Iterator whose hasNext method calls this Enumeration's hasMoreElements method, whose next method calls this Enumeration's nextElement method, and whose remove method throws UnsupportedOperationException",
+        "conditions": "When calling asIterator on an Enumeration returned by Hashtable.keys()",
+        "source": "doc19.p3",
+        "quote": "@implSpec\nThe default implementation returns an Iterator whose\nhasNext method calls this Enumeration's\nhasMoreElements method, whose next\nmethod calls this Enumeration's nextElement method, and\nwhose remove method throws\nUnsupportedOperationException."
+      },
+      {
+        "kind": "permission",
+        "promise": "Returns an Iterator representing the remaining elements of this Enumeration",
+        "conditions": "When calling asIterator() on an Enumeration returned by Hashtable.keys()",
+        "source": "doc19.p4",
+        "quote": "@return an Iterator representing the remaining elements of this Enumeration"
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "The iteration behavior is unspecified if the hashtable is structurally modified during enumeration",
+        "conditions": "If the hashtable is structurally modified while enumerating over the keys",
+        "source": "doc19.p4",
+        "quote": "@return an Iterator representing the remaining elements of this Enumeration"
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of keys in the enumeration returned by Hashtable.keys()",
+        "conditions": "Same valid input, receiver and state (a Hashtable instance with the same set of keys)",
+        "outcomes": [
+          "The enumeration returns keys in the order: one, two, three",
+          "The enumeration returns keys in the order: three, one, two"
+        ],
+        "preserves": [
+          "Every key in the hashtable is associated with at most one value",
+          "Successive calls to nextElement return successive elements of the series",
+          "Tests if this enumeration contains more elements",
+          "Returns the next element of this enumeration if this enumeration object has at least one more element to provide"
+        ],
+        "why_allowed": "The documentation explicitly states that the order of keys in the returned enumeration is unspecified, which allows for different valid orders as long as all keys are present.",
+        "source": "doc1.p1",
+        "quote": "Returns an enumeration of the keys in this hashtable."
+      },
+      {
+        "behavior": "Whether the returned enumeration supports the remove operation",
+        "conditions": "Same valid input, receiver and state (a Hashtable instance)",
+        "outcomes": [
+          "The enumeration does not support the remove operation and throws UnsupportedOperationException if remove is called",
+          "The enumeration may or may not support the remove operation (no guarantee provided)"
+        ],
+        "preserves": [
+          "Returns an enumeration of the keys in this hashtable",
+          "The returned object supports the Enumeration interface"
+        ],
+        "why_allowed": "The documentation does not provide a guarantee about whether the returned enumeration supports the remove operation, leaving it unspecified.",
+        "source": "doc1.p1",
+        "quote": "Use the Enumeration methods on the returned object to fetch the keys sequentially."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "reason": "This passage defines the core behavior and constraints of the method including what it returns, how to use it, and the undefined behavior under modification"
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          4
+        ],
+        "reason": "This passage explicitly states the return value of the method as required by the API contract"
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to the Enumeration interface but does not add new guarantees or constraints about the returned object"
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to the elements() method but does not add new guarantees or constraints about the returned object"
+      },
+      {
+        "source": "doc1.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to the keySet() method but does not add new guarantees or constraints about the returned object"
+      },
+      {
+        "source": "doc1.p6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides a reference to the Map interface but does not add new guarantees or constraints about the returned object"
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes general Hashtable properties and behavior but does not add specific guarantees for the keys() method"
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides an example of retrieving values from a Hashtable but does not add specific guarantees for the keys() method"
+      },
+      {
+        "source": "doc4",
+        "kind": "promise",
+        "facts": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "reason": "This passage defines the behavior of the keys() method in Hashtable, including that it returns an enumeration and specifies that modifications during enumeration lead to undefined results. It also implies ordering is not guaranteed."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses fail-fast behavior of iterators in general, but does not directly affect the keys() method's specification for Hashtable."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides context about Hashtable being synchronized and its replacement by ConcurrentHashMap, but doesn't specify behavior of keys()."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage defines the generic type parameter for the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys()."
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage defines the generic type parameter for mapped values in the Map interface, which is inherited by Hashtable, but does not affect the specific behavior of keys()."
+      },
+      {
+        "source": "doc9.p1",
+        "kind": "promise",
+        "facts": [
+          12
+        ],
+        "reason": "This passage provides the contract for the keys() method in Dictionary, which is inherited by Hashtable."
+      },
+      {
+        "source": "doc9.p2",
+        "kind": "promise",
+        "facts": [
+          13
+        ],
+        "reason": "This passage explicitly states what the keys() method returns in Dictionary, which is inherited by Hashtable."
+      },
+      {
+        "source": "doc9.p3",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage references elements() method and does not add new information about keys()."
+      },
+      {
+        "source": "doc9.p4",
+        "kind": "background",
+        "facts": [
+          14
+        ],
+        "reason": "This passage refers to the Enumeration interface which is related to the return type of Hashtable.keys() but does not directly specify a behavior or requirement for the method itself"
+      },
+      {
+        "source": "doc10",
+        "kind": "promise",
+        "facts": [
+          15
+        ],
+        "reason": "This passage guarantees that every key in any Dictionary object is associated with at most one value, which is relevant to the contract of Hashtable.keys()"
+      },
+      {
+        "source": "doc11",
+        "kind": "promise",
+        "facts": [
+          16
+        ],
+        "reason": "This passage guarantees that implementations should use equals method to determine if two keys are the same, which is a requirement for the behavior of Hashtable.keys()"
+      },
+      {
+        "source": "doc12",
+        "kind": "background",
+        "facts": [
+          17
+        ],
+        "reason": "This passage notes that Dictionary is obsolete but does not specify any guarantee or permission about the behavior of Hashtable.keys()"
+      },
+      {
+        "source": "doc13",
+        "kind": "promise",
+        "facts": [
+          18
+        ],
+        "reason": "This passage guarantees how Enumeration works, which directly affects the behavior of the returned object from Hashtable.keys()"
+      },
+      {
+        "source": "doc14",
+        "kind": "permission",
+        "facts": [
+          19
+        ],
+        "reason": "This passage shows an example using Enumeration but does not specify order, implying it's unspecified"
+      },
+      {
+        "source": "doc15",
+        "kind": "promise",
+        "facts": [
+          20
+        ],
+        "reason": "This passage guarantees that the Enumeration can be used to enumerate keys of a hashtable, which is directly relevant to Hashtable.keys()"
+      },
+      {
+        "source": "doc16",
+        "kind": "background",
+        "facts": [
+          21
+        ],
+        "reason": "This passage discusses Iterator vs Enumeration but does not specify behavior for the remove operation in Enumeration returned by Hashtable.keys()"
+      },
+      {
+        "source": "doc17.p1",
+        "kind": "background",
+        "facts": [
+          22
+        ],
+        "reason": "This passage provides background information about the hasMoreElements method's purpose but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()"
+      },
+      {
+        "source": "doc17.p2",
+        "kind": "promise",
+        "facts": [
+          23
+        ],
+        "reason": "This passage guarantees the return value of hasMoreElements for an Enumeration returned by Hashtable.keys()"
+      },
+      {
+        "source": "doc18.p1",
+        "kind": "background",
+        "facts": [
+          24
+        ],
+        "reason": "This passage provides background information about nextElement's behavior but does not directly contribute to a promise or permission regarding the result of Hashtable.keys()"
+      },
+      {
+        "source": "doc18.p2",
+        "kind": "promise",
+        "facts": [
+          25
+        ],
+        "reason": "This passage guarantees what nextElement returns for an Enumeration returned by Hashtable.keys()"
+      },
+      {
+        "source": "doc18.p3",
+        "kind": "promise",
+        "facts": [
+          26
+        ],
+        "reason": "This passage guarantees the exception thrown when calling nextElement on an Enumeration returned by Hashtable.keys() with no more elements"
+      },
+      {
+        "source": "doc19.p1",
+        "kind": "permission",
+        "facts": [
+          27
+        ],
+        "reason": "This passage allows returning an Iterator that traverses remaining elements, which is a behavior permitted for the Enumeration returned by Hashtable.keys()"
+      },
+      {
+        "source": "doc19.p2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides an API note with example usage but does not contribute to a promise or permission regarding the result of Hashtable.keys()"
+      },
+      {
+        "source": "doc19.p3",
+        "kind": "background",
+        "facts": [
+          28
+        ],
+        "reason": "This passage describes implementation details that are not part of the API contract for Hashtable.keys() but provides background on how asIterator is implemented"
+      },
+      {
+        "source": "doc19.p4",
+        "kind": "permission",
+        "facts": [
+          29
+        ],
+        "reason": "This passage explicitly permits returning an Iterator from an Enumeration, which is relevant to the behavior of Hashtable.keys() since it returns an Enumeration"
+      },
+      {
+        "source": "doc19.p5",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage only specifies the version when asIterator() was introduced and does not contribute to the behavior or guarantees of Hashtable.keys()"
+      }
+    ]
+  },
+  "error": "Incomplete contract coverage: Background/unclear passages must not claim extracted facts: doc9.p4; Background/unclear passages must not claim extracted facts: doc12; Background/unclear passages must not claim extracted facts: doc16; Background/unclear passages must not claim extracted facts: doc17.p1; Background/unclear passages must not claim extracted facts: doc18.p1; Background/unclear passages must not claim extracted facts: doc19.p3; Every extracted fact must be linked in passage coverage",
+  "loadavg_end": [
+    30.1,
+    33.04,
+    34.62
+  ],
+  "requests": [
+    {
+      "label": "batch-01",
+      "max_tokens": 2048,
+      "prompt_tokens": 1792,
+      "start": 1796109214.746314,
+      "end": 1796109324.7261205,
+      "wall_seconds": 109.98,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 957,
+        "prompt_tokens": 1792,
+        "total_tokens": 2749,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "timings": {
+        "cache_n": 3,
+        "prompt_n": 1789,
+        "prompt_ms": 18376.624,
+        "prompt_per_token_ms": 10.272008943543879,
+        "prompt_per_second": 97.35194016049957,
+        "predicted_n": 957,
+        "predicted_ms": 91340.281,
+        "predicted_per_token_ms": 95.5442269874477,
+        "predicted_per_second": 10.466357115761447
+      }
+    },
+    {
+      "label": "batch-02",
+      "max_tokens": 2048,
+      "prompt_tokens": 1874,
+      "start": 1796109324.7472441,
+      "end": 1796109442.1268234,
+      "wall_seconds": 117.38,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1052,
+        "prompt_tokens": 1874,
+        "total_tokens": 2926,
+        "prompt_tokens_details": {
+          "cached_tokens": 716
+        }
+      },
+      "timings": {
+        "cache_n": 716,
+        "prompt_n": 1158,
+        "prompt_ms": 13404.037,
+        "prompt_per_token_ms": 11.575161485319517,
+        "prompt_per_second": 86.39188328113389,
+        "predicted_n": 1052,
+        "predicted_ms": 103847.17,
+        "predicted_per_token_ms": 98.80796384395813,
+        "predicted_per_second": 10.120641708387431
+      }
+    },
+    {
+      "label": "batch-03",
+      "max_tokens": 2048,
+      "prompt_tokens": 1775,
+      "start": 1796109442.1461322,
+      "end": 1796109558.0584638,
+      "wall_seconds": 115.91,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1117,
+        "prompt_tokens": 1775,
+        "total_tokens": 2892,
+        "prompt_tokens_details": {
+          "cached_tokens": 989
+        }
+      },
+      "timings": {
+        "cache_n": 989,
+        "prompt_n": 786,
+        "prompt_ms": 9090.169,
+        "prompt_per_token_ms": 11.565100508905852,
+        "prompt_per_second": 86.46703928166792,
+        "predicted_n": 1117,
+        "predicted_ms": 106682.96,
+        "predicted_per_token_ms": 95.59405017921148,
+        "predicted_per_second": 10.46090209720465
+      }
+    },
+    {
+      "label": "batch-04",
+      "max_tokens": 2048,
+      "prompt_tokens": 1770,
+      "start": 1796109558.0774057,
+      "end": 1796109680.4239354,
+      "wall_seconds": 122.35,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1124,
+        "prompt_tokens": 1770,
+        "total_tokens": 2894,
+        "prompt_tokens_details": {
+          "cached_tokens": 989
+        }
+      },
+      "timings": {
+        "cache_n": 989,
+        "prompt_n": 781,
+        "prompt_ms": 9406.029,
+        "prompt_per_token_ms": 12.043571062740078,
+        "prompt_per_second": 83.03185116694834,
+        "predicted_n": 1124,
+        "predicted_ms": 112801.783,
+        "predicted_per_token_ms": 100.44682368655387,
+        "predicted_per_second": 9.955516394630038
+      }
+    },
+    {
+      "label": "batch-05",
+      "max_tokens": 2048,
+      "prompt_tokens": 1270,
+      "start": 1796109680.4426613,
+      "end": 1796109710.7312438,
+      "wall_seconds": 30.29,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 288,
+        "prompt_tokens": 1270,
+        "total_tokens": 1558,
+        "prompt_tokens_details": {
+          "cached_tokens": 990
+        }
+      },
+      "timings": {
+        "cache_n": 990,
+        "prompt_n": 280,
+        "prompt_ms": 3500.334,
+        "prompt_per_token_ms": 12.501192857142856,
+        "prompt_per_second": 79.99236644274518,
+        "predicted_n": 288,
+        "predicted_ms": 26545.936,
+        "predicted_per_token_ms": 92.49455052264808,
+        "predicted_per_second": 10.811447748536725
+      }
+    },
+    {
+      "label": "proposal",
+      "max_tokens": 2048,
+      "prompt_tokens": 5924,
+      "start": 1796109710.7603102,
+      "end": 1796109837.0014288,
+      "wall_seconds": 126.24,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 406,
+        "prompt_tokens": 5924,
+        "total_tokens": 6330,
+        "prompt_tokens_details": {
+          "cached_tokens": 202
+        }
+      },
+      "timings": {
+        "cache_n": 202,
+        "prompt_n": 5722,
+        "prompt_ms": 74867.443,
+        "prompt_per_token_ms": 13.084138937434464,
+        "prompt_per_second": 76.42841495201058,
+        "predicted_n": 406,
+        "predicted_ms": 51285.102,
+        "predicted_per_token_ms": 126.62988148148148,
+        "predicted_per_second": 7.897030213569625
+      }
+    }
+  ],
+  "model_requests": 6
+}

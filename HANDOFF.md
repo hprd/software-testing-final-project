@@ -6,6 +6,15 @@ This is the operational status document: completed work, evidence, limitations, 
 
 ## Latest work and immediate next step
 
+- **Batched Call 1 v14–v16, portable paths, TACC guide (December 1):** `Agent/batched_call1.py` splits Call 1 into ~8-passage extraction batches plus one proposal request.
+  - Hashtable, CPU, sequential results ([experiments/call1-batching](experiments/call1-batching/README.md)):
+    - `v14`: 622 s, 30 padded facts, rejected.
+    - `v15` (facts nested in schema-checked rows, navigation tags handled deterministically): 311 s, gate **passed**, but by labeling five real requirements background; only 2 of the 7 reviewed facts.
+    - `v16` (contract tags must carry facts): implemented and tested offline, not run live.
+  - The sequential-versus-parallel timing measurement (`run_matrix.py`) has not been run; it is planned for a TACC GPU node.
+  - Tool paths now resolve from `../testing-tools` or `PROJECT_TOOLS` (`Agent/project_paths.py`), and llama.cpp can be built with CUDA (`GGML_CUDA`, `BUILD_DIR`, `GPU_LAYERS`).
+  - **Start here on TACC:** [TACC-SETUP.md](TACC-SETUP.md) covers what to copy, the CUDA build, running on a compute node, what to check, and the ordered next steps (GPU timing matrix, live `v16`, reference records, Files.list generation options, review).
+
 - **First model-written registry entry works end to end; Files.list does not yet (December 1):** `Agent/generate_registry_entry.py` lets the local model write a registry entry's alternate behavior and guard. Deterministic tooling owns method resolution, stock-overlap check, gates (guard applicability, a source policy against randomness, clocks, IO, reflection, threads and recursive calls), compilation, NonDex composition and the controls, with one repair from real diagnostics. The probes were generalized to contract-level checks that assume no specific order; they still pass the hand-written entries.
   - **Call 1 changes:** relevance policy v2 (links inside returned-type docs are not expanded) and prompt `v13` (prefilled passage table plus server-enforced JSON schema). Passages fell from 56 to 34 (Hashtable) and from 87 to 44 (Files.list), every passage was accounted for, and nothing was cut off. Both still fail the coverage gate on cross-references and labeled-but-unextracted promises, so generation used assistant-reviewed inputs built from the model's `v13` output.
   - **Hashtable:** the model's first request passed all gates and 19/19 controls, with guard ≥ 2 keys and a reversal. Through `mvn nondex:nondex`, unchanged Commons Lang `StreamsTest#testOfEnumeration` failed **12/20** (isolated and combined; stock 0/20) with the expected assertion. That is identical to the hand-written entry. It is admitted to `REGISTRY.json` as `hashtable-keys-generated-v1`, disabled, `generated_controls_passed_requires_review`.

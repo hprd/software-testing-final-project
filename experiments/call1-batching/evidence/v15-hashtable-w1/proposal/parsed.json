@@ -1,0 +1,39 @@
+{
+  "status": "alternatives_found",
+  "alternatives": [
+    {
+      "behavior": "The order of keys returned by the Enumeration",
+      "conditions": "Same valid input, receiver and state (a Hashtable with the same set of keys)",
+      "outcomes": [
+        "The enumeration returns keys in the order: one, two, three",
+        "The enumeration returns keys in the order: three, one, two"
+      ],
+      "preserves": [
+        "The enumeration will generate all the keys for which this hashtable contains entries",
+        "Each key will be returned exactly once by the enumeration",
+        "The enumeration is not fail-fast and does not throw exceptions due to structural modification during enumeration"
+      ],
+      "why_allowed": "The documentation does not specify the order in which keys are enumerated. It only guarantees that all keys present in the hashtable will be returned by the enumeration. Since no ordering guarantee is provided, different implementations or internal hash table arrangements can lead to different enumeration orders.",
+      "source": "doc1.p1",
+      "quote": "Returns an enumeration of the keys in this hashtable.\nUse the Enumeration methods on the returned object to fetch the keys\nsequentially."
+    },
+    {
+      "behavior": "Whether the returned Enumeration is backed by a snapshot or reflects live changes",
+      "conditions": "Same valid input, receiver and state (a Hashtable with the same set of keys)",
+      "outcomes": [
+        "The enumeration reflects changes made to the hashtable after its creation",
+        "The enumeration is unaffected by changes made to the hashtable after its creation"
+      ],
+      "preserves": [
+        "The enumeration will generate all the keys for which this hashtable contains entries at the time of enumeration",
+        "The enumeration is not fail-fast and does not throw exceptions due to structural modification during enumeration"
+      ],
+      "why_allowed": "The documentation explicitly states that if the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined. This implies that the behavior of the enumeration with respect to reflecting changes can vary, as long as it's not specified.",
+      "source": "doc1.p1",
+      "quote": "If the hashtable is structurally modified while enumerating\nover the keys then the results of enumerating are undefined."
+    }
+  ],
+  "missing_information": [
+    "Whether the Enumeration returned by Hashtable.keys() is a snapshot or live view of the keys"
+  ]
+}

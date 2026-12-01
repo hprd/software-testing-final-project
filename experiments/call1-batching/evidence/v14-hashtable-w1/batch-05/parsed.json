@@ -1,0 +1,34 @@
+{
+  "facts": [
+    {
+      "kind": "permission",
+      "promise": "Returns an Iterator representing the remaining elements of this Enumeration",
+      "conditions": "When calling asIterator() on an Enumeration returned by Hashtable.keys()",
+      "source": "doc19.p4",
+      "quote": "@return an Iterator representing the remaining elements of this Enumeration"
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The iteration behavior is unspecified if the hashtable is structurally modified during enumeration",
+      "conditions": "If the hashtable is structurally modified while enumerating over the keys",
+      "source": "doc19.p4",
+      "quote": "@return an Iterator representing the remaining elements of this Enumeration"
+    }
+  ],
+  "coverage": [
+    {
+      "source": "doc19.p4",
+      "kind": "permission",
+      "facts": [
+        1
+      ],
+      "reason": "This passage explicitly permits returning an Iterator from an Enumeration, which is relevant to the behavior of Hashtable.keys() since it returns an Enumeration"
+    },
+    {
+      "source": "doc19.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage only specifies the version when asIterator() was introduced and does not contribute to the behavior or guarantees of Hashtable.keys()"
+    }
+  ]
+}

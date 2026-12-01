@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"facts\": [\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Returns an enumeration of the keys in this hashtable\",\n      \"conditions\": \"The method is called on a Hashtable instance\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"Returns an enumeration of the keys in this hashtable.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"The returned object supports the Enumeration interface\",\n      \"conditions\": \"The method is called on a Hashtable instance\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"Use the Enumeration methods on the returned object to fetch the keys sequentially.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined\",\n      \"conditions\": \"The hashtable is structurally modified during enumeration\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined.\"\n    },\n    {\n      \"kind\": \"guarantee\",\n      \"promise\": \"Returns an enumeration of the keys in this hashtable\",\n      \"conditions\": \"The method is called on a Hashtable instance\",\n      \"source\": \"doc1.p2\",\n      \"quote\": \"@return  an enumeration of the keys in this hashtable.\"\n    },\n    {\n      \"kind\": \"permission\",\n      \"promise\": \"The order of keys in the returned enumeration is unspecified\",\n      \"conditions\": \"The method is called on a Hashtable instance\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"Returns an enumeration of the keys in this hashtable.\"\n    },\n    {\n      \"kind\": \"no_guarantee\",\n      \"promise\": \"Whether the returned enumeration supports the remove operation\",\n      \"conditions\": \"The method is called on a Hashtable instance\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"Use the Enumeration methods on the returned object to fetch the keys sequentially.\"\n    },\n    {\n      \"kind\": \"undefined_condition\",\n      \"promise\": \"Behavior when the hashtable is structurally modified during enumeration\",\n      \"conditions\": \"The hashtable is structurally modified while enumerating over the keys\",\n      \"source\": \"doc1.p1\",\n      \"quote\": \"If the hashtable is structurally modified while enumerating over the keys then the results of enumerating are undefined.\"\n    }\n  ],\n  \"coverage\": [\n    {\n      \"source\": \"doc1.p1\",\n      \"kind\": \"promise\",\n      \"facts\": [1, 2, 3, 5],\n      \"reason\": \"This passage defines the core behavior and constraints of the method including what it returns, how to use it, and the undefined behavior under modification\"\n    },\n    {\n      \"source\": \"doc1.p2\",\n      \"kind\": \"promise\",\n      \"facts\": [4],\n      \"reason\": \"This passage explicitly states the return value of the method as required by the API contract\"\n    },\n    {\n      \"source\": \"doc1.p3\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Provides a reference to the Enumeration interface but does not add new guarantees or constraints about the returned object\"\n    },\n    {\n      \"source\": \"doc1.p4\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Provides a reference to the elements() method but does not add new guarantees or constraints about the returned object\"\n    },\n    {\n      \"source\": \"doc1.p5\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Provides a reference to the keySet() method but does not add new guarantees or constraints about the returned object\"\n    },\n    {\n      \"source\": \"doc1.p6\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Provides a reference to the Map interface but does not add new guarantees or constraints about the returned object\"\n    },\n    {\n      \"source\": \"doc2\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Describes general Hashtable properties and behavior but does not add specific guarantees for the keys() method\"\n    },\n    {\n      \"source\": \"doc3\",\n      \"kind\": \"background\",\n      \"facts\": [],\n      \"reason\": \"Provides an example of retrieving values from a Hashtable but does not add specific guarantees for the keys() method\"\n    }\n  ]\n}"
+      }
+    }
+  ],
+  "created": 1796109324,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 957,
+    "prompt_tokens": 1792,
+    "total_tokens": 2749,
+    "prompt_tokens_details": {
+      "cached_tokens": 3
+    }
+  },
+  "id": "chatcmpl-pIah0s9IRJgwJqW1lrSPUhILZ62Qzgun",
+  "timings": {
+    "cache_n": 3,
+    "prompt_n": 1789,
+    "prompt_ms": 18376.624,
+    "prompt_per_token_ms": 10.272008943543879,
+    "prompt_per_second": 97.35194016049957,
+    "predicted_n": 957,
+    "predicted_ms": 91340.281,
+    "predicted_per_token_ms": 95.5442269874477,
+    "predicted_per_second": 10.466357115761447
+  }
+}
