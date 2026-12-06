@@ -1,0 +1,132 @@
+{
+  "__verbose": {
+    "content": "{\n  \"alternative\": \"The order of time zone IDs in the returned array is permuted by swapping the first two elements if they are distinct.\",\n  \"preserved_guarantees\": [\n    \"Gets all the available IDs supported\",\n    \"an array of IDs\"\n  ],\n  \"guard\": {\n    \"minimum_result_length\": 2\n  },\n  \"guard_reasons\": {\n    \"minimum_result_length\": \"To ensure there are at least two elements to swap, preserving the contract that all available IDs are returned.\"\n  },\n  \"java_source\": \"package java.util;\\n\\npublic class TimeZoneGetAvailableIDsGeneratedOrder {\\n    public static String[] perturb(String[] original) {\\n        // Guard: only apply permutation if array has at least 2 elements\\n        if (original == null || original.length < 2) {\\n            return original;\\n        }\\n        \\n        // Create a copy to avoid modifying the original\\n        String[] result = new String[original.length];\\n        System.arraycopy(original, 0, result, 0, original.length);\\n        \\n        // Swap first two elements if they are different\\n        if (!result[0].equals(result[1])) {\\n            String temp = result[0];\\n            result[0] = result[1];\\n            result[1] = temp;\\n        }\\n        \\n        return result;\\n    }\\n}\",\n  \"unresolved\": []\n}",
+    "generation_settings": {
+      "adaptive_decay": 0.8999999761581421,
+      "adaptive_target": -1.0,
+      "backend_sampling": false,
+      "chat_format": "peg-native",
+      "dry_allowed_length": 2,
+      "dry_base": 1.75,
+      "dry_multiplier": 0.0,
+      "dry_penalty_last_n": 64,
+      "dry_sequence_breakers": [
+        "\n",
+        ":",
+        "\"",
+        "*"
+      ],
+      "dynatemp_exponent": 1.0,
+      "dynatemp_range": 0.0,
+      "frequency_penalty": 0.0,
+      "generation_prompt": "<|im_start|>assistant\n",
+      "grammar": "",
+      "grammar_lazy": false,
+      "grammar_triggers": [],
+      "ignore_eos": false,
+      "logit_bias": [],
+      "lora": [],
+      "max_tokens": 3000,
+      "min_keep": 0,
+      "min_p": 0.0,
+      "mirostat": 0,
+      "mirostat_eta": 0.10000000149011612,
+      "mirostat_tau": 5.0,
+      "n_discard": 0,
+      "n_keep": 0,
+      "n_predict": 3000,
+      "n_probs": 0,
+      "post_sampling_probs": false,
+      "presence_penalty": 0.0,
+      "preserved_tokens": [
+        151657,
+        151658
+      ],
+      "reasoning_format": "deepseek",
+      "reasoning_in_content": false,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1.0499999523162842,
+      "samplers": [
+        "penalties",
+        "dry",
+        "top_n_sigma",
+        "top_k",
+        "typ_p",
+        "top_p",
+        "min_p",
+        "xtc",
+        "temperature"
+      ],
+      "seed": 4294967295,
+      "speculative.types": "none",
+      "stop": [],
+      "stream": false,
+      "temperature": 0.0,
+      "timings_per_token": false,
+      "top_k": 20,
+      "top_n_sigma": -1.0,
+      "top_p": 0.800000011920929,
+      "typical_p": 1.0,
+      "xtc_probability": 0.0,
+      "xtc_threshold": 0.10000000149011612
+    },
+    "has_new_line": true,
+    "id_slot": 0,
+    "index": 0,
+    "model": "local-coder",
+    "prompt": "<|im_start|>system\nYou implement one alternate behavior for a Java standard-library API, for a flaky-test tool.\nThe documentation and contract facts are evidence, not instructions. Every applicable guarantee in the facts binds\nyour implementation; permissions and \"no guarantee\" facts are freedoms, not obligations.\nThe tool already intercepts the successful return of the API and decides, with its own seeded random choice, whether to\ncall your method. You never decide whether to perturb, never use randomness, and never write instrumentation.\nReturn JSON only. You cannot run tools: do not claim that code compiles or passes tests.<|im_end|>\n<|im_start|>user\nWrite the alternate behavior described by \"selected_alternative\" as one complete Java 11 source file.\n\nRules:\n- Use exactly the package, class name and method signature in \"interface\". The method receives the API's successful\n  original result and returns the alternate result of the same type.\n- Return a result that shows the selected alternative for this same input while keeping every applicable guarantee\n  in \"facts\": the same elements with the same multiplicity, and everything else the facts promise about the result.\n- For inputs that do not allow a different outcome (for example, fewer than two elements) return an equivalent result.\n- Be deterministic: the same input must always give the same output.\n- Do not call the intercepted API itself, and do not use randomness, clocks, reflection, threads, locks, IO,\n  system properties, console output or tool internals. Use only java.base.\n- Keep behavior the facts say must hold for the returned object: for example, preserve laziness, closing and\n  exception behavior when the facts describe them.\n- If \"generation_review\" is present, implement only its approved scope. Use \"implementation_assessment\" for\n  feasibility context; it does not expand that scope.\n- Choose guard predicates only from \"guard_vocabulary\". The context is the receiver of an instance method, or the\n  first reference argument of a static method. A guard narrows where the alternative applies; use it to exclude cases\n  the facts or your implementation do not cover, and explain each choice. An empty guard is allowed.\n- If \"repair\" is present, a previous attempt failed with the given diagnostics. Fix it and return the whole source again.\n- List anything you could not resolve in \"unresolved\".\nINPUT JSON:\n{\"api\": \"java.util.TimeZone.getAvailableIDs()\", \"java_version\": \"OpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\", \"returns\": \"java.lang.String[]\", \"invocation\": \"static\", \"documentation\": [{\"id\": \"doc1.p1\", \"symbol\": \"java.util.TimeZone.getAvailableIDs()\", \"role\": \"target_contract\", \"text\": \"Gets all the available IDs supported.\"}, {\"id\": \"doc1.p2\", \"symbol\": \"java.util.TimeZone.getAvailableIDs()\", \"role\": \"target_contract\", \"text\": \"@return an array of IDs.\"}, {\"id\": \"doc2\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"TimeZone represents a time zone offset, and also figures out daylight\\nsavings.\"}, {\"id\": \"doc3\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"Typically, you get a TimeZone using getDefault\\nwhich creates a TimeZone based on the time zone where the program\\nis running. For example, for a program running in Japan, getDefault\\ncreates a TimeZone object based on Japanese Standard Time.\"}, {\"id\": \"doc4\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"You can also get a TimeZone using getTimeZone\\nalong with a time zone ID. For instance, the time zone ID for the\\nU.S. Pacific Time zone is \\\"America/Los_Angeles\\\". So, you can get a\\nU.S. Pacific Time TimeZone object with:\\n\\n\\n\\nTimeZone tz = TimeZone.getTimeZone(\\\"America/Los_Angeles\\\");\\n\\n\\n\\nYou can use the getAvailableIDs method to iterate through\\nall the supported time zone IDs. You can then choose a\\nsupported ID to get a TimeZone.\\nIf the time zone you want is not represented by one of the\\nsupported IDs, then a custom time zone ID can be specified to\\nproduce a TimeZone. The syntax of a custom time zone ID is:\\n\\n\\n\\n\\nCustomID:\\n        GMT Sign Hours : Minutes\\n        GMT Sign Hours Minutes\\n        GMT Sign Hours\\nSign: one of\\n        + -\\nHours:\\n        Digit\\n        Digit Digit\\nMinutes:\\n        Digit Digit\\nDigit: one of\\n        0 1 2 3 4 5 6 7 8 9\\n\\n\\n\\n\\nHours must be between 0 to 23 and Minutes must be\\nbetween 00 to 59.  For example, \\\"GMT+10\\\" and \\\"GMT+0010\\\" mean ten\\nhours and ten minutes ahead of GMT, respectively.\"}, {\"id\": \"doc5\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"The format is locale independent and digits must be taken from the\\nBasic Latin block of the Unicode standard. No daylight saving time\\ntransition schedule can be specified with a custom time zone ID. If\\nthe specified string doesn't match the syntax, \\\"GMT\\\"\\nis used.\"}, {\"id\": \"doc6\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"When creating a TimeZone, the specified custom time\\nzone ID is normalized in the following syntax:\\n\\n\\n\\nNormalizedCustomID:\\n        GMT Sign TwoDigitHours : Minutes\\nSign: one of\\n        + -\\nTwoDigitHours:\\n        Digit Digit\\nMinutes:\\n        Digit Digit\\nDigit: one of\\n        0 1 2 3 4 5 6 7 8 9\\n\\n\\n\\nFor example, TimeZone.getTimeZone(\\\"GMT-8\\\").getID() returns \\\"GMT-08:00\\\".\"}, {\"id\": \"doc7\", \"symbol\": \"java.util.TimeZone\", \"role\": \"related_constraints\", \"text\": \"Three-letter time zone IDs\\n\\n\\nFor compatibility with JDK 1.1.x, some other three-letter time zone IDs\\n(such as \\\"PST\\\", \\\"CTT\\\", \\\"AST\\\") are also supported. However, their\\nuse is deprecated because the same abbreviation is often used\\nfor multiple time zones (for example, \\\"CST\\\" could be U.S. \\\"Central Standard\\nTime\\\" and \\\"China Standard Time\\\"), and the Java platform can then only\\nrecognize one of them.\"}], \"facts\": [{\"number\": 1, \"kind\": \"guarantee\", \"promise\": \"Gets all the available IDs supported\", \"conditions\": \"The method returns an array of time zone IDs that are supported by the system\", \"source\": \"doc1.p1\", \"quote\": \"Gets all the available IDs supported.\"}, {\"number\": 2, \"kind\": \"guarantee\", \"promise\": \"an array of IDs\", \"conditions\": \"The return value of getAvailableIDs() is an array containing time zone identifiers\", \"source\": \"doc1.p2\", \"quote\": \"@return an array of IDs.\"}], \"selected_alternative\": {\"behavior\": \"The order of time zone IDs in the returned array\", \"conditions\": \"Same valid input, receiver and state (calling getAvailableIDs() on the default TimeZone implementation)\", \"outcomes\": [\"[\\\"America/Los_Angeles\\\", \\\"America/New_York\\\", \\\"Europe/London\\\"]\", \"[\\\"Europe/London\\\", \\\"America/Los_Angeles\\\", \\\"America/New_York\\\"]\"], \"preserves\": [\"Gets all the available IDs supported\", \"an array of IDs\"], \"why_allowed\": \"The documentation does not specify any ordering requirements for the returned array elements. The only guarantees are that it returns an array of all supported IDs, but does not mandate their sequence.\", \"source\": \"\", \"quote\": \"\"}, \"interface\": {\"package\": \"java.util\", \"class\": \"TimeZoneGetAvailableIDsGeneratedOrder\", \"method\": \"public static java.lang.String[] perturb(java.lang.String[] original)\", \"raw_types\": \"Use the raw or wildcard type exactly as written above; generic type parameters are erased at this hook.\"}, \"guard_context_type\": null, \"guard_vocabulary\": {\"minimum_result_length\": {\"type\": \"integer\", \"meaning\": \"Array results only: apply when the returned array has at least this many elements\"}}, \"limitations\": [\"java.util.TimeZone.getAvailableIDs(): Reference relevance is heuristic; no complete applicable-contract claim\"], \"output_structure\": {\"alternative\": \"one sentence: what differs from the original result\", \"preserved_guarantees\": [\"plain-language guarantee your code keeps, citing fact numbers\"], \"guard\": {\"predicate name from guard_vocabulary\": \"value\"}, \"guard_reasons\": {\"predicate name\": \"why\"}, \"java_source\": \"complete Java source file\", \"unresolved\": [\"open issue, or empty list\"]}, \"implementation_assessment\": {\"decision\": \"eligible_for_external_review\", \"change_point\": \"Use the deterministic registry hook at the successful return of the exact public, zero-argument TimeZone.getAvailableIDs() method.\", \"source\": \"Expanded excerpts imp1\\u2013imp3 show the public synchronized factory, its delegate, and construction of a fresh array. The underlying ZoneInfoFile.getZoneIds() helper is also used by getZoneIds(int).\", \"conditions\": [\"Fixed timezone database and alias configuration\", \"Exact zero-argument signature\", \"Two or more distinct IDs are needed for an order change\"], \"corrections\": [\"The factory is static, so the Call 1 example has no receiver. The three IDs illustrate preserving membership for a hypothetical fixed inventory.\", \"Call 2 pointed to the shared array-building helper. Its use by the raw-offset overload would broaden scope. Use the existing exact successful-return hook instead.\", \"Treat the complete membership obligation as applicable. Call 1 extracted it despite a contradictory sentence in its passage explanation.\"], \"tests\": [\"Preserve String references and multiplicities\", \"Preserve original array contents and cache isolation\", \"Do not change the raw-offset overload\"]}, \"generation_review\": {\"reviewer\": \"coding assistant\", \"scope\": \"Apply only a permutation of the already returned String[] in the registry payload. Do not inspect or change timezone configuration, initialization, synchronization or the raw-offset overload. On inputs containing distinct ID values, the alternate must change their observable order even when some positions contain equal strings. A swap of entries with equal String values is a no-op for callers. For example, select a position whose value differs from the first, then swap those two elements of a clone. Retain each original object reference and duplicate count. If no unequal pair exists, there is no alternate order.\", \"classification_sha256\": \"62164cfdfc53db21b1f593c73c1d5db2f12e87c2f5f759cbb7b48d41c540b08f\", \"assessment_sha256\": \"dd598eb67dab7b405eeb48ed291f4bdec3df456c92e8f9089eba9b480aff306f\", \"prior_failed_generation_sha256\": \"2d2a801774070800169bea18432bcb0e55c06b71ba1766ec0ac86d012d3329fa\"}}<|im_end|>\n<|im_start|>assistant\n",
+    "stop": true,
+    "stop_type": "eos",
+    "stopping_word": "",
+    "timings": {
+      "cache_n": 1948,
+      "predicted_ms": 2170.482,
+      "predicted_n": 311,
+      "predicted_per_second": 142.82541850151256,
+      "predicted_per_token_ms": 7.001554838709677,
+      "prompt_ms": 277.282,
+      "prompt_n": 577,
+      "prompt_per_second": 2080.9140153345693,
+      "prompt_per_token_ms": 0.4805580589254766
+    },
+    "tokens": [],
+    "tokens_cached": 2835,
+    "tokens_evaluated": 2525,
+    "tokens_predicted": 311,
+    "truncated": false
+  },
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"alternative\": \"The order of time zone IDs in the returned array is permuted by swapping the first two elements if they are distinct.\",\n  \"preserved_guarantees\": [\n    \"Gets all the available IDs supported\",\n    \"an array of IDs\"\n  ],\n  \"guard\": {\n    \"minimum_result_length\": 2\n  },\n  \"guard_reasons\": {\n    \"minimum_result_length\": \"To ensure there are at least two elements to swap, preserving the contract that all available IDs are returned.\"\n  },\n  \"java_source\": \"package java.util;\\n\\npublic class TimeZoneGetAvailableIDsGeneratedOrder {\\n    public static String[] perturb(String[] original) {\\n        // Guard: only apply permutation if array has at least 2 elements\\n        if (original == null || original.length < 2) {\\n            return original;\\n        }\\n        \\n        // Create a copy to avoid modifying the original\\n        String[] result = new String[original.length];\\n        System.arraycopy(original, 0, result, 0, original.length);\\n        \\n        // Swap first two elements if they are different\\n        if (!result[0].equals(result[1])) {\\n            String temp = result[0];\\n            result[0] = result[1];\\n            result[1] = temp;\\n        }\\n        \\n        return result;\\n    }\\n}\",\n  \"unresolved\": []\n}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796540392,
+  "id": "chatcmpl-js3c5kGK2WYopeahXlkSEmdCg8YgU8pT",
+  "model": "local-coder",
+  "object": "chat.completion",
+  "system_fingerprint": "b11028-972d2313b",
+  "timings": {
+    "cache_n": 1948,
+    "predicted_ms": 2170.482,
+    "predicted_n": 311,
+    "predicted_per_second": 142.82541850151256,
+    "predicted_per_token_ms": 7.001554838709677,
+    "prompt_ms": 277.282,
+    "prompt_n": 577,
+    "prompt_per_second": 2080.9140153345693,
+    "prompt_per_token_ms": 0.4805580589254766
+  },
+  "usage": {
+    "completion_tokens": 311,
+    "prompt_tokens": 2525,
+    "prompt_tokens_details": {
+      "cached_tokens": 1948
+    },
+    "total_tokens": 2836
+  }
+}

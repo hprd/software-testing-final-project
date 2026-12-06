@@ -1,0 +1,47 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-14-focused-review-prefilled",
+  "status": "implementation_assessment_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "8a96bf662f4584a5f4d13afdc0ea5216e4c18307acad43ede883c7b58369e5f8",
+  "started_utc": "2026-12-02T05:53:02.189830+00:00",
+  "runner_sha256": "4111fbd2d39ebb9bfc3cb023936963e4fd739da8e05ee0fe7d38c7bf4ec47973",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "c27f0d1696fe5d3b961afbac258782adde752025ebbe278c1e898f1a92399505",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "bc716f86fc2c7b6ce3a08ced35f5e00985e22b095d51943eaf8fc05eb2fe560d",
+  "classification_sha256": "3598688f0e1356b79af1ec831eb7c78d206bf188333a1c91cd18d196a9820566",
+  "candidate_origin": "reviewed_development_input",
+  "candidate_schema": "typed_facts_two_outcomes",
+  "original_classification_sha256": "422b0d48641b17acedfef3c3a4505da3dab1deaa2e23ea0ed246c168d3dd67c3",
+  "constrained_output": false,
+  "prompt_tokens": 12584,
+  "max_output_tokens": 1800,
+  "model_requests": 1,
+  "parsed": {
+    "reviews": [
+      {
+        "alternative_number": 1,
+        "decision": "eligible_for_external_review",
+        "reason": "The documentation explicitly states that there are no guarantees on the mutability of the List returned by toList(), which allows for alternatives. The implementation uses ArrayList::new as the supplier, which typically returns a mutable list, but the specification does not mandate this behavior. An immutable list could theoretically be returned while still satisfying the contract.",
+        "change_point": "The mutability of the List returned by toList() can be changed from mutable to immutable after the original method runs, provided that all elements are preserved in encounter order and the object remains a List.",
+        "conditions": [
+          "Same valid input stream of elements",
+          "Same receiver (toList())",
+          "Same state",
+          "The returned List must still contain all input elements in encounter order",
+          "The returned object must still be a List"
+        ],
+        "tests": [
+          "Verify that all input elements are present in the returned List in encounter order",
+          "Confirm that the returned object is an instance of List",
+          "If immutable, verify that add/remove operations throw UnsupportedOperationException",
+          "If mutable, verify that add/remove operations work correctly"
+        ]
+      }
+    ],
+    "missing_information": []
+  },
+  "schema_and_evidence_checks": "passed"
+}

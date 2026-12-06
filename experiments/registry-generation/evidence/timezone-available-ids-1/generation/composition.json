@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-leading-duplicates/attempt-1/compose/registry/6ba34bd5811333d9/nondex-instr.jar",
+    "sha256": "5d98130e0baa4b55266354edd989c5f9570efbe6feb52bc027d1af4b3cf88a82"
+  },
+  "candidates": [
+    "timezone-available-ids-order-v1"
+  ],
+  "driver": "nondex-registry-driver-1",
+  "instrumenter": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "0be8170779c51fbbd558e245dc95d398cf9812f5c16835e08666cde6da34e6fc"
+  },
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "manifest": {
+    "composer": "nondex-registry-composer-1",
+    "entries": [
+      {
+        "generated_entry": "edu/illinois/nondex/extensions/generated/Ef063c3e00eded329",
+        "id": "timezone-available-ids-order-v1",
+        "inspection": {
+          "extension_hooks": 1,
+          "nondex_calls_before": 0,
+          "remaining_stock_hooks": 0,
+          "returns": 1,
+          "stock_hooks_before": 0,
+          "unrelated_methods_verified": 33
+        },
+        "original_class_sha256": "34091580b9717c27399f176be39e820f17dc1b2c391276b6da7183f196f73c79",
+        "payload_sha256": "176e5e5e219c3a15a9834bef6d01e8588c0b6489b4e6e9d1b5933dd58b54b899",
+        "policy": "add_uncovered",
+        "target": "java/util/TimeZone.getAvailableIDs()[Ljava/lang/String;",
+        "transformed_class_sha256": "8643db732cc190d53c5be02b6b8578a3d1be69e294ad6cdb311ec5578ad5d743"
+      }
+    ],
+    "input_digest": "6ba34bd5811333d956e1a9da3cafcd081171981430c2e50bafefc3f4faa0029b",
+    "jar_sha256": "5d98130e0baa4b55266354edd989c5f9570efbe6feb52bc027d1af4b3cf88a82",
+    "registry": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-leading-duplicates/attempt-1/REGISTRY.generated.json",
+    "registry_sha256": "7875c05e10f90119322a91cd6375f55de716d11208cb7d3d3e8d4d65b898ff53",
+    "stock_entries": 31,
+    "untouched_stock_entries": 31
+  },
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "production_admission": false,
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-leading-duplicates/attempt-1/REGISTRY.generated.json",
+    "sha256": "7875c05e10f90119322a91cd6375f55de716d11208cb7d3d3e8d4d65b898ff53"
+  },
+  "runtime": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d"
+  },
+  "status": "composed_requires_validation",
+  "stock": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-leading-duplicates/attempt-1/compose/stock/nondex-instr.jar",
+    "sha256": "31784596be1e00e3f3fdbe594115e74bf1d967ca5559ee6d8b2144ac88a34a8f"
+  }
+}

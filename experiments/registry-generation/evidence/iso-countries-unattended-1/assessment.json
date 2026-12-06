@@ -1,0 +1,41 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-14-focused-review-prefilled",
+  "status": "implementation_assessment_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "3f218bf53c5b131354f6ec2fa2f8414a6d7204c730dac609749babf6762e7e9d",
+  "started_utc": "2026-12-06T07:33:58.475169+00:00",
+  "runner_sha256": "30c70e28ecfaded940525e85f902e61bdab362ebc536597d7340fbf91a6219ab",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "a061aa52b6f58c722b8c9d2cb96df715179f8d7a4a0ccb8ad324f59b75d3f9ab",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "e7fda1faed3a7c7db236ba5ff8e0699b4a81b789948c4b0e5106255f0837955d",
+  "classification_sha256": "37278e0414337c4b761c94f7b3e981ff0ac9e18e042839696209f079f0b65085",
+  "constrained_output": false,
+  "prompt_tokens": 2707,
+  "max_output_tokens": 1000,
+  "model_requests": 1,
+  "parsed": {
+    "reviews": [
+      {
+        "alternative_number": 1,
+        "decision": "eligible_for_external_review",
+        "reason": "The documentation does not specify any ordering for the returned array of country codes, making different valid orderings permissible. The implementation uses System.arraycopy to copy from isoCountries, which preserves the original order. To change the result, we could reorder the elements in the returned array after copying. Conditions to check include ensuring that all ISO 3166 two-letter country codes are preserved and that no additional or missing codes are introduced. Tests for preserved promises should verify that the returned array contains exactly the expected country codes and that they can still be used to create Locales.",
+        "change_point": "After the System.arraycopy call in the getISOCountries() method, we could reorder the elements of the result array before returning it.",
+        "conditions": [
+          "The returned array must contain all valid 2-letter ISO 3166 country codes",
+          "The order of elements in the returned array should not affect its validity as a list of country codes",
+          "The returned array should be usable to create Locales"
+        ],
+        "tests": [
+          "Verify that the returned array contains exactly the expected set of ISO 3166 two-letter country codes",
+          "Ensure that the order of elements in the returned array does not impact its usability for creating Locales",
+          "Confirm that all elements in the returned array are valid 2-letter country codes"
+        ]
+      }
+    ],
+    "missing_information": []
+  },
+  "schema_and_evidence_checks": "passed"
+}

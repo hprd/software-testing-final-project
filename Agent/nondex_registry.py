@@ -278,6 +278,14 @@ def validate_class(a):
 # API runs the same contract-level controls as a hand-written one. The probes receive the
 # payload owner and the entry's declared guard; they assume no specific alternate order.
 TARGET_SUITES = {
+    ('java/util/TimeZone', 'getAvailableIDs', '()[Ljava/lang/String;'):
+        ('TimeZoneIdsProbe', r'java\.base/java\.util\.TimeZone\.getAvailableIDs.*'),
+    ('java/util/Locale', 'getAvailableLocales', '()[Ljava/util/Locale;'):
+        ('AvailableLocalesProbe', r'java\.base/java\.util\.Locale\.getAvailableLocales.*'),
+    ('java/util/stream/Collectors', 'toList', '()Ljava/util/stream/Collector;'):
+        ('CollectorListProbe', r'java\.base/java\.util\.stream\.Collectors\.toList.*'),
+    ('java/util/stream/Collectors', 'toSet', '()Ljava/util/stream/Collector;'):
+        ('CollectorSetProbe', r'java\.base/java\.util\.stream\.Collectors\.toSet.*'),
     ('java/util/Hashtable', 'keys', '()Ljava/util/Enumeration;'):
         ('HashtableProbe', r'java\.base/java\.util\.Hashtable\.keys.*'),
     ('java/nio/file/Files', 'list', '(Ljava/nio/file/Path;)Ljava/util/stream/Stream;'):
@@ -289,6 +297,9 @@ def suite_for(entry):
     t = entry['target']
     key = (t['owner'], t['name'], t['descriptor'])
     if key not in TARGET_SUITES:
+        if t['invocation'] == 'static' and t['descriptor'] == '()[Ljava/lang/String;':
+            return ('StringArrayReturnProbe',
+                    r'java\.base/' + re.escape(t['owner'].replace('/', '.')) + r'\.' + re.escape(t['name']) + r'.*')
         raise ValueError('No control suite for target: ' + '.'.join(key[:2]))
     return TARGET_SUITES[key]
 
@@ -301,6 +312,8 @@ def validate_entry(a):
     entry = entry_of(read(record['registry']['path']), a.entry)
     probe, flt = suite_for(entry)
     entry_props = {'probe.entry': a.entry, 'probe.payload': entry['behavior']['owner'].replace('/', '.')}
+    entry_props['probe.target.owner'] = entry['target']['owner'].replace('/', '.')
+    entry_props['probe.target.name'] = entry['target']['name']
     for key, value in entry.get('guard', {}).items():
         entry_props['probe.guard.' + key] = str(value).lower() if isinstance(value, bool) else value
     artifact, runtime = Path(record['artifact']['path']), Path(record['runtime']['path'])

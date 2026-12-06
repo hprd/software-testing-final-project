@@ -1,0 +1,20 @@
+{
+  "budget": 10,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/classification/batch-01/request.json",
+      "sha256": "7bdd866d1f5f4ffd90349091d22462a91109ef4a839217f43d80e7fa0b21a09e"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/classification/proposal/request.json",
+      "sha256": "a48f6c460a9fb4097b60a5ad5501f1ccd0a4b99a456023e7580cfa1545a84df7"
+    },
+    {
+      "stage": "implementation_assessment",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/assessment/request.json",
+      "sha256": "02cfb2588b7e2cabd208f098ecddfabec6303d699100dc873fe32363dd6ef5ed"
+    }
+  ]
+}

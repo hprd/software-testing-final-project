@@ -1,0 +1,7 @@
+0.00.206.075 I cmn  common_param: common_params_print_info: build 11028 (972d2313b) with GNU 9.4.0 for Linux x86_64
+0.01.720.130 I cmn  common_param:   - CUDA0   : NVIDIA A100-PCIE-40GB (40442 MiB, 40021 MiB free)
+0.01.807.029 I llama_prepare_model_devices: using device CUDA0 (NVIDIA A100-PCIE-40GB) (0000:21:00.0) - 40021 MiB free
+0.01.964.713 I load_tensors: offloaded 49/49 layers to GPU
+0.02.152.559 I llama_prepare_model_devices: using device CUDA0 (NVIDIA A100-PCIE-40GB) (0000:21:00.0) - 40021 MiB free
+0.37.532.116 I load_tensors: offloaded 49/49 layers to GPU
+0.42.604.257 I srv  llama_server: model loaded

@@ -13,11 +13,15 @@ CHECKLIST = [
 ]
 REFERENCES = Path(__file__).resolve().parent / 'contracts' / 'coverage'
 FILE_LIST = 'java.io.File.list()'
-FILE_LIST_MEMBERSHIP = 'one for each file or directory in the directory'
+TIME_ZONE_IDS = 'java.util.TimeZone.getAvailableIDs()'
+STRING_ARRAY_MEMBERSHIP = {
+    FILE_LIST: ('one for each file or directory in the directory', 'one-name-per-entry', 'name'),
+    TIME_ZONE_IDS: ('Gets all the available IDs supported.', 'all-supported-IDs', 'ID'),
+}
 
 
-def file_list_names(example):
-    """Read a concrete array outcome without changing the spelling of any name."""
+def string_array(example):
+    """Read a concrete array outcome while preserving each string exactly."""
     try:
         names = json.loads(example)
     except json.JSONDecodeError:
@@ -28,35 +32,36 @@ def file_list_names(example):
 
 
 def outcome_report(parsed, bundle, docs, normalize):
-    """Check the one-per-entry invariant for two successful listings of the same directory."""
+    """Check concrete same-context permutations for reviewed string-array contracts."""
     api = bundle['api']['owner'] + '.' + bundle['api']['signature']
     checks, errors = [], []
     report = {'status': 'not_checked', 'api': api, 'checks': checks, 'errors': errors}
-    if api != FILE_LIST or not parsed['alternatives']:
+    if api not in STRING_ARRAY_MEMBERSHIP or not parsed['alternatives']:
         return report
 
+    clause, requirement, item = STRING_ARRAY_MEMBERSHIP[api]
     sources = {source for source, doc in docs.items() if doc['symbol'] == api
-               and FILE_LIST_MEMBERSHIP in normalize(doc['text'])}
+               and clause in normalize(doc['text'])}
     fact_numbers = [number for number, fact in enumerate(parsed['facts'], 1)
                     if fact['kind'] == 'guarantee' and fact['source'] in sources
-                    and FILE_LIST_MEMBERSHIP in normalize(fact['quote'])]
+                    and clause in normalize(fact['quote'])]
     report['guarantee_fact_numbers'] = fact_numbers
     if not fact_numbers:
-        errors.append('File.list() needs the source-backed one-name-per-entry guarantee before checking outcomes')
+        errors.append(f'{api} needs the source-backed {requirement} guarantee before checking outcomes')
     else:
         for number, alternative in enumerate(parsed['alternatives'], 1):
-            first, second = map(file_list_names, alternative['outcomes'])
+            first, second = map(string_array, alternative['outcomes'])
             if first is None or second is None:
-                detail = 'Use two JSON arrays of strings to check successful directory listings'
+                detail = 'Use two JSON arrays of strings to check the successful results'
                 status = 'requires_review'
             elif Counter(first) != Counter(second):
-                detail = 'The two listings change entry membership or multiplicity for the same directory'
+                detail = f'The two outcomes change {item} membership or multiplicity for the same context'
                 status = 'contradiction'
             elif first == second:
-                detail = 'The two listings have identical name order and contents'
+                detail = f'The two outcomes have identical {item} order and contents'
                 status = 'identical_outcomes'
             else:
-                detail = 'Both listings preserve the same names and multiplicities'
+                detail = f'Both outcomes preserve the same {item}s and multiplicities'
                 status = 'passed'
             checks.append({'alternative_number': number, 'status': status, 'detail': detail})
             if status != 'passed':

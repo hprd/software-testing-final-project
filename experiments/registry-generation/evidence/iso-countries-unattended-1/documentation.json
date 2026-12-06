@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "0db3336860ba135aae3c",
+    "owner": "java.util.Locale",
+    "signature": "getISOCountries()",
+    "kind": "method_invocation",
+    "method_name": "getISOCountries",
+    "parameter_types": []
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "838f10f7429c82be5f7d1cf5",
+      "kind": "javadoc",
+      "symbol": "java.util.Locale.getISOCountries()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Locale.java",
+      "start_line": 1090,
+      "end_line": 1106,
+      "sha256": "08fb367b2337051f60942b98ca0b84dcfd137d5ec8ab9938039a8f66397d4a25",
+      "text": "    /**\n     * Returns a list of all 2-letter country codes defined in ISO 3166.\n     * Can be used to create Locales.\n     * This method is equivalent to {@link #getISOCountries(Locale.IsoCountryCode type)}\n     * with {@code type}  {@link IsoCountryCode#PART1_ALPHA2}.\n     * <p>\n     * <b>Note:</b> The <code>Locale</code> class also supports other codes for\n     * country (region), such as 3-letter numeric UN M.49 area codes.\n     * Therefore, the list returned by this method does not contain ALL valid\n     * codes that can be used to create Locales.\n     * <p>\n     * Note that this method does not return obsolete 2-letter country codes.\n     * ISO3166-3 codes which designate country codes for those obsolete codes,\n     * can be retrieved from {@link #getISOCountries(Locale.IsoCountryCode type)} with\n     * {@code type}  {@link IsoCountryCode#PART3}.\n     * @return An array of ISO 3166 two-letter country codes.\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "838f10f7429c82be5f7d1cf5"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.util.Locale.getISOCountries()",
+      "reference": "#getISOCountries(Locale.IsoCountryCode type)",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.Locale.getISOCountries()",
+      "reference": "IsoCountryCode#PART1_ALPHA2",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.Locale.getISOCountries()",
+      "reference": "#getISOCountries(Locale.IsoCountryCode type)",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    },
+    {
+      "from": "java.util.Locale.getISOCountries()",
+      "reference": "IsoCountryCode#PART3",
+      "kind": "inline_link",
+      "resolution": "unresolved",
+      "matches": 0,
+      "selection": "not_selected"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.util.Locale.getISOCountries()",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "838f10f7429c82be5f7d1cf5",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.Locale",
+      "contract_role": "declaring_type",
+      "selection": "budget_excluded",
+      "excerpt_id": null,
+      "reason": "Declaring type requirements"
+    },
+    {
+      "candidate_id": "838f10f7429c82be5f7d1cf5",
+      "category": "target_contract",
+      "start_line": 1090,
+      "end_line": 1106,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "838f10f7429c82be5f7d1cf5"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "character_budget",
+      "symbol": "java.util.Locale",
+      "reason": "Excerpt excluded; no silent truncation"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "#getISOCountries(Locale.IsoCountryCode type)",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "IsoCountryCode#PART1_ALPHA2",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "documentation_reference_unresolved",
+      "symbol": "IsoCountryCode#PART3",
+      "reason": "Missing/ambiguous documentation reference; relevance requires review"
+    },
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.util.Locale.getISOCountries()",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 8000,
+    "nodes": 2,
+    "included_chars": 934,
+    "candidate_chars": 934
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 4,
+    "misses": 1
+  },
+  "documentation_candidates": [
+    {
+      "id": "838f10f7429c82be5f7d1cf5",
+      "kind": "javadoc",
+      "symbol": "java.util.Locale.getISOCountries()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/Locale.java",
+      "start_line": 1090,
+      "end_line": 1106,
+      "sha256": "08fb367b2337051f60942b98ca0b84dcfd137d5ec8ab9938039a8f66397d4a25",
+      "text": "    /**\n     * Returns a list of all 2-letter country codes defined in ISO 3166.\n     * Can be used to create Locales.\n     * This method is equivalent to {@link #getISOCountries(Locale.IsoCountryCode type)}\n     * with {@code type}  {@link IsoCountryCode#PART1_ALPHA2}.\n     * <p>\n     * <b>Note:</b> The <code>Locale</code> class also supports other codes for\n     * country (region), such as 3-letter numeric UN M.49 area codes.\n     * Therefore, the list returned by this method does not contain ALL valid\n     * codes that can be used to create Locales.\n     * <p>\n     * Note that this method does not return obsolete 2-letter country codes.\n     * ISO3166-3 codes which designate country codes for those obsolete codes,\n     * can be retrieved from {@link #getISOCountries(Locale.IsoCountryCode type)} with\n     * {@code type}  {@link IsoCountryCode#PART3}.\n     * @return An array of ISO 3166 two-letter country codes.\n     */",
+      "contract_role": "method"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "disabled"
+  },
+  "provenance": {
+    "java_version": "openjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/fixture/IsoCountriesFixture.java",
+        "sha256": "a9407b14f4f8245eaf17e28f65850a1136c1491ede03cdca143778a498bf684c"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "8cf227f130653d4fec050d78a314636949f2aa5fa19bdd10484a4a65fe113eeb",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

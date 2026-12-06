@@ -2,6 +2,8 @@
 
 ## Model-generated extensions
 
+- **Unattended ISO country extension.** The local model reviewed `Locale.getISOCountries()`, and the pipeline selected a reviewed array permutation primitive, validated the registry entry and ran an unchanged Commons Lang test with no mid-run intervention. [Results](registry-generation/evidence/iso-countries-unattended-1/RESULTS.md)
+- **TimeZone available-ID ordering.** Contract extraction from an inventoried Commons Lang call site, assisted feasibility review and generation, stock runtime audit, registry controls and unchanged subject comparison. [Results and replay](registry-generation/evidence/timezone-available-ids-1/RESULTS.md)
 - **Model-written registry entries.** The model generates the payload and guard from a reviewed contract, and NonDex runs the controls and subject comparison. The Hashtable entry remains staged after a subclass guard failure. Files.list reached a passing generated payload after explicit implementation guidance and is staged disabled. [Workflow](registry-generation/README.md) · [Files.list results](registry-generation/RESULTS.md#assisted-fileslist-generation-and-subject-comparison)
 - **Batched Call 1.** Small extraction batches feed one proposal request. The Lonestar6 A100 matrix compared single-request analysis with batched analysis on one, two, and four slots. [Timing and evidence checks](call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026)
 

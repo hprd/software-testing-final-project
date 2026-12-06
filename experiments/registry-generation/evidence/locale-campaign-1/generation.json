@@ -1,0 +1,96 @@
+{
+  "accepted_attempt": 1,
+  "attempts": [
+    {
+      "alternative": "The order of Locale objects in the returned array is permuted deterministically.",
+      "attempt": 1,
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "guard_reasons": {
+        "minimum_result_length": "To ensure there is at least one element to permute and maintain the guarantee of containing Locale.US, we require at least two elements in the array."
+      },
+      "outcome": "controls_passed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-generation-gpu/attempt-1/REGISTRY.generated.json",
+        "sha256": "29b83a7eef7874fe7b72ca93a23dc303dc5b18f6ad2276fe90e614d5066fb159"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18081",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "041fea127b84598141ab8c0b4acc2c1d1516f363eb8475c748dc0ea15c9363f3",
+        "model": "local-coder",
+        "prompt_tokens": 7183,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 3624.241,
+          "predicted_n": 445,
+          "predicted_per_second": 122.50840934695017,
+          "predicted_per_token_ms": 8.162704954954956,
+          "prompt_ms": 2431.885,
+          "prompt_n": 7180,
+          "prompt_per_second": 2952.4422413066404,
+          "prompt_per_token_ms": 0.3387026462395544
+        },
+        "usage": {
+          "completion_tokens": 445,
+          "prompt_tokens": 7183,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 7628
+        }
+      },
+      "unresolved": [],
+      "validation": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-generation-gpu/attempt-1/validation/result.json",
+        "sha256": "47f100726cfae9bcdfcfc9958d546c0001ff7f2aa843d6a748358e059879ea05"
+      }
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-generation-input.json",
+    "sha256": "30b5d589136dd0e11a032561bc2950c3f7dd6dbddc074cff5ac38a5ccceb1294"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-preparation/bundles/e1f6d417fe616d7a7ee0.json",
+    "sha256": "c6ad1dcdf88a5e1fe4e7992cc4ea37106b864e74dec96fb25537da052390bc32"
+  },
+  "entry_id": "locale-available-order-v1",
+  "generated_registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-generation-gpu/attempt-1/REGISTRY.generated.json",
+    "sha256": "29b83a7eef7874fe7b72ca93a23dc303dc5b18f6ad2276fe90e614d5066fb159"
+  },
+  "hand_written_payload_supplied": false,
+  "model_requests": 1,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload_source": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/locale-generation-gpu/attempt-1/src/java/util/LocaleGetAvailableLocalesGeneratedOrder.java",
+    "sha256": "9b77411eebbf280069b546eb463e4d783bee6c001dabac848b0487ec2cf70eec"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generated_controls_passed_requires_review",
+  "target_facts": {
+    "descriptor": "()[Ljava/util/Locale;",
+    "guard_context_type": null,
+    "invocation": "static",
+    "name": "getAvailableLocales",
+    "owner": "java/util/Locale",
+    "return_descriptor": "[Ljava/util/Locale;",
+    "return_hooks": 1,
+    "return_type": "java.util.Locale[]",
+    "stock_policy": "add_uncovered"
+  }
+}

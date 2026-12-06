@@ -284,7 +284,7 @@ Each run records per-request and end-to-end timings, machine load, slot and work
 
 ## Model-written registry entries
 
-For the two APIs with existing controls, start with the [review-gated extension command](../experiments/registry-generation/README.md#run-the-review-gated-pipeline). It connects documentation preparation, classification, source expansion, feasibility assessment and registry generation. The run records one request ledger and pauses for approval of the exact candidate before generation.
+For the original model-written cases, start with the [review-gated extension command](../experiments/registry-generation/README.md#run-the-review-gated-pipeline). It connects documentation preparation, classification, source expansion, feasibility assessment and registry generation. The run records one request ledger and pauses for approval of the exact candidate before generation. The [unattended array command](../experiments/registry-generation/README.md#run-the-unattended-array-pipeline) uses a reviewed `String[]` permutation primitive after automated candidate selection and can exercise a pinned subject case in the same run.
 
 `generate_registry_entry.py` has the local model write a registry entry's alternate
 behavior for an API that stock NonDex does not cover. The model receives the
@@ -313,9 +313,11 @@ python3.11 -m unittest Agent.tests.test_generate_registry_entry   # fake endpoin
 `--reviewed` marks an explicitly reviewed classification instead of raw Call 1
 output. `admit` copies a passing entry into `REGISTRY.json`, still disabled,
 with state `generated_controls_passed_requires_review`. Control suites are keyed by
-target in `nondex_registry.TARGET_SUITES`. A new target still needs a hand-written,
-contract-level probe in `extensions/probes/` before generated entries for it can
-be validated. Results: [experiments/registry-generation](../experiments/registry-generation/README.md).
+target in `nondex_registry.TARGET_SUITES`. Model-written behavior families without
+a generic probe still need a contract-level control suite for a new target. The
+reviewed static zero-argument `String[]` family uses the reusable
+`extensions/probes/StringArrayReturnProbe.java` and requires no per-API probe.
+Results: [experiments/registry-generation](../experiments/registry-generation/README.md).
 
 ## External registry planner and composer (v1, pinned NonDex)
 

@@ -1,0 +1,456 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "The Collector returned by toList() collects all input elements into a List in encounter order",
+      "conditions": "When toList() is called with any valid stream of elements",
+      "source": "doc1.p3",
+      "quote": "@return a Collector which collects all the input elements into a\nList, in encounter order"
+    },
+    {
+      "kind": "permission",
+      "promise": "The type, mutability, serializability, or thread-safety of the List returned by toList() is not guaranteed",
+      "conditions": "When toList() is called with any valid stream of elements",
+      "source": "doc1.p1",
+      "quote": "There are no guarantees on the type, mutability,\nserializability, or thread-safety of the List returned; if more\ncontrol over the returned List is required, use #toCollection(Supplier)."
+    },
+    {
+      "kind": "no_guarantee",
+      "promise": "The specific implementation class of the List returned by toList() is not specified",
+      "conditions": "When toList() is called with any valid stream of elements",
+      "source": "doc1.p1",
+      "quote": "There are no guarantees on the type, mutability,\nserializability, or thread-safety of the List returned; if more\ncontrol over the returned List is required, use #toCollection(Supplier)."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The mutability characteristics of the List returned by toList() can vary",
+      "conditions": "Same valid input stream of elements, same receiver (toList()), same state",
+      "outcomes": [
+        "Returns a mutable List that supports add/remove operations",
+        "Returns an immutable List view (though this would be unusual for toList)"
+      ],
+      "preserves": [
+        "All input elements are collected into the List in encounter order",
+        "The returned object is a List as specified by the contract"
+      ],
+      "why_allowed": "The documentation explicitly states that mutability of the List is not guaranteed, which means implementations may return either mutable or immutable lists (though the latter would be unusual for toList).",
+      "source": "doc1.p1",
+      "quote": "There are no guarantees on the type, mutability,\nserializability, or thread-safety of the List returned; if more\ncontrol over the returned List is required, use #toCollection(Supplier)."
+    }
+  ],
+  "missing_information": [],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        2,
+        3
+      ],
+      "reason": "Provides guarantees about what is not guaranteed (type, mutability, serializability, thread-safety) and permission to use toCollection for more control"
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for input elements - background information"
+    },
+    {
+      "source": "doc1.p3",
+      "kind": "promise",
+      "facts": [
+        1
+      ],
+      "reason": "Specifies that the Collector collects all input elements into a List in encounter order"
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "General description of Collectors class - background information"
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Examples of using collectors including toList() - background information"
+    },
+    {
+      "source": "doc4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Definition of Collector concept - background information"
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Examples of mutable reduction operations including accumulating elements into collections - background information"
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of how Collector is specified by four functions - background information"
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Information about collector characteristics - background information"
+    },
+    {
+      "source": "doc8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explanation of sequential vs parallel implementation - background information"
+    },
+    {
+      "source": "doc9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Identity and associativity constraints for collectors - background information"
+    },
+    {
+      "source": "doc10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Identity constraint explanation - background information"
+    },
+    {
+      "source": "doc11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Associativity constraint explanation - background information"
+    },
+    {
+      "source": "doc12",
+      "kind": "background",
+      "facts": [],
+      "reason": "Equivalence definition for ordered vs unordered collectors - background information"
+    },
+    {
+      "source": "doc13",
+      "kind": "background",
+      "facts": [],
+      "reason": "Constraints on Collector implementations - background information"
+    },
+    {
+      "source": "doc14",
+      "kind": "background",
+      "facts": [],
+      "reason": "Example of creating a collector using Collector.of() - background information"
+    },
+    {
+      "source": "doc15",
+      "kind": "background",
+      "facts": [],
+      "reason": "Example of reduction operation with Collector - background information"
+    },
+    {
+      "source": "doc16",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explanation of parallel reduction - background information"
+    },
+    {
+      "source": "doc17",
+      "kind": "background",
+      "facts": [],
+      "reason": "Examples of collector composition - background information"
+    },
+    {
+      "source": "doc18",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for input elements - background information"
+    },
+    {
+      "source": "doc19",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for mutable accumulation type - background information"
+    },
+    {
+      "source": "doc20",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for result type - background information"
+    },
+    {
+      "source": "doc21.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of supplier function - background information"
+    },
+    {
+      "source": "doc21.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for supplier function - background information"
+    },
+    {
+      "source": "doc22.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of accumulator function - background information"
+    },
+    {
+      "source": "doc22.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for accumulator function - background information"
+    },
+    {
+      "source": "doc23.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of combiner function - background information"
+    },
+    {
+      "source": "doc23.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for combiner function - background information"
+    },
+    {
+      "source": "doc24.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of finisher function - background information"
+    },
+    {
+      "source": "doc24.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Identity transform description for finisher function - background information"
+    },
+    {
+      "source": "doc24.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for finisher function - background information"
+    },
+    {
+      "source": "doc25.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of characteristics method - background information"
+    },
+    {
+      "source": "doc25.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for characteristics method - background information"
+    },
+    {
+      "source": "doc26.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of Collector.of() static factory method - background information"
+    },
+    {
+      "source": "doc26.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for supplier in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for accumulator in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for combiner in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for characteristics in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for input elements in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for result type in Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Null pointer exception description for Collector.of() - background information"
+    },
+    {
+      "source": "doc26.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for Collector.of() - background information"
+    },
+    {
+      "source": "doc27.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of Collector.of() static factory method with finisher - background information"
+    },
+    {
+      "source": "doc27.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for supplier in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for accumulator in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for combiner in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for finisher in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p6",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for characteristics in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p7",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for input elements in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p8",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for intermediate accumulation type in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p9",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for final result type in Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p10",
+      "kind": "background",
+      "facts": [],
+      "reason": "Null pointer exception description for Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc27.p11",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for Collector.of() with finisher - background information"
+    },
+    {
+      "source": "doc28.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Definition of Ordering concept in streams - background information"
+    },
+    {
+      "source": "doc28.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Explanation of encounter order in streams - background information"
+    },
+    {
+      "source": "doc28.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Impact of ordering on stream operations - background information"
+    },
+    {
+      "source": "doc28.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Performance implications of ordering in sequential streams - background information"
+    },
+    {
+      "source": "doc28.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Performance implications of ordering in parallel streams - background information"
+    },
+    {
+      "source": "doc29.p1",
+      "kind": "background",
+      "facts": [],
+      "reason": "Description of toCollection method - background information"
+    },
+    {
+      "source": "doc29.p2",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for input elements in toCollection - background information"
+    },
+    {
+      "source": "doc29.p3",
+      "kind": "background",
+      "facts": [],
+      "reason": "Generic type parameter declaration for Collection type in toCollection - background information"
+    },
+    {
+      "source": "doc29.p4",
+      "kind": "background",
+      "facts": [],
+      "reason": "Parameter description for collectionFactory in toCollection - background information"
+    },
+    {
+      "source": "doc29.p5",
+      "kind": "background",
+      "facts": [],
+      "reason": "Return value description for toCollection - background information"
+    }
+  ],
+  "implementation_assessment": {
+    "alternative_number": 1,
+    "decision": "eligible_for_external_review",
+    "reason": "The documentation explicitly states that there are no guarantees on the mutability of the List returned by toList(), which allows for alternatives. The implementation uses ArrayList::new as the supplier, which typically returns a mutable list, but the specification does not mandate this behavior. An immutable list could theoretically be returned while still satisfying the contract.",
+    "change_point": "The mutability of the List returned by toList() can be changed from mutable to immutable after the original method runs, provided that all elements are preserved in encounter order and the object remains a List.",
+    "conditions": [
+      "Same valid input stream of elements",
+      "Same receiver (toList())",
+      "Same state",
+      "The returned List must still contain all input elements in encounter order",
+      "The returned object must still be a List"
+    ],
+    "tests": [
+      "Verify that all input elements are present in the returned List in encounter order",
+      "Confirm that the returned object is an instance of List",
+      "If immutable, verify that add/remove operations throw UnsupportedOperationException",
+      "If mutable, verify that add/remove operations work correctly"
+    ]
+  },
+  "generation_review": {
+    "reviewer": "Codex",
+    "scope": "Scoped Java 11 collector mutability. The hook receives a Collector, not a List. Adapt the original Collector at the successful factory return, applying an unmodifiable wrapper only in the finishing function. Preserve original accumulation, combination, order, sizes, duplicates and null handling. Exclude IDENTITY_FINISH when a finisher is added.",
+    "classification_origin": "reviewed_development_input",
+    "documentation_sha256": "8a96bf662f4584a5f4d13afdc0ea5216e4c18307acad43ede883c7b58369e5f8",
+    "classification_sha256": "3598688f0e1356b79af1ec831eb7c78d206bf188333a1c91cd18d196a9820566",
+    "assessment_sha256": "46259b834c9a2b80b186c6976534b87b21ddf6c3c03abc3545a0762633b2cdae"
+  }
+}

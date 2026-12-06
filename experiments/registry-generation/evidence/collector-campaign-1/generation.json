@@ -1,0 +1,134 @@
+{
+  "accepted_attempt": 2,
+  "attempts": [
+    {
+      "alternative": "The returned Collector wraps the original's finisher to produce an immutable List view of the collected elements.",
+      "attempt": 1,
+      "diagnostics": "Deterministic gates rejected the response:\n- missing public class CollectorsToListGeneratedOrder",
+      "guard": {},
+      "guard_reasons": {},
+      "outcome": "rejected_by_gates",
+      "problems": [
+        "missing public class CollectorsToListGeneratedOrder"
+      ],
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18081",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "b7a9245f342fa8e23c1fcfbd1f85f6050f1ebb0650c6d46b504f62bff989db1a",
+        "model": "local-coder",
+        "prompt_tokens": 7581,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 3441.216,
+          "predicted_n": 426,
+          "predicted_per_second": 123.50285480481318,
+          "predicted_per_token_ms": 8.096978823529412,
+          "prompt_ms": 2400.665,
+          "prompt_n": 7578,
+          "prompt_per_second": 3156.6253517254595,
+          "prompt_per_token_ms": 0.31679400897334387
+        },
+        "usage": {
+          "completion_tokens": 426,
+          "prompt_tokens": 7581,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 8007
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "Returns a Collector that produces an immutable List view of the input elements, preserving encounter order.",
+      "attempt": 2,
+      "guard": {},
+      "guard_reasons": {},
+      "outcome": "controls_passed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+        "sha256": "e35f165bdb734866d4f9b7915ba32cfc709157134e73a32e0d7ea92a85bee6f7"
+      },
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18081",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "eec99788c8c6aadae2fedfe8e2b8167bf91bf813a521388720e761efa245845c",
+        "model": "local-coder",
+        "prompt_tokens": 7944,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 7048,
+          "predicted_ms": 3102.469,
+          "predicted_n": 388,
+          "predicted_per_second": 124.73936081230788,
+          "predicted_per_token_ms": 8.016715762273902,
+          "prompt_ms": 599.881,
+          "prompt_n": 896,
+          "prompt_per_second": 1493.62956986469,
+          "prompt_per_token_ms": 0.6695100446428571
+        },
+        "usage": {
+          "completion_tokens": 388,
+          "prompt_tokens": 7944,
+          "prompt_tokens_details": {
+            "cached_tokens": 7048
+          },
+          "total_tokens": 8332
+        }
+      },
+      "unresolved": [],
+      "validation": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/validation/result.json",
+        "sha256": "73580cce4f4b3af6cfca852a4ea9a953901dfff9ee1625c311115bd666ea1aaa"
+      }
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-input.json",
+    "sha256": "60ce8b88435997cbbea72b191a7454980f4eff656fe51c6fef88e4940e0c6586"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-prep-isolated/bundles/d673bb01afdefd1166ae.json",
+    "sha256": "8a96bf662f4584a5f4d13afdc0ea5216e4c18307acad43ede883c7b58369e5f8"
+  },
+  "entry_id": "collectors-tolist-mutability-v1",
+  "generated_registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+    "sha256": "e35f165bdb734866d4f9b7915ba32cfc709157134e73a32e0d7ea92a85bee6f7"
+  },
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload_source": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/src/java/util/stream/CollectorsToListGeneratedOrder.java",
+    "sha256": "c1451af8d4044025c9273ebc53e6dd43e30ae73c6ad2ed937b8ddfe89feb3e4a"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generated_controls_passed_requires_review",
+  "target_facts": {
+    "descriptor": "()Ljava/util/stream/Collector;",
+    "guard_context_type": null,
+    "invocation": "static",
+    "name": "toList",
+    "owner": "java/util/stream/Collectors",
+    "return_descriptor": "Ljava/util/stream/Collector;",
+    "return_hooks": 1,
+    "return_type": "java.util.stream.Collector",
+    "stock_policy": "add_uncovered"
+  }
+}

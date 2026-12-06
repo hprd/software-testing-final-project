@@ -1,0 +1,30 @@
+package java.util;
+
+public class LocaleGetISOCountriesGeneratedOrder {
+    public static String[] perturb(String[] original) {
+        if (original == null || original.length < 2) {
+            return original;
+        }
+        
+        // Create a copy to avoid modifying the original
+        String[] result = new String[original.length];
+        System.arraycopy(original, 0, result, 0, original.length);
+        
+        // Deterministic shuffle using a fixed seed based on array content
+        int seed = 0;
+        for (String s : original) {
+            seed = 31 * seed + (s == null ? 0 : s.hashCode());
+        }
+        
+        // Simple deterministic shuffle algorithm
+        for (int i = result.length - 1; i > 0; i--) {
+            int j = Math.abs(seed) % (i + 1);
+            seed = seed * 1103515245 + 12345;
+            String temp = result[i];
+            result[i] = result[j];
+            result[j] = temp;
+        }
+        
+        return result;
+    }
+}

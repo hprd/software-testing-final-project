@@ -61,6 +61,7 @@ Return one row per passage in passage_table, in order (the output format enforce
   "Returns X" or "@return X" states a guarantee. Every @throws or @exception clause is a guarantee with its condition.
   Only state what the passage itself says; do not claim an order, mutability or other property is unspecified unless
   the passage says so.
+  A statement that the result does not contain a category of values is an exclusion guarantee.
 Do not propose alternative behaviors in this step.''' + '\n' + analyze_api.QUOTATION_RULES
 TARGET_PROSE = '''
 The forced_contract_prose list identifies prose passages in the target method's own Javadoc.
@@ -111,7 +112,9 @@ input and context. Return only JSON with the fields shown in output_structure:
 - missing_information: anything else you need to decide.
 Every alternative must comply with every applicable fact. List at most 3 distinct alternatives; zero, one or two is
 fine. One proposal describes one thing that may change; merge entries about the same idea. Only propose observable
-changes for the same valid input and context. Do not contradict a guarantee (for example, a required exception).''' + '\n' + analyze_api.QUOTATION_RULES
+changes for the same valid input and context. Do not contradict a guarantee (for example, a required exception).
+Java arrays are mutable objects. Do not propose an unmodifiable array or element assignment throwing
+UnsupportedOperationException. Write concrete string-array outcomes as JSON arrays of strings.''' + '\n' + analyze_api.QUOTATION_RULES
 
 
 def source_spans(text):
@@ -321,6 +324,18 @@ def main():
             coverage.append(dict(source=ident, kind=row['kind'], facts=numbers, reason=row['reason']))
         record['merged_exact_duplicates'] = merged
         record['same_statement_across_passages'] = {k: sorted(v) for k, v in seen_text.items() if len(v) > 1}
+        corrections = []
+        for fact in facts:
+            if re.search(r'\bdoes not (?:contain|return)\b|\bcan be retrieved from\b', fact['quote'], re.I):
+                if fact['kind'] != 'guarantee':
+                    corrections.append(dict(source=fact['source'], quote=fact['quote'],
+                                            original_kind=fact['kind'], corrected_kind='guarantee'))
+                    fact['kind'] = 'guarantee'
+        corrected_sources = {item['source'] for item in corrections}
+        for row in coverage:
+            if row['source'] in corrected_sources:
+                row['kind'] = 'promise'
+        record['deterministic_fact_corrections'] = corrections
         proposal_start = time.time()
         proposal = client.call('proposal', PROPOSE + (GROUNDED_PROPOSE if a.grounded_quotes else ''),
                                {'api': base['api'], 'java_version': base['java_version'], 'documentation': docs,

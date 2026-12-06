@@ -1,0 +1,385 @@
+{
+  "schema_version": 2,
+  "api": {
+    "id": "d800ae87c575969f0175",
+    "owner": "java.util.TimeZone",
+    "signature": "getAvailableIDs()",
+    "kind": "method_invocation",
+    "method_name": "getAvailableIDs",
+    "parameter_types": []
+  },
+  "status": "documentation_collected_with_gaps",
+  "documentation": [
+    {
+      "id": "23ee646e4a0632d39c4fbc35",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 600,
+      "end_line": 603,
+      "sha256": "b87b8d71d3d4d917613240526d5d94f50a2c514c50c172fee630c6b95dd45715",
+      "text": "    /**\n     * Gets all the available IDs supported.\n     * @return an array of IDs.\n     */",
+      "contract_role": "method",
+      "category": "target_contract",
+      "selection_reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "candidate_id": "23ee646e4a0632d39c4fbc35"
+    },
+    {
+      "id": "00375577ca76fdd0806d5092",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 50,
+      "end_line": 53,
+      "sha256": "2a308b97ca7723eee43dbf23e3e711c5d1672a4c38d5cd192ea9d5524417ca1b",
+      "text": "/**\n * <code>TimeZone</code> represents a time zone offset, and also figures out daylight\n * savings.\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    },
+    {
+      "id": "83184fa61624e6c20a678b08",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 54,
+      "end_line": 59,
+      "sha256": "a9553b14e488f916ff20e2a9def93618deca150ba13ce762b640ff6b1f6035b6",
+      "text": " * <p>\n * Typically, you get a <code>TimeZone</code> using <code>getDefault</code>\n * which creates a <code>TimeZone</code> based on the time zone where the program\n * is running. For example, for a program running in Japan, <code>getDefault</code>\n * creates a <code>TimeZone</code> object based on Japanese Standard Time.\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    },
+    {
+      "id": "2ef340055a45416afd1aa47e",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 60,
+      "end_line": 93,
+      "sha256": "b4cb4b9b99808c501c5042bc273b3297301e512f0a428f12c003f8913a2015c6",
+      "text": " * <p>\n * You can also get a <code>TimeZone</code> using <code>getTimeZone</code>\n * along with a time zone ID. For instance, the time zone ID for the\n * U.S. Pacific Time zone is \"America/Los_Angeles\". So, you can get a\n * U.S. Pacific Time <code>TimeZone</code> object with:\n * <blockquote><pre>\n * TimeZone tz = TimeZone.getTimeZone(\"America/Los_Angeles\");\n * </pre></blockquote>\n * You can use the <code>getAvailableIDs</code> method to iterate through\n * all the supported time zone IDs. You can then choose a\n * supported ID to get a <code>TimeZone</code>.\n * If the time zone you want is not represented by one of the\n * supported IDs, then a custom time zone ID can be specified to\n * produce a TimeZone. The syntax of a custom time zone ID is:\n *\n * <blockquote><pre>\n * <a id=\"CustomID\"><i>CustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <code>:</code> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>Hours:</i>\n *         <i>Digit</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n *\n * <i>Hours</i> must be between 0 to 23 and <i>Minutes</i> must be\n * between 00 to 59.  For example, \"GMT+10\" and \"GMT+0010\" mean ten\n * hours and ten minutes ahead of GMT, respectively.",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    },
+    {
+      "id": "eb7ba9faa20c7163a775bfa5",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 94,
+      "end_line": 99,
+      "sha256": "ba293cd2c1687365290486ad3ee4adaa27264a1c63c1dc6f0d3f2eb599d089e4",
+      "text": " * <p>\n * The format is locale independent and digits must be taken from the\n * Basic Latin block of the Unicode standard. No daylight saving time\n * transition schedule can be specified with a custom time zone ID. If\n * the specified string doesn't match the syntax, <code>\"GMT\"</code>\n * is used.",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    },
+    {
+      "id": "035fcbc28c3ab824ecdfa41d",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 100,
+      "end_line": 116,
+      "sha256": "1aa2de15fccc17735bbb6a3f5938c1acfd7f210982d67addcd0c61621c33c513",
+      "text": " * <p>\n * When creating a <code>TimeZone</code>, the specified custom time\n * zone ID is normalized in the following syntax:\n * <blockquote><pre>\n * <a id=\"NormalizedCustomID\"><i>NormalizedCustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>TwoDigitHours</i> <code>:</code> <i>Minutes</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>TwoDigitHours:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n * For example, TimeZone.getTimeZone(\"GMT-8\").getID() returns \"GMT-08:00\".\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    },
+    {
+      "id": "7f45223a4167102a3cf0ba9c",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 117,
+      "end_line": 126,
+      "sha256": "40ed18a1a0cc50d8d08f178f9f4b6c451f991a4c5e766865bf392233af122d40",
+      "text": " * <h3>Three-letter time zone IDs</h3>\n *\n * For compatibility with JDK 1.1.x, some other three-letter time zone IDs\n * (such as \"PST\", \"CTT\", \"AST\") are also supported. However, <strong>their\n * use is deprecated</strong> because the same abbreviation is often used\n * for multiple time zones (for example, \"CST\" could be U.S. \"Central Standard\n * Time\" and \"China Standard Time\"), and the Java platform can then only\n * recognize one of them.\n *\n *",
+      "contract_role": "declaring_type",
+      "category": "related_constraints",
+      "selection_reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "candidate_id": "fa55b05a9200a628fd61c441"
+    }
+  ],
+  "implementation": [],
+  "reference_edges": [
+    {
+      "from": "java.util.TimeZone",
+      "reference": "Calendar",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.TimeZone",
+      "reference": "GregorianCalendar",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    },
+    {
+      "from": "java.util.TimeZone",
+      "reference": "SimpleTimeZone",
+      "kind": "see_also",
+      "resolution": "resolved",
+      "matches": 1,
+      "selection": "excluded",
+      "reason": "Navigation/type-wide link; not recursively expanded by initial relevance policy"
+    }
+  ],
+  "selection_decisions": [
+    {
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "contract_role": "method",
+      "selection": "selected",
+      "excerpt_id": "23ee646e4a0632d39c4fbc35",
+      "reason": "Exact selected API contract"
+    },
+    {
+      "symbol": "java.util.TimeZone",
+      "contract_role": "declaring_type",
+      "selection": "selected",
+      "excerpt_id": "fa55b05a9200a628fd61c441",
+      "reason": "Declaring type requirements"
+    },
+    {
+      "candidate_id": "23ee646e4a0632d39c4fbc35",
+      "category": "target_contract",
+      "start_line": 600,
+      "end_line": 603,
+      "selection": "selected",
+      "reason": "Retained whole method contract or referenced definition",
+      "applicability": "structural",
+      "excerpt_id": "23ee646e4a0632d39c4fbc35"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 50,
+      "end_line": 53,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "00375577ca76fdd0806d5092"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 54,
+      "end_line": 59,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "83184fa61624e6c20a678b08"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 60,
+      "end_line": 93,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "2ef340055a45416afd1aa47e"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 94,
+      "end_line": 99,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "eb7ba9faa20c7163a775bfa5"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 100,
+      "end_line": 116,
+      "selection": "selected",
+      "reason": "Uncertain type-prose applicability: retain conservatively, not a confirmed requirement",
+      "applicability": "unverified",
+      "excerpt_id": "035fcbc28c3ab824ecdfa41d"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 117,
+      "end_line": 126,
+      "selection": "selected",
+      "reason": "Potential type/protocol constraint; retain complete block and qualifiers",
+      "applicability": "unverified",
+      "excerpt_id": "7f45223a4167102a3cf0ba9c"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 127,
+      "end_line": 127,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 128,
+      "end_line": 128,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 129,
+      "end_line": 129,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 130,
+      "end_line": 130,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    },
+    {
+      "candidate_id": "fa55b05a9200a628fd61c441",
+      "category": "related_constraints",
+      "start_line": 131,
+      "end_line": 132,
+      "selection": "excluded",
+      "reason": "Type navigation/release/author metadata; method contracts are never filtered this way",
+      "applicability": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "contract_selection_unverified",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Reference relevance is heuristic; no complete applicable-contract claim"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 24000,
+    "nodes": 2,
+    "included_chars": 3393,
+    "candidate_chars": 3588
+  },
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "documentation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 4
+  },
+  "documentation_candidates": [
+    {
+      "id": "23ee646e4a0632d39c4fbc35",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Exact selected API contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 600,
+      "end_line": 603,
+      "sha256": "b87b8d71d3d4d917613240526d5d94f50a2c514c50c172fee630c6b95dd45715",
+      "text": "    /**\n     * Gets all the available IDs supported.\n     * @return an array of IDs.\n     */",
+      "contract_role": "method"
+    },
+    {
+      "id": "fa55b05a9200a628fd61c441",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Declaring type requirements",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 50,
+      "end_line": 132,
+      "sha256": "5ebcaf5e0b11a5ff9e07981e6f57978b9494e60f9e6e203d8d99005d9fee53b6",
+      "text": "/**\n * <code>TimeZone</code> represents a time zone offset, and also figures out daylight\n * savings.\n *\n * <p>\n * Typically, you get a <code>TimeZone</code> using <code>getDefault</code>\n * which creates a <code>TimeZone</code> based on the time zone where the program\n * is running. For example, for a program running in Japan, <code>getDefault</code>\n * creates a <code>TimeZone</code> object based on Japanese Standard Time.\n *\n * <p>\n * You can also get a <code>TimeZone</code> using <code>getTimeZone</code>\n * along with a time zone ID. For instance, the time zone ID for the\n * U.S. Pacific Time zone is \"America/Los_Angeles\". So, you can get a\n * U.S. Pacific Time <code>TimeZone</code> object with:\n * <blockquote><pre>\n * TimeZone tz = TimeZone.getTimeZone(\"America/Los_Angeles\");\n * </pre></blockquote>\n * You can use the <code>getAvailableIDs</code> method to iterate through\n * all the supported time zone IDs. You can then choose a\n * supported ID to get a <code>TimeZone</code>.\n * If the time zone you want is not represented by one of the\n * supported IDs, then a custom time zone ID can be specified to\n * produce a TimeZone. The syntax of a custom time zone ID is:\n *\n * <blockquote><pre>\n * <a id=\"CustomID\"><i>CustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <code>:</code> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>Hours:</i>\n *         <i>Digit</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n *\n * <i>Hours</i> must be between 0 to 23 and <i>Minutes</i> must be\n * between 00 to 59.  For example, \"GMT+10\" and \"GMT+0010\" mean ten\n * hours and ten minutes ahead of GMT, respectively.\n * <p>\n * The format is locale independent and digits must be taken from the\n * Basic Latin block of the Unicode standard. No daylight saving time\n * transition schedule can be specified with a custom time zone ID. If\n * the specified string doesn't match the syntax, <code>\"GMT\"</code>\n * is used.\n * <p>\n * When creating a <code>TimeZone</code>, the specified custom time\n * zone ID is normalized in the following syntax:\n * <blockquote><pre>\n * <a id=\"NormalizedCustomID\"><i>NormalizedCustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>TwoDigitHours</i> <code>:</code> <i>Minutes</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>TwoDigitHours:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n * For example, TimeZone.getTimeZone(\"GMT-8\").getID() returns \"GMT-08:00\".\n *\n * <h3>Three-letter time zone IDs</h3>\n *\n * For compatibility with JDK 1.1.x, some other three-letter time zone IDs\n * (such as \"PST\", \"CTT\", \"AST\") are also supported. However, <strong>their\n * use is deprecated</strong> because the same abbreviation is often used\n * for multiple time zones (for example, \"CST\" could be U.S. \"Central Standard\n * Time\" and \"China Standard Time\"), and the Java platform can then only\n * recognize one of them.\n *\n *\n * @see          Calendar\n * @see          GregorianCalendar\n * @see          SimpleTimeZone\n * @author       Mark Davis, David Goldsmith, Chen-Lieh Huang, Alan Liu\n * @since        1.1\n */",
+      "contract_role": "declaring_type"
+    }
+  ],
+  "selection_policy": {
+    "version": "four-contract-categories-1",
+    "categories": [
+      "target_contract",
+      "inherited_requirements",
+      "needed_definitions",
+      "related_constraints"
+    ],
+    "uncertain_type_prose": "retained",
+    "complete_applicability": false
+  },
+  "cache": {
+    "status": "disabled"
+  },
+  "provenance": {
+    "java_version": "openjdk version \"11.0.33\" 2026-10-20\nOpenJDK Runtime Environment Temurin-11.0.33+10 (build 11.0.33+10)\nOpenJDK 64-Bit Server VM Temurin-11.0.33+10 (build 11.0.33+10, mixed mode)\n",
+    "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+    "input_source_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/input/TimeZones.java",
+        "sha256": "c2539c361f2af6ca85797f1e108690d46f0c3ef1e57798a3cf9f70af571cc703"
+      }
+    ],
+    "source_archive_hashes": [
+      {
+        "path": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10/lib/src.zip",
+        "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+      }
+    ],
+    "backend_source_sha256": "8cf227f130653d4fec050d78a314636949f2aa5fa19bdd10484a4a65fe113eeb",
+    "documentation_selector_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a"
+  }
+}

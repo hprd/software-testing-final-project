@@ -1,4 +1,4 @@
-"""Offline regression for the preserved File.list() false positive."""
+"""Offline regressions for source-backed string-array permutation checks."""
 import copy
 import io
 import json
@@ -16,6 +16,7 @@ import batched_call1
 EVIDENCE = ROOT / 'experiments/registry-generation/evidence/file-list-stock-reconstruction-1'
 DOCUMENT = EVIDENCE / 'preparation/2d552bacb316ea40a288.json'
 CLASSIFICATION = EVIDENCE / 'classification/result.json'
+TIME_ZONE_EVIDENCE = EVIDENCE.parent / 'timezone-available-ids-1'
 
 
 def read_json(path):
@@ -110,6 +111,21 @@ class FileListOutcomeTest(unittest.TestCase):
         proposal['facts'][2]['kind'] = 'permission'
         with self.assertRaisesRegex(ValueError, 'source-backed one-name-per-entry guarantee'):
             analyze_api.validate_classification(proposal, self.bundle)
+
+
+class TimeZoneOutcomeTest(unittest.TestCase):
+    def setUp(self):
+        document = TIME_ZONE_EVIDENCE / 'preparation/d800ae87c575969f0175.json'
+        self.bundle = analyze_api.load_documentation(document)
+        self.parsed = read_json(TIME_ZONE_EVIDENCE / 'classification/result.json')['parsed']
+
+    def test_original_permutation_passes_current_gate(self):
+        analyze_api.validate_classification(self.parsed, self.bundle)
+
+    def test_rejects_id_substitution_even_when_the_array_length_matches(self):
+        self.parsed['alternatives'][0]['outcomes'][1] = '["Europe/Paris","America/Los_Angeles","America/New_York"]'
+        with self.assertRaisesRegex(ValueError, 'ID membership or multiplicity'):
+            analyze_api.validate_classification(self.parsed, self.bundle)
 
 
 if __name__ == '__main__':

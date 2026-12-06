@@ -23,6 +23,7 @@ passing entry into REGISTRY.json as a disabled entry for review.
 """
 import argparse
 import copy
+from collections import Counter
 import hashlib
 import json
 import os
@@ -332,7 +333,9 @@ def generated_registry(base, out, entry_id, facts, guard, source_path, jar, prov
                 e['evidence'][key] = str((base.parent / row).resolve())
     registry['entries'].append(dict(
         id=entry_id, enabled=False, validation_state='generated_unvalidated',
-        note='Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.',
+        note=('Reviewed deterministic permutation primitive selected by the pipeline.'
+              if provenance.get('primitive') else
+              'Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.'),
         target=dict(module='java.base', owner=facts['owner'], name=facts['name'], descriptor=facts['descriptor'],
                     invocation=facts['invocation']),
         hook=dict(template='successful_reference_return_v1', expected_return_hooks=facts['return_hooks']),
@@ -476,6 +479,85 @@ def run(a):
                      dict(attempts=[(r['attempt'], r.get('outcome')) for r in result['attempts']])))
 
 
+def run_string_array_primitive(a):
+    """Compose a reviewed same-membership array permutation with no generation request."""
+    out = a.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    home = a.java_home.resolve()
+    bundle = analyze_api.load_documentation(a.documentation.resolve())
+    classification = read(a.classification.resolve())
+    parsed = classification['parsed']
+    analyze_api.validate_classification(parsed, bundle)
+    candidate = parsed['alternatives'][a.alternative - 1]
+    first, second = [json.loads(value) for value in candidate['outcomes']]
+    if not all(isinstance(value, list) and all(isinstance(item, str) for item in value)
+               for value in (first, second)):
+        raise ValueError('String-array primitive requires concrete JSON string-array outcomes')
+    if Counter(first) != Counter(second) or first == second:
+        raise ValueError('String-array primitive requires distinct orders of identical elements')
+    if not re.search(r'\border\b|\bordering\b|\bpermut', candidate['behavior'], re.I):
+        raise ValueError('Selected candidate does not describe an ordering change')
+    if not any(fact['kind'] == 'guarantee' and re.search(r'\ball\b', fact['quote'], re.I)
+               for fact in parsed['facts']):
+        raise ValueError('No source-backed all-elements guarantee')
+    stock = out / 'stock/nondex-instr.jar'
+    stock.parent.mkdir()
+    cp = os.pathsep.join(map(str, [nondex_registry.INSTR, nondex_registry.RUNTIME]))
+    subprocess.run([str(home / 'bin/java'), '-cp', cp, 'edu.illinois.nondex.instr.Main', str(stock)],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    owner, method = a.target.rsplit('.', 1)
+    name, descriptor = method.split('(', 1)
+    facts = target_facts(home, owner, name, '(' + descriptor, stock)
+    if facts['return_descriptor'] != '[Ljava/lang/String;' or facts['invocation'] != 'static':
+        raise ValueError('Primitive supports static String[] returns only')
+    package, simple = payload_names(owner, name)
+    source = f'''package {package.replace('/', '.')};
+
+public final class {simple} {{
+    public static String[] perturb(String[] original) {{
+        if (original == null || original.length < 2) {{
+            return original;
+        }}
+        int different = 1;
+        while (different < original.length && java.util.Objects.equals(original[0], original[different])) {{
+            different++;
+        }}
+        if (different == original.length) {{
+            return original;
+        }}
+        String[] result = original.clone();
+        String first = result[0];
+        result[0] = result[different];
+        result[different] = first;
+        return result;
+    }}
+}}
+'''
+    folder = out / 'attempt-1'
+    jar, error = compile_payload(home, source, package, simple, folder)
+    if error:
+        raise ValueError(error)
+    source_path = folder / 'src' / package / (simple + '.java')
+    provenance = dict(author='reviewed deterministic primitive', protocol=VERSION,
+                      classification_sha256=sha(a.classification), primitive='string_array_first_different_swap_v1')
+    registry = generated_registry(a.registry.resolve(), folder, a.entry_id, facts,
+                                  {'minimum_result_length': 2}, source_path, jar, provenance)
+    compose = folder / 'compose'
+    subprocess.run(['python3.11', str(ROOT / 'Agent/nondex_registry.py'), 'compose', '--registry', str(registry),
+                    '--candidate', a.entry_id, '--output', str(compose)], check=True)
+    validation = folder / 'validation'
+    subprocess.run(['python3.11', str(ROOT / 'Agent/nondex_registry.py'), 'validate-entry',
+                    '--compose', str(compose / 'result.json'), '--entry', a.entry_id,
+                    '--output', str(validation)], check=True)
+    result = dict(protocol=VERSION, status='generated_controls_passed_requires_review',
+                  entry_id=a.entry_id, model_requests=0, primitive='string_array_first_different_swap_v1',
+                  documentation=identity(a.documentation), classification=identity(a.classification),
+                  generated_registry=identity(registry), payload_source=identity(source_path),
+                  validation=identity(validation / 'result.json'))
+    write(out / 'result.json', result)
+    print(json.dumps(dict(status=result['status'], entry_id=a.entry_id, model_requests=0)))
+
+
 def admit(a):
     """Copy a passing generated entry into REGISTRY.json, disabled, with its payload."""
     record = read(a.result)
@@ -513,6 +595,7 @@ def main():
     q.add_argument('--documentation', type=Path, required=True)
     q.add_argument('--classification', type=Path, required=True, help='Call 1 result.json (or an explicitly reviewed input)')
     q.add_argument('--reviewed', action='store_true', help='Classification is an explicitly reviewed input, not raw Call 1')
+    q.add_argument('--primitive', choices=['string-array-permutation'])
     q.add_argument('--alternative', type=int, default=1)
     q.add_argument('--entry-id', required=True)
     q.add_argument('--registry', type=Path, default=REGISTRY)
@@ -525,7 +608,8 @@ def main():
     q.add_argument('--result', type=Path, required=True)
     q.add_argument('--evidence', help='Archived evidence directory to reference from the entry')
     a = p.parse_args()
-    {'run': run, 'admit': admit}[a.stage](a)
+    {'run': run_string_array_primitive if a.stage == 'run' and a.primitive else run,
+     'admit': admit}[a.stage](a)
 
 
 if __name__ == '__main__':

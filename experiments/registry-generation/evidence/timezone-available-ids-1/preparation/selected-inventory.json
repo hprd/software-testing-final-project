@@ -1,0 +1,26 @@
+[
+  {
+    "owner": "java.util.TimeZone",
+    "signature": "getAvailableIDs()",
+    "kind": "method_invocation",
+    "method_name": "getAvailableIDs",
+    "parameter_types": [],
+    "id": "d800ae87c575969f0175",
+    "resolved": true,
+    "call_count": 1,
+    "call_sites": [
+      {
+        "file": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/input/TimeZones.java",
+        "line": 57,
+        "expression": "TimeZone.getAvailableIDs()"
+      }
+    ],
+    "canonical_name": "java.util.TimeZone.getAvailableIDs()",
+    "routing": {
+      "status": "coverage_unknown",
+      "skip": false,
+      "reason": "Initial matcher only recognizes audited zero-argument java.lang.Class array selectors; other paths remain unassessed."
+    },
+    "selected": true
+  }
+]

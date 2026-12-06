@@ -1,0 +1,17 @@
+{
+  "status": "implementation_context_prepared",
+  "api": {
+    "id": "d800ae87c575969f0175",
+    "owner": "java.util.TimeZone",
+    "signature": "getAvailableIDs()",
+    "kind": "method_invocation",
+    "method_name": "getAvailableIDs",
+    "parameter_types": []
+  },
+  "classification_sha256": "62164cfdfc53db21b1f593c73c1d5db2f12e87c2f5f759cbb7b48d41c540b08f",
+  "documentation_sha256": "514bdecbee1d27d72e1f85390ea47aee3b5bc57ab1b8443a55129d1b6d5da7e2",
+  "implementation_sha256": "a65f8a8c98145382335dc75c03f083c1e303fbb6de480a7569e83ca451160d79",
+  "implementation_excerpts": 3,
+  "gaps": 8,
+  "llm_requests": 0
+}

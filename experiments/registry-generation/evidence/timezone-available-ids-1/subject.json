@@ -1,0 +1,609 @@
+{
+  "candidate": "timezone-available-ids-order-v1",
+  "case": "lang-timezone-ids",
+  "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "plugin": "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex",
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+    "sha256": "56d7016471d1634b8f6cf20676013541f8e5c78673eaeba8ee41425ba09e7ad5"
+  },
+  "revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "runs": 3,
+  "stages": {
+    "baseline": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=FastDatePrinterTimeZonesTest",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject-final/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "baseline.log",
+      "log_sha256": "1a2ffca1018f9de69f0775995d68c9562b897f20a2f842834464f8dd9223da7b",
+      "seconds": 20.61,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 10112
+      }
+    },
+    "recheck": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=FastDatePrinterTimeZonesTest",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject-final/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "recheck.log",
+      "log_sha256": "5e4b45944587816c7914d4b4ebd38abcb652b9887dc124907852b4c5ebde5744",
+      "seconds": 9.08,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 10112
+      }
+    },
+    "registry-combined": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=FastDatePrinterTimeZonesTest",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=timezone-available-ids-order-v1",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Ef063c3e00eded329",
+              "id": "timezone-available-ids-order-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 33
+              },
+              "original_class_sha256": "34091580b9717c27399f176be39e820f17dc1b2c391276b6da7183f196f73c79",
+              "payload_sha256": "176e5e5e219c3a15a9834bef6d01e8588c0b6489b4e6e9d1b5933dd58b54b899",
+              "policy": "add_uncovered",
+              "target": "java/util/TimeZone.getAvailableIDs()[Ljava/lang/String;",
+              "transformed_class_sha256": "8643db732cc190d53c5be02b6b8578a3d1be69e294ad6cdb311ec5578ad5d743"
+            }
+          ],
+          "input_digest": "a3447cc525428d5aa0cf0c29bd9c38afa27f5f26077f48fa6d032b231ef0972a",
+          "jar_sha256": "8471882d7e87d9e0cad7dcca71cc530ac4f931fdb28cad699027d9881985abb5",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "56d7016471d1634b8f6cf20676013541f8e5c78673eaeba8ee41425ba09e7ad5",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject-final/subject",
+      "executions": [
+        {
+          "execution_id": "8h+MuncyFvRH4Y0l2Tsw36CmoC4No1g6fiCZj3BQoHg=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064577",
+            "SHUFFLES": "1064577"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "MnOST0vQYNXEI15JMtim+O12qcx4ny0zz3kxpOTPI1Q=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064540",
+            "SHUFFLES": "1064540"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "WMGQ+BSrIGNtUZMSAurnyDqp8aqqNRqGbTvokycfxgE=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064538",
+            "SHUFFLES": "1064538"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "t06X9PiRafDlmh+IIZ9GsV8iTPj7u0+aFH7HtpiRk8w=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064538",
+            "SHUFFLES": "1064538"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "x1v3vX4VSAiqNpffiA5RALVPaYpjHzf51hHf97q7jc=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064539",
+            "SHUFFLES": "1064539"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "xckOoEvYSlZWk8rxaoXsHWGBoN8TDZ8QdvZpvQzc=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064575",
+            "SHUFFLES": "1064575"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-combined.log",
+      "log_sha256": "ab30f7ea632f77940edf1dcffeeebcfb57bf2cd49e1dd8621780b058d0977d71",
+      "seconds": 308.37
+    },
+    "registry-isolated": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=FastDatePrinterTimeZonesTest",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "-DnondexRegistryCandidates=timezone-available-ids-order-v1",
+        "-DnondexFilter=java.base/java.util.TimeZone.getAvailableIDs.*",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Ef063c3e00eded329",
+              "id": "timezone-available-ids-order-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 33
+              },
+              "original_class_sha256": "34091580b9717c27399f176be39e820f17dc1b2c391276b6da7183f196f73c79",
+              "payload_sha256": "176e5e5e219c3a15a9834bef6d01e8588c0b6489b4e6e9d1b5933dd58b54b899",
+              "policy": "add_uncovered",
+              "target": "java/util/TimeZone.getAvailableIDs()[Ljava/lang/String;",
+              "transformed_class_sha256": "8643db732cc190d53c5be02b6b8578a3d1be69e294ad6cdb311ec5578ad5d743"
+            }
+          ],
+          "input_digest": "a3447cc525428d5aa0cf0c29bd9c38afa27f5f26077f48fa6d032b231ef0972a",
+          "jar_sha256": "8471882d7e87d9e0cad7dcca71cc530ac4f931fdb28cad699027d9881985abb5",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+          "registry_sha256": "56d7016471d1634b8f6cf20676013541f8e5c78673eaeba8ee41425ba09e7ad5",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject-final/subject",
+      "executions": [
+        {
+          "execution_id": "JGkNr7qKpjfImyWV5ZI3ei2byL0otb1wvPGHDJamSgQ=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064490",
+            "SHUFFLES": "2"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "Mox6PboUaIXTVGtQ+c35RYZ31o58ZY0x3r6GbM2rX2w=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064490",
+            "SHUFFLES": "2"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "NELWZhIhjjQOR24T7sOksneYkWzgzpqJ6febVRrakng=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064490",
+            "SHUFFLES": "2"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "NpM5ZksG3gVImm6CQOYnUfx4UNkaL5SlpVDp55Aqowk=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064489",
+            "SHUFFLES": "2"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "ma7T3SVF5FFhSb2qSdwEaFALM2k1+39gVnMxISVppjY=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064490",
+            "SHUFFLES": "2"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "tVe6PEaY0Ut6ImDwST5ZAMKSLiKl0obBxxuxxrXOE=",
+          "extensions": {
+            "timezone-available-ids-order-v1": {
+              "alternates": 1,
+              "choices": 2,
+              "eligible": 2,
+              "fallback": 0,
+              "invocations": 2
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.TimeZone.getAvailableIDs.*",
+          "invocations": {
+            "COUNT": "1064491",
+            "SHUFFLES": "2"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-isolated.log",
+      "log_sha256": "ed7017d7523c2f2285cd335c38cb2a07ff074071da6ceb96fd4e87858203ff7d",
+      "seconds": 307.59
+    },
+    "stock": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=FastDatePrinterTimeZonesTest",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject-final/subject",
+      "executions": [
+        {
+          "execution_id": "6+nQnh6BETfJCXVrJ+hB9wBI7mh8yRpuBhS6tYeh3k=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064554",
+            "SHUFFLES": "1064554"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "6EPU1RET+BeZNZ+oi9au1ctAj1leho293TzOJK4Zl5c=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064555",
+            "SHUFFLES": "1064555"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "PO8f0xr96MrzCRqP7ysQ8QT2XOaF6z7Ec4u82XGWE=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064538",
+            "SHUFFLES": "1064537"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "oHj48n6kdRRvSeY6z7yxdMc2WfdHCZG9gZs30jCU=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064555",
+            "SHUFFLES": "1064555"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "saZ2Vhj91EkCkwRXCFQL7TiL1MLdM+soAbP7OGVqQb0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064538",
+            "SHUFFLES": "1064538"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        },
+        {
+          "execution_id": "wCj3G6z7JH9kUg4UH0M9pLHKdLxSMNnQcXS7N11a8RM=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "1064556",
+            "SHUFFLES": "1064555"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 10112
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "stock.log",
+      "log_sha256": "331c09e1e8ba6c50202b0f4ceb341329f3a7d4df820ba55f93a162c7c4671f95",
+      "seconds": 309.49
+    }
+  },
+  "status": "completed_requires_attribution_review",
+  "subject": "search/sources/commons-lang",
+  "subject_archive_sha256": "b625abf83a40327990dce4434efffe922d453003bbd0018aaf806166fe5c3a01",
+  "test": "FastDatePrinterTimeZonesTest"
+}

@@ -1,0 +1,45 @@
+{
+  "stage": "implementation_assessment",
+  "prompt_version": "extension-v2-docs-first-14-focused-review-prefilled",
+  "status": "implementation_assessment_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "c6ad1dcdf88a5e1fe4e7992cc4ea37106b864e74dec96fb25537da052390bc32",
+  "started_utc": "2026-12-02T06:04:51.509618+00:00",
+  "runner_sha256": "4111fbd2d39ebb9bfc3cb023936963e4fd739da8e05ee0fe7d38c7bf4ec47973",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "c27f0d1696fe5d3b961afbac258782adde752025ebbe278c1e898f1a92399505",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "implementation_sha256": "99f8c5bc86e05e443087859cbf2892e02a2ef50602e61672e01ec17d6db45a8a",
+  "classification_sha256": "2b2273412d871dbc82a1df3d58a15f50c942e3dd12768221c3df35b08b028d9d",
+  "candidate_origin": "reviewed_development_input",
+  "candidate_schema": "typed_facts_two_outcomes",
+  "original_classification_sha256": "ae90cb7843aa78242189a4862f46d693c96a83c014afc4c257b6affe8e540192",
+  "constrained_output": false,
+  "prompt_tokens": 9662,
+  "max_output_tokens": 1200,
+  "model_requests": 1,
+  "parsed": {
+    "reviews": [
+      {
+        "alternative_number": 1,
+        "decision": "eligible_for_external_review",
+        "reason": "The alternative behavior allows for varying order of Locale objects in the returned array, which is permitted by the documentation since it does not specify ordering requirements. The key guarantees that must be preserved are: (1) the array contains at least a Locale instance equal to Locale.US, and (2) all installed locales are included in the array. These are explicitly stated in doc1.p1. The implementation delegates to LocaleServiceProviderPool.getAllAvailableLocales(), which returns a clone of AllAvailableLocales.allAvailableLocales, so any reordering would occur at that level but must still satisfy the guarantees.",
+        "change_point": "The order of elements in the returned array from getAvailableLocales() can be changed after the original method runs by sorting or shuffling the array contents. This change must preserve the set of locales and ensure Locale.US is present.",
+        "conditions": [
+          "The input to getAvailableLocales() remains the same (same JVM, same installed locales)",
+          "The resulting array must still contain at least Locale.US",
+          "All installed locales must be present in the array"
+        ],
+        "tests": [
+          "Verify that the returned array contains Locale.US",
+          "Verify that all installed locales are present in the array (by comparing against a known set of available locales)",
+          "Verify that no additional locales are introduced or existing ones removed",
+          "Verify that the order can be different between calls but contents remain consistent"
+        ]
+      }
+    ],
+    "missing_information": []
+  },
+  "schema_and_evidence_checks": "passed"
+}

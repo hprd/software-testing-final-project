@@ -1,0 +1,401 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-14-focused-review-prefilled",
+  "status": "error",
+  "model": "local-coder",
+  "documentation_sha256": "c6ad1dcdf88a5e1fe4e7992cc4ea37106b864e74dec96fb25537da052390bc32",
+  "started_utc": "2026-12-02T06:01:59.172652+00:00",
+  "runner_sha256": "4111fbd2d39ebb9bfc3cb023936963e4fd739da8e05ee0fe7d38c7bf4ec47973",
+  "semantic_validation": "not_established",
+  "text_renderer_sha256": "d14238f4a92d020b2867782fd071a20f3950cc03312a0985461b709c19ea8727",
+  "coverage_checker_sha256": "c27f0d1696fe5d3b961afbac258782adde752025ebbe278c1e898f1a92399505",
+  "passage_splitter_sha256": "c4863fb093cee9d75fdc154e9239489e2d21b6ddc1e1d7aec3e9c32bcb01f07a",
+  "constrained_output": true,
+  "prompt_tokens": 7198,
+  "max_output_tokens": 4096,
+  "model_requests": 1,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "The returned array must contain at least a Locale instance equal to Locale.US",
+        "conditions": "When calling getAvailableLocales()",
+        "source": "doc1.p1",
+        "quote": "It must contain at least a Locale instance equal to Locale.US."
+      },
+      {
+        "kind": "permission",
+        "promise": "The order of elements in the returned array is not specified",
+        "conditions": "When calling getAvailableLocales()",
+        "source": "doc1.p1",
+        "quote": "Returns an array of all installed locales. The returned array represents the union of locales supported by the Java runtime environment and by installed LocaleServiceProvider implementations."
+      },
+      {
+        "kind": "no_guarantee",
+        "promise": "The size of the returned array is not guaranteed to be fixed or predictable",
+        "conditions": "When calling getAvailableLocales()",
+        "source": "doc1.p1",
+        "quote": "Returns an array of all installed locales. The returned array represents the union of locales supported by the Java runtime environment and by installed LocaleServiceProvider implementations."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of Locale objects in the returned array may vary",
+        "conditions": "Same valid input (calling getAvailableLocales() on the same JVM with same installed locales)",
+        "outcomes": [
+          "[Locale.US, Locale.ENGLISH, Locale.FRENCH]",
+          "[Locale.FRENCH, Locale.US, Locale.ENGLISH]"
+        ],
+        "preserves": [
+          "The returned array must contain at least a Locale instance equal to Locale.US",
+          "All installed locales are included in the array"
+        ],
+        "why_allowed": "The documentation does not specify any ordering requirements for the elements of the returned array. It only states that it represents the union of locales supported by the Java runtime and installed providers, without guaranteeing order.",
+        "source": "doc1.p1",
+        "quote": "Returns an array of all installed locales. The returned array represents the union of locales supported by the Java runtime environment and by installed LocaleServiceProvider implementations."
+      },
+      {
+        "behavior": "The size of the returned array may vary based on installed LocaleServiceProvider implementations",
+        "conditions": "Same valid input (calling getAvailableLocales() on the same JVM with same base runtime but potentially different service providers)",
+        "outcomes": [
+          "[Locale.US, Locale.ENGLISH, Locale.FRENCH, Locale.GERMAN]",
+          "[Locale.US, Locale.ENGLISH]"
+        ],
+        "preserves": [
+          "The returned array must contain at least a Locale instance equal to Locale.US",
+          "The order of elements in the array is unspecified"
+        ],
+        "why_allowed": "The documentation states that the returned array represents the union of locales supported by both the Java runtime and installed LocaleServiceProvider implementations. Since the number of installed providers can vary, the total number of available locales may differ.",
+        "source": "doc1.p1",
+        "quote": "The returned array represents the union of locales supported by the Java runtime environment and by installed LocaleServiceProvider implementations."
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1,
+          2,
+          3
+        ],
+        "reason": "This passage defines the core contract for getAvailableLocales(), specifying that it returns an array of all installed locales and must contain at least Locale.US, while also indicating that order is unspecified."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [],
+        "reason": "This passage simply states the return type but does not add new information about behavior or guarantees beyond what's in doc1.p1."
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides general context about Locale objects but doesn't affect getAvailableLocales() behavior directly."
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes BCP 47 compliance of Locale but does not impact the specific behavior of getAvailableLocales()."
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "Defines the structure and fields of Locale objects, which is background information for understanding what's in the returned array."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions Unicode locale/language extension but doesn't affect getAvailableLocales() behavior."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes UTS#35 and LDML but is not directly relevant to the method's behavior."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains how Unicode locale attributes are mapped to BCP 47 extensions, which is background for Locale internals."
+      },
+      {
+        "source": "doc8",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes access methods for Unicode locale attributes but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc9",
+        "kind": "background",
+        "facts": [],
+        "reason": "Defines well-formed locale keys and types, which is background information."
+      },
+      {
+        "source": "doc10",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes how Unicode locale extensions specify optional behavior but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc11",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about Locale creation, not directly relevant."
+      },
+      {
+        "source": "doc12",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes general ways to create Locale objects but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc13",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions Builder class but doesn't impact the method's behavior."
+      },
+      {
+        "source": "doc14",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains Builder usage for constructing Locale objects, which is background."
+      },
+      {
+        "source": "doc15",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions constructors but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc16",
+        "kind": "background",
+        "facts": [],
+        "reason": "Lists Locale constructors but doesn't impact the method's behavior."
+      },
+      {
+        "source": "doc17",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions factory methods but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc18",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes forLanguageTag method but doesn't impact getAvailableLocales()."
+      },
+      {
+        "source": "doc19",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions Locale constants but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc20",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides example of Locale.US constant but doesn't impact method behavior."
+      },
+      {
+        "source": "doc21",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about locale matching, not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc22",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes general locale matching concepts but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc23",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes RFC 4647 matching mechanisms but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc24",
+        "kind": "background",
+        "facts": [],
+        "reason": "Defines language ranges but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc25",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions filtering but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc26",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes filtering behavior but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc27",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions filtering modes but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc28",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes lookup behavior but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc29",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes lookup mechanism but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc30",
+        "kind": "background",
+        "facts": [],
+        "reason": "Provides example of lookup behavior but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc31",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions special language range '*' but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc32",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes handling of wildcard '*' in lookup but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc33",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about use of Locale but not directly relevant."
+      },
+      {
+        "source": "doc34",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes querying Locale objects but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc35",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions locale-sensitive classes like NumberFormat but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc36",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about compatibility but not directly relevant."
+      },
+      {
+        "source": "doc37",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes backward compatibility of constructors but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc38",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions BCP 47 syntax restrictions but not directly relevant to getAvailableLocales()."
+      },
+      {
+        "source": "doc39",
+        "kind": "background",
+        "facts": [],
+        "reason": "Recommends migration practices but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc40",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about special cases but not directly relevant."
+      },
+      {
+        "source": "doc41",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes special cases for ja_JP_JP and th_TH_TH but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc42",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains automatic extension addition for ja_JP_JP but not directly relevant."
+      },
+      {
+        "source": "doc43",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains automatic extension addition for th_TH_TH but not directly relevant."
+      },
+      {
+        "source": "doc44",
+        "kind": "background",
+        "facts": [],
+        "reason": "General heading about serialization but not directly relevant."
+      },
+      {
+        "source": "doc45",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes serialization behavior but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc46",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes deserialization behavior but not directly relevant."
+      },
+      {
+        "source": "doc47",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions legacy language codes but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc48",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes mapping between old and new language codes but not directly relevant."
+      },
+      {
+        "source": "doc49",
+        "kind": "background",
+        "facts": [],
+        "reason": "Explains mapping behavior in BCP 47 APIs but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc50",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions three-letter language/country codes but not directly relevant."
+      },
+      {
+        "source": "doc51",
+        "kind": "background",
+        "facts": [],
+        "reason": "Describes relaxed length constraints for language and country codes but doesn't affect getAvailableLocales()."
+      },
+      {
+        "source": "doc52",
+        "kind": "background",
+        "facts": [],
+        "reason": "Mentions a useful constant for country but not directly relevant to the method."
+      }
+    ]
+  },
+  "error": "Incomplete contract coverage: Promise passage has no extracted fact: doc1.p2"
+}

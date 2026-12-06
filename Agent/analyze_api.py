@@ -25,6 +25,7 @@ Work systematically through the supplied documentation for the exact API, its re
 - facts: source-backed statements relevant to what must stay the same or may change. Give one atomic statement, kind and precise applicability condition per fact. Use guarantee for required contents, exclusions, ordering, empty cases, relationships, exceptions and conditions; permission for an explicitly allowed choice; no_guarantee for an explicitly unguaranteed property; undefined_condition for documented undefined results; unspecified_condition for a documented condition under which behavior is unspecified. Preserve the source's distinction. Do not turn unspecified or undefined behavior under such a condition into a normal permitted variation. Do not treat an implementation note or example as an API-wide guarantee.
 - A required outcome remains a guarantee when it applies only under an if-condition; state the condition precisely. An explicitly allowed choice is a permission only under its stated conditions. No guarantee about one property does not remove guarantees about other properties.
 - alternatives: possible different observable return behaviors. Describe the behavior and the same valid input, receiver and state in conditions; supply exactly two distinct concrete example outcomes in outcomes. List preserved guarantees and explain why both outcomes are allowed. If two distinct outcomes or their shared context cannot be supported, omit that proposal and describe the missing information.
+- Java arrays are mutable objects. Do not propose an unmodifiable array or a write that throws UnsupportedOperationException. For array ordering examples, write each outcome as a JSON array of strings so membership can be checked.
 - missing_information: for each unresolved material issue, identify the relevant passage ID or missing source, its affected condition or receiver, and a specific question or fact a reviewer must resolve. Do not present an unresolved claim as a verified guarantee or permission. Use an empty list if nothing is missing.
 - coverage: passage_table lists every supplied passage ID in order. Return exactly one coverage row per passage_table entry, in the same order, with that ID as source; the output format enforces this. Use promise for a requirement, permission for an allowed choice, background for explanatory material, or unclear if you cannot decide. Give the numbers of facts extracted from that passage (counting from 1) and explain your choice. Do not label a requirement as background to avoid extracting it.
 Before proposing alternatives, use guarantee_checklist to extract returned contents/exclusions and multiplicity; order and relationships to inputs or state; empty and special-input rules; every exception and each distinct condition branch; and other applicable guarantees. Separate conditional branches into atomic facts, keeping each trigger, exception and scope together. Quote enough to support the complete claim. A checklist item absent from the supplied text is not a guarantee; note material missing sources or applicability as unknown. Unclear passages must go in missing_information and need review.
@@ -174,11 +175,15 @@ def validate_classification(parsed, bundle, check_coverage=True, require_current
     api = bundle['api']['owner'] + '.' + bundle['api']['signature']
     for alternative in alternatives:
         require_text(alternative, ('behavior', 'conditions', 'why_allowed'))
+        if bundle['api']['owner'] == 'java.util.Locale' and bundle['api']['method_name'] in ('getISOCountries', 'getISOLanguages'):
+            if re.search(r'unmodifiable array|UnsupportedOperationException', ' '.join(
+                    [alternative['behavior'], *alternative.get('outcomes', []), alternative['why_allowed']]), re.I):
+                raise ValueError('Java arrays cannot be unmodifiable or throw UnsupportedOperationException on element assignment')
         if require_current_schema:
             outcomes = alternative.get('outcomes')
             if not strings(outcomes) or len(outcomes) != 2:
                 raise ValueError('Each alternative requires two distinct nonempty example outcomes')
-            if (api != contract_coverage.FILE_LIST
+            if (api not in contract_coverage.STRING_ARRAY_MEMBERSHIP
                     and normalized(outcomes[0]).casefold() == normalized(outcomes[1]).casefold()):
                 raise ValueError('Each alternative requires two distinct nonempty example outcomes')
         key = normalized(alternative['behavior']).casefold()

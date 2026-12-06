@@ -1,0 +1,190 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-19-batched-source-spans",
+  "status": "classification_proposal_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "514bdecbee1d27d72e1f85390ea47aee3b5bc57ab1b8443a55129d1b6d5da7e2",
+  "runner_sha256": "ab574fd44316734d03675b4ec8ef15f2edd57711553ab04be9476a65167ed6cb",
+  "analyzer_sha256": "4111fbd2d39ebb9bfc3cb023936963e4fd739da8e05ee0fe7d38c7bf4ec47973",
+  "coverage_checker_sha256": "c27f0d1696fe5d3b961afbac258782adde752025ebbe278c1e898f1a92399505",
+  "batch_size": 8,
+  "batches": 1,
+  "workers": 1,
+  "server_slots": 1,
+  "passages": 8,
+  "deterministic_background": [],
+  "forced_contract_tags": [
+    "doc1.p2"
+  ],
+  "loadavg_start": [
+    1.72,
+    0.95,
+    0.89
+  ],
+  "semantic_validation": "not_established",
+  "started_utc": "2026-12-06T06:58:12.883526+00:00",
+  "forced_contract_prose": [
+    "doc1.p1"
+  ],
+  "batch_phase_seconds": 7.5,
+  "merged_exact_duplicates": [],
+  "same_statement_across_passages": {},
+  "proposal_seconds": 2.02,
+  "total_seconds": 9.52,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "Gets all the available IDs supported",
+        "conditions": "The method returns an array of time zone IDs that are supported by the system",
+        "source": "doc1.p1",
+        "quote": "Gets all the available IDs supported."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "an array of IDs",
+        "conditions": "The return value of getAvailableIDs() is an array containing time zone identifiers",
+        "source": "doc1.p2",
+        "quote": "@return an array of IDs."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of time zone IDs in the returned array",
+        "conditions": "Same valid input, receiver and state (calling getAvailableIDs() on the default TimeZone implementation)",
+        "outcomes": [
+          "[\"America/Los_Angeles\", \"America/New_York\", \"Europe/London\"]",
+          "[\"Europe/London\", \"America/Los_Angeles\", \"America/New_York\"]"
+        ],
+        "preserves": [
+          "Gets all the available IDs supported",
+          "an array of IDs"
+        ],
+        "why_allowed": "The documentation does not specify any ordering requirements for the returned array elements. The only guarantees are that it returns an array of all supported IDs, but does not mandate their sequence.",
+        "source": "",
+        "quote": ""
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1
+        ],
+        "reason": "This passage describes the purpose of the method, which is to get all available IDs supported. It does not state any guarantees or permissions about the result."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          2
+        ],
+        "reason": "This passage explicitly states what the method returns, which is an array of IDs. This is a clear guarantee about the return type."
+      },
+      {
+        "source": "doc2",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage provides background information about the TimeZone class but does not make any claims about the behavior or result of getAvailableIDs()."
+      },
+      {
+        "source": "doc3",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage gives examples and context for how to use TimeZone, but does not specify anything about the return value or behavior of getAvailableIDs()."
+      },
+      {
+        "source": "doc4",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage explains how to use getTimeZone and mentions that getAvailableIDs can be used to iterate through supported IDs. It does not specify the exact behavior or format of the returned array."
+      },
+      {
+        "source": "doc5",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage describes the syntax for custom time zone IDs and related formatting rules, but does not directly address the return value of getAvailableIDs()."
+      },
+      {
+        "source": "doc6",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage details how custom time zone IDs are normalized when creating a TimeZone object. It doesn't specify anything about the format or content of the array returned by getAvailableIDs()."
+      },
+      {
+        "source": "doc7",
+        "kind": "background",
+        "facts": [],
+        "reason": "This passage discusses deprecated three-letter time zone IDs and their usage, but does not describe the behavior or contents of the array returned by getAvailableIDs()."
+      }
+    ]
+  },
+  "schema_and_evidence_checks": "passed",
+  "loadavg_end": [
+    1.85,
+    1.0,
+    0.91
+  ],
+  "requests": [
+    {
+      "label": "batch-01",
+      "max_tokens": 2048,
+      "prompt_tokens": 2127,
+      "start": 1796540293.0354216,
+      "end": 1796540300.4073799,
+      "wall_seconds": 7.37,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 599,
+        "prompt_tokens": 2127,
+        "total_tokens": 2726,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2127,
+        "prompt_ms": 2232.604,
+        "prompt_per_token_ms": 1.0496492712740948,
+        "prompt_per_second": 952.6991799710115,
+        "predicted_n": 599,
+        "predicted_ms": 4549.506,
+        "predicted_per_token_ms": 7.607869565217392,
+        "predicted_per_second": 131.44284236574254
+      }
+    },
+    {
+      "label": "proposal",
+      "max_tokens": 2048,
+      "prompt_tokens": 1847,
+      "start": 1796540300.4297895,
+      "end": 1796540302.4291775,
+      "wall_seconds": 2.0,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 197,
+        "prompt_tokens": 1847,
+        "total_tokens": 2044,
+        "prompt_tokens_details": {
+          "cached_tokens": 202
+        }
+      },
+      "timings": {
+        "cache_n": 202,
+        "prompt_n": 1645,
+        "prompt_ms": 533.929,
+        "prompt_per_token_ms": 0.32457689969604864,
+        "prompt_per_second": 3080.9339818590115,
+        "predicted_n": 197,
+        "predicted_ms": 1365.306,
+        "predicted_per_token_ms": 6.965846938775511,
+        "predicted_per_second": 143.55756145508772
+      }
+    }
+  ],
+  "model_requests": 2
+}

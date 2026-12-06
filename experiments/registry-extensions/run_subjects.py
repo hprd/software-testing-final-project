@@ -34,6 +34,22 @@ from project_paths import JAVA_HOME, MAVEN, MAVEN_REPO as REPO  # noqa: E402
 REGISTRY = ROOT / 'Agent/contracts/extensions/REGISTRY.json'
 PLUGIN = 'edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex'
 CASES = {
+    'lang-iso-countries': dict(
+        subject='search/sources/commons-lang', revision='d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8',
+        test='LocaleUtilsTest#testToLocaleGetIso3Country', candidate='locale-iso-countries-order-v1',
+        filter='java.base/java.util.Locale.getISOCountries.*'),
+    'lang-timezone-ids': dict(
+        subject='search/sources/commons-lang', revision='d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8',
+        test='FastDatePrinterTimeZonesTest', candidate='timezone-available-ids-order-v1',
+        filter='java.base/java.util.TimeZone.getAvailableIDs.*'),
+    'lang2016-available-locales': dict(
+        subject='search/sources/campaign/P07', revision='fad946a1d79486c5118a596e8ac67ef7d5189070',
+        test='LocaleUtilsTest#testAvailableLocaleList', candidate='locale-available-order-v1',
+        filter='java.base/java.util.Locale.getAvailableLocales.*',
+        maven_args=['-Danimal.sniffer.skip=true', '-Dmaven.compiler.source=8', '-Dmaven.compiler.target=8']),
+    'io-collector-list': dict(subject='search/sources/commons-io', revision='0c640aef74c65292ef313596f58c48b1b121e1e7',
+                              test='PathUtilsContentEqualsTest', candidate='collectors-tolist-mutability-v1',
+                              filter='java.base/java.util.stream.Collectors.toList.*'),
     'lang-class': dict(subject='search/sources/commons-lang', revision='d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8',
                        test='MethodUtilsTest', candidate='class-declared-methods-reversal-commons-lang-v1',
                        filter='java.base/java.lang.Class.getDeclaredMethods.*'),
@@ -158,7 +174,7 @@ def main():
             for stale in (subject / '.nondex', subject / 'target/surefire-reports'):
                 if stale.exists():
                     shutil.rmtree(stale)
-            row = mvn(out, label, subject, args, a.timeout)
+            row = mvn(out, label, subject, [*case.get('maven_args', []), *args], a.timeout)
             if label in ('baseline', 'recheck'):
                 row['surefire'], row['failures'] = surefire(subject / 'target/surefire-reports')
             else:

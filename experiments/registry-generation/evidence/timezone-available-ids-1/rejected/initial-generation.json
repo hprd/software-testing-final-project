@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "alternative": "The order of time zone IDs in the returned array is permuted deterministically.",
+      "attempt": 1,
+      "diagnostics": "Independent control case \"plain-contracts\" failed through the real NonDex hook:\nException in thread \"main\" java.lang.AssertionError: alternate order unchanged\n\tat registryprobe.TimeZoneIdsProbe.check(TimeZoneIdsProbe.java:18)\n\tat registryprobe.TimeZoneIdsProbe.validate(TimeZoneIdsProbe.java:50)\n\tat registryprobe.TimeZoneIdsProbe.direct(TimeZoneIdsProbe.java:85)\n\tat registryprobe.TimeZoneIdsProbe.main(TimeZoneIdsProbe.java:113)",
+      "failed_case": "plain-contracts",
+      "guard": {
+        "minimum_result_length": 3
+      },
+      "guard_reasons": {
+        "minimum_result_length": "To ensure there are enough elements to permute; the alternative behavior only applies when there are at least three distinct time zone IDs."
+      },
+      "outcome": "controls_failed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation/attempt-1/REGISTRY.generated.json",
+        "sha256": "781fb5a63fb67c0caf6bc39e2bcad5b89679d2f14493b70f7fca45e6f60b3248"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18082",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "5904b42abdcf65055cb3ac45368cbe961664d82018383ec27d97cedf3dea08f1",
+        "model": "local-coder",
+        "prompt_tokens": 2375,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 2116.522,
+          "predicted_n": 304,
+          "predicted_per_second": 143.15939073631174,
+          "predicted_per_token_ms": 6.985221122112211,
+          "prompt_ms": 721.06,
+          "prompt_n": 2372,
+          "prompt_per_second": 3289.6014201314733,
+          "prompt_per_token_ms": 0.3039881956155143
+        },
+        "usage": {
+          "completion_tokens": 304,
+          "prompt_tokens": 2375,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 2679
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The order of the first three time zone IDs in the returned array is reversed, while preserving all other elements and their multiplicities.",
+      "attempt": 2,
+      "diagnostics": "Independent control case \"plain-contracts\" failed through the real NonDex hook:\nException in thread \"main\" java.lang.AssertionError: alternate order unchanged\n\tat registryprobe.TimeZoneIdsProbe.check(TimeZoneIdsProbe.java:18)\n\tat registryprobe.TimeZoneIdsProbe.validate(TimeZoneIdsProbe.java:50)\n\tat registryprobe.TimeZoneIdsProbe.direct(TimeZoneIdsProbe.java:85)\n\tat registryprobe.TimeZoneIdsProbe.main(TimeZoneIdsProbe.java:113)",
+      "failed_case": "plain-contracts",
+      "guard": {
+        "minimum_result_length": 3
+      },
+      "guard_reasons": {
+        "minimum_result_length": "The alternative behavior only applies when there are at least three elements to permute; otherwise, the result is returned unchanged."
+      },
+      "outcome": "controls_failed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation/attempt-2/REGISTRY.generated.json",
+        "sha256": "1ee1bd60d834301fa37a3e033946e52306ad6af9797893e4010e91565cbc215a"
+      },
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18082",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "2358ee99e0100d91bf6a3c184f4fb69de98e7845e04aecd85d1b921a13298c94",
+        "model": "local-coder",
+        "prompt_tokens": 2694,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 1948,
+          "predicted_ms": 2186.187,
+          "predicted_n": 312,
+          "predicted_per_second": 142.25681517637787,
+          "predicted_per_token_ms": 7.029540192926045,
+          "prompt_ms": 354.777,
+          "prompt_n": 746,
+          "prompt_per_second": 2102.7293201081243,
+          "prompt_per_token_ms": 0.4755723860589812
+        },
+        "usage": {
+          "completion_tokens": 312,
+          "prompt_tokens": 2694,
+          "prompt_tokens_details": {
+            "cached_tokens": 1948
+          },
+          "total_tokens": 3006
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-input.json",
+    "sha256": "c23bf62b58686f104fd25fb359469664abfac5ee569faeb334bc6ba3c79fd82e"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/bundles/d800ae87c575969f0175.json",
+    "sha256": "514bdecbee1d27d72e1f85390ea47aee3b5bc57ab1b8443a55129d1b6d5da7e2"
+  },
+  "entry_id": "timezone-available-ids-order-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "()[Ljava/lang/String;",
+    "guard_context_type": null,
+    "invocation": "static",
+    "name": "getAvailableIDs",
+    "owner": "java/util/TimeZone",
+    "return_descriptor": "[Ljava/lang/String;",
+    "return_hooks": 1,
+    "return_type": "java.lang.String[]",
+    "stock_policy": "add_uncovered"
+  }
+}

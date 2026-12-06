@@ -1,6 +1,10 @@
-# Model-written registry entries
+# Registry generation experiments
 
-This experiment has the local model, not the coding assistant, write the alternate behavior for NonDex registry entries for two APIs that stock NonDex does not perturb: `Hashtable.keys()` and `Files.list(Path)`. Each generated entry then goes through the same NonDex composition, control suite and unchanged subject tests as the hand-written entries in [registry-extensions](../registry-extensions/README.md). Results are in [RESULTS.md](RESULTS.md).
+The original experiment has the local model write alternate behavior for `Hashtable.keys()` and `Files.list(Path)`. Each generated entry goes through NonDex composition, controls and unchanged subject tests. [Original results](RESULTS.md). The later [unattended ISO-country run](evidence/iso-countries-unattended-1/RESULTS.md) used the local model for contract classification and feasibility assessment, then generated the payload from a reviewed deterministic array primitive.
+
+## Run the unattended array pipeline
+
+With the pinned JDK, Maven repository, project NonDex build and local model server, run the [ISO-country replay command](evidence/iso-countries-unattended-1/RESULTS.md#replay). `extension_pipeline.py` starts from an exact API fixture. Call 1 extracts facts and proposes alternatives; a source-quote rule corrects a narrow set of mislabeled fact kinds; Call 2 assesses feasibility. Tooling selects a candidate only when the two sample arrays preserve membership and a source-backed all-elements guarantee is present. The reviewed primitive creates the payload and the generic `StringArrayReturnProbe` validates it through NonDex. The command then runs the selected unchanged subject case if controls pass. It stages the candidate disabled for independent admission review. Target discovery and subject selection still require inputs before launch.
 
 ## Pipeline and who owns each stage
 

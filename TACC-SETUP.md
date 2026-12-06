@@ -22,6 +22,12 @@ CUDA_VISIBLE_DEVICES="${tacc_restart_gpus%%,*}" BUILD_DIR=build-cuda GPU_LAYERS=
 
 Once the model loads, run `curl -fsS http://127.0.0.1:18080/health` on that node and check the log for `offloaded 49/49 layers to GPU`. The example selects the first GPU in Slurm's visibility list, or device 0 when no list is set. This uses one slot with a 16K context, matching the review-gated pipeline's batched option. Rebuild only if the existing binary is missing or incompatible. The working CUDA build used architecture 80 and `-DLLAMA_USE_PREBUILT_UI=OFF`.
 
+If the launch exits with code 127 and reports a missing `libcudart.so.12`,
+set `LLAMA_LOADER_LIBRARY_PATH` on the launch command. This passes the
+CUDA, GCC and llama.cpp library directories directly to the Linux loader.
+For the current Lonestar6 build, use
+`LLAMA_LOADER_LIBRARY_PATH="/opt/apps/cuda/12.8/lib64:/opt/apps/gcc/9.4.0/lib64:$PWD/local-llm/build-cuda/bin"`.
+
 ## 1. Choose the system
 
 | System | CPU / GPU | Fit |
@@ -128,4 +134,4 @@ BUILD_DIR=build-cuda GPU_LAYERS=99 python3.11 experiments/call1-batching/run_mat
 
 ## Next steps
 
-Use the [current handoff checkpoint](HANDOFF.md#current-checkpoint) for the active work order. The first GPU matrix measured a speedup with four slots for batched Call 1. Repeat the latency measurements before choosing a default slot count. New registry targets need a control probe under `Agent/extensions/probes/` and a `TARGET_SUITES` entry in `Agent/nondex_registry.py` for registry validation. [GPU matrix](experiments/call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026).
+Use the [current handoff checkpoint](HANDOFF.md#current-checkpoint) for the active work order. The selected-API [unattended ISO-country run](experiments/registry-generation/evidence/iso-countries-unattended-1/RESULTS.md#replay) succeeded with the existing Qwen3-Coder-30B-A3B-Instruct Q4_K_M model on an A100; no larger weight download was needed. Its replay command uses port 18083, so point it at the port chosen for `serve.sh` on the current allocation. The next workflow task is inventory-to-target and subject selection, then a held-out evaluation. The first GPU matrix measured a speedup with four slots for batched Call 1. Repeat latency measurements before choosing a default slot count. New behavior families need suitable controls; the static `String[]` family already has a generic probe. [GPU matrix](experiments/call1-batching/README.md#lonestar6-gpu-matrix-december-1-2026).

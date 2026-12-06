@@ -1,0 +1,609 @@
+{
+  "candidate": "locale-iso-countries-unattended-v1",
+  "case": "lang-iso-countries",
+  "filter": "java.base/java.util.Locale.getISOCountries.*",
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "plugin": "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex",
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+    "sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317"
+  },
+  "revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "runs": 3,
+  "stages": {
+    "baseline": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=LocaleUtilsTest#testToLocaleGetIso3Country",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/subject/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "baseline.log",
+      "log_sha256": "f766e475a0ad88c5199339561f5d325c7bdca3e843a8f335cadc80b9fee0875a",
+      "seconds": 17.4,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 249
+      }
+    },
+    "recheck": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=LocaleUtilsTest#testToLocaleGetIso3Country",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/subject/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "recheck.log",
+      "log_sha256": "4528717a7c1997a05f1e7863365ccae92ea4e31669bfb45c5d4b4447e2e367c2",
+      "seconds": 5.77,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 249
+      }
+    },
+    "registry-combined": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=LocaleUtilsTest#testToLocaleGetIso3Country",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+        "-DnondexRegistryCandidates=locale-iso-countries-unattended-v1",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Edca5681d7cefccb6",
+              "id": "locale-iso-countries-unattended-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 72
+              },
+              "original_class_sha256": "21dc71699c1e6da791dc806fa5a84b2308f9bfbbf2c4b91d6fda046d3242e2d3",
+              "payload_sha256": "8bc4faebdcd7d2fe619465d1fadc66442bdfed0f134d2963913e4bb4c41fa644",
+              "policy": "add_uncovered",
+              "target": "java/util/Locale.getISOCountries()[Ljava/lang/String;",
+              "transformed_class_sha256": "d80e8e0c69b63cc4027d94f152ac9ff262e427644bcf7a75efd02c63fafc531e"
+            }
+          ],
+          "input_digest": "0949bdff2670cf6cbabaa9d09ad27f147f98a12e6d2da1975c6a5f853f40b885",
+          "jar_sha256": "412ae0a403f7126eeabb17a05908c1a101a9d052c2304f8b1f9c6365f601c870",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+          "registry_sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/subject/subject",
+      "executions": [
+        {
+          "execution_id": "BwbZpLbNDZAYHLKO13UVixp2q8SRYjUog974MAXNts=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 127,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39156",
+            "SHUFFLES": "39156"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "ExJnFHxlEZ7hV16nFmYYFr+w5Cq+LHqAvdVgVML9tM8=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 130,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39155",
+            "SHUFFLES": "39155"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "IEkmpLNCF3DVS7SzxvUemN4gzWWRlHqsajWJTjpig=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 120,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39173",
+            "SHUFFLES": "39173"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "WcdzGynOqBavQPatuxrZv9WcJOICOwfDfviwQWDKk=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 130,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39155",
+            "SHUFFLES": "39155"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "WeQ0AHTL28Lmwe6K3z8KGS1tWrBhfU3b+QDfk1OI8=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 120,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39173",
+            "SHUFFLES": "39173"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "XGDkUiULngfMGGNhu3xZ9Ig7xJBhUZnvi2tZLNWJq4=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 127,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "39156",
+            "SHUFFLES": "39155"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-combined.log",
+      "log_sha256": "af18d52b2204cb803e4839c69c7ae0387e113a435185bb905820e785322a288c",
+      "seconds": 22.26
+    },
+    "registry-isolated": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=LocaleUtilsTest#testToLocaleGetIso3Country",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+        "-DnondexRegistryCandidates=locale-iso-countries-unattended-v1",
+        "-DnondexFilter=java.base/java.util.Locale.getISOCountries.*",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/Edca5681d7cefccb6",
+              "id": "locale-iso-countries-unattended-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 72
+              },
+              "original_class_sha256": "21dc71699c1e6da791dc806fa5a84b2308f9bfbbf2c4b91d6fda046d3242e2d3",
+              "payload_sha256": "8bc4faebdcd7d2fe619465d1fadc66442bdfed0f134d2963913e4bb4c41fa644",
+              "policy": "add_uncovered",
+              "target": "java/util/Locale.getISOCountries()[Ljava/lang/String;",
+              "transformed_class_sha256": "d80e8e0c69b63cc4027d94f152ac9ff262e427644bcf7a75efd02c63fafc531e"
+            }
+          ],
+          "input_digest": "0949bdff2670cf6cbabaa9d09ad27f147f98a12e6d2da1975c6a5f853f40b885",
+          "jar_sha256": "412ae0a403f7126eeabb17a05908c1a101a9d052c2304f8b1f9c6365f601c870",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+          "registry_sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/subject/subject",
+      "executions": [
+        {
+          "execution_id": "5dhKMvP9RifiwmcIgYzQKYHImf0RO8J3LP+J9cDLB0=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 138,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39069",
+            "SHUFFLES": "250"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "J90OkebKZG+cYMRQeruh7L4fCZY0jCRskz9onabs18=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 116,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39070",
+            "SHUFFLES": "250"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "dKvBLgoZ+qmxA5wWkF2jhq3xiKkH3RKn3zYPHwnSY=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 116,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39070",
+            "SHUFFLES": "250"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "ie3nybwByNmp0IIpwQ97Srbg0bbvDSxYZY2B3UKTI=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 108,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39070",
+            "SHUFFLES": "250"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "kPqHAKPUvkieKmxpdNlhsgLqbtgeQ2a4TXtwOdF68o=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 108,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39069",
+            "SHUFFLES": "250"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "nfkx7V9G1VV3Z9CdPecVqAY2OVioVsQlbglr1DAo=",
+          "extensions": {
+            "locale-iso-countries-unattended-v1": {
+              "alternates": 138,
+              "choices": 250,
+              "eligible": 250,
+              "fallback": 0,
+              "invocations": 250
+            }
+          },
+          "failures": [],
+          "filter": "java.base/java.util.Locale.getISOCountries.*",
+          "invocations": {
+            "COUNT": "39068",
+            "SHUFFLES": "250"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "registry-isolated.log",
+      "log_sha256": "a629fc0089d6a3966f855e02a3598b19fe868549e6c7b3b7590202097ca80004",
+      "seconds": 22.26
+    },
+    "stock": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=LocaleUtilsTest#testToLocaleGetIso3Country",
+        "-DnondexRuns=3",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/subject/subject",
+      "executions": [
+        {
+          "execution_id": "+X68wQ5rI6pE87cFDuxycH68CjHkiodu7K7tn7eXO+0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38916",
+            "SHUFFLES": "38916"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "Mf3RqvinMLfNJ+h5xy5FmLsKEGG+uvKGFAYWYjfTzjE=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38892",
+            "SHUFFLES": "38892"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "Tf1dwfKFPwhxSV6AInmuLXYiSpFD88VHBMaA0M+8I3U=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38892",
+            "SHUFFLES": "38892"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "UPcUKytdVB+UsNx4aL000QoiHXJvXD0MnGIqU29w3ag=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38904",
+            "SHUFFLES": "38904"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "kfA17Xo9ssXKY+xfnv5q0KTkaEa1+XJZlGbPNlD7gsc=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38904",
+            "SHUFFLES": "38904"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        },
+        {
+          "execution_id": "syq2NeMqXpfdv3LTfRnvC5tWUwwNhTetGM63Yj984pk=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "38916",
+            "SHUFFLES": "38916"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 249
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "stock.log",
+      "log_sha256": "baed2cb07f20920e79b5f1a8d3ec62dab8098f37b5443f8d88bd1931b3970e26",
+      "seconds": 21.81
+    }
+  },
+  "status": "completed_requires_attribution_review",
+  "subject": "search/sources/commons-lang",
+  "subject_archive_sha256": "b625abf83a40327990dce4434efffe922d453003bbd0018aaf806166fe5c3a01",
+  "test": "LocaleUtilsTest#testToLocaleGetIso3Country"
+}

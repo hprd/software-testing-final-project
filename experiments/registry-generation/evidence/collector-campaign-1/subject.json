@@ -1,0 +1,1552 @@
+{
+  "candidate": "collectors-tolist-mutability-v1",
+  "case": "io-collector-list",
+  "filter": "java.base/java.util.stream.Collectors.toList.*",
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "plugin": "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex",
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+    "sha256": "e35f165bdb734866d4f9b7915ba32cfc709157134e73a32e0d7ea92a85bee6f7"
+  },
+  "revision": "0c640aef74c65292ef313596f58c48b1b121e1e7",
+  "runs": 10,
+  "stages": {
+    "baseline": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=PathUtilsContentEqualsTest",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-subject-gpu/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "baseline.log",
+      "log_sha256": "85d9ed020b21e02e3eb20dc96909b5d370dbf2864d613ae42775e8e1ee87c778",
+      "seconds": 62.51,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 19
+      }
+    },
+    "recheck": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=PathUtilsContentEqualsTest",
+        "test"
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-subject-gpu/subject",
+      "exit_code": 0,
+      "failures": [],
+      "log": "recheck.log",
+      "log_sha256": "256cf8eef6f3f447149a58bdf8e6fd88fa8cfe424a723c3041b37a2883fc24d4",
+      "seconds": 46.54,
+      "surefire": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 19
+      }
+    },
+    "registry-combined": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=PathUtilsContentEqualsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+        "-DnondexRegistryCandidates=collectors-tolist-mutability-v1",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/E5878312b324e91d4",
+              "id": "collectors-tolist-mutability-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 128
+              },
+              "original_class_sha256": "195d136d488324800f921f2cfad848f0dd9a136ce84113474185277898952e54",
+              "payload_sha256": "9689b7b05083ed33905bd7837b75b6de2d18ea1a418dc19f7e8d7d9d5872c6b8",
+              "policy": "add_uncovered",
+              "target": "java/util/stream/Collectors.toList()Ljava/util/stream/Collector;",
+              "transformed_class_sha256": "f8a46d86920544e54cc0135a149ef487b48e5034c4a3ff41b419d1dfb6fb3f6b"
+            }
+          ],
+          "input_digest": "5a4eb6e720d441f9f74f1d97bc50d41a373f93af25c4f90b3aef1ed766247bd8",
+          "jar_sha256": "2609ef8b00f632fc4328a0ff9955d51b3eca2aa548d356d5a718db2204a07ee6",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+          "registry_sha256": "e35f165bdb734866d4f9b7915ba32cfc709157134e73a32e0d7ea92a85bee6f7",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-subject-gpu/subject",
+      "executions": [
+        {
+          "execution_id": "3yIlAjNEdd0kILhOWD9cvqwYZFkndUamlgI2ymzIAw=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 257,
+              "choices": 521,
+              "eligible": 521,
+              "fallback": 0,
+              "invocations": 521
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4222",
+            "SHUFFLES": "4222"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "7z1H8YO+dj6aHE4qzTwFbBWrCrR4k0BhYfwSx8dckM=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 266,
+              "choices": 530,
+              "eligible": 530,
+              "fallback": 0,
+              "invocations": 530
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4231",
+            "SHUFFLES": "4231"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 5,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "FyQHQ57m5b6MjpK9LAFNUALI9IuheN++l5PfQ96TKbg=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 270,
+              "choices": 534,
+              "eligible": 534,
+              "fallback": 0,
+              "invocations": 534
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4240",
+            "SHUFFLES": "4240"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "Isg6K4ckUAfI0P+lvOuk6LepT1R10GSKK5HFpKtOb0=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 268,
+              "choices": 530,
+              "eligible": 530,
+              "fallback": 0,
+              "invocations": 530
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4228",
+            "SHUFFLES": "4228"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 6,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "N2lNL4pxZzFwSrwG69PriiymjJJLVVdC6qwjzz7DCI=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 247,
+              "choices": 532,
+              "eligible": 532,
+              "fallback": 0,
+              "invocations": 532
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4225",
+            "SHUFFLES": "4225"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 6,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "V8I4Lu+kRRuG4Lujn8kr78iGIB4gc5dVRuP6dZG5OGQ=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 251,
+              "choices": 527,
+              "eligible": 527,
+              "fallback": 0,
+              "invocations": 527
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4213",
+            "SHUFFLES": "4213"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 6,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "X6P8tAnluuHAWIYlTcFgXXUKBX7IDHzqcZ3iyVWhlMg=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 249,
+              "choices": 531,
+              "eligible": 531,
+              "fallback": 0,
+              "invocations": 531
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4230",
+            "SHUFFLES": "4230"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 5,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "chJX8EySZ4kcRWv1R7cCNpdTjMktCZi2cAwcvqMRrY=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 278,
+              "choices": 536,
+              "eligible": 536,
+              "fallback": 0,
+              "invocations": 536
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4238",
+            "SHUFFLES": "4238"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 6,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "kdUSXZlsNymTXJxIYP3sCaeM6TzLjfA7QJ+mVFd8vc=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 253,
+              "choices": 526,
+              "eligible": 526,
+              "fallback": 0,
+              "invocations": 526
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4230",
+            "SHUFFLES": "4230"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "weUSKLAkClTlE0gxhzoUUObC45PwAmegKK8wBpcCEgs=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 246,
+              "choices": 522,
+              "eligible": 522,
+              "fallback": 0,
+              "invocations": 522
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "4212",
+            "SHUFFLES": "4211"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        }
+      ],
+      "exit_code": 1,
+      "log": "registry-combined.log",
+      "log_sha256": "3171636ce7991e913efe41c68dffeb7066613ca96334ac386e15d30402c9e767",
+      "seconds": 104.7
+    },
+    "registry-isolated": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=PathUtilsContentEqualsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "-DnondexRegistry=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+        "-DnondexRegistryCandidates=collectors-tolist-mutability-v1",
+        "-DnondexFilter=java.base/java.util.stream.Collectors.toList.*",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [
+        {
+          "composer": "nondex-registry-composer-1",
+          "entries": [
+            {
+              "generated_entry": "edu/illinois/nondex/extensions/generated/E5878312b324e91d4",
+              "id": "collectors-tolist-mutability-v1",
+              "inspection": {
+                "extension_hooks": 1,
+                "nondex_calls_before": 0,
+                "remaining_stock_hooks": 0,
+                "returns": 1,
+                "stock_hooks_before": 0,
+                "unrelated_methods_verified": 128
+              },
+              "original_class_sha256": "195d136d488324800f921f2cfad848f0dd9a136ce84113474185277898952e54",
+              "payload_sha256": "9689b7b05083ed33905bd7837b75b6de2d18ea1a418dc19f7e8d7d9d5872c6b8",
+              "policy": "add_uncovered",
+              "target": "java/util/stream/Collectors.toList()Ljava/util/stream/Collector;",
+              "transformed_class_sha256": "f8a46d86920544e54cc0135a149ef487b48e5034c4a3ff41b419d1dfb6fb3f6b"
+            }
+          ],
+          "input_digest": "5a4eb6e720d441f9f74f1d97bc50d41a373f93af25c4f90b3aef1ed766247bd8",
+          "jar_sha256": "2609ef8b00f632fc4328a0ff9955d51b3eca2aa548d356d5a718db2204a07ee6",
+          "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-generation-gpu/attempt-2/REGISTRY.generated.json",
+          "registry_sha256": "e35f165bdb734866d4f9b7915ba32cfc709157134e73a32e0d7ea92a85bee6f7",
+          "stock_entries": 31,
+          "untouched_stock_entries": 31
+        }
+      ],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-subject-gpu/subject",
+      "executions": [
+        {
+          "execution_id": "0FTUfZkv3R6XzlgQ7RUt9+6d0gMGqdFaKnqBTQIisUI=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 249,
+              "choices": 520,
+              "eligible": 520,
+              "fallback": 0,
+              "invocations": 520
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4202",
+            "SHUFFLES": "519"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 6,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "2RNvLRyBGM6oZdSa5ZIMHhc8R58X6f90gxsGkc0gc=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 278,
+              "choices": 527,
+              "eligible": 527,
+              "fallback": 0,
+              "invocations": 527
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4211",
+            "SHUFFLES": "526"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "5lcmdQ6v6UipRva4pizxvaYAayINq59ONS2Gwe13O5E=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 266,
+              "choices": 528,
+              "eligible": 528,
+              "fallback": 0,
+              "invocations": 528
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4212",
+            "SHUFFLES": "527"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "7rWOlcThNB2lLkkzpUaqJlWPsr1oiKVvk6lxqCDmmI4=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 249,
+              "choices": 516,
+              "eligible": 516,
+              "fallback": 0,
+              "invocations": 516
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4196",
+            "SHUFFLES": "515"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "F2W7Na87+43yOwJMjz6EXJzzTpIiHfTFFG+S8TGruXY=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 248,
+              "choices": 510,
+              "eligible": 510,
+              "fallback": 0,
+              "invocations": 510
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4189",
+            "SHUFFLES": "509"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "H6UCbK1aOosJ8hOwfSrjNT2hy1z7uCSVQi1Xme8kwD8=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 265,
+              "choices": 511,
+              "eligible": 511,
+              "fallback": 0,
+              "invocations": 511
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4189",
+            "SHUFFLES": "510"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "aykdoOmTVKfBAyCt0VsYfR0E3Ys4BScYEq1CBYuP4g=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 272,
+              "choices": 514,
+              "eligible": 514,
+              "fallback": 0,
+              "invocations": 514
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4194",
+            "SHUFFLES": "513"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "cUl8sU5GBD9NXMtPHoRJSRB2LdLzFK5cwEeR1qcCM=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 250,
+              "choices": 516,
+              "eligible": 516,
+              "fallback": 0,
+              "invocations": 516
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4196",
+            "SHUFFLES": "515"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "eqdADoL4mCpi+s6zDChDJ4UcnjvCneJNVlAtBt1cUM=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 241,
+              "choices": 525,
+              "eligible": 525,
+              "fallback": 0,
+              "invocations": 525
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4207",
+            "SHUFFLES": "524"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "j3BjK4GoD1zc15BZWSpnNgHndGRWxEkd55xsYNr9+I4=",
+          "extensions": {
+            "collectors-tolist-mutability-v1": {
+              "alternates": 261,
+              "choices": 510,
+              "eligible": 510,
+              "fallback": 0,
+              "invocations": 510
+            }
+          },
+          "failures": [
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsMem(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[1]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[2]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsMemVsZip(Configuration)[3]"
+            },
+            {
+              "kind": "error",
+              "message": "",
+              "test": "org.apache.commons.io.file.PathUtilsContentEqualsTest#testContentEqualsFileSystemsZipVsZip"
+            }
+          ],
+          "filter": "java.base/java.util.stream.Collectors.toList.*",
+          "invocations": {
+            "COUNT": "4188",
+            "SHUFFLES": "509"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 7,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        }
+      ],
+      "exit_code": 1,
+      "log": "registry-isolated.log",
+      "log_sha256": "e2f566f7ccc59f3fe61324aecfcbaa34240e50e4dce2a1e29c73905fc121885c",
+      "seconds": 104.1
+    },
+    "stock": {
+      "argv": [
+        "/work/11161/hprasad/ls6/testing-tools/apache-maven-3.9.9/bin/mvn",
+        "-o",
+        "-B",
+        "-Dmaven.repo.local=/work/11161/hprasad/ls6/testing-tools/maven-repository",
+        "-Drat.skip=true",
+        "-Dsurefire.rerunFailingTestsCount=0",
+        "-Dtest=PathUtilsContentEqualsTest",
+        "-DnondexRuns=10",
+        "-DnondexRunsWithoutShuffling=1",
+        "-DnondexLogging=INFO",
+        "edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex"
+      ],
+      "composed": [],
+      "cwd": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/collector-subject-gpu/subject",
+      "executions": [
+        {
+          "execution_id": "1mYLZfVikbPaKZ1fpwxbEEWGnh44txL737nNp51g0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3727",
+            "SHUFFLES": "3727"
+          },
+          "seed": 1140398,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "81sOUvtAYC4tfTFPBdaLMzfgt+pmJkvBVO15ssF0=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3709",
+            "SHUFFLES": "3709"
+          },
+          "seed": 1016066,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "BgSFNLPpYjRb0mKjr1X7mzyxR2HyCWtn56hbakhro=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3715",
+            "SHUFFLES": "3715"
+          },
+          "seed": 1098954,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "Kkden1zihqZG8tm3qn7EfqwcwHEjEc73qtGxTRYpFsE=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3734",
+            "SHUFFLES": "3734"
+          },
+          "seed": 1306174,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "cDegJCLOyQfSnj5s1OoYhPWAgb1Qe50Dz8l2zCT2uA=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3728",
+            "SHUFFLES": "3728"
+          },
+          "seed": 1264730,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "ezq0w+6edUYOXqF8J9+W30xAxr40GtBiXfUgjxHzrZw=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3722",
+            "SHUFFLES": "3722"
+          },
+          "seed": 933178,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "hTicwG9X9z9glqh2UXm1QqMbpgr+buS2pFy2obnJKM=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3729",
+            "SHUFFLES": "3729"
+          },
+          "seed": 974622,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "i9HxugDFadqHQe8U77wxN7oajfDoIIj5y3WapcfQsQ=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3721",
+            "SHUFFLES": "3721"
+          },
+          "seed": 1181842,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "qIt5dWhLTqn6XneqfVA9s+riQRZriD4dfc2fR4YpNnE=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3735",
+            "SHUFFLES": "3735"
+          },
+          "seed": 1223286,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        },
+        {
+          "execution_id": "w5lLUFkKPBIUJ8Ah1LUKW9k64CfI3BBsOBdyQqzwnxw=",
+          "extensions": {},
+          "failures": [],
+          "filter": ".*",
+          "invocations": {
+            "COUNT": "3710",
+            "SHUFFLES": "3710"
+          },
+          "seed": 1057510,
+          "surefire": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 19
+          }
+        }
+      ],
+      "exit_code": 0,
+      "log": "stock.log",
+      "log_sha256": "22efd75795cc9f8fbc44f681c2a181c58d27e4ab87e7f1bade322b65c8294cce",
+      "seconds": 96.86
+    }
+  },
+  "status": "completed_requires_attribution_review",
+  "subject": "search/sources/commons-io",
+  "subject_archive_sha256": "1e696a3de537a9631d12a53480e8bf97eba7c09afd0d46e937ac267104529f8a",
+  "test": "PathUtilsContentEqualsTest"
+}

@@ -1,0 +1,232 @@
+{
+  "stage": "classification",
+  "prompt_version": "extension-v2-docs-first-19-batched-source-spans",
+  "status": "classification_proposal_requires_review",
+  "model": "local-coder",
+  "documentation_sha256": "3f218bf53c5b131354f6ec2fa2f8414a6d7204c730dac609749babf6762e7e9d",
+  "runner_sha256": "5871c8af89e56d83c0a9c7281f8eb64c587274d5b3620ee427c8cac253c16883",
+  "analyzer_sha256": "30c70e28ecfaded940525e85f902e61bdab362ebc536597d7340fbf91a6219ab",
+  "coverage_checker_sha256": "a061aa52b6f58c722b8c9d2cb96df715179f8d7a4a0ccb8ad324f59b75d3f9ab",
+  "batch_size": 8,
+  "batches": 1,
+  "workers": 1,
+  "server_slots": 1,
+  "passages": 4,
+  "deterministic_background": [],
+  "forced_contract_tags": [
+    "doc1.p4"
+  ],
+  "loadavg_start": [
+    2.71,
+    2.11,
+    1.62
+  ],
+  "semantic_validation": "not_established",
+  "started_utc": "2026-12-06T07:33:42.735537+00:00",
+  "forced_contract_prose": [
+    "doc1.p1",
+    "doc1.p2",
+    "doc1.p3"
+  ],
+  "batch_phase_seconds": 4.72,
+  "merged_exact_duplicates": [],
+  "same_statement_across_passages": {},
+  "deterministic_fact_corrections": [
+    {
+      "source": "doc1.p2",
+      "quote": "Therefore, the list returned by this method does not contain ALL valid codes that can be used to create Locales.",
+      "original_kind": "permission",
+      "corrected_kind": "guarantee"
+    },
+    {
+      "source": "doc1.p3",
+      "quote": "Note that this method does not return obsolete 2-letter country codes.",
+      "original_kind": "permission",
+      "corrected_kind": "guarantee"
+    },
+    {
+      "source": "doc1.p3",
+      "quote": "ISO3166-3 codes which designate country codes for those obsolete codes, can be retrieved from #getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode#PART3.",
+      "original_kind": "permission",
+      "corrected_kind": "guarantee"
+    }
+  ],
+  "proposal_seconds": 1.97,
+  "total_seconds": 6.69,
+  "parsed": {
+    "status": "alternatives_found",
+    "facts": [
+      {
+        "kind": "guarantee",
+        "promise": "Returns a list of all 2-letter country codes defined in ISO 3166",
+        "conditions": "The method is called",
+        "source": "doc1.p1",
+        "quote": "Returns a list of all 2-letter country codes defined in ISO 3166."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Can be used to create Locales",
+        "conditions": "The method is called",
+        "source": "doc1.p1",
+        "quote": "Can be used to create Locales."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "This method is equivalent to getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART1_ALPHA2",
+        "conditions": "The method is called",
+        "source": "doc1.p1",
+        "quote": "This method is equivalent to #getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode#PART1_ALPHA2."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "The list returned by this method does not contain ALL valid codes that can be used to create Locales",
+        "conditions": "The method is called",
+        "source": "doc1.p2",
+        "quote": "Therefore, the list returned by this method does not contain ALL valid codes that can be used to create Locales."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "Note that this method does not return obsolete 2-letter country codes",
+        "conditions": "The method is called",
+        "source": "doc1.p3",
+        "quote": "Note that this method does not return obsolete 2-letter country codes."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "ISO3166-3 codes which designate country codes for those obsolete codes, can be retrieved from getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART3",
+        "conditions": "The method is called",
+        "source": "doc1.p3",
+        "quote": "ISO3166-3 codes which designate country codes for those obsolete codes, can be retrieved from #getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode#PART3."
+      },
+      {
+        "kind": "guarantee",
+        "promise": "@return An array of ISO 3166 two-letter country codes",
+        "conditions": "The method is called",
+        "source": "doc1.p4",
+        "quote": "@return An array of ISO 3166 two-letter country codes."
+      }
+    ],
+    "alternatives": [
+      {
+        "behavior": "The order of the ISO 3166 two-letter country codes in the returned array",
+        "conditions": "Same valid input, receiver and state (calling getISOCountries() on the Locale class)",
+        "outcomes": [
+          "[\"US\", \"CA\", \"GB\", \"FR\"]",
+          "[\"FR\", \"GB\", \"CA\", \"US\"]"
+        ],
+        "preserves": [
+          "Returns a list of all 2-letter country codes defined in ISO 3166",
+          "Can be used to create Locales",
+          "This method is equivalent to getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART1_ALPHA2",
+          "@return An array of ISO 3166 two-letter country codes"
+        ],
+        "why_allowed": "The documentation does not specify any ordering for the returned array of country codes. As such, different valid orderings are permitted.",
+        "source": "",
+        "quote": ""
+      }
+    ],
+    "missing_information": [],
+    "coverage": [
+      {
+        "source": "doc1.p1",
+        "kind": "promise",
+        "facts": [
+          1,
+          2,
+          3
+        ],
+        "reason": "This passage states the primary behavior and contents of the method's return value, which is a list of ISO 3166 country codes. It also mentions an equivalence to another method with a specific parameter."
+      },
+      {
+        "source": "doc1.p2",
+        "kind": "promise",
+        "facts": [
+          4
+        ],
+        "reason": "This passage clarifies that the list returned does not include all valid codes for creating Locales, specifically mentioning other types of codes like UN M.49 area codes."
+      },
+      {
+        "source": "doc1.p3",
+        "kind": "promise",
+        "facts": [
+          5,
+          6
+        ],
+        "reason": "This passage notes that the method does not return obsolete 2-letter country codes and provides a way to retrieve ISO3166-3 codes."
+      },
+      {
+        "source": "doc1.p4",
+        "kind": "promise",
+        "facts": [
+          7
+        ],
+        "reason": "This passage explicitly states the return value of the method, which is an array of ISO 3166 two-letter country codes."
+      }
+    ]
+  },
+  "schema_and_evidence_checks": "passed",
+  "loadavg_end": [
+    2.52,
+    2.09,
+    1.62
+  ],
+  "requests": [
+    {
+      "label": "batch-01",
+      "max_tokens": 2048,
+      "prompt_tokens": 1611,
+      "start": 1796542422.7609932,
+      "end": 1796542427.4629183,
+      "wall_seconds": 4.7,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 660,
+        "prompt_tokens": 1611,
+        "total_tokens": 2271,
+        "prompt_tokens_details": {
+          "cached_tokens": 1610
+        }
+      },
+      "timings": {
+        "cache_n": 1610,
+        "prompt_n": 1,
+        "prompt_ms": 15.436,
+        "prompt_per_token_ms": 15.436,
+        "prompt_per_second": 64.7836227001814,
+        "predicted_n": 660,
+        "predicted_ms": 4580.155,
+        "predicted_per_token_ms": 6.950159332321699,
+        "predicted_per_second": 143.88159352685662
+      }
+    },
+    {
+      "label": "proposal",
+      "max_tokens": 2048,
+      "prompt_tokens": 1842,
+      "start": 1796542427.4826298,
+      "end": 1796542429.429548,
+      "wall_seconds": 1.95,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 238,
+        "prompt_tokens": 1842,
+        "total_tokens": 2080,
+        "prompt_tokens_details": {
+          "cached_tokens": 1282
+        }
+      },
+      "timings": {
+        "cache_n": 1282,
+        "prompt_n": 560,
+        "prompt_ms": 220.824,
+        "prompt_per_token_ms": 0.3943285714285715,
+        "prompt_per_second": 2535.9562366409446,
+        "predicted_n": 238,
+        "predicted_ms": 1642.322,
+        "predicted_per_token_ms": 6.929628691983122,
+        "predicted_per_second": 144.30787628735413
+      }
+    }
+  ],
+  "model_requests": 2
+}

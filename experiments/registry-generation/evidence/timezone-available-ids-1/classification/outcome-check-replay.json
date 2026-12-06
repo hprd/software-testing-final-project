@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "api": "java.util.TimeZone.getAvailableIDs()",
+  "checks": [
+    {
+      "alternative_number": 1,
+      "status": "passed",
+      "detail": "Both outcomes preserve the same IDs and multiplicities"
+    }
+  ],
+  "errors": [],
+  "guarantee_fact_numbers": [
+    1
+  ],
+  "classification_sha256": "62164cfdfc53db21b1f593c73c1d5db2f12e87c2f5f759cbb7b48d41c540b08f",
+  "checker_sha256": "a061aa52b6f58c722b8c9d2cb96df715179f8d7a4a0ccb8ad324f59b75d3f9ab"
+}

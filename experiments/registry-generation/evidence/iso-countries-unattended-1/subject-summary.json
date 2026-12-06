@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "tests": 249,
+    "failures": 0
+  },
+  "recheck": {
+    "tests": 249,
+    "failures": 0
+  },
+  "registry-combined": {
+    "forks": 6,
+    "tests_per_fork": 249,
+    "failures": 0,
+    "alternate_counts": [
+      127,
+      130,
+      120,
+      130,
+      120,
+      127
+    ]
+  },
+  "registry-isolated": {
+    "forks": 6,
+    "tests_per_fork": 249,
+    "failures": 0,
+    "alternate_counts": [
+      138,
+      116,
+      116,
+      108,
+      108,
+      138
+    ]
+  },
+  "stock": {
+    "forks": 6,
+    "tests_per_fork": 249,
+    "failures": 0,
+    "alternate_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

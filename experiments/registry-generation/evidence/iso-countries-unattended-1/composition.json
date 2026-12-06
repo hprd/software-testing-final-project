@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/compose/registry/0949bdff2670cf6c/nondex-instr.jar",
+    "sha256": "412ae0a403f7126eeabb17a05908c1a101a9d052c2304f8b1f9c6365f601c870"
+  },
+  "candidates": [
+    "locale-iso-countries-unattended-v1"
+  ],
+  "driver": "nondex-registry-driver-1",
+  "instrumenter": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-instrumentation/target/nondex-instrumentation-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "0be8170779c51fbbd558e245dc95d398cf9812f5c16835e08666cde6da34e6fc"
+  },
+  "java_home": "/work/11161/hprasad/ls6/testing-tools/source-context-comparison/jdk-11.0.33+10",
+  "manifest": {
+    "composer": "nondex-registry-composer-1",
+    "entries": [
+      {
+        "generated_entry": "edu/illinois/nondex/extensions/generated/Edca5681d7cefccb6",
+        "id": "locale-iso-countries-unattended-v1",
+        "inspection": {
+          "extension_hooks": 1,
+          "nondex_calls_before": 0,
+          "remaining_stock_hooks": 0,
+          "returns": 1,
+          "stock_hooks_before": 0,
+          "unrelated_methods_verified": 72
+        },
+        "original_class_sha256": "21dc71699c1e6da791dc806fa5a84b2308f9bfbbf2c4b91d6fda046d3242e2d3",
+        "payload_sha256": "8bc4faebdcd7d2fe619465d1fadc66442bdfed0f134d2963913e4bb4c41fa644",
+        "policy": "add_uncovered",
+        "target": "java/util/Locale.getISOCountries()[Ljava/lang/String;",
+        "transformed_class_sha256": "d80e8e0c69b63cc4027d94f152ac9ff262e427644bcf7a75efd02c63fafc531e"
+      }
+    ],
+    "input_digest": "0949bdff2670cf6cbabaa9d09ad27f147f98a12e6d2da1975c6a5f853f40b885",
+    "jar_sha256": "412ae0a403f7126eeabb17a05908c1a101a9d052c2304f8b1f9c6365f601c870",
+    "registry": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+    "registry_sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317",
+    "stock_entries": 31,
+    "untouched_stock_entries": 31
+  },
+  "model_requests": 0,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "production_admission": false,
+  "registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+    "sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317"
+  },
+  "runtime": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+    "sha256": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d"
+  },
+  "status": "composed_requires_validation",
+  "stock": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/compose/stock/nondex-instr.jar",
+    "sha256": "da726ba0aa2284a01df91f0f082c59243cf81760eb6928215ee4dadcb3512574"
+  }
+}

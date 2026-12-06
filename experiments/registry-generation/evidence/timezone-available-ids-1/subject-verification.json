@@ -1,0 +1,306 @@
+{
+  "subject_receipt_sha256": "21c072a5ef953c314a869d6e56aa6bd3882600c84fcd3ddb760edf94a9d52326",
+  "test_case_count_per_fork": 10112,
+  "baseline_xml_sha256": {
+    "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "2ceacd5febb06d52149daa1d14731b9b68c51dd2289a95dd20d6172b2fb9d6fe"
+  },
+  "recheck_xml_sha256": {
+    "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "d612f60d1edab33b60a01a5420b4b0fd28576d26c620dc1c6775bc76ceceff9f"
+  },
+  "stages": {
+    "registry-combined": [
+      {
+        "execution_id": "8h+MuncyFvRH4Y0l2Tsw36CmoC4No1g6fiCZj3BQoHg=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "e66ca10d31973e72a43bd4b9be14a5419fa4cc80941ab9a48f9b69620677d395"
+        }
+      },
+      {
+        "execution_id": "MnOST0vQYNXEI15JMtim+O12qcx4ny0zz3kxpOTPI1Q=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "0dc8b2f3e9b0b6bb2ede78066e143b97c9e28e7cff069f1eb51ab0add83eb5fb"
+        }
+      },
+      {
+        "execution_id": "WMGQ+BSrIGNtUZMSAurnyDqp8aqqNRqGbTvokycfxgE=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "0881c09a0073756f3d544cce6d571838c591e0332e74a8c53baa983528c01bdb"
+        }
+      },
+      {
+        "execution_id": "t06X9PiRafDlmh+IIZ9GsV8iTPj7u0+aFH7HtpiRk8w=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "3075eb2b8670476a0897b293b6dfe5e6169929ce6b5b9adb5fc064d92282fa1b"
+        }
+      },
+      {
+        "execution_id": "x1v3vX4VSAiqNpffiA5RALVPaYpjHzf51hHf97q7jc=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "8740866d48b994dd607a24f7ee0cafe2ad0b8358fd9aecfeeb3d8579705271d4"
+        }
+      },
+      {
+        "execution_id": "xckOoEvYSlZWk8rxaoXsHWGBoN8TDZ8QdvZpvQzc=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "3564aca1e0002399a1310305b42f5dd40f179c78b41f40535cacf4847076880b"
+        }
+      },
+      {
+        "execution_id": "clean_I1dtmjFYdS9zegL4H7jcgnspJtTvEwOLzZVf5fZm3SQ=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "c2489e837c0b53358e62c3844526df9a8e1f4a82fa4eb337cc84f1df4bd117f8"
+        }
+      },
+      {
+        "execution_id": "clean_wG4htImYuqTVVv20u57gPckLNVgZRJ75QlcB4obmg=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "5469779daea14e4560bb29b5410c15f9f9ec7d153f100bde721de66aa0eddb0a"
+        }
+      }
+    ],
+    "registry-isolated": [
+      {
+        "execution_id": "JGkNr7qKpjfImyWV5ZI3ei2byL0otb1wvPGHDJamSgQ=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "6a5eb0642ed28b4541aa6bf8b3befc9dead8a70bf254e6a88a122235bb6e8715"
+        }
+      },
+      {
+        "execution_id": "Mox6PboUaIXTVGtQ+c35RYZ31o58ZY0x3r6GbM2rX2w=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "3a29651a90948e6a35d32bb85f58c36774f5acb37f41452c3b8b4882cba98635"
+        }
+      },
+      {
+        "execution_id": "NELWZhIhjjQOR24T7sOksneYkWzgzpqJ6febVRrakng=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "cdfb159e8ff2832a295f32cafe5eb330b08ae778977382841cc3a158645572a5"
+        }
+      },
+      {
+        "execution_id": "NpM5ZksG3gVImm6CQOYnUfx4UNkaL5SlpVDp55Aqowk=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "65cf7b28f7a9a00c3ec05e31377d3aab81654dbe01147f8791f908b6a799c4e5"
+        }
+      },
+      {
+        "execution_id": "ma7T3SVF5FFhSb2qSdwEaFALM2k1+39gVnMxISVppjY=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "070cd53f2ff3e6cbee1f311330e60e6250fd66e4ce652609d225a15465778287"
+        }
+      },
+      {
+        "execution_id": "tVe6PEaY0Ut6ImDwST5ZAMKSLiKl0obBxxuxxrXOE=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {
+          "alternates": 1,
+          "choices": 2,
+          "eligible": 2,
+          "fallback": 0,
+          "invocations": 2
+        },
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "1f976503a930f18fbb4b7cbe6556015d6f7c90971df136f34d7a12278c9e0c0f"
+        }
+      },
+      {
+        "execution_id": "clean_ETg7H41wimCF8sMmbjcJJkfFrvIu+3k9J4VIbOLxWPw=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "35d5ea20ba44382600451e282904d392e594ad0bd72b5261a708f5bf6d4304db"
+        }
+      },
+      {
+        "execution_id": "clean_XXTOVF7JGirWJy5ReTW+RGlsR8LYtch8eLhm6HjICRc=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "6bc3052b536bb101c35cb3bdc9b846b21b351cf48143e83f7ffb85ca7e07973f"
+        }
+      }
+    ],
+    "stock": [
+      {
+        "execution_id": "6+nQnh6BETfJCXVrJ+hB9wBI7mh8yRpuBhS6tYeh3k=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "27249ff598382d3489dd9a27025894b50a1e205c037518f896afedd0a6839311"
+        }
+      },
+      {
+        "execution_id": "6EPU1RET+BeZNZ+oi9au1ctAj1leho293TzOJK4Zl5c=",
+        "clean": false,
+        "seed": 1016066,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "7a63d977c46066a2b67c702e9b9284ff1b5762afb8721e5ab3a3a992f4fe0eea"
+        }
+      },
+      {
+        "execution_id": "PO8f0xr96MrzCRqP7ysQ8QT2XOaF6z7Ec4u82XGWE=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "05cdbc77ea90a1d54810aeb1990197dfc79d39b43e8d8e5b8269e03345928fdb"
+        }
+      },
+      {
+        "execution_id": "oHj48n6kdRRvSeY6z7yxdMc2WfdHCZG9gZs30jCU=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "cd353e26bacf969a40341111efbacd5a1953eaece5e5d2ad65aa002f789bfec5"
+        }
+      },
+      {
+        "execution_id": "saZ2Vhj91EkCkwRXCFQL7TiL1MLdM+soAbP7OGVqQb0=",
+        "clean": false,
+        "seed": 974622,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "563edd015238447b0db78452b7a12ef08078d520241c1baaa89fc6f88132954e"
+        }
+      },
+      {
+        "execution_id": "wCj3G6z7JH9kUg4UH0M9pLHKdLxSMNnQcXS7N11a8RM=",
+        "clean": false,
+        "seed": 933178,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "d43bacebbb78f72e4d4a927c2b73d27dbf3ee460e41893c0c26a566f9a048a82"
+        }
+      },
+      {
+        "execution_id": "clean_0M2IR93OKZnaMds4aWf0OzUtP0nz9nNrStgeNhXCm1U=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "63e6f7b492ee25e26c9dd40daeceb1cfe6d0dd5d1d2d4f736fb3b33ea24de6af"
+        }
+      },
+      {
+        "execution_id": "clean_dCaji9m95PCfXMqoH0BYZ82cPI4mAGPqp2BiVU+LDw=",
+        "clean": true,
+        "seed": null,
+        "target_counters": {},
+        "xml_sha256": {
+          "TEST-org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.xml": "384a1675140d0be093008f776d912a0e70884ee82ba8ae574444acfdb2c2611e"
+        }
+      }
+    ]
+  }
+}

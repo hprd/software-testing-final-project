@@ -1,0 +1,96 @@
+{
+  "accepted_attempt": 1,
+  "attempts": [
+    {
+      "alternative": "The order of time zone IDs in the returned array is permuted by swapping the first two elements if they are distinct.",
+      "attempt": 1,
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "guard_reasons": {
+        "minimum_result_length": "To ensure there are at least two elements to swap, preserving the contract that all available IDs are returned."
+      },
+      "outcome": "controls_passed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided/attempt-1/REGISTRY.generated.json",
+        "sha256": "c9d39216dd911e50c871d365c5f57ef7899f67e50d33dbbc667b545278b266f9"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18082",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "b68527a23354a929690a180256177f0eb68565e23dd4e228784a1cdb1f02377a",
+        "model": "local-coder",
+        "prompt_tokens": 2525,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 1948,
+          "predicted_ms": 2170.482,
+          "predicted_n": 311,
+          "predicted_per_second": 142.82541850151256,
+          "predicted_per_token_ms": 7.001554838709677,
+          "prompt_ms": 277.282,
+          "prompt_n": 577,
+          "prompt_per_second": 2080.9140153345693,
+          "prompt_per_token_ms": 0.4805580589254766
+        },
+        "usage": {
+          "completion_tokens": 311,
+          "prompt_tokens": 2525,
+          "prompt_tokens_details": {
+            "cached_tokens": 1948
+          },
+          "total_tokens": 2836
+        }
+      },
+      "unresolved": [],
+      "validation": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided/attempt-1/validation/result.json",
+        "sha256": "f7dff41cc6ae74e84746e5e37cbeb6775f03be48075dbd53fa37468953056f46"
+      }
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided-input.json",
+    "sha256": "7ed38329d582fc650d2d5b1d4c491a8ed6623d7e6c10dd79c912600c8df69fe1"
+  },
+  "classification_route": "reviewed_input",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/bundles/d800ae87c575969f0175.json",
+    "sha256": "514bdecbee1d27d72e1f85390ea47aee3b5bc57ab1b8443a55129d1b6d5da7e2"
+  },
+  "entry_id": "timezone-available-ids-order-v1",
+  "generated_registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided/attempt-1/REGISTRY.generated.json",
+    "sha256": "c9d39216dd911e50c871d365c5f57ef7899f67e50d33dbbc667b545278b266f9"
+  },
+  "hand_written_payload_supplied": false,
+  "model_requests": 1,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "payload_source": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided/attempt-1/src/java/util/TimeZoneGetAvailableIDsGeneratedOrder.java",
+    "sha256": "0bd2e8a8be3acde044a1c1ea1987425ac89718f2c40fec195e66cd0e0bba50a7"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generated_controls_passed_requires_review",
+  "target_facts": {
+    "descriptor": "()[Ljava/lang/String;",
+    "guard_context_type": null,
+    "invocation": "static",
+    "name": "getAvailableIDs",
+    "owner": "java/util/TimeZone",
+    "return_descriptor": "[Ljava/lang/String;",
+    "return_hooks": 1,
+    "return_type": "java.lang.String[]",
+    "stock_policy": "add_uncovered"
+  }
+}

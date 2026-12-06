@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "alternative": "The order of the ISO 3166 two-letter country codes in the returned array is shuffled deterministically to be different from the original order.",
+      "attempt": 1,
+      "diagnostics": "Independent control case \"plain-contracts\" failed through the real NonDex hook:\nException in thread \"main\" java.lang.AssertionError: mixed duplicate IDs: first two values are equal, so find a later different ID to change order\n\tat registryprobe.StringArrayReturnProbe.check(StringArrayReturnProbe.java:18)\n\tat registryprobe.StringArrayReturnProbe.direct(StringArrayReturnProbe.java:95)\n\tat registryprobe.StringArrayReturnProbe.main(StringArrayReturnProbe.java:125)",
+      "failed_case": "plain-contracts",
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "guard_reasons": {
+        "minimum_result_length": "The alternative behavior only applies when there are at least two elements to shuffle. For arrays with fewer than two elements, shuffling is not possible or meaningful."
+      },
+      "outcome": "controls_failed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-2/generation/attempt-1/REGISTRY.generated.json",
+        "sha256": "3919b51e84cc9fd1325c1c039925622d736ee7e193a5c5bbf4292fd28fb0e8e8"
+      },
+      "request": {
+        "attempt": "initial",
+        "endpoint": "http://127.0.0.1:18083",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "48554ed58d2bc48d134c77f45c75d1fd180b409f72f8f9dadf46d4e4505ad34b",
+        "model": "local-coder",
+        "prompt_tokens": 1981,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 3,
+          "predicted_ms": 3376.737,
+          "predicted_n": 489,
+          "predicted_per_second": 144.5182138851797,
+          "predicted_per_token_ms": 6.919543032786885,
+          "prompt_ms": 538.04,
+          "prompt_n": 1978,
+          "prompt_per_second": 3676.306594305256,
+          "prompt_per_token_ms": 0.2720121334681496
+        },
+        "usage": {
+          "completion_tokens": 489,
+          "prompt_tokens": 1981,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          },
+          "total_tokens": 2470
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "alternative": "The order of the ISO 3166 two-letter country codes in the returned array is deterministically shuffled to be different from the original order, while preserving all elements and their multiplicity.",
+      "attempt": 2,
+      "diagnostics": "Independent control case \"plain-contracts\" failed through the real NonDex hook:\nException in thread \"main\" java.lang.AssertionError: mixed duplicate IDs: first two values are equal, so find a later different ID to change order\n\tat registryprobe.StringArrayReturnProbe.check(StringArrayReturnProbe.java:18)\n\tat registryprobe.StringArrayReturnProbe.direct(StringArrayReturnProbe.java:95)\n\tat registryprobe.StringArrayReturnProbe.main(StringArrayReturnProbe.java:125)",
+      "failed_case": "plain-contracts",
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "guard_reasons": {
+        "minimum_result_length": "The alternative behavior only applies when there are at least two elements to shuffle. For arrays with fewer than two elements, the original order is preserved."
+      },
+      "outcome": "controls_failed",
+      "problems": [],
+      "registry": {
+        "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-2/generation/attempt-2/REGISTRY.generated.json",
+        "sha256": "42d0082613aa964cf29961e5ab9141410f4c7100a7b418772e3431b218f8a664"
+      },
+      "request": {
+        "attempt": "repair",
+        "endpoint": "http://127.0.0.1:18083",
+        "finish_reason": "stop",
+        "hand_written_payload_supplied": false,
+        "input_sha256": "9e25e34cc42a5a36e096d933476745584e0d2d03318b902b90840aeb93e77e5a",
+        "model": "local-coder",
+        "prompt_tokens": 2386,
+        "protocol": "registry-entry-generation-4",
+        "status": "response_received",
+        "timings": {
+          "cache_n": 1975,
+          "predicted_ms": 3469.29,
+          "predicted_n": 496,
+          "predicted_per_second": 142.68049082088842,
+          "predicted_per_token_ms": 7.008666666666667,
+          "prompt_ms": 200.046,
+          "prompt_n": 411,
+          "prompt_per_second": 2054.5274586845026,
+          "prompt_per_token_ms": 0.4867299270072993
+        },
+        "usage": {
+          "completion_tokens": 496,
+          "prompt_tokens": 2386,
+          "prompt_tokens_details": {
+            "cached_tokens": 1975
+          },
+          "total_tokens": 2882
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-2/classification/result.json",
+    "sha256": "baf8597e56ece1ff1cc14c1016802b52b9d78e6b212bcde1c68858b2fe651bde"
+  },
+  "classification_route": "model_call1",
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-2/preparation/bundles/0db3336860ba135aae3c.json",
+    "sha256": "6f2a628cf27ad016f6c8df87dbf9eaf8bcfcdde10e646686657ad918a575cf8f"
+  },
+  "entry_id": "locale-iso-countries-order-v1",
+  "hand_written_payload_supplied": false,
+  "model_requests": 2,
+  "nondex": {
+    "content_sha256": "f6904a21e31c1ed7830b7edaec8ceef1d7aacb596858516c1677fb72bf39a92d",
+    "kind": "tracked_project_copy",
+    "project_commit": "22f40279ecb51124ab29fc2d7b136f700be10f7c",
+    "tracked_changes": false,
+    "upstream_base": "f1f407ce3e026f597567e7d96ee08cb08875690f"
+  },
+  "protocol": "registry-entry-generation-4",
+  "status": "generation_failed",
+  "target_facts": {
+    "descriptor": "()[Ljava/lang/String;",
+    "guard_context_type": null,
+    "invocation": "static",
+    "name": "getISOCountries",
+    "owner": "java/util/Locale",
+    "return_descriptor": "[Ljava/lang/String;",
+    "return_hooks": 1,
+    "return_type": "java.lang.String[]",
+    "stock_policy": "add_uncovered"
+  }
+}

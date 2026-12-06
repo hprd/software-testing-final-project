@@ -1,0 +1,34 @@
+{
+  "api": "java.util.TimeZone.getAvailableIDs()",
+  "target": "java/util/TimeZone.getAvailableIDs()[Ljava/lang/String;",
+  "jdk": "Temurin 11.0.33+10",
+  "jdk_source_sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0",
+  "jdk_modules_sha256": "c08aa45bcf1a51a18faeab078421519a2198a5ae272150e276add2ee28030fae",
+  "reference_author": "coding assistant, before local model inference",
+  "reference": {
+    "contract": "Return all supported IDs in a String array. No order is specified.",
+    "alternate": "For a fixed timezone database and alias configuration, permute at least two distinct IDs in a materialized result.",
+    "preserve": [
+      "Array type, full membership, multiplicity and original String references",
+      "JDK initialization, synchronization and any original exceptions",
+      "No mutation of the original array or backing runtime data",
+      "No changes to the raw-offset overload"
+    ],
+    "reject": [
+      "Adding, omitting, normalizing or duplicating IDs",
+      "Changing timezone data, default timezone or provider configuration"
+    ],
+    "change_point": "Exact successful return after ZoneInfo.getAvailableIDs()",
+    "subject_expectation_before_inference": "TimeZones sorts the IDs. Expect the same parameterized test inputs and assertions in either order."
+  },
+  "discarded_historical_subject": {
+    "subject_revision": "fad946a1d79486c5118a596e8ac67ef7d5189070",
+    "subject_test": "FastDatePrinterTimeZonesTest",
+    "test_source_sha256": "e7c0b2cc6c9b9f1a8562a4ca196857845ddbafed0a498e3eaf0a8989d666aa7a",
+    "disposition": "Plain baseline has nine timezone display-name failures. Revised subject selection before inference."
+  },
+  "subject_revision": "d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8",
+  "subject_test": "FastDatePrinterTimeZonesTest",
+  "test_source_sha256": "4c2d6fb5beea5a3866c8c114252837444f4667bec550a322d4034b1b0e999b10",
+  "call_source_sha256": "c2539c361f2af6ca85797f1e108690d46f0c3ef1e57798a3cf9f70af571cc703"
+}

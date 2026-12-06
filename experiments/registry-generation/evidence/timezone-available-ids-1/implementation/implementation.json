@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "api": {
+    "id": "d800ae87c575969f0175",
+    "owner": "java.util.TimeZone",
+    "signature": "getAvailableIDs()",
+    "kind": "method_invocation",
+    "method_name": "getAvailableIDs",
+    "parameter_types": []
+  },
+  "status": "extracted_with_gaps",
+  "documentation": [
+    {
+      "id": "23ee646e4a0632d39c4fbc35",
+      "kind": "javadoc",
+      "symbol": "public static synchronized String[] getAvailableIDs()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 600,
+      "end_line": 603,
+      "sha256": "b87b8d71d3d4d917613240526d5d94f50a2c514c50c172fee630c6b95dd45715",
+      "text": "    /**\n     * Gets all the available IDs supported.\n     * @return an array of IDs.\n     */"
+    },
+    {
+      "id": "fa55b05a9200a628fd61c441",
+      "kind": "javadoc",
+      "symbol": "java.util.TimeZone",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 50,
+      "end_line": 132,
+      "sha256": "5ebcaf5e0b11a5ff9e07981e6f57978b9494e60f9e6e203d8d99005d9fee53b6",
+      "text": "/**\n * <code>TimeZone</code> represents a time zone offset, and also figures out daylight\n * savings.\n *\n * <p>\n * Typically, you get a <code>TimeZone</code> using <code>getDefault</code>\n * which creates a <code>TimeZone</code> based on the time zone where the program\n * is running. For example, for a program running in Japan, <code>getDefault</code>\n * creates a <code>TimeZone</code> object based on Japanese Standard Time.\n *\n * <p>\n * You can also get a <code>TimeZone</code> using <code>getTimeZone</code>\n * along with a time zone ID. For instance, the time zone ID for the\n * U.S. Pacific Time zone is \"America/Los_Angeles\". So, you can get a\n * U.S. Pacific Time <code>TimeZone</code> object with:\n * <blockquote><pre>\n * TimeZone tz = TimeZone.getTimeZone(\"America/Los_Angeles\");\n * </pre></blockquote>\n * You can use the <code>getAvailableIDs</code> method to iterate through\n * all the supported time zone IDs. You can then choose a\n * supported ID to get a <code>TimeZone</code>.\n * If the time zone you want is not represented by one of the\n * supported IDs, then a custom time zone ID can be specified to\n * produce a TimeZone. The syntax of a custom time zone ID is:\n *\n * <blockquote><pre>\n * <a id=\"CustomID\"><i>CustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <code>:</code> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i> <i>Minutes</i>\n *         <code>GMT</code> <i>Sign</i> <i>Hours</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>Hours:</i>\n *         <i>Digit</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n *\n * <i>Hours</i> must be between 0 to 23 and <i>Minutes</i> must be\n * between 00 to 59.  For example, \"GMT+10\" and \"GMT+0010\" mean ten\n * hours and ten minutes ahead of GMT, respectively.\n * <p>\n * The format is locale independent and digits must be taken from the\n * Basic Latin block of the Unicode standard. No daylight saving time\n * transition schedule can be specified with a custom time zone ID. If\n * the specified string doesn't match the syntax, <code>\"GMT\"</code>\n * is used.\n * <p>\n * When creating a <code>TimeZone</code>, the specified custom time\n * zone ID is normalized in the following syntax:\n * <blockquote><pre>\n * <a id=\"NormalizedCustomID\"><i>NormalizedCustomID:</i></a>\n *         <code>GMT</code> <i>Sign</i> <i>TwoDigitHours</i> <code>:</code> <i>Minutes</i>\n * <i>Sign:</i> one of\n *         <code>+ -</code>\n * <i>TwoDigitHours:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Minutes:</i>\n *         <i>Digit</i> <i>Digit</i>\n * <i>Digit:</i> one of\n *         <code>0 1 2 3 4 5 6 7 8 9</code>\n * </pre></blockquote>\n * For example, TimeZone.getTimeZone(\"GMT-8\").getID() returns \"GMT-08:00\".\n *\n * <h3>Three-letter time zone IDs</h3>\n *\n * For compatibility with JDK 1.1.x, some other three-letter time zone IDs\n * (such as \"PST\", \"CTT\", \"AST\") are also supported. However, <strong>their\n * use is deprecated</strong> because the same abbreviation is often used\n * for multiple time zones (for example, \"CST\" could be U.S. \"Central Standard\n * Time\" and \"China Standard Time\"), and the Java platform can then only\n * recognize one of them.\n *\n *\n * @see          Calendar\n * @see          GregorianCalendar\n * @see          SimpleTimeZone\n * @author       Mark Davis, David Goldsmith, Chen-Lieh Huang, Alan Liu\n * @since        1.1\n */"
+    },
+    {
+      "id": "0bf65cdb27e7f7bdf17c115c",
+      "kind": "javadoc",
+      "symbol": "public static String[] getAvailableIDs()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "sun/util/calendar/ZoneInfo.java",
+      "start_line": 557,
+      "end_line": 561,
+      "sha256": "abe622ffdae8f740d2a9f9c4ad416779caa91b66cddf1b8f01d95c7e7c4c60fe",
+      "text": "    /**\n     * Gets all available IDs supported in the Java run-time.\n     *\n     * @return an array of time zone IDs.\n     */"
+    },
+    {
+      "id": "208ce8c537aa9e4e236450b8",
+      "kind": "javadoc",
+      "symbol": "public static String[] getZoneIds()",
+      "reason": "Declaration contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "sun/util/calendar/ZoneInfoFile.java",
+      "start_line": 62,
+      "end_line": 66,
+      "sha256": "2ba46c1134b1ec999fd0e8d79b06b5f2c26b5ea8a872e2054adb06d65dfb46f2",
+      "text": "    /**\n     * Gets all available IDs supported in the Java run-time.\n     *\n     * @return a set of time zone IDs.\n     */"
+    },
+    {
+      "id": "fd3bd38fe451d1c987f9bcdf",
+      "kind": "javadoc",
+      "symbol": "sun.util.calendar.ZoneInfoFile",
+      "reason": "Enclosing class/interface contract",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "sun/util/calendar/ZoneInfoFile.java",
+      "start_line": 55,
+      "end_line": 59,
+      "sha256": "14be461e243a01e54c5eebe7ad9fe2fd7b8fcb39c7f06e4db2dad2a0ffa58a57",
+      "text": "/**\n * Loads TZDB time-zone rules for j.u.TimeZone\n * <p>\n * @since 1.8\n */"
+    }
+  ],
+  "implementation": [
+    {
+      "id": "1962028d8d80eedf1c71a4a5",
+      "kind": "method",
+      "symbol": "public static synchronized String[] getAvailableIDs()",
+      "reason": "Selected entry or dependency at depth 0",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "java/util/TimeZone.java",
+      "start_line": 604,
+      "end_line": 606,
+      "sha256": "c7f0d129aea0968b84d2cb3cac473762767c044b72b4e7f34b7c8c5e35bbaae2",
+      "text": "    public static synchronized String[] getAvailableIDs() {\n        return ZoneInfo.getAvailableIDs();\n    }"
+    },
+    {
+      "id": "ce813d2b083ba8cabb964d4c",
+      "kind": "method",
+      "symbol": "public static String[] getAvailableIDs()",
+      "reason": "Selected entry or dependency at depth 1",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "sun/util/calendar/ZoneInfo.java",
+      "start_line": 562,
+      "end_line": 564,
+      "sha256": "2621ef866f0f3e794a9fe4e2fcd26da5e9aac20f9522f11cc46df6d8bce059f1",
+      "text": "    public static String[] getAvailableIDs() {\n        return ZoneInfoFile.getZoneIds();\n    }"
+    },
+    {
+      "id": "e04db50e717b2b782517ab60",
+      "kind": "method",
+      "symbol": "public static String[] getZoneIds()",
+      "reason": "Selected entry or dependency at depth 2",
+      "source_root": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base",
+      "source_root_index": 1,
+      "file": "sun/util/calendar/ZoneInfoFile.java",
+      "start_line": 67,
+      "end_line": 83,
+      "sha256": "f48f2f2261c6c80b3f39f7b218b79c4844338453ab82b35548fac4c2bc4f7e24",
+      "text": "    public static String[] getZoneIds() {\n        int len = regions.length + oldMappings.length;\n        if (!USE_OLDMAPPING) {\n            len += 3;    // EST/HST/MST not in tzdb.dat\n        }\n        String[] ids = Arrays.copyOf(regions, len);\n        int i = regions.length;\n        if (!USE_OLDMAPPING) {\n            ids[i++] = \"EST\";\n            ids[i++] = \"HST\";\n            ids[i++] = \"MST\";\n        }\n        for (int j = 0; j < oldMappings.length; j++) {\n            ids[i++] = oldMappings[j][0];\n        }\n        return ids;\n    }"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/java/util/TimeZone.java:(line 604,col 5)",
+      "target": "sun.util.calendar.ZoneInfo.getAvailableIDs()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfo.java:(line 562,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.getZoneIds()",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "java.util.Arrays.copyOf(T[], int)",
+      "status": "source_resolved"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.regions",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.oldMappings",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.USE_OLDMAPPING",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.regions",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.regions",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.USE_OLDMAPPING",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.oldMappings",
+      "status": "field_source"
+    },
+    {
+      "from": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/preparation/source-archives/0/java.base/sun/util/calendar/ZoneInfoFile.java:(line 67,col 5)",
+      "target": "sun.util.calendar.ZoneInfoFile.oldMappings",
+      "status": "field_source"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "depth_budget",
+      "symbol": "java.util.Arrays.copyOf(T[], int)",
+      "reason": "Source target not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.util.calendar.ZoneInfoFile.regions",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.util.calendar.ZoneInfoFile.oldMappings",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "depth_budget",
+      "symbol": "sun.util.calendar.ZoneInfoFile.USE_OLDMAPPING",
+      "reason": "Field source/initializer not expanded"
+    },
+    {
+      "kind": "contract_closure_unverified",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Linked/inherited/interface contracts are not automatically expanded"
+    },
+    {
+      "kind": "runtime_dispatch_unverified",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Static resolution does not establish every receiver/provider implementation"
+    },
+    {
+      "kind": "returned_object_behavior_unverified",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Returned-object and callback methods are not automatically selected"
+    },
+    {
+      "kind": "field_resolution_best_effort",
+      "symbol": "java.util.TimeZone.getAvailableIDs()",
+      "reason": "Only source-resolvable field references collected; declarations and initializers may be incomplete"
+    }
+  ],
+  "budget": {
+    "max_depth": 2,
+    "max_nodes": 24,
+    "max_chars": 80000,
+    "nodes": 3,
+    "included_chars": 4655
+  },
+  "selection_policy": "root_return_path",
+  "llm_requests": 0,
+  "approved_for_generation": false,
+  "stage": "implementation",
+  "parse_cache": {
+    "hits": 0,
+    "misses": 1
+  },
+  "provenance": {
+    "documentation_sha256": "514bdecbee1d27d72e1f85390ea47aee3b5bc57ab1b8443a55129d1b6d5da7e2",
+    "classification_sha256": "62164cfdfc53db21b1f593c73c1d5db2f12e87c2f5f759cbb7b48d41c540b08f",
+    "backend_sources": {
+      "ApiDocumentation.java": "0f8333b3089f9d271efeef78f8429815a06b7020c423b4dddbb2e7c47320b153",
+      "ApiContext.java": "5c9e7ad37b191669ed1ca9bcae0fd6dbf3b91502f21c4a5594ebb2592442c830"
+    },
+    "scope": "Research expansion after provisional classification; not external contract approval"
+  },
+  "required_guarantees": [
+    {
+      "kind": "guarantee",
+      "promise": "Gets all the available IDs supported",
+      "conditions": "The method returns an array of time zone IDs that are supported by the system",
+      "source": "doc1.p1",
+      "quote": "Gets all the available IDs supported."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "an array of IDs",
+      "conditions": "The return value of getAvailableIDs() is an array containing time zone identifiers",
+      "source": "doc1.p2",
+      "quote": "@return an array of IDs."
+    }
+  ]
+}

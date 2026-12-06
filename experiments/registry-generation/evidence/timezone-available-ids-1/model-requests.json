@@ -1,0 +1,40 @@
+{
+  "budget": 10,
+  "requests": [
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/classification/batch-01/request.json",
+      "sha256": "08e739b3229b154f734e8af9a1523ad9de94cfa279c4e18df0695af8dc55a056"
+    },
+    {
+      "stage": "classification",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/classification/proposal/request.json",
+      "sha256": "a685c22d30dad6ad90a41c37fe796cf7135168e73e0388ff2975ceb2c22b7aac"
+    },
+    {
+      "stage": "implementation_assessment",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/assessment/request.json",
+      "sha256": "31d85792f180b25a2df4d368512bb980a3f061a4415f36ad30bd553feb63a49e"
+    },
+    {
+      "stage": "generation_initial",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation/attempt-1/request/request.json",
+      "sha256": "d8bd2ae3aa8e933bba5476e2921584d518d5882772f9b00405b2a73f317b702f"
+    },
+    {
+      "stage": "generation_repair",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation/attempt-2/request/request.json",
+      "sha256": "5b26cd03e9fb6a2c78e1dfe535faff4754a07c1901ecb26d398db6166e25e4b2"
+    },
+    {
+      "stage": "generation_initial",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-guided/attempt-1/request/request.json",
+      "sha256": "8d9928965883fb6fa83c1b30b53a936f9a45fea2ba94c80d4fd0824b34b595c7"
+    },
+    {
+      "stage": "generation_initial",
+      "request": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/generation-leading-duplicates/attempt-1/request/request.json",
+      "sha256": "8e957cb3160f980de4c685bb2d173c94557941506dbeb599065b1bce16a6e57c"
+    }
+  ]
+}

@@ -1,10 +1,245 @@
+The census-wide `BigDecimal.toBigInteger()` group is complete for all four Jackson Core S03 sites: one production parser conversion and three test-side calls. The model correctly treated fractional-part loss as deterministic; its answer was fenced as Markdown and was manually checked against the JDK passage. No payload applies. `NumberParsingTest` passes 34/34 plain and stock NonDex FULL clean plus seeds 933178, 974622, and 1016066. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltobiginteger-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-tobiginteger-jackson-core-s03/manifest.json). The census remains incomplete.
+
+The census-wide `BigDecimal.toEngineeringString()` group is complete for its one Gson S02 test site. The local model read the matched JDK contract and determined the scale round-trip note does not permit multiple strings for one fixed value. No payload applies. `DefaultTypeAdaptersTest` passes 60/60 plain and stock NonDex FULL clean plus seeds 933178, 974622, and 1016066. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltoengineeringstring-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-toengineeringstring-gson-s02/manifest.json). The 29,230-group goal remains incomplete.
+
+The census-wide `BigDecimal.toPlainString()` group is now complete: two Jackson Core S03 sites, including one production serialization path and one test-side call. The model's candidate was corrected because negative-scale formatting is a deterministic rule for each value, not a same-input output choice. Focused tests pass 13/13 plain and stock NonDex FULL clean plus requested seeds 933178, 974622, and 1016066. No payload applies and no target flake appeared. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltoplainstring-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-toplainstring-jackson-core-s03/manifest.json). The 29,230-group objective remains incomplete.
+
+The Oryx P04 census group `Character.toString(char)` has one site. The local model initially confused different char inputs with different outputs; guided correction plus source review establish the fixed-char contract and no legal payload. `ALSSpeedIT` passes 1/1 plain on Java 8 and reaches the helper. Stock FULL comparison on Java 11 is blocked because Scala 2.10/Spark initialization errors before assertions; Surefire reports one error, so the plugin's “No Test Failed” phrase is disregarded. No stock flakiness verdict is available. See [workflow](search/API-WORKFLOW-RUN.md#december-2-oryx-p04-charactertostringchar-census-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/character-tostring-char-oryx-p04/manifest.json). The 29,230-group objective remains incomplete.
+
+The P04 `Math.round(float)` group is now reviewed across both census sites in `RDFPMMLUtils`. The fixed test fixtures reach both with `1.0f`; the contract defines one result, so no payload applies. Plain Java 8 and a JAXB-adjusted disposable Java 11 copy pass `RDFPMMLUtilsTest` 5/5; stock NonDex FULL runs pass all five tests as well. The screen candidate was a documentation overcall, not nondeterminism. See [workflow](search/API-WORKFLOW-RUN.md#december-2-p04-mathroundfloat-census-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/math-round-float-oryx-p04/manifest.json). The overall census remains incomplete.
+
+The full-census `java.util.stream.Stream.collect(Collector)` group is now traced across all six P14/S03 sites. Source and collector characteristics distinguish ordered List reductions from unordered Set reductions. No independent payload applies beyond those validated for `Collectors.toList()` and `toSet()`; P14 19/19 and S03 3/3 focused tests pass stock clean plus three FULL seeds, with S03 candidate compositions also passing. The model needed corrections on test order assertions. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-streamcollectcollector-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/stream-collect-cross-cohort/manifest.json). The 29,230-group objective remains incomplete.
+
+The full-census `java.util.stream.Collectors.toSet()` group is now traced across all three Jackson Core S03 sites. A local-model LinkedHashSet payload passed 19 controls and remains disabled; plain, stock clean/three FULL seeds, candidate-only, and candidate-plus-stock all pass the exact 3 tests. No target flake appeared, and the exact collector is distinct from the related HashSet-order family. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-collectorstset-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/collectors-toset-cross-cohort/manifest.json). The 29,230-group objective remains incomplete.
+
+The full-census `java.util.stream.Collectors.toList()` group is now traced across all three P14/S03 sites. P14's reached fixtures use ordered ArrayLists and admit no reorder; S03 collects from an unordered HashSet stream, and a same-members reverse traversal passed a direct collector control. Focused tests pass plain and stock clean plus three FULL seeds, with no target flake found. The local GPU model required manual source correction and still contradicted itself on P14; the final decision follows the pinned source and is saved with both model turns and hashes. Exact `Collectors.toList()` is not in original Table I or active stock support. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-collectorstolist-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/collectors-tolist-cross-cohort/manifest.json). The 29,230-group objective remains incomplete.
+
+The full-census `java.util.stream.Stream.toArray()` group is now traced to its sole P14 AssertJ site. `Arrays.stream(actual)` receives an array and preserves encounter order through `filter` and `toArray`, so no legal same-state reorder or payload applies. The model first misread the order-insensitive `containsOnly` test and then contradicted the ordered-stream contract; guided correction fixed both. The reached test passes 2/2 plain and stock clean plus three FULL seeds. Two later-revision Commons Lang sites remain separate cross-revision checks, not census sites. See [workflow](search/API-WORKFLOW-RUN.md#census-wide-completion-for-streamtoarray) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/stream-toarray-commons-lang-supplemental/manifest.json). The 29,230-group objective remains incomplete.
+
+The supplemental Commons Lang `Stream.toArray()` screen proposal has been manually corrected. Two exact cause-chain calls use an ordered ArrayList stream, and their tests assert cause identity at positions 0 and 1. The full 76-test `ExceptionUtilsTest` passes plain and stock NonDex clean plus FULL seeds 933178, 974622, and 1016066. No legal payload applies to these receivers; this is a screen false positive, not a new finding. See [workflow](search/API-WORKFLOW-RUN.md#december-2-supplemental-commons-lang-streamtoarray-screen-correction) and [evidence](Agent/results/exhaustive-api-inventory-20261201/workflows/stream-toarray-commons-lang-supplemental/manifest.json). The 29,230-group objective remains incomplete.
+
+The `Throwable.printStackTrace()` 26-site cross-cohort group is now contract-reviewed with the GPU local model, manually corrected against Java SE 11 wording, and has a validated standalone indentation-only payload. P03 passes 41 focused tests plain, patched, and stock-clean plus three FULL seeds. P07 passes 15 plain/patched tests; some stock seeds expose unrelated timezone-strategy NPEs. Several other project call paths remain untested or blocked by legacy build/server conditions, so no all-sites no-flake conclusion is claimed. The API is absent from original NonDex Table I and stock support, and no deterministic stack-text assertion was found. See [workflow](search/API-WORKFLOW-RUN.md#december-2-cross-cohort-throwableprintstacktrace-group) and [receipt](Agent/results/exhaustive-api-inventory-20261201/workflows/throwable-printstacktrace-cross-cohort/manifest.json). The 29,230-group objective remains substantially incomplete.
+
+Jackson Core S03's three `java.util.Collection.stream()` call sites are now receiver-reviewed. The local model initially called all three candidates; guided corrections separated one unordered Set stream from two ordered List streams. A same-members reverse-order, non-`ORDERED` spliterator passed its controls and the three exact-output filter tests. Plain/stock filter tests pass clean and across three FULL seeds. The wider focused run has 11 location-offset failures in one parser test class, identical in clean and all seeds; they are unrelated to the List stream's preserved order. The exact method is absent from original Table I, but the underlying HashSet order family is related, so this is recorded as a path bypass rather than an independent novel behavior. See the [workflow record](search/API-WORKFLOW-RUN.md#december-2-jackson-core-javautilcollectionstream-group) and [receipt](Agent/results/exhaustive-api-inventory-20261201/workflows/collection-stream-jackson-core-s03/manifest.json).
+
+The complete nine-site `java.util.Queue.poll()` API group is now reviewed across Oryx P04 and Commons Collections 4.4 S01. The local GPU model first overgeneralized `PriorityQueue`'s tied-minimum freedom to all queue wrappers; I corrected it by tracing runtime receivers and fixtures. The validated standalone tie payload applies to Oryx's `PriorityQueue`; Commons Collections queue tests use FIFO implementations. Oryx's two focused tests and Commons Collections' five queue suites pass plain and with stock NonDex clean plus three FULL seeds; no target flakiness was found. This API is outside original Table I and absent from stock NonDex perturbation support. The 29,230-group census remains incomplete. See the [cross-cohort workflow](search/API-WORKFLOW-RUN.md#december-2-cross-cohort-javautilqueuepoll-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/queue-poll-cross-cohort/manifest.json).
+
+Jackson Core S03's two `String.toLowerCase()` calls in the `verifyException`
+test helper are fully reviewed. The default-locale 1,401-test suite passes;
+under `tr_TR`, six parser/base64 assertions fail because exception messages
+with uppercase `Invalid`/`Illegal` do not match lowercase ASCII fragments after
+Turkish conversion. Stock default clean plus three seeds pass, and stock
+Turkish clean plus three seeds reproduce the same six failures. The API has no
+same-context alternative and no payload; this is a test-helper locale defect,
+not NonDex flakiness. This closes the 54-site `String.toLowerCase()` group;
+the 29,230-group census is still incomplete. See [the S03 workflow record]
+(search/API-WORKFLOW-RUN.md#december-2-jackson-core-s03-stringtolowercase-sites).
+
+Objectify P20's `String.toLowerCase()` call in query operator parsing is now
+reviewed. Four `QueryTests` use lowercase `in`, reach the target call and pass;
+all 22 selected tests pass in default and Turkish locales and under stock
+NonDex clean plus three FULL seeds. Manual model guidance corrected that
+uppercase `IN` can become `ın` in Turkish, an environment-only risk not covered
+by those tests. No legal same-context alternate or payload applies. The
+54-site group is now 52 reviewed, with two remaining. See [the P20 workflow
+record](search/API-WORKFLOW-RUN.md#december-2-objectify-p20-stringtolowercase-site).
+
+VisualEE P05's `String.toLowerCase()` site is contract-reviewed. Its active
+caller passes the fixed `.java` suffix, which has no Turkish-sensitive uppercase
+`I`; checked-in tests do not invoke the call. Plain tests pass 76/76 under both
+default and Turkish locales, and stock clean plus three FULL seeds pass; those
+runs cannot establish behavior at the unreached site. This advances the
+54-site group to 51 reviewed sites, with three remaining. See [the P05 workflow
+record](search/API-WORKFLOW-RUN.md#december-2-visualee-p05-stringtolowercase-site).
+
+SLF4J P18's `String.toLowerCase()` site in the agent level builder is now
+contract-reviewed. A fixed input and default locale permit no alternate result;
+the GPU model's proposed payload for uppercasing was manually corrected. A
+direct builder probe found an environment-only `INFO` difference under
+`tr_TR`, but none of the module's 16 tests reaches the call. Stock FULL runs
+show the target remains unreached; all three seeds hit an unrelated
+HashMap-backed XML ordering failure in `EventLoggerTest`, already covered by
+original NonDex support. This advances the 54-site group to 50 reviewed sites,
+with four remaining. See [the P18 workflow record](search/API-WORKFLOW-RUN.md#december-2-slf4j-p18-stringtolowercase-site).
+
+JUnit P16's `String.toLowerCase()` call in timeout-message construction is
+contract-reviewed and tested. The JDK contract permits no second output with
+the enum name and default locale fixed. The local GPU model first confused a
+locale change with a same-context alternative; after manual contract guidance
+it concluded no payload is applicable. The full 948-test Java 8 baseline passes
+in English. Under `tr_TR`, four exact timeout-message assertions fail with
+`mıllıseconds`; an additional timing assertion also failed once. Stock NonDex
+reproduced the same target locale failures in each of three seeds, while the
+English target tests passed. The stock subject copy required JDK 11 compatibility
+exclusions and the aggregate run had unrelated failures. This advances the
+54-site `String.toLowerCase()` group to 49 reviewed sites, with five remaining.
+See [the P16 workflow record](search/API-WORKFLOW-RUN.md#december-2-junit-p16-stringtolowercase-site).
+
 # Handoff: Java API contract and perturbation research
 
-Last updated: December 1, 2026.
+Last updated: December 6, 2026.
+
+The 19-site census-wide `BigDecimal.toString()` group is now fully reviewed
+across S03, P09, and P20. The local GPU model's no-variation decision was
+manually confirmed against Java SE 11 and callsite reachability; no legal
+payload applies. S03 passes 62/62, P09's two exact BigDecimal printer tests
+pass 2/2, and P20's translator test passes 1/1 plain and under stock FULL
+clean plus three seeds. The full P09 printer test class separately fails its
+HashSet-order assertion under stock shuffling; it is unrelated to BigDecimal
+and is documented. This is a screen false positive, not a novel NonDex case.
+See the [workflow receipt](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltostring-group)
+and [manual review](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-tostring-cross-cohort/MANUAL-REVIEW.md).
+The overall 29,230-group task remains incomplete.
+
+Last updated: December 2, 2026.
+
+P02 YAMLBeans `String.toLowerCase()` has now passed the contract-first model
+review and stock comparison. The two calls render enum names; the JDK
+contract permits no same-context alternative, so no payload is applicable.
+All 26 tests pass plain and stock-clean under both default and Turkish locales.
+The Turkish probe changes `TokenType.DIRECTIVE` to `dırectıve`, but tests do
+not assert these enum strings. Stock seed 933178 also exposes
+`GenericTest#testWrite`'s known HashMap key-order assumption; seeds 974622 and
+1016066 pass. That stock flake overlaps original NonDex support and is
+unrelated to the target calls. P02 advances the group to 48/54 adjudicated
+sites, with six remaining. See the [P02 workflow record](search/API-WORKFLOW-RUN.md).
+
+P21 versly/wsdoc `String.toLowerCase()` has now passed the contract-first
+model review and stock comparison. The API contract has no same-context
+alternative, and the `.war` suffix call has no locale-sensitive suffix input;
+no payload is applicable. The clean stock control and seed 974622 pass, while
+seeds 933178 and 1016066 fail two `stabilitySettings` tests because they assert
+HashSet trait iteration order. That known HashSet behavior overlaps the
+original NonDex paper/support and is unrelated to these String calls. Under
+`tr_TR`, eight baseline tests fail downstream in RAML `ConvertUtils`; they are
+not NonDex failures. P21 advances the group to 46/54 model-adjudicated sites,
+with eight remaining. See the [P21 workflow record](search/API-WORKFLOW-RUN.md).
+
+P13 Handlebars `String.toLowerCase()` has now passed the contract-first model
+review and stock subject comparison. The model asked about parser token labels
+and non-ASCII test data; I checked the configurable delimiter path and the
+exact tests, then guided corrections to its locale and reachability analysis.
+The contract permits no same-context alternative, so payload generation and
+validation are not applicable. Five focused classes pass 74/74 plain and
+under stock NonDex clean plus three FULL seeds, in both default and Turkish
+locales. Runtime assertions do not cover every call site. The local-coder
+responses report about 134 generated tokens/second, and the saved server log
+confirms an A100 with all 49/49 model layers offloaded. This advances the
+`String.toLowerCase()` group to 44/54 fully adjudicated sites, with ten
+remaining at that checkpoint. See the [P13 workflow record](search/API-WORKFLOW-RUN.md).
+
+The Caelum VRaptor P10 `String.toLowerCase()` sites are contract-reviewed
+and exercised through 36 focused tests under default/Turkish locales and stock
+NonDex. The tests pass but do not cover uppercase-I sensitive inputs; a direct
+project-method probe confirmed the locale-dependent outputs. The model needed
+two manual corrections; no same-context payload is warranted. This advances
+the unique group to 39/54 source sites reviewed, with 15 remaining. See the
+[P10 workflow record](search/API-WORKFLOW-RUN.md#december-2-caelum-vraptor-p10-stringtolowercase-sites).
+
+The geoserver-manager P12 `String.toLowerCase()` source sites are now
+contract-reviewed. The local model missed three Turkish-sensitive enum values;
+manual correction found `SPATIALITE`, `IMAGEMOSAIC`, and `WORLDIMAGE`. Plain and
+stock runs passed 14 integration tests, but those tests return before reaching
+the publisher methods because `gsmgr_resttest=false`; the subject flakiness
+comparison remains inconclusive pending a live GeoServer/request fixture. No
+same-context payload is justified. This advances source tracing to 32/54 sites.
+See the [P12 workflow record](search/API-WORKFLOW-RUN.md#december-2-geoserver-manager-p12-stringtolowercase-sites).
+
+The P07 Commons Lang `String.toLowerCase()` sites were traced through all
+seven census rows and tested in their caller classes. The local model's locale
+confusion and call-site count error were manually corrected. Default-locale
+plain and stock NonDex runs passed; the Turkish locale probe consistently
+failed only `StringUtilsTest#testLowerCase` in clean and seeded runs, showing an
+environment-sensitive expectation rather than NonDex flakiness. No same-locale
+alternate was found, so payload generation/validation are not applicable.
+This advances the `String.toLowerCase()` group to 23/54 traced sites. See the
+[P07 workflow record](search/API-WORKFLOW-RUN.md#december-2-commons-lang-p07-stringtolowercase-sites)
+and [census decision](search/API-CENSUS.md#december-2-commons-lang-p07-stringtolowercase-sites).
+
+The resumed exhaustive pass is **not complete**: the compiler census has
+29,230 resolved API groups and current contract screens cover only subsets.
+This turn manually reviewed two GPU adjudication batches (seven and eight
+proposals, with some overlap with earlier decisions). It advanced a
+receiver-dependent `PriorityQueue.poll()` candidate in Oryx through a
+standalone Java 11 payload/control and subject test comparison. Oryx's
+unchanged direct and randomized tests passed both with and without the legal
+perturbation; stock NonDex passed both tests on all three seeds. The payload
+is not a NonDex integration and no project assertion failed. A separate
+`NumberFormat.getInstance()` environment-axis run passed 39,644 MapUtils
+cases under both default and German locales and under stock NonDex. See [the latest workflow record](search/API-WORKFLOW-RUN.md#december-2-oryx-priorityqueuepoll-tied-head-case)
+and [census decisions](search/API-CENSUS.md#seven-constructionqueue-groups-and-oryx-queuepoll-follow-up).
+
+The next fixed-input GPU adjudication batch caught a model response that
+omitted seven requested API rows; those were reissued singly and checked.
+The separate `NumberFormat.getInstance()` locale-axis review found no
+locale-fixed dependency in S01: 39,644 MapUtils tests passed under both the
+default and German locales, and stock NonDex passed the clean run plus three
+FULL seeds. The updated decisions and receipts are in the [census](search/API-CENSUS.md#december-2-guided-fixed-input-adjudication-batch)
+and [workflow log](search/API-WORKFLOW-RUN.md#december-2-numberformatgetinstance-locale-axis-in-commons-collections).
+
+The next 19-group JDK-screen review completed its guided contract correction:
+the active `local-coder` endpoint is healthy, and its current server log
+records an A100 with all 49 model layers offloaded. Nineteen single-API
+correction requests passed schema checks after the first screen overcalled
+state changes and paraphrases as alternatives. Manual review retained the
+`Collectors.toList()` and `Collectors.toSet()` contract freedoms and traced
+them through the pinned Jackson Core test. GPU-generated payloads passed
+controls; both candidates activated in the subject, and plain, stock,
+candidate-only, combined, and plain-recheck runs passed. The model payload
+generation needed manual compiler guidance for `toSet()`. Other reviewed
+methods have no same-state alternate. This advances the census but does not
+complete the 29,230-group workflow. See [the batch decision table](search/API-CENSUS.md#december-2-corrected-review-of-19-remaining-jdk-screen-proposals)
+and [Jackson workflow record](search/API-WORKFLOW-RUN.md#december-2-jackson-core-collector-sites-in-s03).
+
+The site-bearing `NumberFormat.getCurrencyInstance()` group in Commons Lang
+P07 was also traced and run. Its test derives expected currency text from
+the current default locale; default and German plain runs, stock NonDex
+clean and seeded executions in both locales, and final plain rechecks all
+passed. The environment change is not a same-state API perturbation, so no
+payload was generated. See [the workflow record](search/API-WORKFLOW-RUN.md#december-2-numberformatgetcurrencyinstance-in-commons-lang).
+
+The two remaining P14 production calls to `Collectors.toList()` were also
+traced and exercised. Both target test classes passed plain, stock, candidate
+only, combined and plain recheck runs; the unmodifiable-list candidate
+activated in both modes without failures. The old project required one
+unrelated Java 11 test-source exclusion during targeted runs, restored and
+hash-checked afterward. See [the P14 workflow record](search/API-WORKFLOW-RUN.md#december-2-assertj-collectorstolist-sites-in-p14).
 
 This is the operational status document: completed work, evidence, limitations, directory meanings, immediate next work, and reproduction. [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) contains the purpose, terminology, target workflow, design ideas, and general roadmap. [README.md](README.md) provides a short introduction and checkout/setup entry points.
 
 ## Current checkpoint
+
+**December 6, 2026 — unattended API review and perturbation.** The `Locale.getISOCountries()` run took an exact JDK API and a pinned Commons Lang subject selection through documentation preparation, two model classification requests, one model feasibility request, automatic candidate selection, a reviewed deterministic `String[]` permutation primitive, NonDex composition, 19 controls and unchanged subject comparison without mid-run human correction or approval. The source-quote rule recorded three automatic fact-kind corrections. The candidate activated in all six isolated and six combined seeded forks. All 249 selected subject cases passed per fork, as did baseline, stock and recheck. This adds a validated disabled API extension and no new flaky-test finding in this test scope. [Evidence, limitations and replay](experiments/registry-generation/evidence/iso-countries-unattended-1/RESULTS.md)
+
+The remaining developer-facing gap is project-wide routing. The unattended command still starts from a selected API fixture and subject case. Automate the inventory-to-target and test selection, then evaluate on an API held out from this development work. Keep this successful run and earlier model-written failures as separate receipts.
+
+**December 6, 2026 — TimeZone available-ID ordering.** The project compiled and inventoried the unchanged Commons Lang call site, extracted the pinned Java 11 contract, ran both model review stages, and produced an executable perturbation for `TimeZone.getAvailableIDs()`. Exact stock NonDex reached zero choices on the warmed path. The disabled `timezone-available-ids-order-v1` entry passed all 19 registry controls, including the raw-offset overload bypass and a fixture with an equal prefix. The first feasibility answer pointed to a shared helper, and the first generated attempts failed or missed a duplicate-ID case. The final model source compiled unchanged after guidance. The same-context outcome gate now checks ID membership and multiplicity before expansion. [Contract review, intervention record and replay](experiments/registry-generation/evidence/timezone-available-ids-1/RESULTS.md)
+
+The unchanged Commons Lang `FastDatePrinterTimeZonesTest` passed all 10,112 cases per fork in the baseline, stock, isolated candidate, combined candidate and recheck comparisons. Each of the six isolated and six combined seeded forks selected the alternate once. The subject sorts the IDs before consuming them. [Subject comparison and XML verification](experiments/registry-generation/evidence/timezone-available-ids-1/RESULTS.md#unchanged-subject-comparison)
+
+That materialized-array follow-up is the unattended ISO-country run above. The TimeZone result remains an assisted development result with its own intervention record.
+
+On the exact historical Commons Lang subject from Table III, the [GPU-backed locale order candidate](experiments/registry-generation/evidence/locale-campaign-1/RESULTS.md) passed 19 controls and failed the unchanged `testAvailableLocaleList` in 6/20 isolated and 6/20 combined NonDex executions. Stock reported 0/20 failures and the plain recheck passed. Both comparison modes failed exactly when one of the test's two `Locale.getAvailableLocales()` calls selected the alternate. The method falls outside the original paper's Table I models. The tested scope is Temurin 11.0.33+10 with the default providers. The generated candidate remains disabled.
+
+The [GPU collector campaign](experiments/registry-generation/evidence/collector-campaign-1/RESULTS.md) completed the reviewed `Collectors.toList()` workflow on Commons IO. The local model's repaired source passed 19 registry controls. Unchanged tests recorded 69/190 isolated errors, 62/190 combined errors, and 0/190 with stock instrumentation. Every instrumented error reached the in-place sort, and 19/19 passed on both plain runs. The generated registry candidate remains disabled. [Coverage](NonDex.wiki/SUPPORTED-APIS.md#registry-extension-coverage-project-fork-not-stock-nondex)
+
+The resumed screen found a separate `WeakHashMap.size()` dependency in the exact historical ReflectASM subject. Its GC-sensitive class-loader test failed in 3/6 clean controls and 2/6 seeded executions across two stock NonDex runs; the plugin excluded this clean-failing test from seeded failure attribution, although fresh Surefire XML records both seeded failures. A plain recheck passed. The Java contract permits weak-key counts to decrease as GC reclaims keys, while stock NonDex does not perturb this call or GC timing. See the [API census decision](search/API-CENSUS.md#reflectasm-weakhashmapsize-review) and [workflow evidence](search/API-WORKFLOW-RUN.md#december-2-reflectasm-weakhashmapsize). Raw receipts remain in the ignored results directory.
+
+The GPU screen also surfaced `StackTraceElement.toString()` in Commons Lang. The exact JUnit test passes on the stock JDK 11, but fails when an isolated source patch emits negative line numbers in the string, a format choice permitted by the implementation-dependent API contract. Stock NonDex passed its clean controls and all three FULL seeds. A composed candidate/NonDex jar then ran the three seeds successfully through Surefire; all failed the target assertion at `-1` versus `-3` and recorded 15,359 shuffle invocations. This shows the permitted format variant exposes the test dependency with NonDex active, but does not attribute failure to a NonDex perturbation of this method. The initial model proposal was rejected and a guided correction was retained. See the [census decision](search/API-CENSUS.md#commons-lang-stacktraceelementtostring-review) and [workflow receipt](search/API-WORKFLOW-RUN.md#december-2-commons-lang-stacktraceelementtostring).
+
+The expanded [cohort manifest](search/Evaluation-subjects.csv) pins all 21 named original-paper subjects plus Commons Collections, Gson, and Jackson Core. ActionGenerator was recovered at the exact commit through a fork. The compiler census combines all 24 inventories: 29,230 unique resolved owner/signature groups across 326,360 sites, and 27,130 unresolved sites. A fresh AssertJ inventory processed 4,880/5,137 tracked files (140,400 resolved and 539 unresolved calls); compilation failed due to an outdated Commons Lang `RandomUtils` dependency, so these results are partial and provisional. Historical, supplemental and focused JDK-contract GPU screens and one-API retries have completed; 17 retry outputs required manual rejection. Candidate adjudication and full workflow coverage across these groups remain substantially incomplete. The remaining 174 open-source subjects from the paper and the student submissions have yet to be recovered. [Campaign status and manual decisions](search/API-CENSUS.md#expanded-cohort-and-gpu-campaign)
+
+The explicit CUDA loader path worked in the GPU-visible shell on job 3631042. The server on port 18081 reports healthy and serves `local-coder`; the resumed contract screens use this GPU endpoint. Screening responses and model errors are saved per batch for later review. The full API census, exact source/contract matching, candidate adjudication, and test execution remain in progress. [Census](search/API-CENSUS.md)
+
+The GPU server launch on Lonestar6 job 3631042 exited before binding port 18081 because the loader could not find `libcudart.so.12`. The [TACC setup](TACC-SETUP.md#restart-on-a-new-a100-allocation) now documents the opt-in explicit loader path. The launcher reached `llama-server --version` with CUDA 12.8 and GCC 9.4 libraries. GPU offload still needs verification in the GPU-visible job shell.
+
+The [API census](search/API-CENSUS.md) now defines the full-cohort pass for Commons Lang, Commons IO, AssertJ and Jimfs. The pinned AssertJ and Jimfs checkouts were restored, the scanner accepts nested source modules, and `search/build_api_census.py` groups erased overloads across subjects while retaining unresolved sites. Initial Jimfs counts are provisional. Inventory jobs and dependency bootstrap retries were started. The GPU endpoint on port 18081 still refused connections, so the new local-model evaluations have yet to start.
+
+The [workflow feasibility follow-up](search/API-WORKFLOW-RUN.md#follow-up-implementation-feasibility) reproduced two stream failures with standalone Java 11 patches. An order-state guard followed by a two-element swap surfaced `testUnordered`, and forcing the sized sequential count to traverse surfaced `testPeek`. The ordered array test and plain four-test recheck passed. The report specifies the three registry subject cases and the generic hook changes needed to complete them. TCP and Unix-domain model sockets both returned `EPERM` in this session.
+
+The [non-overlapping API workflow run](search/API-WORKFLOW-RUN.md) excluded the original paper's reflection and collection cases. It prepared five stream and collector API bundles and attempted Call 1 for each. The sandbox denied the loopback model connection before inference. Pinned stock NonDex passed all 22 selected Commons IO invocations on each of three FULL seeds. A fresh standalone collector replay again produced 7/19 sort errors, and the plain recheck passed all 22. Full generation and validation still require a reachable endpoint and target-specific fixtures and controls. The callback optimization case additionally needs a hook before traversal.
+
+The December 1 [API assumption search](search/API-ASSUMPTION-SCOPE.md) starts with published NonDex and DexFix cases, then traces calls in the pinned Commons Lang and Commons IO sources. It identifies fixed array order after `unordered()`, version-specific callback expectations under `peek().count()`, and a second consumer that sorts a `Collectors.toList()` result in place. Reusing the standalone collector patch on unchanged Commons IO test sources produced seven errors at `PathUtils.toSortedList`; all 19 content-comparison invocations passed both plain runs. The stream cases have plain runs and source evidence. The explicitly unordered array case is a concrete candidate for a scoped stock-versus-perturbed experiment.
 
 The untuned `java.io.File.list()` reconstruction is complete. Call 1 took two requests, recovered the five frozen contract groups and proposed the permitted ordering variation. Call 2 took one request and found a change point compatible with the pinned stock hook at the successful array return. Both stages also accepted a duplicate-count variation that conflicts with one name per directory entry. The saved Java 11 audit produced 24 choices with zero membership violations in each of three patched seeds. The first expansion attempt hit a tooling error from sibling fixtures. An isolated copy of the fixture allowed expansion using the original documentation and classification, and the replay command now isolates the fixture before preparation. [Score and evidence](experiments/registry-generation/RESULTS.md#untuned-filelist-stock-reconstruction).
 
@@ -14,7 +249,7 @@ The unchanged Commons IO `IOBinaryOperatorStreamTest#testReduce` passed its plai
 
 The staged `hashtable-orchestrated-v1` entry has a reproduced admission blocker. A stable subclass inheriting `keys()` returned an enumeration unpatched, while the composed artifact called the subclass's throwing `size()` override before choosing a perturbation and propagated that exception. The payload also eagerly snapshots the original enumeration. Keep the entry staged and require an exact receiver guard and the subclass regression check for any revision. [Source review and probe](experiments/registry-generation/RESULTS.md#staged-hashtable-admission-review).
 
-The pipeline now checks successful `File.list()` outcome pairs against the source-backed one-name-per-entry guarantee. The offline replay accepted the genuine permutation, flagged the duplicate-count proposal, and stopped the original classification before Call 2 without a model request. Both Call 1 runners save per-alternative diagnostics, and the downstream gate rechecks saved candidates. The original trial evidence is intact. The rule is scoped to same-directory listing membership and multiplicity. The next evaluation step is to freeze another untuned API and its expected outcome before model inference. Registry admission and the unattended evaluation of a genuinely uncovered API remain open. [Offline replay](Agent/tests/test_outcome_consistency.py) · [Rule and limitations](Agent/CONTEXT-PREPARATION.md#guarantee-coverage-and-duplicate-proposals).
+The pipeline now checks successful `File.list()` outcome pairs against the source-backed one-name-per-entry guarantee. The offline replay accepted the genuine permutation, flagged the duplicate-count proposal, and stopped the original classification before Call 2 without a model request. Both Call 1 runners save per-alternative diagnostics, and the downstream gate rechecks saved candidates. The original trial evidence is intact. The rule is scoped to same-directory listing membership and multiplicity. A held-out unattended evaluation and registry admission remain open. [Offline replay](Agent/tests/test_outcome_consistency.py) · [Rule and limitations](Agent/CONTEXT-PREPARATION.md#guarantee-coverage-and-duplicate-proposals).
 
 The merged documentation work adds focused uncertainty guidance to the one-shot analyzer and preserves ten fixed-excerpt development iterations. The separate collector pilot recorded a Commons Lang failure under a manually authored JDK `Collectors.toList()` patch. The full collector model calls timed out or were truncated, and the standalone witness still needs independent contract review. [Documentation-loop results](Agent/evaluation/documentation-loop/RESULTS.md) · [Collector evidence](experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/RESULTS.md).
 
@@ -34,15 +269,16 @@ This checkpoint queued the frozen `java.io.File.list()` stock reconstruction and
 
 ## Project standing
 
-The project has a working proof of concept for LLM-assisted NonDex extensions. The pipeline connects contract extraction and proposal (Call 1), implementation feasibility (Call 2), and generation after approval of the exact candidate (Call 3). Deterministic tooling compiles and composes the payload, runs controls, and records subject results. Independent review gates enabling an entry.
+The project has a working selected-API proof of concept for unattended NonDex extensions. The pipeline connects contract extraction and proposal (Call 1), implementation feasibility (Call 2), and candidate generation. The reviewed static `String[]` primitive can supply the payload without Call 3 or a per-API probe; other behavior families may use model-written generation after approval. Deterministic tooling compiles and composes the payload, runs controls, and records subject results. Independent review gates enabling an entry.
 
 | Evidence | What it establishes | What remains |
 | --- | --- | --- |
 | [Class ordering reconstruction](experiments/class-ordering/README.md) | A control for reconstructing behavior already available in stock NonDex. | Use it to benchmark reconstruction separately from adding API support. |
 | [Staged Hashtable extension](experiments/registry-generation/RESULTS.md#lonestar6-resume) | A model-written payload from an assistant-reviewed contract exposed a real order dependency through the registry-enabled NonDex Maven goal. | Review the eager snapshot and subclass guard before enabling the entry. Measure how often Call 1 can supply the contract without correction. |
 | [Staged Files.list extension](experiments/registry-generation/RESULTS.md#assisted-fileslist-generation-and-subject-comparison) | A model-written lazy wrapper passed the controls and exposed the expected Commons IO ordering failure through the NonDex Maven goal, with an assistant-reviewed contract and implementation guidance. | Independent review of the scoped wrapper, especially read-ahead error timing and documented thread safety. |
+| [Unattended ISO-country extension](experiments/registry-generation/evidence/iso-countries-unattended-1/RESULTS.md) | A selected API fixture ran through model contract and feasibility review, deterministic payload generation, NonDex controls and unchanged subject tests without mid-run human help. | Automate API and test selection, evaluate a held-out API, and independently review admission. This subject showed no added flaky finding. |
 
-The next research milestone is an independently reviewed evaluation on an API outside the tuned development cases. Record the manual corrections and effort at each stage. Preserve the current code and selected evidence as a repository checkpoint before more runs. See the [experiment index](experiments/README.md) for the manual witnesses and model experiments.
+The next research milestone is inventory-driven API and test selection followed by an independently reviewed evaluation on an API outside the tuned development cases. Record any manual corrections and effort at each stage. See the [experiment index](experiments/README.md) for the manual witnesses and model experiments.
 
 ## Presentation progress
 
@@ -80,6 +316,15 @@ Open the same checkout at `$WORK/software-testing-final-project` and run `git st
 Restart the model server for fresh model work using the [A100 restart commands](TACC-SETUP.md#restart-on-a-new-a100-allocation). To stage a run for eventual generation, use a fresh output directory and the default ten-request budget. The seven-request feasibility runs used their budget through Call 2. Generation requires approval tied to the exact candidate and evidence. [Pipeline command](experiments/registry-generation/README.md#run-the-review-gated-pipeline).
 
 ## Latest work and immediate next step
+
+
+- **Commons CLI P06 `String.toLowerCase()` (December 2):** resolved both `OptionsTest#testToString` calls. The local model's first answer contradicted itself; after a guided correction, it held the default locale fixed and rejected a same-state alternative/payload. The one-test subject passed plain and stock NonDex clean plus three FULL seeds in `en` and `tr_TR`, followed by plain rechecks. Surefire confirms the Turkish fork locale. JDK 11 required Java 8 compiler flags, skipping the old Animal Sniffer check, and disabling JaCoCo 0.7; subject files and POM were unchanged. This brings traced sites in the census `String.toLowerCase()` group to 16/54 (P03, P14, P06); 38 remain. [Workflow evidence](search/API-WORKFLOW-RUN.md#december-2-commons-cli-p06-stringtolowercase-sites) · [Census record](search/API-CENSUS.md#december-2-commons-cli-p06-stringtolowercase-sites).
+
+
+- **AssertJ P14 `String.toLowerCase()` (December 2):** traced all 13 P14 call sites (two production, eleven test helper calls). Directed `local-coder` to read the Java 11 locale contract with exact `SoftProxies`/`Strings` call sites and tests; corrected its inconsistent first answer (“no same-state alternate” but “payload required”) and answered its test-scope questions. Focused 26-test runs passed plain and with stock NonDex clean plus three FULL seeds in both `en` and `tr_TR`; final plain rechecks passed. Surefire XML confirms Turkish fork properties. No payload was warranted because locale changes are environment changes, not same-locale alternatives. The temporary unrelated AssertJ test-source exclusion was restored and hash-verified. This closes 13 P14 sites; the `String.toLowerCase()` group has 54 sites across 14 projects and 38 sites remain unreviewed. [Workflow evidence](search/API-WORKFLOW-RUN.md#december-2-assertj-p14-stringtolowercase-sites) · [Census decisions](search/API-CENSUS.md#december-2-assertj-p14-stringtolowercase-sites).
+
+
+- **String locale-axis follow-up (December 2):** directed the local GPU model to review the Java 11 `String.toLowerCase()` contract against the exact Joda-Time P03 `ZoneInfoCompiler.parseYear` calls and `TestCompiler` fixture. The model rejected a same-locale alternative; its custom-locale caveat was checked by running the focused 7-test class in `en` and `tr_TR` and verifying Surefire's forked-JVM locale properties. Plain runs, stock NonDex clean runs, and all three stock FULL seeds passed in both locales. No payload was warranted because the contract gate found no same-environment legal perturbation. The old subject POM required a temporary focused execution POM on JDK 11; subject source and checked-in POM were unchanged. This closes only one P03 site; the census `String.toLowerCase()` group has 54 sites across 14 projects and remains open. [Workflow evidence](search/API-WORKFLOW-RUN.md#december-2-joda-time-stringtolowercase-site) · [Census disposition](search/API-CENSUS.md#december-2-joda-time-stringtolowercase-site).
 
 - **New Commons Lang collector witness (December 1):** a source-based search identified `MethodUtils.getMatchingAccessibleMethod` sorting a `Collectors.toList()` result. A coding-assistant-authored JDK 11 unmodifiable-list variation preserved order and nulls in direct sequential/parallel controls. The unchanged `MethodUtilsTest#testInvokeMethod` passed baseline, failed at that sort with `UnsupportedOperationException`, then passed the unmodified recheck; class loading confirmed the modified collector. An earlier ClassUtils test passed under the same variation. A second manually authored unmodifiable `Collectors.toMap` variation preserved simple contents/duplicate-key controls; its targeted ClassUtils test passed baseline, perturbed, and recheck, so it found no failure in that scope. The initial offline build lacked a Rat plugin; after dependency retrieval, the same outcome was reproduced on freshly compiled JDK 11 subject binaries. After rebuilding audited stock NonDex for Java 11 in an isolated repository, two clean and six instrumented target executions passed across three seeds; the first installed-plugin attempt failed because it targeted Java 21. This is a scoped witness, not model-discovered behavior, general contract proof or NonDex integration; independent contract review is needed. [Evidence](experiments/classifying-nondeterministic-specification/evidence/uncovered-tolist-20261201/RESULTS.md). The full `toMap` LLM response reached the 4,096-token limit and was rejected: its incomplete prefix recognized unspecified mutability and duplicate-key exceptions but also labeled an implementation note a permission and supplied three rather than two outcomes. The first full `toList` call timed out; its longer retry was truncated at 4,096 tokens. The unvalidated prefix did propose modifiable versus unmodifiable lists and encounter-order preservation, but mislabeled no-guarantee statements as permissions and left missing information empty despite 16 gaps. Neither response is accepted by the workflow.
 
@@ -248,7 +493,7 @@ Restart the model server for fresh model work using the [A100 restart commands](
 - **The live classification pilot prepared inputs successfully but failed its staged review.** The existing infrastructure scanned 636 Commons Lang files and recorded 92,282 calls. The experiment then isolated only `testOfEnumeration` (47 calls, 21 API groups), collected JDK documentation for 15 groups, and ran contract review only on `Hashtable.keys()`. The model listed all 21 IDs and proposed ordering variability, fail-fast behavior, and omission/change of Enumeration methods. The ordering proposal matches the manual witness's behavioral dimension; the other two alternatives are invalid in the source-based assessment. Quotation validation stopped the review with `unverifiable variation quote` before the critic. Three model requests completed without timeout or token truncation. This is a provisional ordering proposal, not an accepted classification, independent human validation, or generated implementation. See [results and original responses](experiments/classifying-nondeterministic-specification/RESULTS.md).
 - **NonDex coverage has one authoritative document:** [NonDex.wiki/SUPPORTED-APIS.md](NonDex.wiki/SUPPORTED-APIS.md). The pinned instrumenter's 15 target classes and 20 unique standard selectors were audited with 175 path probes across three seeds on Java 8 and 11, plus all 92 upstream tests on each JDK. A fresh Java 11 recheck also measured zero choices for both candidate API paths with an active HashSet control. Java 17/21, multi-root filesystems, and broader provider behavior were not freshly audited. Path-specific bypasses and correctness caveats remain in the wiki. `AGENTS.md` and the overview require maintaining this document when verified support or limitations change.
 - **Experiments and documentation are organized for continuation.** Manual fixtures, their evidence, and the stock NonDex comparison now live under `experiments/manual-perturbations/`. The live pilot and reproducible wrapper live under `experiments/classifying-nondeterministic-specification/`. The registered adapter's fixture path and documentation links were updated; historical raw evidence retains its original bytes and absolute execution paths. The existing experiment and pipeline control tests passed after relocation; all 81 saved NonDex report hashes and 32 classification evidence hashes were checked. The overview owns design/roadmap, this handoff owns status, and [experiments/README.md](experiments/README.md) indexes the runs.
-- **Immediate next work:** use the documentation-first reconstruction failures above to separate semantic classification errors from quotation errors. Expand reviewed controls and missing-context handling without weakening evidence gates. Preserve the earlier classification pilot and all reconstruction attempts before connecting any usable proposal to executable perturbation generation and NonDex integration. See the ordered [general roadmap](PROJECT_OVERVIEW.md#general-roadmap).
+- **Next work recorded at this earlier checkpoint:** use the documentation-first reconstruction failures above to separate semantic classification errors from quotation errors. Expand reviewed controls and missing-context handling without weakening evidence gates. Preserve the earlier classification pilot and all reconstruction attempts before connecting any usable proposal to executable perturbation generation and NonDex integration. The [current checkpoint](#current-checkpoint) supersedes this work order.
 
 The November 19 prototype and Hashtable perturbation results below were recorded in Aryan Agarwal's commit `1c7fef2`; they have not all been rerun here. The current session did rerun the Commons Lang baseline/inventory, the two Apache cases through stock NonDex on Java 11, and the new classification pilot. These fresh runs do not reproduce the historical Java 21 Hashtable patch. Check live Git status for committed versus local work.
 
@@ -266,9 +511,9 @@ The November 19 prototype and Hashtable perturbation results below were recorded
 
 - Automatic, path-aware matching of inventoried methods against existing NonDex support.
 - Reliable discovery of new permitted variations and complete applicable constraints from documentation.
-- General LLM generation and behavioral validation of perturbation implementations and their instrumentation.
-- Integration of accepted new support into NonDex with reproducible seeded execution alongside existing support.
-- A demonstrated end-to-end run that discovers a previously uncovered API, generates and validates its support, and uses the extended tool without relying on the prewritten Hashtable fixture.
+- Broader behavior families beyond the reviewed `String[]` primitive, with reliable model generation and behavioral validation where a fixed primitive does not apply.
+- Independent admission of a passing staged extension into the enabled registry. Generic NonDex composition and seeded execution already work for the validated selected-API case.
+- A project-input run that chooses an uncovered API and relevant tests from the inventory and completes without a preselected API fixture or subject case. The selected-API unattended run is complete.
 - A complete independent evaluation of accuracy, manual effort, false positives, cost, and added coverage; subsequent ChaosAPI integration.
 
 ## Repository directory guide

@@ -1,0 +1,152 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< org.apache.commons:commons-lang3 >------------------
+[INFO] Building Apache Commons Lang 3.5-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.3.1:enforce (enforce-maven-3) @ commons-lang3 ---
+[INFO] 
+[INFO] --- build-helper:1.8:parse-version (parse-version) @ commons-lang3 ---
+[INFO] 
+[INFO] --- antrun:1.8:run (javadoc.resources) @ commons-lang3 ---
+[INFO] Executing tasks
+
+main:
+     [copy] Copying 2 files to /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/target/apidocs/META-INF
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- remote-resources:1.5:process (default) @ commons-lang3 ---
+[INFO] 
+[INFO] --- buildnumber:1.3:create (default) @ commons-lang3 ---
+[INFO] maven is executed in offline mode, Updating project files from SCM: skipped.
+[INFO] Executing: /bin/sh -c cd /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject && git rev-parse --verify HEAD
+[INFO] Working directory: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject
+[INFO] Storing buildNumber: null at timestamp: 1796540172000
+[INFO] Storing buildScmBranch: main
+[INFO] 
+[INFO] --- resources:2.7:resources (default-resources) @ commons-lang3 ---
+[INFO] Using 'ISO-8859-1' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/main/resources
+[INFO] Copying 2 resources to META-INF
+[INFO] 
+[INFO] --- compiler:3.2:compile (default-compile) @ commons-lang3 ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 137 source files to /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/target/classes
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java: Some input files use or override a deprecated API.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java: Recompile with -Xlint:deprecation for details.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/main/java/org/apache/commons/lang3/EnumUtils.java: Some input files use unchecked or unsafe operations.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/main/java/org/apache/commons/lang3/EnumUtils.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- bundle:2.5.3:manifest (bundle-manifest) @ commons-lang3 ---
+[INFO] 
+[INFO] --- animal-sniffer:1.13:check (checkAPIcompatibility) @ commons-lang3 ---
+[INFO] Signature checking is skipped.
+[INFO] 
+[INFO] --- resources:2.7:testResources (default-testResources) @ commons-lang3 ---
+[INFO] Using 'ISO-8859-1' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] Copying 2 resources to META-INF
+[INFO] 
+[INFO] --- compiler:3.2:testCompile (default-testCompile) @ commons-lang3 ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 156 source files to /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/target/test-classes
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/test/java/org/apache/commons/lang3/time/DateUtilsTest.java: Some input files use or override a deprecated API.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/test/java/org/apache/commons/lang3/time/DateUtilsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java uses unchecked or unsafe operations.
+[INFO] /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:2.18.1:test (default-test) @ commons-lang3 ---
+[INFO] Surefire report directory: /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest
+Tests run: 632, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 0.213 sec <<< FAILURE! - in org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest
+testCalendarTimezoneRespected[109](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0.004 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[137](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[189](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[217](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<11:56PM P[D]T> but was:<11:56PM P[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[220](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[222](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[377](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0.001 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[379](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+testCalendarTimezoneRespected[381](org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest)  Time elapsed: 0 sec  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<11:56PM P[D]T> but was:<11:56PM P[S]T>
+	at org.junit.Assert.assertEquals(Assert.java:115)
+	at org.junit.Assert.assertEquals(Assert.java:144)
+	at org.apache.commons.lang3.time.FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected(FastDatePrinterTimeZonesTest.java:61)
+
+
+Results :
+
+Failed tests: 
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<11:56PM P[D]T> but was:<11:56PM P[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<1:56AM C[D]T> but was:<1:56AM C[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<12:56AM M[D]T> but was:<12:56AM M[S]T>
+  FastDatePrinterTimeZonesTest.testCalendarTimezoneRespected:61 expected:<11:56PM P[D]T> but was:<11:56PM P[S]T>
+
+Tests run: 632, Failures: 9, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.082 s
+[INFO] Finished at: 2026-12-06T00:56:26-06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.18.1:test (default-test) on project commons-lang3: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/timezone-available-ids-1/subject/target/surefire-reports for the individual test results.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

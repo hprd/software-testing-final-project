@@ -1,0 +1,117 @@
+{
+  "status": "alternatives_found",
+  "facts": [
+    {
+      "kind": "guarantee",
+      "promise": "Gets all the available IDs supported",
+      "conditions": "The method returns an array of time zone IDs that are supported by the system",
+      "source": "doc1.p1",
+      "quote": "Gets all the available IDs supported."
+    },
+    {
+      "kind": "guarantee",
+      "promise": "an array of IDs",
+      "conditions": "The return value of getAvailableIDs() is an array containing time zone identifiers",
+      "source": "doc1.p2",
+      "quote": "@return an array of IDs."
+    }
+  ],
+  "alternatives": [
+    {
+      "behavior": "The order of time zone IDs in the returned array",
+      "conditions": "Same valid input, receiver and state (calling getAvailableIDs() on the default TimeZone implementation)",
+      "outcomes": [
+        "[\"America/Los_Angeles\", \"America/New_York\", \"Europe/London\"]",
+        "[\"Europe/London\", \"America/Los_Angeles\", \"America/New_York\"]"
+      ],
+      "preserves": [
+        "Gets all the available IDs supported",
+        "an array of IDs"
+      ],
+      "why_allowed": "The documentation does not specify any ordering requirements for the returned array elements. The only guarantees are that it returns an array of all supported IDs, but does not mandate their sequence.",
+      "source": "",
+      "quote": ""
+    }
+  ],
+  "missing_information": [],
+  "coverage": [
+    {
+      "source": "doc1.p1",
+      "kind": "promise",
+      "facts": [
+        1
+      ],
+      "reason": "This passage describes the purpose of the method, which is to get all available IDs supported. It does not state any guarantees or permissions about the result."
+    },
+    {
+      "source": "doc1.p2",
+      "kind": "promise",
+      "facts": [
+        2
+      ],
+      "reason": "This passage explicitly states what the method returns, which is an array of IDs. This is a clear guarantee about the return type."
+    },
+    {
+      "source": "doc2",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage provides background information about the TimeZone class but does not make any claims about the behavior or result of getAvailableIDs()."
+    },
+    {
+      "source": "doc3",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage gives examples and context for how to use TimeZone, but does not specify anything about the return value or behavior of getAvailableIDs()."
+    },
+    {
+      "source": "doc4",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage explains how to use getTimeZone and mentions that getAvailableIDs can be used to iterate through supported IDs. It does not specify the exact behavior or format of the returned array."
+    },
+    {
+      "source": "doc5",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage describes the syntax for custom time zone IDs and related formatting rules, but does not directly address the return value of getAvailableIDs()."
+    },
+    {
+      "source": "doc6",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage details how custom time zone IDs are normalized when creating a TimeZone object. It doesn't specify anything about the format or content of the array returned by getAvailableIDs()."
+    },
+    {
+      "source": "doc7",
+      "kind": "background",
+      "facts": [],
+      "reason": "This passage discusses deprecated three-letter time zone IDs and their usage, but does not describe the behavior or contents of the array returned by getAvailableIDs()."
+    }
+  ],
+  "implementation_assessment": {
+    "decision": "eligible_for_external_review",
+    "change_point": "Use the deterministic registry hook at the successful return of the exact public, zero-argument TimeZone.getAvailableIDs() method.",
+    "source": "Expanded excerpts imp1\u2013imp3 show the public synchronized factory, its delegate, and construction of a fresh array. The underlying ZoneInfoFile.getZoneIds() helper is also used by getZoneIds(int).",
+    "conditions": [
+      "Fixed timezone database and alias configuration",
+      "Exact zero-argument signature",
+      "Two or more distinct IDs are needed for an order change"
+    ],
+    "corrections": [
+      "The factory is static, so the Call 1 example has no receiver. The three IDs illustrate preserving membership for a hypothetical fixed inventory.",
+      "Call 2 pointed to the shared array-building helper. Its use by the raw-offset overload would broaden scope. Use the existing exact successful-return hook instead.",
+      "Treat the complete membership obligation as applicable. Call 1 extracted it despite a contradictory sentence in its passage explanation."
+    ],
+    "tests": [
+      "Preserve String references and multiplicities",
+      "Preserve original array contents and cache isolation",
+      "Do not change the raw-offset overload"
+    ]
+  },
+  "generation_review": {
+    "reviewer": "coding assistant",
+    "scope": "Apply only a permutation of the already returned String[] in the registry payload. Do not inspect or change timezone configuration, initialization, synchronization or the raw-offset overload.",
+    "classification_sha256": "62164cfdfc53db21b1f593c73c1d5db2f12e87c2f5f759cbb7b48d41c540b08f",
+    "assessment_sha256": "dd598eb67dab7b405eeb48ed291f4bdec3df456c92e8f9089eba9b480aff306f"
+  }
+}

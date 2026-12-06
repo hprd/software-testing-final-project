@@ -1,0 +1,23 @@
+package java.util;
+
+public class TimeZoneGetAvailableIDsGeneratedOrder {
+    public static String[] perturb(String[] original) {
+        // Guard: only apply permutation if array has at least 2 elements
+        if (original == null || original.length < 2) {
+            return original;
+        }
+        
+        // Create a copy to avoid modifying the original
+        String[] result = new String[original.length];
+        System.arraycopy(original, 0, result, 0, original.length);
+        
+        // Swap first two elements if they are different
+        if (!result[0].equals(result[1])) {
+            String temp = result[0];
+            result[0] = result[1];
+            result[1] = temp;
+        }
+        
+        return result;
+    }
+}

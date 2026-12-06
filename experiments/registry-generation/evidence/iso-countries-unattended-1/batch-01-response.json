@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"passages\": [\n    {\n      \"source\": \"doc1.p1\",\n      \"reason\": \"This passage states the primary behavior and contents of the method's return value, which is a list of ISO 3166 country codes. It also mentions an equivalence to another method with a specific parameter.\",\n      \"kind\": \"promise\",\n      \"facts\": [\n        {\n          \"kind\": \"guarantee\",\n          \"promise\": \"Returns a list of all 2-letter country codes defined in ISO 3166\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"1\"\n        },\n        {\n          \"kind\": \"guarantee\",\n          \"promise\": \"Can be used to create Locales\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"2\"\n        },\n        {\n          \"kind\": \"guarantee\",\n          \"promise\": \"This method is equivalent to getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART1_ALPHA2\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"3\"\n        }\n      ]\n    },\n    {\n      \"source\": \"doc1.p2\",\n      \"reason\": \"This passage clarifies that the list returned does not include all valid codes for creating Locales, specifically mentioning other types of codes like UN M.49 area codes.\",\n      \"kind\": \"permission\",\n      \"facts\": [\n        {\n          \"kind\": \"permission\",\n          \"promise\": \"The list returned by this method does not contain ALL valid codes that can be used to create Locales\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"2\"\n        }\n      ]\n    },\n    {\n      \"source\": \"doc1.p3\",\n      \"reason\": \"This passage notes that the method does not return obsolete 2-letter country codes and provides a way to retrieve ISO3166-3 codes.\",\n      \"kind\": \"permission\",\n      \"facts\": [\n        {\n          \"kind\": \"permission\",\n          \"promise\": \"Note that this method does not return obsolete 2-letter country codes\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"1\"\n        },\n        {\n          \"kind\": \"permission\",\n          \"promise\": \"ISO3166-3 codes which designate country codes for those obsolete codes, can be retrieved from getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART3\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"2\"\n        }\n      ]\n    },\n    {\n      \"source\": \"doc1.p4\",\n      \"reason\": \"This passage explicitly states the return value of the method, which is an array of ISO 3166 two-letter country codes.\",\n      \"kind\": \"promise\",\n      \"facts\": [\n        {\n          \"kind\": \"guarantee\",\n          \"promise\": \"@return An array of ISO 3166 two-letter country codes\",\n          \"conditions\": \"The method is called\",\n          \"quote\": \"1\"\n        }\n      ]\n    }\n  ]\n}"
+      }
+    }
+  ],
+  "created": 1796542427,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 660,
+    "prompt_tokens": 1611,
+    "total_tokens": 2271,
+    "prompt_tokens_details": {
+      "cached_tokens": 1610
+    }
+  },
+  "id": "chatcmpl-0I3Oj4RZrWlCuAmyyKRrWBqL485ygqxw",
+  "timings": {
+    "cache_n": 1610,
+    "prompt_n": 1,
+    "prompt_ms": 15.436,
+    "prompt_per_token_ms": 15.436,
+    "prompt_per_second": 64.7836227001814,
+    "predicted_n": 660,
+    "predicted_ms": 4580.155,
+    "predicted_per_token_ms": 6.950159332321699,
+    "predicted_per_second": 143.88159352685662
+  }
+}

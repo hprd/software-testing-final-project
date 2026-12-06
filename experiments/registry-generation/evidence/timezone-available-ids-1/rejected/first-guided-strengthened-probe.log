@@ -1,0 +1,4 @@
+Exception in thread "main" java.lang.AssertionError: mixed duplicate IDs: first two values are equal, so find a later different ID to change order
+	at registryprobe.TimeZoneIdsProbe.check(TimeZoneIdsProbe.java:18)
+	at registryprobe.TimeZoneIdsProbe.direct(TimeZoneIdsProbe.java:86)
+	at registryprobe.TimeZoneIdsProbe.main(TimeZoneIdsProbe.java:116)

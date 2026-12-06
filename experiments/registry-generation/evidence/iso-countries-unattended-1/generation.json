@@ -1,0 +1,27 @@
+{
+  "classification": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/classification/result.json",
+    "sha256": "37278e0414337c4b761c94f7b3e981ff0ac9e18e042839696209f079f0b65085"
+  },
+  "documentation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/preparation/bundles/0db3336860ba135aae3c.json",
+    "sha256": "3f218bf53c5b131354f6ec2fa2f8414a6d7204c730dac609749babf6762e7e9d"
+  },
+  "entry_id": "locale-iso-countries-unattended-v1",
+  "generated_registry": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/REGISTRY.generated.json",
+    "sha256": "2c586ffff4b13e43c3d52f0e76f31c7f76147b9cdabb96b719e0fedfbc6d3317"
+  },
+  "model_requests": 0,
+  "payload_source": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/src/java/util/LocaleGetISOCountriesGeneratedOrder.java",
+    "sha256": "915bd47f543b97d09355cfe1976c76c3442a97cdf277cbe1bf4199d549866c09"
+  },
+  "primitive": "string_array_first_different_swap_v1",
+  "protocol": "registry-entry-generation-4",
+  "status": "generated_controls_passed_requires_review",
+  "validation": {
+    "path": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/registry-generation/build/iso-countries-unattended-final/generation/attempt-1/validation/result.json",
+    "sha256": "9163630eb39f9cd73bcd8ae572ce16a9c3ce8c7730d82ef17d8a59b231df5cb4"
+  }
+}

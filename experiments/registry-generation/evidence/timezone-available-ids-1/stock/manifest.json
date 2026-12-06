@@ -1,0 +1,22 @@
+{
+  "upstream": "f1f407ce3e026f597567e7d96ee08cb08875690f",
+  "jdk": "Temurin 11.0.33+10",
+  "input_artifact_sha256": {
+    "nondex-instrumentation-2.2.5-SNAPSHOT.jar": "f2a06c75c69c402970de0cc4872a621714c214c7a2abf0f761a82705221123a0",
+    "nondex-common-2.2.5-SNAPSHOT.jar": "8ca02d4e75ae5df05b75ef46942693e5d804109432966fe371846fce0502b0b8"
+  },
+  "generated_instrumentation_sha256": "e968967dd81695b4c9e68187c087929cdffce5f32fbf0fc64e731da71d5a134e",
+  "absent_classes": [
+    "java/util/TimeZone.class",
+    "sun/util/calendar/ZoneInfo.class",
+    "sun/util/calendar/ZoneInfoFile.class"
+  ],
+  "warmed_calls_per_seed": 24,
+  "full_seeds": [
+    933178,
+    974622,
+    1016066
+  ],
+  "probe_sha256": "af27cd6dfba1d59c290b1cb79b6391a9e096ddfd8e0d507b65a2d922389199bd",
+  "output_sha256": "a86f81cd628cc8fd18f317c0ecca9b8a999fdf1d701316b8cd04b66b6ad2f643"
+}

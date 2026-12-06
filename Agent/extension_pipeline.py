@@ -14,6 +14,10 @@ from project_paths import JAVA_HOME, MAVEN, MAVEN_REPO, ROOT
 AGENT = Path(__file__).resolve().parent
 FIXTURES = ROOT / 'experiments/registry-generation/fixtures'
 TARGETS = {
+    'java.util.Locale.getISOCountries()': (
+        'IsoCountriesFixture', 'java/util/Locale.getISOCountries()[Ljava/lang/String;'),
+    'java.util.stream.Collectors.toList()': (
+        'CollectorListFixture', 'java/util/stream/Collectors.toList()Ljava/util/stream/Collector;'),
     'java.util.Hashtable.keys()': ('HashtableKeysFixture', 'java/util/Hashtable.keys()Ljava/util/Enumeration;'),
     'java.nio.file.Files.list(java.nio.file.Path)': (
         'FilesListFixture', 'java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;'),
@@ -39,7 +43,9 @@ def review_candidate(out, settings, document, classification, alternative):
     previous = analyze_api.load_candidate(classification, document, bundle,
                                          classification != out / 'classification/result.json')
     parsed = previous['parsed']
-    if bundle['api']['owner'] + '.' + bundle['api']['signature'] != settings['target']:
+    api = bundle['api']
+    selector = f"{api['owner']}.{api['method_name']}({','.join(api['parameter_types'])})"
+    if selector != settings['target']:
         raise ValueError('Documentation does not match the selected target')
     expansion = out / 'expansion/implementation.json'
     assessment = out / 'assessment/result.json'
@@ -87,6 +93,7 @@ def execute(a, out):
         if run_stage(out, 'preparation', 'prepare_context.py', '--source', source,
                      '--select', a.target, '--main-class', fixture, '--java-home', settings['java_home'],
                      '--maven', a.maven.resolve(), '--maven-repo', a.maven_repo.resolve(), '--offline',
+                     '--max-chars', 8000,
                      '--output', out / 'preparation'):
             return 'preparation_failed', 'See preparation.log'
 
@@ -152,6 +159,7 @@ def execute(a, out):
         return 'no_candidate', previous['parsed']['status']
     if run_stage(out, 'expansion', 'expand_implementation.py', '--preparation', preparation,
                  '--classification', classification, '--java-home', settings['java_home'],
+                 '--max-chars', 8000, '--max-nodes', 8,
                  '--output', out / 'expansion', *reviewed_args):
         return 'expansion_stopped', 'See expansion.log'
     if run_stage(out, 'assessment', 'analyze_api.py', *analysis_args, '--classification', classification,
@@ -164,6 +172,31 @@ def execute(a, out):
     except ValueError as error:
         return 'assessment_stopped', str(error)
     analyze_api.write(candidate_path, candidate)
+    if a.unattended:
+        if reviewed_args:
+            raise ValueError('Unattended run requires the original model classification')
+        generation = out / 'generation'
+        if run_stage(out, 'generation', 'generate_registry_entry.py', 'run',
+                     '--target', TARGETS[a.target][1], '--entry-id', settings['entry_id'],
+                     '--documentation', document, '--classification', classification,
+                     '--primitive', a.primitive,
+                     '--alternative', settings['alternative'], '--java-home', settings['java_home'],
+                     '--output', generation, *model_args):
+            return 'generation_error', 'See generation.log'
+        generated = read(generation / 'result.json')
+        if generated['status'] != 'generated_controls_passed_requires_review':
+            return generated['status'], str(generation / 'result.json')
+        if a.subject_case:
+            registry = Path(generated['generated_registry']['path'])
+            subject = out / 'subject'
+            if run_stage(out, 'subject', '../experiments/registry-extensions/run_subjects.py',
+                         '--case', a.subject_case, '--runs', a.subject_runs,
+                         '--registry', registry, '--candidate', settings['entry_id'],
+                         '--output', subject):
+                return 'subject_error', 'See subject.log'
+            if read(subject / 'result.json')['status'] != 'completed_requires_attribution_review':
+                return 'subject_error', str(subject / 'result.json')
+        return 'unattended_candidate_exercised_requires_review', str(generation / 'result.json')
     return 'awaiting_generation_review', f'{candidate_path} (SHA-256 {analyze_api.sha(candidate_path)})'
 
 
@@ -176,6 +209,10 @@ def main():
     resume.add_argument('--reviewed-classification', type=Path, help='Resume a run with a bound contract correction')
     resume.add_argument('--approval', type=Path, help='Resume generation with reviewer, scope and candidate_sha256')
     parser.add_argument('--batched', action='store_true', help='Use sequential batches against a one-slot server')
+    parser.add_argument('--unattended', action='store_true', help='Generate and exercise a passing candidate without a review pause')
+    parser.add_argument('--primitive', choices=['string-array-permutation'], help='Reviewed behavior primitive for unattended generation')
+    parser.add_argument('--subject-case', help='Unchanged subject case to exercise after registry controls pass')
+    parser.add_argument('--subject-runs', type=int, default=3)
     parser.add_argument('--target-prose', action='store_true', help='Use experimental batched target-prose extraction')
     parser.add_argument('--grounded-quotes', action='store_true', help='Use batched extraction with numbered source citations')
     parser.add_argument('--assessment-max-output-tokens', type=int, default=4096,
@@ -195,6 +232,10 @@ def main():
         parser.error('--grounded-quotes requires --batched')
     if a.assessment_max_output_tokens < 1:
         parser.error('--assessment-max-output-tokens must be positive')
+    if a.subject_case and not a.unattended:
+        parser.error('--subject-case requires --unattended')
+    if a.unattended and not a.primitive:
+        parser.error('--unattended requires a reviewed behavior primitive')
     out = a.output.resolve()
     if a.approval or a.reviewed_classification:
         if not (out / 'settings.json').is_file():

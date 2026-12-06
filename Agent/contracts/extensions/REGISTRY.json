@@ -307,6 +307,108 @@
       "evidence": {
         "generation": "../../../experiments/registry-generation/evidence/files-list-assisted-3"
       }
+    },
+    {
+      "id": "timezone-available-ids-order-v1",
+      "enabled": false,
+      "validation_state": "generated_controls_passed_requires_review",
+      "note": "Payload source and guard written by the local model; target, hook, choice and overlap policy are deterministic.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/TimeZone",
+        "name": "getAvailableIDs",
+        "descriptor": "()[Ljava/lang/String;",
+        "invocation": "static"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/util/TimeZoneGetAvailableIDsGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/String;)[Ljava/lang/String;",
+        "sources": [
+          {
+            "path": "payloads/src/timezone-available-ids-order-v1/java/util/TimeZoneGetAvailableIDsGeneratedOrder.java",
+            "sha256": "fa44f9a57df4543e1cc319c34bd1c52d9653fc2975c24eb92d45dd570dfe5a1b"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/timezone-available-ids-order-v1.jar",
+          "sha256": "176e5e5e219c3a15a9834bef6d01e8588c0b6489b4e6e9d1b5933dd58b54b899"
+        },
+        "provenance": {
+          "author": "local model",
+          "model": "local-coder",
+          "protocol": "registry-entry-generation-4",
+          "attempt": 1,
+          "request_sha256": "8e957cb3160f980de4c685bb2d173c94557941506dbeb599065b1bce16a6e57c",
+          "response_sha256": "a40acd22b4dfe27197005513eac6da3007eb497d2fc5c187b4817c37e287a266"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "generation": "../../../experiments/registry-generation/evidence/timezone-available-ids-1/generation/result.json"
+      }
+    },
+    {
+      "id": "locale-iso-countries-unattended-v1",
+      "enabled": false,
+      "validation_state": "generated_controls_passed_requires_review",
+      "note": "The pipeline selected a reviewed deterministic String-array permutation primitive after model contract review and feasibility assessment.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Locale",
+        "name": "getISOCountries",
+        "descriptor": "()[Ljava/lang/String;",
+        "invocation": "static"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {
+        "minimum_result_length": 2
+      },
+      "behavior": {
+        "owner": "java/util/LocaleGetISOCountriesGeneratedOrder",
+        "name": "perturb",
+        "descriptor": "([Ljava/lang/String;)[Ljava/lang/String;",
+        "sources": [
+          {
+            "path": "payloads/src/locale-iso-countries-unattended-v1/java/util/LocaleGetISOCountriesGeneratedOrder.java",
+            "sha256": "915bd47f543b97d09355cfe1976c76c3442a97cdf277cbe1bf4199d549866c09"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/locale-iso-countries-unattended-v1.jar",
+          "sha256": "8bc4faebdcd7d2fe619465d1fadc66442bdfed0f134d2963913e4bb4c41fa644"
+        },
+        "provenance": {
+          "author": "reviewed deterministic primitive",
+          "protocol": "registry-entry-generation-4",
+          "classification_sha256": "37278e0414337c4b761c94f7b3e981ff0ac9e18e042839696209f079f0b65085",
+          "primitive": "string_array_first_different_swap_v1"
+        }
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      },
+      "evidence": {
+        "generation": "../../../experiments/registry-generation/evidence/iso-countries-unattended-1/generation.json"
+      }
     }
   ]
 }

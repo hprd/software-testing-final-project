@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"status\": \"alternatives_found\",\n  \"alternatives\": [\n    {\n      \"behavior\": \"The order of the ISO 3166 two-letter country codes in the returned array\",\n      \"conditions\": \"Same valid input, receiver and state (calling getISOCountries() on the Locale class)\",\n      \"outcomes\": [\"[\\\"US\\\", \\\"CA\\\", \\\"GB\\\", \\\"FR\\\"]\", \"[\\\"FR\\\", \\\"GB\\\", \\\"CA\\\", \\\"US\\\"]\"],\n      \"preserves\": [\n        \"Returns a list of all 2-letter country codes defined in ISO 3166\",\n        \"Can be used to create Locales\",\n        \"This method is equivalent to getISOCountries(Locale.IsoCountryCode type) with type IsoCountryCode.PART1_ALPHA2\",\n        \"@return An array of ISO 3166 two-letter country codes\"\n      ],\n      \"why_allowed\": \"The documentation does not specify any ordering for the returned array of country codes. As such, different valid orderings are permitted.\",\n      \"source\": \"\",\n      \"quote\": \"\"\n    }\n  ],\n  \"missing_information\": []\n}"
+      }
+    }
+  ],
+  "created": 1796542429,
+  "model": "local-coder",
+  "system_fingerprint": "b11028-972d2313b",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 1842,
+    "total_tokens": 2080,
+    "prompt_tokens_details": {
+      "cached_tokens": 1282
+    }
+  },
+  "id": "chatcmpl-1aT1uezaGIrfCbcwX4YxKR1apKw1nSPr",
+  "timings": {
+    "cache_n": 1282,
+    "prompt_n": 560,
+    "prompt_ms": 220.824,
+    "prompt_per_token_ms": 0.3943285714285715,
+    "prompt_per_second": 2535.9562366409446,
+    "predicted_n": 238,
+    "predicted_ms": 1642.322,
+    "predicted_per_token_ms": 6.929628691983122,
+    "predicted_per_second": 144.30787628735413
+  }
+}
