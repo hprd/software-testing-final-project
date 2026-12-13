@@ -1,5 +1,7 @@
 # Experiments
 
+For the final report’s evaluation tables, raw logs, and submission archives, start with the [evaluation submission guide](../report/SUBMISSION-GUIDE.md). Cohort case studies are under `campaign-queue/`; the locale-array case is under `registry-generation/evidence/locale-campaign-1/`. The older pilots below are historical development evidence.
+
 ## Model-generated extensions
 
 - **Unattended ISO country extension.** The local model reviewed `Locale.getISOCountries()`, and the pipeline selected a reviewed array permutation primitive, validated the registry entry and ran an unchanged Commons Lang test with no mid-run intervention. [Results](registry-generation/evidence/iso-countries-unattended-1/RESULTS.md)

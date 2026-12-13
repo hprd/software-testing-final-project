@@ -1,3 +1,5 @@
+> For saved evaluation results and professor submission packages, see [SUBMISSION-GUIDE.md](report/SUBMISSION-GUIDE.md). The setup and historical next-step notes below are not a current campaign status report; use [HANDOFF.md](HANDOFF.md) for status.
+
 # Running this project on TACC
 
 Goal: run the local model on a GPU so model requests take seconds instead of the 5–15 minutes they take on the shared `mario` CPU. The Java parts (Maven, NonDex, controls, subject tests) run on CPU either way and are already fast.

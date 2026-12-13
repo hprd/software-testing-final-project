@@ -80,8 +80,9 @@ expects, but it cannot establish whether the API guarantees that result. We inve
 whether a large language model (LLM) can help connect these two sources of evidence and
 guide the search for new perturbations.
 
-Our contributions are highlighted as follows.
+\noindent Our contributions are highlighted as follows.
 
+\setlength{\leftmargini}{0.75em}
 \begin{itemize}
 \item \textbf{API analysis.} We developed a pipeline that compares Java call sites and
   assertions with version-specific JDK documentation to identify assumptions worth testing.
@@ -92,7 +93,8 @@ Our contributions are highlighted as follows.
   rejected 34 of 35 proposed experiments.
 \end{itemize}
 
-We ask two research questions.
+\noindent We ask two research questions.
+\setlength{\leftmargini}{0.75em}
 \begin{itemize}
 \item \textbf{RQ1.} How often does the model propose an experiment that
 survives review as written, and where does the pipeline fail?
@@ -233,7 +235,7 @@ Qwen inference.
 
 \subsection*{Finding caller assumptions}
 
-\textbf{Inventory and context.} Python coordinates javac's compiler tree and
+\noindent\textbf{Inventory and context.} Python coordinates javac's compiler tree and
 symbol APIs~\cite{compilertree} to inventory calls, constructors, and method
 references in pinned Java test sources. We group locations by declaring type
 and method signature (a \emph{selector}) and classify them as JDK, project, library, test framework,
@@ -243,7 +245,7 @@ into bounded batches with the exact call locations and nearby downstream
 uses or assertions. It records unresolved symbols separately so they can
 be retried with better source or classpath evidence.
 
-\textbf{Documentation and screening.} The campaign extracts Javadoc
+\noindent\textbf{Documentation and screening.} The campaign extracts Javadoc
 from the pinned JDK's source archive using \texttt{DocTrees}~\cite{compilertree}.
 It matches the overload and collects applicable
 method, class, and inherited passages where available, with source locations
@@ -255,7 +257,7 @@ and response for replay. Deep review requires a specific, source-anchored
 assumption and applicable contract evidence. Cases without either remain
 outside implementation assessment.
 
-\textbf{Assessment and triage.} For candidates, the runner retrieves JDK
+\noindent\textbf{Assessment and triage.} For candidates, the runner retrieves JDK
 source with line numbers. Qwen checks whether the contract guarantees the
 property the caller needs. It can give a supported reason to
 rule out variation, request further review, or propose an alternate with
@@ -355,7 +357,7 @@ that it tolerates the change.
 
 \section{Evaluation Setup}
 
-\textbf{Subjects.} Table~\ref{tab:subjects} lists the 21 revisions from the
+\noindent\textbf{Subjects.} Table~\ref{tab:subjects} lists the 21 revisions from the
 original NonDex study's Table III~\cite{shi2016} and three supplemental
 projects: Commons Collections, Gson, and Jackson Core. The original cohort
 consists of the 21 projects in which the study found failures among 195
@@ -366,7 +368,7 @@ pinned Java 8 build, and a VRaptor dependency repository was unavailable.
 Both contributed source evidence. The ten-seed stock baseline covers the
 22 projects that built.
 
-\textbf{Execution environment.} On TACC Lonestar6, we ran Qwen on
+\noindent\textbf{Execution environment.} On TACC Lonestar6, we ran Qwen on
 A100 GPUs at temperature zero and ran Java tests on CPU nodes using
 Maven 3.9.9 and Temurin 11.0.33+10. We built subjects with Temurin
 8u514 where possible and otherwise used JDK~11 targeting Java~8.
@@ -375,7 +377,7 @@ For the ten-seed pass we supplied VisualEE's Maven plugin goal prefix
 and pinned Maven Antrun for SLF4J. Both builds had failed in the
 three-seed pass.
 
-\textbf{Measurement.} We used ten seeds for the stock baseline and a
+\noindent\textbf{Measurement.} We used ten seeds for the stock baseline and a
 three-seed pass to assess sensitivity to the seed budget. Both passes
 used NonDex in FULL mode (2.2.5-SNAPSHOT, \texttt{f1f407c}) and started
 at seed 933178.
@@ -409,7 +411,7 @@ intervention during the run. The locale-array comparison used the pinned
 P07 revision and contributes to RQ2. The other development runs used
 separately selected fixtures.
 
-\textbf{Caller campaign and targeted experiments (RQ1--RQ2).} One
+\noindent\textbf{Caller campaign and targeted experiments (RQ1--RQ2).} One
 caller-aware Qwen campaign screened and assessed the 23 projects across
 resumed jobs, including two dedicated retry passes for the supplemental
 projects. We measured the share of queued proposals accepted as written.
@@ -516,7 +518,7 @@ a project-owned receiver, and ten for other reasons.}
 \label{fig:rejections}
 \end{figure}
 
-\textbf{Screening and assessment failures.} Unresolved Java symbols
+\noindent\textbf{Screening and assessment failures.} Unresolved Java symbols
 blocked some batches before inference. Truncation and incorrect source
 quotes blocked others during response validation. We reduced overlapping
 context, checked citations against the supplied source, and retried failed
@@ -531,7 +533,7 @@ to logging API inference, but SLF4J supplies the name explicitly.
 Manual tracing followed the value back to a throwable's stack trace.
 The redirected experiment tested frame omission.
 
-\textbf{Generation failures and fixes.} In the selected-fixture trials,
+\noindent\textbf{Generation failures and fixes.} In the selected-fixture trials,
 Qwen missed required guarantees, sometimes exceeded its context
 budget, and produced a stream wrapper that omitted close delegation
 and allowed splitting. We corrected contract classifications, narrowed
@@ -560,7 +562,7 @@ and ISO-country extensions both activated, and all selected tests
 passed. The relevant Commons Lang code sorts the time-zone IDs and
 checks individual country codes.
 
-\textbf{Registry extensions.} Three Joda-Time tests expected a particular
+\noindent\textbf{Registry extensions.} Three Joda-Time tests expected a particular
 offset spelling. The Java 11 contract names the time-zone field. Our review
 interpreted it as permitting a different offset spelling~\cite{date}. We removed the colon
 from the two-hour offset and preserved the other fields. Across three
@@ -577,7 +579,7 @@ preserved membership and multiplicity. The unchanged test failed in
 Each failure coincided with exactly one of the two calls selecting
 the alternate order. Changing both calls preserved their agreement.
 
-\textbf{JVM settings and JDK patches.} Both SLF4J tests failed when
+\noindent\textbf{JVM settings and JDK patches.} Both SLF4J tests failed when
 HotSpot omitted the trace or capped it at one to five frames. They passed
 at the tested depths of six and above. Java permits frames to be
 omitted~\cite{throwable}. Standalone patches exposed one AssertJ test

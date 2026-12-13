@@ -11,6 +11,12 @@ The prototype has completed one unattended run from a selected API fixture throu
 - [TACC-SETUP.md](TACC-SETUP.md): running on a TACC GPU node, plus the current next steps.
 - [NonDex API support](NonDex.wiki/SUPPORTED-APIS.md): audited coverage of the pinned tool.
 
+## Evaluation data and logs
+
+**For professor submission:** use the [submission guide](report/SUBMISSION-GUIDE.md), which maps every evaluation table to its raw evidence and explains both ZIPs.
+
+Start at [REPORT-EVIDENCE.md](report/REPORT-EVIDENCE.md) for the report's claims, data files, and evaluation setup. The principal evaluation tables are in `report/data/` (CSV); the archived bundle is `report/evaluation-data-results.zip`. Raw subject test logs are under `Agent/results/stock-nondex-20261209/` and `Agent/results/stock-nondex-20261209-10seeds/`. Model and scheduler logs are under `search/jobs/` (large, local/ignored artifacts). Campaign receipts and per-run evidence are linked from [HANDOFF.md](HANDOFF.md) and the relevant experiment READMEs. Treat these as distinct: CSV summaries are derived data, receipts are campaign evidence, and `.log` files are raw operational output.
+
 ## Clone the project
 
 Clone the repository with its submodules:
