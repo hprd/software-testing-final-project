@@ -1,0 +1,2 @@
+Error: Could not find or load main class p02-disabled-933178
+Caused by: java.lang.ClassNotFoundException: p02-disabled-933178

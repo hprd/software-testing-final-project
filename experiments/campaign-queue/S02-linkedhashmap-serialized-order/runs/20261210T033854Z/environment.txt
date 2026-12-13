@@ -1,0 +1,6 @@
+java: openjdk version "11.0.33" 2026-10-20
+subject: google/gson 828a97be0f8d58108b140b77df8dc76b657f4a87
+020cde517433856efa703fcf9f5edffddd79f057dd75c05838b6f18af6b6eec5  /work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/S02-linkedhashmap-serialized-order/patch/LinkedHashMap.java
+ba7d1ba587855f7350d78edf4cad55af22e0dfd90562e21245ee0c3e02784a3d  /work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/S02-linkedhashmap-serialized-order/runs/20261210T033854Z/patched-classes/java/util/LinkedHashMap.class
+9bc705c22c150059e33c83a4fae75a06a5359d66a049026346990d0a87431bb8  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/stock-nondex-20261209-10seeds/S02/src/gson/target/test-classes/com/google/gson/JavaSerializationTest.class
+54dac0eb675789cc7d42402cfe2c99deb40efcc4a6beeae639ea1e9916a57b5c  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/stock-nondex-20261209-10seeds/S02/src/gson/target/classes/com/google/gson/internal/LinkedTreeMap.class

@@ -1,0 +1,59 @@
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+JUnit version 4.8.2
+FINE: The invocation element is: java.base/java.lang.Class.getDeclaredMethods(Class.java:2309)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.lang.Class.getDeclaredMethods(Class.java:2309)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+.FINE: The invocation element is: java.base/java.lang.Class.getDeclaredMethods(Class.java:2309)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.lang.Class.getDeclaredMethods(Class.java:2309)
+FINE: Exploring for current source
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by com.esotericsoftware.reflectasm.AccessClassLoader (file:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes/) to method java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain)
+WARNING: Please consider reporting this to the maintainers of com.esotericsoftware.reflectasm.AccessClassLoader
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+.FINE: The invocation element is: java.base/java.lang.Class.getDeclaredMethods(Class.java:2309)
+FINE: Exploring for current source
+.
+Time: 0.02
+
+OK (3 tests)
+
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.IdentityHashMap$IdentityHashMapIterator.<init>(IdentityHashMap.java:720)
+FINE: NOT Exploring for current source

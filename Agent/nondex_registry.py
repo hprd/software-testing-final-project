@@ -52,7 +52,7 @@ def nondex_identity():
     working-tree content of every tracked NonDex file.
     """
     def out(*args):
-        return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True)
+        return subprocess.check_output(['git', '-c', f'safe.directory={ROOT}', '-C', str(ROOT), *args], text=True)
     digest = hashlib.sha256()
     for name in sorted(out('ls-files', '-z', '--', 'NonDex').split('\0')):
         if not name:

@@ -1,0 +1,14 @@
+JUnit version 4.13.2
+..E.
+Time: 1.07
+There was 1 failure:
+1) testMapIsSerializable(com.google.gson.JavaSerializationTest)
+value of: keySet()
+contents match, but order was wrong
+expected: [b, c, a]
+but was : [a, c, b]
+	at com.google.gson.JavaSerializationTest.testMapIsSerializable(JavaSerializationTest.java:47)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+

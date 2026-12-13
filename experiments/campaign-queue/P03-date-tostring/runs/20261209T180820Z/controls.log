@@ -1,0 +1,57 @@
+PASS custom +02:00
+PASS custom -05:30
+PASS named zone unchanged
+PASS plain GMT unchanged
+PASS five-digit year
+PASS other text unchanged
+PASS empty unchanged
+PASS null unchanged
+PASS invertible GMT+02:00 0
+PASS offset equals zone offset GMT+02:00 0
+PASS length shrinks by one GMT+02:00 0
+PASS idempotent GMT+02:00 0
+PASS invertible GMT+02:00 1175468400000
+PASS offset equals zone offset GMT+02:00 1175468400000
+PASS length shrinks by one GMT+02:00 1175468400000
+PASS idempotent GMT+02:00 1175468400000
+PASS invertible GMT+02:00 253402300799000
+PASS offset equals zone offset GMT+02:00 253402300799000
+PASS length shrinks by one GMT+02:00 253402300799000
+PASS idempotent GMT+02:00 253402300799000
+PASS invertible GMT-05:30 0
+PASS offset equals zone offset GMT-05:30 0
+PASS length shrinks by one GMT-05:30 0
+PASS idempotent GMT-05:30 0
+PASS invertible GMT-05:30 1175468400000
+PASS offset equals zone offset GMT-05:30 1175468400000
+PASS length shrinks by one GMT-05:30 1175468400000
+PASS idempotent GMT-05:30 1175468400000
+PASS invertible GMT-05:30 253402300799000
+PASS offset equals zone offset GMT-05:30 253402300799000
+PASS length shrinks by one GMT-05:30 253402300799000
+PASS idempotent GMT-05:30 253402300799000
+PASS invertible GMT+00:00 0
+PASS offset equals zone offset GMT+00:00 0
+PASS length shrinks by one GMT+00:00 0
+PASS idempotent GMT+00:00 0
+PASS invertible GMT+00:00 1175468400000
+PASS offset equals zone offset GMT+00:00 1175468400000
+PASS length shrinks by one GMT+00:00 1175468400000
+PASS idempotent GMT+00:00 1175468400000
+PASS invertible GMT+00:00 253402300799000
+PASS offset equals zone offset GMT+00:00 253402300799000
+PASS length shrinks by one GMT+00:00 253402300799000
+PASS idempotent GMT+00:00 253402300799000
+PASS invertible GMT+14:00 0
+PASS offset equals zone offset GMT+14:00 0
+PASS length shrinks by one GMT+14:00 0
+PASS idempotent GMT+14:00 0
+PASS invertible GMT+14:00 1175468400000
+PASS offset equals zone offset GMT+14:00 1175468400000
+PASS length shrinks by one GMT+14:00 1175468400000
+PASS idempotent GMT+14:00 1175468400000
+PASS invertible GMT+14:00 253402300799000
+PASS offset equals zone offset GMT+14:00 253402300799000
+PASS length shrinks by one GMT+14:00 253402300799000
+PASS idempotent GMT+14:00 253402300799000
+ALL CONTROLS PASSED

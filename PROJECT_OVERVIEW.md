@@ -26,6 +26,13 @@ The selected-API unattended milestone has been exercised with a reviewed `String
 
 ### Model calls and execution
 
+For project-wide review, the local model first screens the applicable versioned
+contract and bounded caller context for each project/API pair. A specific caller
+assumption, with the code location and the required guarantee, is the entry
+condition for a deep implementation trace. The pipeline then checks whether
+an alternative is legal and can expose the assumption. It sends focused
+manual review requests when an unresolved question prevents a sound decision.
+
 1. **Call 1 extracts guarantees and proposes variations.** Input is applicable documentation; output is promises/conditions, proposed observable alternatives and missing information.
 2. **Call 2 assesses implementation feasibility.** Input adds a selected proposal, the complete guarantees and actual implementation context. Output identifies a possible change point, guards, tests and missing context, with a provisional reject/needs-context/eligible-for-review decision. Eligibility does not establish legality.
 3. **Generate a candidate payload and guard.** Call 3 can write the payload from the selected alternative, applicable guarantees, original evidence and fixed interface. For an eligible behavior family, a reviewed deterministic primitive can generate it without Call 3. Deterministic tooling owns interception, seeded choices, counters and controls.

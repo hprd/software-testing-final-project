@@ -1,0 +1,7 @@
+java: openjdk version "11.0.33" 2026-10-20
+commit: 52fcbbe855fbd89942bf0cb450301471851b386f
+classpath sha256:
+474922ee77ca9ffc661865da3d86ee3454fb3bf3c328feae277fb6f4e492ff75  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/stock-nondex-20261209-10seeds/P18/src/log4j-over-slf4j/target/test-classes/org/dummy/Bug131.class
+d271a7867e898d7f8b42898a39fb81940bacd755f321e318c88bc65935dd5f65  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/stock-nondex-20261209-10seeds/P18/src/log4j-over-slf4j/target/test-classes/org/dummy/Bug139.class
+dc1d73ee10c8f662323a6938773b341a1a55848989d921c42cf478c12b08ceec  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/stock-nondex-20261209-10seeds/P18/src/slf4j-jdk14/target/classes/org/slf4j/impl/JDK14LoggerAdapter.class
+b58e459509e190bed737f3592bc1950485322846cf10e78ded1d065153012d70  /work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.1/junit-3.8.1.jar

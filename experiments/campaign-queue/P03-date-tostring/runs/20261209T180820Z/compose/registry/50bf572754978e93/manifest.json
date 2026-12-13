@@ -1,0 +1,28 @@
+{
+  "composer": "nondex-registry-composer-1",
+  "input_digest": "50bf572754978e930af2571f46ddc21c90199eca57b5e31b4fc4b3aae056e8d3",
+  "registry": "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+  "registry_sha256": "a7079e70fb5927687f4774256ebc752ffdf00f43452fe629ecc94b3e8b498a27",
+  "stock_entries": 31,
+  "untouched_stock_entries": 31,
+  "entries": [
+    {
+      "id": "date-tostring-offset-format-v1",
+      "target": "java/util/Date.toString()Ljava/lang/String;",
+      "policy": "add_uncovered",
+      "generated_entry": "edu/illinois/nondex/extensions/generated/Ef8dda6afe91e2ccc",
+      "payload_sha256": "cb02cdefc74d9cb6e383db3f109d9a19823ca0e475bd8c781a7f5a606ac4672b",
+      "original_class_sha256": "fc1a2832b0b80be17c5d7503d6bc1eb0c8dc6ab72c6eeeb8cf6bcb4b0069fa30",
+      "transformed_class_sha256": "5103bbd75e50dabbdaa9d6dd588e0d138f936228ea509148783cf69ecba3531a",
+      "inspection": {
+        "returns": 1,
+        "stock_hooks_before": 0,
+        "nondex_calls_before": 0,
+        "extension_hooks": 1,
+        "remaining_stock_hooks": 0,
+        "unrelated_methods_verified": 48
+      }
+    }
+  ],
+  "jar_sha256": "dbc2334c3aafcd3ae55b2bb5b8686612d46ef0ddf8908828974a164a5cb10713"
+}

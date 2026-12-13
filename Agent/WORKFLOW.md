@@ -33,6 +33,75 @@ The compiler-grouped API queue routes directly to per-API contract extraction, v
 
 The current standalone first call additionally requires per-passage guarantee accounting and source-pinned expected evidence for the Class control. Exact duplicate behaviors are rejected; semantic overlap remains a review task. Every implementation assessment receives all extracted source facts with their kinds; applicable guarantees constrain every alternative, while permissions and no-guarantee statements are not obligations. See the context-preparation guide for the v12 schema and explicit historical replay policy.
 
+## Campaign screening and manual escalation
+
+The campaign follows the [repository review rules](../AGENTS.md#api-review-campaign).
+The local model first receives the versioned contract and bounded caller context
+for each project/API selector. A caller assumption must cite a concrete code
+location and state the behavior the caller relies on before the pipeline expands
+the API implementation. The model may then trace the relevant path and assess
+legal alternatives. The pipeline asks for manual review only with a concrete
+evidence gap, conflicting interpretation, or control result that it cannot resolve.
+
+The historical `search/screen_api_contracts.py` screen sees documentation
+alone. Run the caller-aware campaign stage with:
+
+```sh
+python3.11 search/screen_caller_assumptions.py \
+  --start-project P02 --through-project P02 --follow-with-assessment \
+  --execute-experiments \
+  --output Agent/results/exhaustive-api-inventory-20261201/caller-screen-20261209-v3
+```
+
+Use `--java-home /tmp/manual-review-jdk11` when the shared JDK cannot launch
+child processes. The runner skips existing source/contract dispositions and
+joins every inventoried site in the pending selectors with pinned caller
+excerpts and available documentation. It saves model inputs and responses in
+content-addressed directories. Implementation assessments run only for
+candidates whose model quote matches a supplied source line. `--assess` can
+process already saved candidates without repeating screening.
+
+First-pass prompts deduplicate overlapping source lines within each caller
+file and send brief contract excerpts. Full caller context and source
+provenance stay in the saved input for validation and gated assessment.
+A restart with the same output directory retains successful selector records
+and retries errors without resending successful model requests. Inventory
+selectors without a declaring owner stay deferred as `unresolved_selector`
+until the grouped call sites are resolved. Confirmed anonymous-class groups
+recorded in `inventory-resolutions/<project>.jsonl` are out of scope for
+exact API screening when the pinned revision and site-group hash both match.
+A focused
+`manual_question` is the handoff for manual review. With
+`--execute-experiments`, a proposal must cite a supplied contract clause and
+match a registered project, revision, selector, behavior and test source.
+The route defines the variation and test command. Model prose is evidence
+only. Run `--assess --execute-experiments` to execute eligible saved candidates
+without scanning additional selectors.
+
+Run `python3.11 search/monitor_caller_campaign.py --output <campaign-dir>`
+to refresh the live section in `PROGRESS_ALL_PROJECTS.md` from saved receipts.
+The monitor checks every 30 seconds by default and writes when counts or
+health change. Use `--once` for a single refresh. It preserves the rest of the
+progress document and keeps model decisions, execution records, and verified
+failures distinct. Add `--wake-on-blocker` on a node with an authenticated
+Codex CLI to start a separate local diagnostic for new blockers. The monitor
+batches and deduplicates incidents, runs one diagnostic at a time, and keeps
+the evidence and outcome under `blocker-wakes/` in the campaign directory.
+Existing recorded issues remain in the campaign handoff. A runner or model
+health incident must persist for three consecutive checks before a wake.
+
+The registered routes exercise YamlBeans HashMap traversal with stock NonDex,
+and Hashtable key enumeration with the audited registry payload on two pinned
+subjects. `--generate-new-payloads` selects bounded local-model generation
+for those Hashtable routes. The existing fixture pipeline must pass its
+contract, implementation, generation and composition controls before it can
+run the subject. Generated entries remain disabled in the generated registry.
+Missing routes and failed controls retain a focused review question and raw
+receipts. Successful comparisons record activation and test outcomes
+separately from screening and manual checklist dispositions. For registry
+runs, point `PROJECT_MAVEN_REPO` at a cache containing the pinned subject and
+NonDex dependencies.
+
 ## Evaluation and iteration
 
 The [contract-reasoning guide](CONTRACT-REASONING.md) directs the model to identify preserved return guarantees, permitted changes and their conditions. The stock NonDex HashSet control and separate reviewer agents are development tools for improving and evaluating that analysis; separate agent calls are not required for every future analysis. Source-unit coverage and other planned controls are not all implemented in the current coordinator.

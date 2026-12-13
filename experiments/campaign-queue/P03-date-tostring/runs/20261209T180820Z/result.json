@@ -1,0 +1,452 @@
+{
+  "status": "completed_requires_attribution_review",
+  "queue_entry": "P03-bfffd31459",
+  "revision": "0700250167244fa2883162d44dedb64aa75b4c6f",
+  "test": "org.joda.time.TestLocalDateTime_Basics#testToDate_springDST",
+  "entry": "date-tostring-offset-format-v1",
+  "seeds": [
+    933178,
+    974622,
+    1016066
+  ],
+  "java_home": "/tmp/manual-review-jdk11",
+  "junit_sha256": "ecdcc08183708ea3f7b0ddc96f19678a0db8af1fb397791d484aed63200558b0",
+  "registry_sha256": "a7079e70fb5927687f4774256ebc752ffdf00f43452fe629ecc94b3e8b498a27",
+  "stages": {
+    "compose": {
+      "command": [
+        "/usr/bin/python3.11",
+        "/work/11161/hprasad/ls6/software-testing-final-project/Agent/nondex_registry.py",
+        "compose",
+        "--registry",
+        "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "--candidate",
+        "date-tostring-offset-format-v1",
+        "--java-home",
+        "/tmp/manual-review-jdk11",
+        "--output",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose"
+      ],
+      "exit_code": 0,
+      "log": "compose.log",
+      "sha256": "1100e975ccc07d4f67d00335bb8ddf52424f381432bc10dff6dc3ca9f59db8f3"
+    },
+    "controls-compile": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/javac",
+        "-d",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/controls-classes",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/controls/DateFormatControls.java"
+      ],
+      "exit_code": 0,
+      "log": "controls-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/date-tostring-offset-format-v1.jar",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/controls-classes",
+        "DateFormatControls"
+      ],
+      "exit_code": 0,
+      "log": "controls.log",
+      "sha256": "5657fd723c2fce9b9311b53c2fd461173266ce580940b4a387b063b683ef0f06"
+    },
+    "test-compile": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/javac",
+        "--release",
+        "8",
+        "-nowarn",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "-d",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-src/src/test/java/org/joda/time/TestLocalDateTime_Basics.java"
+      ],
+      "exit_code": 0,
+      "log": "test-compile.log",
+      "sha256": "6d3cc386e472e2cab2137e300643c1755ded8d698e4fe10f867d2186fe71065c"
+    },
+    "baseline": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "baseline.log",
+      "sha256": "90dfd39c094d99893db4db251ab690bdbb276007c9a54fddf880ee0c55777748",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false
+    },
+    "disabled": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/stock/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=disabled",
+        "-DnondexLogging=OFF",
+        "-DnondexFilter=(?!)",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "disabled.log",
+      "sha256": "d303ec05c0c5d36333129af9ab80273467f80205a981448cc417ea4076f62706",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 0,
+      "extensions": null
+    },
+    "stock-933178": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/stock/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=stock-933178",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "stock-933178.log",
+      "sha256": "8aa92c96b1e15822a0f8d10b0ff660c0e6e12d652bb5395eb5fa623e423e15ce",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 67,
+      "extensions": null
+    },
+    "stock-974622": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/stock/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=974622",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=stock-974622",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "stock-974622.log",
+      "sha256": "7bceba5527497ade875a6e25ee87815199974143d1ce6084a7be99bbab53a5a5",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 67,
+      "extensions": null
+    },
+    "stock-1016066": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/stock/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=1016066",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=stock-1016066",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "stock-1016066.log",
+      "sha256": "1401cda5695c9d3baf29620c77bd96e2767f951e9955e524b359f4029f499d33",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 67,
+      "extensions": null
+    },
+    "isolated-933178": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=isolated-933178",
+        "-DnondexLogging=OFF",
+        "-DnondexFilter=.*java\\.util\\.Date\\.toString.*",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 1,
+      "log": "isolated-933178.log",
+      "sha256": "463833ebd23a5c0b85ca42780a9f4e9a0513987b36d96ac49fbadf0f22c4d409",
+      "tests": 62,
+      "failures": 3,
+      "errors": 0,
+      "failed": [
+        "testToDate_springDST",
+        "testToDate_springDST_2Hour40Savings",
+        "testToDate_autumnDST"
+      ],
+      "target_failure": true,
+      "shuffles": 3,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=3 fallback=0"
+    },
+    "isolated-974622": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=974622",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=isolated-974622",
+        "-DnondexLogging=OFF",
+        "-DnondexFilter=.*java\\.util\\.Date\\.toString.*",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "isolated-974622.log",
+      "sha256": "5b5896bda868b58c9c5b51fab26a59e72ccd9ece523b90aa21bdb8220d7d9e5e",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 3,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=0 fallback=0"
+    },
+    "isolated-1016066": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=1016066",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=isolated-1016066",
+        "-DnondexLogging=OFF",
+        "-DnondexFilter=.*java\\.util\\.Date\\.toString.*",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 1,
+      "log": "isolated-1016066.log",
+      "sha256": "f32d58c436995e3b6d7eee1b30761c1ea5ad28c54da63afdb59063853ba5fbca",
+      "tests": 62,
+      "failures": 1,
+      "errors": 0,
+      "failed": [
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "target_failure": false,
+      "shuffles": 3,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=1 fallback=0"
+    },
+    "combined-933178": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=933178",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=combined-933178",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 1,
+      "log": "combined-933178.log",
+      "sha256": "83cae4dc3f3dde8738913d3343c81524ac3f701243a0fd26bd4a27b72d5c4173",
+      "tests": 62,
+      "failures": 3,
+      "errors": 0,
+      "failed": [
+        "testToDate_springDST_2Hour40Savings",
+        "testToDate_springDST",
+        "testToDate_autumnDST"
+      ],
+      "target_failure": true,
+      "shuffles": 70,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=3 fallback=0"
+    },
+    "combined-974622": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=974622",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=combined-974622",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "combined-974622.log",
+      "sha256": "36c2961a9ab6cfd88143c780bb210d50edad6a5e5f9f4285e135011b5cd2ae53",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false,
+      "shuffles": 70,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=0 fallback=0"
+    },
+    "combined-1016066": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/compose/registry/50bf572754978e93/nondex-instr.jar:/work/11161/hprasad/ls6/software-testing-final-project/NonDex/nondex-common/target/nondex-common-2.2.5-registry-SNAPSHOT.jar",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+        "-DnondexMode=FULL",
+        "-DnondexSeed=1016066",
+        "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/nondex",
+        "-DnondexExecid=combined-1016066",
+        "-DnondexLogging=OFF",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 1,
+      "log": "combined-1016066.log",
+      "sha256": "9c238db1e36cee2c8928b1524d3eb9e46f3adbe4d1d2282d03811eaf7c8c6efc",
+      "tests": 62,
+      "failures": 1,
+      "errors": 0,
+      "failed": [
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "target_failure": false,
+      "shuffles": 70,
+      "extensions": "date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=1 fallback=0"
+    },
+    "recheck": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/classes:/work/11161/hprasad/ls6/software-testing-final-project/search/sources/campaign/P03/target/test-classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/exhaustive-api-inventory-20261201/online-maven-cache/junit/junit/3.8.2/junit-3.8.2.jar",
+        "junit.textui.TestRunner",
+        "org.joda.time.TestLocalDateTime_Basics"
+      ],
+      "exit_code": 0,
+      "log": "recheck.log",
+      "sha256": "8dae0c17f80f5b21a0e477b4a60759ea2745c8da2d5a1ab9c2ebf2cfc448bb9b",
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "failed": [],
+      "target_failure": false
+    }
+  },
+  "stock_sha256": "86873d335d2483d6726ebd7bc090bbe1d096c35030e5f1b4bfe6069153ce7aa3",
+  "composed_sha256": "dbc2334c3aafcd3ae55b2bb5b8686612d46ef0ddf8908828974a164a5cb10713",
+  "runtime_sha256": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d",
+  "test_class_sha256": "a52868df7194039f7b40022e8f1a6d9e7414f2327705f40d8d55562f557540cb",
+  "summary": {
+    "stock": {
+      "target_failures": 0,
+      "other_failures": [],
+      "runs": 3
+    },
+    "isolated": {
+      "target_failures": 1,
+      "other_failures": [
+        "testToDate_autumnDST",
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "runs": 3
+    },
+    "combined": {
+      "target_failures": 1,
+      "other_failures": [
+        "testToDate_autumnDST",
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "runs": 3
+    }
+  }
+}

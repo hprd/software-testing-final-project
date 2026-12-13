@@ -197,6 +197,10 @@ def generation_input(facts, bundle, java_version, classification, alternative_in
     if 'implementation_assessment' in classification:
         payload['implementation_assessment'] = classification['implementation_assessment']
         payload['generation_review'] = classification['generation_review']
+    if 'required_guard' in classification:
+        payload['required_guard'] = classification['required_guard']
+    if 'campaign_context' in classification:
+        payload['campaign_context'] = classification['campaign_context']
     return payload
 
 
@@ -421,6 +425,9 @@ def run(a):
                 repair = dict(previous_java_source=None, previous_guard=None, diagnostics=diagnostics)
                 continue
             guard, source, problems = check_response(parsed, facts, package, simple)
+            for predicate, required in parsed_call1.get('required_guard', {}).items():
+                if guard.get(predicate) != required:
+                    problems.append(f'guard must include {predicate}={required!r}')
             row.update(guard=guard, problems=problems, unresolved=parsed.get('unresolved'),
                        alternative=parsed.get('alternative'), guard_reasons=parsed.get('guard_reasons'))
             diagnostics = None

@@ -1,0 +1,23 @@
+.................F.......F.................
+...F..................
+Time: 0.094
+There were 3 failures:
+1) testToDate_springDST_2Hour40Savings(org.joda.time.TestLocalDateTime_Basics)junit.framework.ComparisonFailure: expected:<...r 02 02:40:00 GMT+03[:]40 2007> but was:<...r 02 02:40:00 GMT+03[]40 2007>
+	at org.joda.time.TestLocalDateTime_Basics.testToDate_springDST_2Hour40Savings(TestLocalDateTime_Basics.java:889)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+2) testToDate_springDST(org.joda.time.TestLocalDateTime_Basics)junit.framework.ComparisonFailure: expected:<...r 02 01:00:00 GMT+02[:]00 2007> but was:<...r 02 01:00:00 GMT+02[]00 2007>
+	at org.joda.time.TestLocalDateTime_Basics.testToDate_springDST(TestLocalDateTime_Basics.java:873)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+3) testToDate_autumnDST(org.joda.time.TestLocalDateTime_Basics)junit.framework.ComparisonFailure: expected:<...t 02 00:20:30 GMT+02[:]00 2007> but was:<...t 02 00:20:30 GMT+02[]00 2007>
+	at org.joda.time.TestLocalDateTime_Basics.testToDate_autumnDST(TestLocalDateTime_Basics.java:905)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+
+FAILURES!!!
+Tests run: 62,  Failures: 3,  Errors: 0
+

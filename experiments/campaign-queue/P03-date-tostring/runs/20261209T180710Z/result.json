@@ -1,0 +1,63 @@
+{
+  "status": "execution_blocked",
+  "queue_entry": "P03-bfffd31459",
+  "revision": "0700250167244fa2883162d44dedb64aa75b4c6f",
+  "test": "org.joda.time.TestLocalDateTime_Basics#testToDate_springDST",
+  "entry": "date-tostring-offset-format-v1",
+  "seeds": [
+    933178,
+    974622,
+    1016066
+  ],
+  "java_home": "/tmp/manual-review-jdk11",
+  "junit_sha256": "ecdcc08183708ea3f7b0ddc96f19678a0db8af1fb397791d484aed63200558b0",
+  "registry_sha256": "a7079e70fb5927687f4774256ebc752ffdf00f43452fe629ecc94b3e8b498a27",
+  "stages": {
+    "compose": {
+      "command": [
+        "/usr/bin/python3.11",
+        "/work/11161/hprasad/ls6/software-testing-final-project/Agent/nondex_registry.py",
+        "compose",
+        "--registry",
+        "/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/REGISTRY.json",
+        "--candidate",
+        "date-tostring-offset-format-v1",
+        "--java-home",
+        "/tmp/manual-review-jdk11",
+        "--output",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180710Z/compose"
+      ],
+      "exit_code": 0,
+      "log": "compose.log",
+      "sha256": "f2201d73061334ee7a3aa0694e9188614eaef2e9e37334e70619c3018270d688"
+    },
+    "controls-compile": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/javac",
+        "-d",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180710Z/controls-classes",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/controls/DateFormatControls.java"
+      ],
+      "exit_code": 0,
+      "log": "controls-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls": {
+      "command": [
+        "/tmp/manual-review-jdk11/bin/java",
+        "--patch-module",
+        "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/contracts/extensions/payloads/date-tostring-offset-format-v1.jar",
+        "-cp",
+        "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180710Z/controls-classes",
+        "DateFormatControls"
+      ],
+      "exit_code": 1,
+      "log": "controls.log",
+      "sha256": "e4a2ded967cbc84d81d57a2140f895ffb4755a6fdaaef7e19f7506e9f10c1f3c"
+    }
+  },
+  "stock_sha256": "e53c63b6c1989655b12f1d7ac1bc65fde4c3d4a45c732b9a3409b5532853896d",
+  "composed_sha256": "dbc2334c3aafcd3ae55b2bb5b8686612d46ef0ddf8908828974a164a5cb10713",
+  "runtime_sha256": "dc4a80e953fdfaa63a3ddb860c8b1171c1e48aa1f605f7a03541a3b60068f86d",
+  "reason": "RuntimeError: Payload controls failed"
+}

@@ -1,0 +1,10 @@
+.F
+Time: 0.185
+There was 1 failure:
+1) test(org.dummy.Bug139)junit.framework.ComparisonFailure: expected:<test> but was:<log>
+	at org.dummy.Bug139.test(Bug139.java:54)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1,  Errors: 0
+

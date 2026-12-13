@@ -1,0 +1,26 @@
+.Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+INFO: msg2
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+WARNING: msg3
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+SEVERE: msg4
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+SEVERE: msg5
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+INFO: msg7
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+WARNING: msg8
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+SEVERE: msg9
+Dec 09, 2026 5:37:43 PM org.slf4j.impl.JDK14LoggerAdapter log
+SEVERE: msg10
+F
+Time: 0.276
+There was 1 failure:
+1) testBug131(org.dummy.Bug131)junit.framework.ComparisonFailure: expected:<testBug131> but was:<fillCallerData>
+	at org.dummy.Bug131.testBug131(Bug131.java:65)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1,  Errors: 0
+

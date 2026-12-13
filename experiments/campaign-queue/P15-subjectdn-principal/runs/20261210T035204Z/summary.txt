@@ -1,0 +1,3 @@
+plain exit=0 OK (16 tests)
+patched exit=1 Tests run: 16,  Failures: 16
+plain-recheck exit=0 OK (16 tests)

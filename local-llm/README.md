@@ -46,6 +46,15 @@ GGML_CUDA=ON BUILD_DIR=build-cuda ./build.sh
 BUILD_DIR=build-cuda GPU_LAYERS=99 PORT=18080 ./serve.sh
 ```
 
+On Lonestar6, use `./start-gpu-server.sh` from this directory (or
+`local-llm/start-gpu-server.sh` from the repository root). It selects the first
+GPU allocated to the Slurm job, checks the CUDA server binary and model weights,
+uses the known CUDA 12.8/GCC 9.4 loader paths when available, and starts the
+server in the foreground. Stop it with Ctrl-C. To choose another port or GPU,
+set `PORT` or `CUDA_VISIBLE_DEVICES` before invoking it. Confirm readiness with
+`curl -fsS http://127.0.0.1:18080/health`; the server log should say
+`offloaded 49/49 layers to GPU` for this model.
+
 Defaults stay CPU-only (`GGML_CUDA=OFF`, `GPU_LAYERS=0`, `BUILD_DIR=build`). Outputs can differ
 slightly between CPU and GPU even at temperature 0, so record the hardware with each run.
 

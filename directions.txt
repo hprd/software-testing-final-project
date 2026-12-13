@@ -1,0 +1,24 @@
+I want you to accomplish the following steps.
+
+The following is assuming that you have already scanned all 24 projects for all API calls.
+If there is an API call that you encounter that you do not have literature for, please traverse the internet and locate + download the latest documentation for that API.
+
+The goal is to look through each of the API calls that are made across all 24 projects and identify flakiness. In order to ensure that this is done in a systematic, first generate a checklist of the projects. Then, for each project, make a checklist for each API call.
+
+I also want the pipeline running on the local model which should be running on the A100. Ensure that you have the model loaded on the GPU and it is accessible + promptable.
+
+After all of this done, I want you to take the following steps per API per project (total number of times you will do this loop is # of APIs present in a project * # of projects).
+
+1. Locate the documentation for that particular API. Parse through it and understand what is going on.
+
+2. Look at the implemenetations of this particualr API, particularly targeting any tests that are present in the project. Identify areas where the implementation of the API or utilization of the API's outputs relies on the API returning data in a particular manner. In other words, if the API does not return in a particular manner, the program (whether that be the project itself or a test) will fail.
+
+3. Look through the documentation and identify statements that are guarantees. Compare these statements with the implementation and observe if legal perturbed behavior is possible.
+
+4. Create perturbed behavior that violates the assumed guarantees the project's API implementation requires but does not actualy exist. Ensure that the perturbation is legal.
+
+5. Utilize Nondex and hand the perturbation off to Nondex along with whatever other information it needs. If the perturbation applied to the project fails, then the program/test is flaky.
+
+Steps 2-5 should be handled by the pipeline. THe main thing is ensuring that the documentation is accurately identified. Please log the APIs you tackle by marking it in the checklist for each project. Ensure accuracy. 
+
+Please let me know if this makes sense or if you have any questions before you start.

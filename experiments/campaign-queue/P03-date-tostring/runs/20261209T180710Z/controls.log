@@ -1,0 +1,20 @@
+PASS custom +02:00
+PASS custom -05:30
+PASS named zone unchanged
+PASS plain GMT unchanged
+PASS five-digit year
+PASS other text unchanged
+PASS empty unchanged
+PASS null unchanged
+PASS instant preserved by Date.parse GMT+02:00 0
+PASS length shrinks by one GMT+02:00 0
+PASS idempotent GMT+02:00 0
+PASS instant preserved by Date.parse GMT+02:00 1175468400000
+PASS length shrinks by one GMT+02:00 1175468400000
+PASS idempotent GMT+02:00 1175468400000
+PASS instant preserved by Date.parse GMT+02:00 253402300799000
+PASS length shrinks by one GMT+02:00 253402300799000
+PASS idempotent GMT+02:00 253402300799000
+Exception in thread "main" java.lang.IllegalArgumentException
+	at java.base/java.util.Date.parse(Date.java:616)
+	at DateFormatControls.main(DateFormatControls.java:37)

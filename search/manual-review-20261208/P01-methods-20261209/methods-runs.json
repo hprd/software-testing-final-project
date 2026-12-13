@@ -1,0 +1,115 @@
+[
+  {
+    "stage": "methods-baseline",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "methods-disabled-933178",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "--patch-module",
+      "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/instrumented.jar:/work/11161/hprasad/ls6/testing-tools/nondex-stock-f1f407c/nondex-instrumentation-2.2.5-SNAPSHOT.jar",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+      "-DnondexMode=FULL",
+      "-DnondexSeed=933178",
+      "-DnondexFilter=(?!)",
+      "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/nondex",
+      "-DnondexExecid=methods-disabled-933178",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "methods-fields-933178",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "-DnondexLogging=FINE",
+      "--patch-module",
+      "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/instrumented.jar:/work/11161/hprasad/ls6/testing-tools/nondex-stock-f1f407c/nondex-instrumentation-2.2.5-SNAPSHOT.jar",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+      "-DnondexMode=FULL",
+      "-DnondexSeed=933178",
+      "-DnondexFilter=(?:java\\.base/)?java\\.lang\\.Class\\.getDeclaredMethods\\(.*",
+      "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/nondex",
+      "-DnondexExecid=methods-fields-933178",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "methods-fields-974622",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "-DnondexLogging=FINE",
+      "--patch-module",
+      "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/instrumented.jar:/work/11161/hprasad/ls6/testing-tools/nondex-stock-f1f407c/nondex-instrumentation-2.2.5-SNAPSHOT.jar",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+      "-DnondexMode=FULL",
+      "-DnondexSeed=974622",
+      "-DnondexFilter=(?:java\\.base/)?java\\.lang\\.Class\\.getDeclaredMethods\\(.*",
+      "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/nondex",
+      "-DnondexExecid=methods-fields-974622",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "methods-fields-1016066",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "-DnondexLogging=FINE",
+      "--patch-module",
+      "java.base=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/instrumented.jar:/work/11161/hprasad/ls6/testing-tools/nondex-stock-f1f407c/nondex-instrumentation-2.2.5-SNAPSHOT.jar",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.shuffling=ALL-UNNAMED",
+      "--add-exports",
+      "java.base/edu.illinois.nondex.common=ALL-UNNAMED",
+      "-DnondexMode=FULL",
+      "-DnondexSeed=1016066",
+      "-DnondexFilter=(?:java\\.base/)?java\\.lang\\.Class\\.getDeclaredMethods\\(.*",
+      "-DnondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/nondex",
+      "-DnondexExecid=methods-fields-1016066",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "methods-recheck",
+    "command": [
+      "/tmp/manual-review-jdk11/bin/java",
+      "-cp",
+      "/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/junit.jar:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261208/deps/asm.jar",
+      "org.junit.runner.JUnitCore",
+      "com.esotericsoftware.reflectasm.MethodAccessTest"
+    ],
+    "exit": 0
+  }
+]

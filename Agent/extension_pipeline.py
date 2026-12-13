@@ -22,6 +22,11 @@ TARGETS = {
     'java.nio.file.Files.list(java.nio.file.Path)': (
         'FilesListFixture', 'java/nio/file/Files.list(Ljava/nio/file/Path;)Ljava/util/stream/Stream;'),
 }
+MODEL_GENERATION_TARGETS = {'java.util.Hashtable.keys()'}
+SUBJECT_TARGETS = {
+    'vraptor-hashtable-keys': 'java.util.Hashtable.keys()',
+    'collections-hashtable-keys': 'java.util.Hashtable.keys()',
+}
 
 
 def read(path):
@@ -176,10 +181,32 @@ def execute(a, out):
         if reviewed_args:
             raise ValueError('Unattended run requires the original model classification')
         generation = out / 'generation'
+        classification_input = classification
+        generation_args = ('--primitive', a.primitive)
+        if a.model_generation:
+            parsed = dict(previous['parsed'], implementation_assessment=candidate['feasibility'],
+                          generation_review={'reviewer': 'automated fixture and feasibility gates',
+                                             'scope': 'Reorder the same Hashtable keys for exact Hashtable '
+                                                      'receivers with no concurrent mutation.',
+                                             'classification_origin': 'local_model'},
+                          required_guard={'context_exact_class': 'java.util.Hashtable'})
+            if a.campaign_handoff:
+                handoff = read(a.campaign_handoff)
+                if (handoff['selector'] != a.target
+                        or handoff['assessment']['experiment']['behavior'] != 'hashtable_key_enumeration_order'):
+                    raise ValueError('Campaign handoff does not match the generation target and behavior')
+                parsed['campaign_context'] = {
+                    'caller_anchor': handoff['caller_anchor'],
+                    'assessed_experiment': handoff['assessment']['experiment'],
+                    'handoff': receipt(a.campaign_handoff),
+                }
+            classification_input = out / 'generation-input.json'
+            analyze_api.write(classification_input, parsed)
+            generation_args = ()
         if run_stage(out, 'generation', 'generate_registry_entry.py', 'run',
                      '--target', TARGETS[a.target][1], '--entry-id', settings['entry_id'],
-                     '--documentation', document, '--classification', classification,
-                     '--primitive', a.primitive,
+                     '--documentation', document, '--classification', classification_input,
+                     *generation_args,
                      '--alternative', settings['alternative'], '--java-home', settings['java_home'],
                      '--output', generation, *model_args):
             return 'generation_error', 'See generation.log'
@@ -211,6 +238,10 @@ def main():
     parser.add_argument('--batched', action='store_true', help='Use sequential batches against a one-slot server')
     parser.add_argument('--unattended', action='store_true', help='Generate and exercise a passing candidate without a review pause')
     parser.add_argument('--primitive', choices=['string-array-permutation'], help='Reviewed behavior primitive for unattended generation')
+    parser.add_argument('--model-generation', action='store_true',
+                        help='Use bounded local generation for an existing controlled Hashtable target')
+    parser.add_argument('--campaign-handoff', type=Path,
+                        help='Provide the validated caller and experiment evidence to model generation')
     parser.add_argument('--subject-case', help='Unchanged subject case to exercise after registry controls pass')
     parser.add_argument('--subject-runs', type=int, default=3)
     parser.add_argument('--target-prose', action='store_true', help='Use experimental batched target-prose extraction')
@@ -234,8 +265,13 @@ def main():
         parser.error('--assessment-max-output-tokens must be positive')
     if a.subject_case and not a.unattended:
         parser.error('--subject-case requires --unattended')
-    if a.unattended and not a.primitive:
-        parser.error('--unattended requires a reviewed behavior primitive')
+    if a.model_generation and (not a.unattended or a.primitive or a.target not in MODEL_GENERATION_TARGETS
+                               or SUBJECT_TARGETS.get(a.subject_case) != a.target):
+        parser.error('--model-generation requires an unattended Hashtable run with a matching pinned subject case')
+    if a.campaign_handoff and not a.model_generation:
+        parser.error('--campaign-handoff requires --model-generation')
+    if a.unattended and not (a.primitive or a.model_generation):
+        parser.error('--unattended requires a reviewed primitive or supported model generation')
     out = a.output.resolve()
     if a.approval or a.reviewed_classification:
         if not (out / 'settings.json').is_file():

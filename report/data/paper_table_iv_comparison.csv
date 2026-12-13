@@ -1,0 +1,36 @@
+project,paper_test,paper_failures_of_100,paper_cause,our_outcome
+P01,FieldAccessTest#testIndexSetAndGet,48,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P02,GenericTest#testWrite,73,HashMap#entrySet,detected by stock NonDex (10 seeds)
+P03,TestDateTimeZone#testGetShortName,35,DateFormatSymbols#getZoneStrings,fails in plain run at this revision/JDK (excluded)
+P04,TextUtilsTest#testJSONMap,51,HashMap#entrySet,not run (build_failed)
+P05,JPAExaminerTest#testFindAndSetAttributesManyT...,8,Class#getDeclaredMethods,fails in plain run at this revision/JDK (excluded)
+P05,JavaSourceTest#testGetDependenciesOfType,12,Class#getDeclaredMethods,ran and passed in all runs
+P06,OptionGroupTest#testToString,42,HashMap#values,detected by stock NonDex (10 seeds)
+P06,BugCLI162Test#testPrintHelpLongLines,51,HashMap#values,detected by stock NonDex (10 seeds)
+P07,MultilineRecursiveToStringStyleTest#boolArray,100,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P07,"(14 similar tests, aggregated in the paper)",,Class#getDeclaredFields,aggregated in paper; see project count
+P07,FieldUtilsTest#testGetAllFields,100,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P07,FieldUtilsTest#testGetAllFieldsList,100,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P07,FieldUtilsTest#testGetFieldsWithAnnotation,56,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P08,GsonRecordMarshallerTest#marshal,86,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P08,JacksonRecordMarshallerTest#marshal,87,Class#getDeclaredFields,detected by stock NonDex (10 seeds)
+P08,XstreamRecordMarshallerTest#marshal,96,Class#getDeclaredFields,ran and passed in all runs
+P09,PrinterTest#testPrettyPrinting,69,HashMap#entrySet,detected by stock NonDex (10 seeds)
+P10,XStreamSerializerTest#shouldSerializeCollection,41,Class#getDeclaredFields,not run (build_failed)
+P10,"(13 similar tests, aggregated in the paper)",,Class#getDeclaredFields,aggregated in paper; see project count
+P11,MapUtilsTest#shouldPrettyPrintMap,97,HashMap#entrySet,detected by stock NonDex (10 seeds)
+P12,GSLayerEncoder21Test#testMetadata,84,HashMap#entrySet,fails in plain run at this revision/JDK (excluded)
+P13,TagTypeTest#collectSectionAndVars,100,HashMap#keySet,fails in plain run at this revision/JDK (excluded)
+P14,Maps_format_Test#should_format_Map_containing_itself,76,HashMap#entrySet,detected by stock NonDex (10 seeds)
+P15,DefaultCertStoreInspectorTest#example,92,HashMap#keySet,ran and passed in all runs
+P15,HarmonyCertStoreInspectorTest#example,95,HashMap#keySet,ran and passed in all runs
+P16,MethodSorterTest#testJvmMethodSorter,100,Class#getDeclaredMethods,no matching test report found
+P17,TestSuite#testJSONStringerObject,79,Class#getFields,ran and passed in all runs
+P18,EventLoggerTest#testEventLogger,100,Class#getDeclaredMethods,detected by stock NonDex (10 seeds)
+P19,BulkJSONDataESSinkTest#testGetBulkData,49,HashMap#entrySet,fails in plain run at this revision/JDK (excluded)
+P19,JSONUtilsTest#testGetElasticSearchAddDocument,35,HashMap#entrySet,ran and passed in all runs
+P19,XMLUtilsTest#testGetSolrAddDocument,36,HashMap#entrySet,ran and passed in all runs
+P20,CollectionTests#testBasicSets,100,HashMap#keySet,detected by stock NonDex (10 seeds)
+P20,CollectionTests#testCustomSet,85,HashMap#keySet,detected by stock NonDex (10 seeds)
+P21,JaxRSRestAnnotationProcessorTest#stabilitySettings,71,HashMap#keySet,detected by stock NonDex (10 seeds)
+P21,SpringMVCRestAnnotationProcessorTest#stabilitySettings,76,HashMap#keySet,detected by stock NonDex (10 seeds)

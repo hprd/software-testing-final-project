@@ -1,0 +1,723 @@
+\documentclass[sigconf,nonacm,pbalance]{acmart}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\captionsetup[table]{labelsep=period}
+\captionsetup[lstlisting]{
+  position=bottom, labelsep=period, font={small,bf},
+  justification=centering, singlelinecheck=false
+}
+
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\upshape,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true
+}
+
+\begin{document}
+\raggedbottom
+
+\title{EXTENDING NONDEX WITH LLM-ASSISTED JAVA API PERTURBATIONS}
+\author{Aryan Agarwal and Hirsch Prasad}
+
+\begin{abstract}
+Java tests can pass consistently on one Java Development Kit (JDK) yet fail on another
+because they assume an API guarantees a particular order or output format. NonDex exposes
+such assumptions by varying selected API behaviors within their specifications. Its coverage
+depends on which behaviors it models. We investigated whether a large language model (LLM)
+could identify additional behaviors by comparing test code with JDK documentation. We used
+local Qwen3-Coder-30B for screening and assisted code generation. We
+selected 24 Java projects and ran stock NonDex on the 22 that were built successfully.
+Across ten seeds, stock NonDex flagged 186 test identifiers. Targeted variations
+exposed ten failing methods across six projects that this stock run missed.
+Nine remain if the disputed Gson serialization case is excluded. Two experimental NonDex
+extensions exposed four of the ten, while JVM settings and standalone JDK patches
+exposed six. Reviewers approved one of 35 proposed experiments without changing
+the target API or the proposed variation. The model helped locate relevant calls, but
+determining which variations the specification permits required substantial review.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+When a regression test fails after a code change, the developer has to decide whether the
+change introduced a bug. A flaky test complicates that decision because it can pass and fail
+on the same version of the code~\cite{shi2016}. One particularly difficult case arises when
+a test relies on behavior that a Java API leaves unspecified. The test may pass on every run
+during development, only to fail when the project moves to a different JDK.
+
+Consider a test in AssertJ that checks how an error message displays a value. The following
+simplified example illustrates the assumption behind the test.
+
+\begin{lstlisting}
+var value = Optional.of("not empty");
+assertThat(value.toString())
+    .isEqualTo("Optional[not empty]");
+// Alternate output: Optional{not empty}
+\end{lstlisting}
+
+Java requires the string representation of a nonempty Optional to include its value but
+leaves the format unspecified~\cite{optional}. In our experiment, replacing square brackets
+with braces caused the unchanged test to fail. Repeated runs on a JDK that always uses
+square brackets would leave this dependency hidden.
+
+NonDex helps developers uncover such assumptions by varying API behavior within the bounds
+of the Java specification~\cite{gyori2016}. Its effectiveness depends on which behaviors it
+models. Running NonDex with more seeds can exercise different permutations of a collection,
+but no number of seeds will change the brackets in an error message if NonDex never varies
+that method’s output.
+
+Reading the documentation alone can reveal where an API permits variation, but it tells us
+little about whether a test would notice. Reading the test alone reveals what the developer
+expects, but it cannot establish whether the API guarantees that result. We investigate
+whether a large language model (LLM) can help connect these two sources of evidence and
+guide the search for new perturbations.
+
+Our contributions are highlighted as follows.
+
+\begin{itemize}
+\item \textbf{API analysis.} We developed a pipeline that compares Java call sites and
+  assertions with version-specific JDK documentation to identify assumptions worth testing.
+\item \textbf{NonDex extensions.} We added a registry that lets us run a new perturbation in
+  isolation or alongside existing ones to determine which behavior triggers a failure.
+\item \textbf{Empirical findings.} We exposed ten additional test failures across six
+  projects that stock NonDex missed in ten seeded runs. We also analyzed why reviewers
+  rejected 34 of 35 proposed experiments.
+\end{itemize}
+
+We ask two research questions.
+\begin{itemize}
+\item \textbf{RQ1.} How often does the model propose an experiment that
+survives review as written, and where does the pipeline fail?
+\item \textbf{RQ2.} Which API assumptions can targeted variations expose
+beyond the ten-seed stock baseline?
+\end{itemize}
+
+\section{Background}
+
+A method specification is nondeterministic when it permits more than one outcome for the
+same input and program state. An implementation may consistently choose one of these
+outcomes. The term ADINS is used for code that assumes a deterministic implementation of a
+non-deterministic specification~\cite{shi2016}. Such an assumption can arise in a test
+assertion or in the application code that computes the result being checked.
+
+\subsection*{An Example of an Implicit Dependence on Iteration Order}
+
+Listing~\ref{lst:insertion-order} illustrates how a test can depend on iteration order without explicitly calling an
+iterator. The first three lines create a hash set and insert two distinct names. The
+assertion on the last two lines compares the string representation of the set with a fixed
+sequence of names.
+
+\begin{lstlisting}[caption={A test that assumes insertion order.},
+                   captionpos=b, label={lst:insertion-order}]
+Set<String> names = new HashSet<>();
+names.add("Alice");
+names.add("Bob");
+assertEquals("[Alice, Bob]",
+             names.toString());
+\end{lstlisting}
+
+The distinction between formatting and ordering matters here. HashSet inherits its string
+representation from AbstractCollection, which specifies the delimiters and requires elements
+to appear in iterator order~\cite{abstractcollection}. HashSet makes no guarantee about that
+order~\cite{hashset}. The assertion therefore passes when the iterator visits Alice first
+and fails when it visits Bob first. Both traversals return exactly the same elements.
+
+\subsection*{NonDex}
+
+NonDex is a tool for detecting and debugging assumptions about underdetermined Java
+APIs~\cite{gyori2016}. It instruments selected Java library classes so that existing tests
+can exercise alternative behaviors without changes to the test source. Each model defines
+which choices NonDex can make at an invocation. A pseudorandom seed guides those choices
+during execution.
+
+For example, in FULL mode, successive traversals of an unchanged hash set can yield
+different orders within a single run~\cite{shi2016}. Listing~\ref{lst:insertion-order} requires only one traversal.
+If the test passes in a clean run and fails when NonDex visits Bob first, the failure
+exposes the dependence on iteration order. Additional seeds can explore other choices within
+existing models. Exploring behavior outside those models requires extending NonDex.
+
+\subsection*{API Perturbations}
+
+\textbf{Legality.} A perturbation must respect the contract that applies to the invocation.
+Suppose the first line of Listing~\ref{lst:insertion-order} instead constructs a LinkedHashSet. The declared type
+remains Set, but the concrete implementation guarantees insertion
+order~\cite{linkedhashset}. Returning Bob first would now violate that guarantee and
+invalidate the experiment.
+
+\noindent\textbf{Observability.} A permitted variation can expose a faulty assumption only if its
+effects reach a check that distinguishes the outcomes. If the test compared the set with an
+expected set using set equality, both traversals would satisfy the assertion. Identifying a
+useful perturbation therefore requires examining both the applicable contract and how the
+caller uses the result.
+
+\subsection*{Proof-of-concept search}
+
+We began with keyword searches over 5,047 Java test-source files in Commons
+Lang, Commons IO, AssertJ, and Jimfs. We inspected callers and assertions,
+checked the applicable Java contracts, and compared the execution paths with
+the pinned NonDex instrumentation. We prioritized nine APIs or families.
+Two had concrete ordering assumptions and no stock hook on the exercised
+path. Commons Lang compared a transformed \texttt{Hashtable.keys()}
+enumeration with a fixed sequence. Commons IO compared the first entry
+from two \texttt{Files.list(Path)} traversals. Standalone JDK patches
+provided the initial proof of concept. Later experiments used the same
+assumptions to test registry generation and composition~\cite{artifact}.
+
+\section{Approach}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.32cm and 0.43cm,
+  stage/.style={draw=black!55, rounded corners=2pt, text width=3.53cm,
+    minimum height=1.02cm, align=center, inner sep=4pt, font=\small},
+  model/.style={stage, draw=teal!75!black, fill=teal!7},
+  review/.style={stage, draw=orange!65!black, fill=orange!9},
+  flow/.style={-{Stealth[length=2mm]}, semithick}]
+\node[stage] (a) {\textbf{Inventory and collect}\\Pinned callers and Javadoc};
+\node[model, right=of a] (b) {\textbf{Screen callers}\\Assumption and source quote};
+\node[model, right=of b] (c) {\textbf{Assess variation}\\Contract and JDK return path};
+\node[review, right=of c] (d) {\textbf{Triage proposals}\\Approve, redirect, or reject};
+\node[stage, below=of a] (e) {\textbf{Collect fixture Javadoc}\\Exact overload and related contracts};
+\node[model, right=of e] (f) {\textbf{Calls 1 and 2}\\Propose an alternate, then assess its hook};
+\node[review, right=of f] (g) {\textbf{Approve scope}\\Review the hook and guard};
+\node[model, right=of g] (h) {\textbf{Call 3}\\Write Java payload and guard};
+\node[stage, text width=8.2cm, below=of h, xshift=-2.335cm] (i)
+  {\textbf{Validate the variation and run unchanged tests}\\
+  Compare plain, stock, isolated, and combined results};
+\draw[flow] (a) -- (b);
+\draw[flow] (b) -- (c);
+\draw[flow] (c) -- (d);
+\draw[flow] (e) -- (f);
+\draw[flow] (f) -- (g);
+\draw[flow] (g) -- (h);
+\draw[flow] (h.south) -- (h.south |- i.north);
+\draw[flow, dashed] (d.east) -- ++(0.23,0) |- (i.east);
+\end{tikzpicture}
+\caption{The top row shows cohort-wide screening and triage. The middle row
+shows assisted generation of a registry payload for a selected fixture. The
+bottom box shows controlled runs of unchanged tests. The dashed arrow shows
+that a cohort case can proceed directly to testing through an available
+registry extension, JVM setting, or standalone JDK patch.}
+\Description{The top row progresses through context collection, caller screening,
+assessment, and triage. The second row progresses through fixture documentation,
+proposal and hook assessment, review, and payload generation. Both rows
+lead to the bottom validation box. The dashed arrow connects cohort triage
+directly to that box.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection*{Model selection}
+
+We adopted the project's locally installed Qwen3-Coder-30B-A3B-Instruct
+as a reproducible coding baseline. The roughly 18~GB Q4\_K\_M model
+can run offline on one 40~GB A100. Python sends JSON requests to
+llama.cpp's OpenAI-compatible endpoint, which serves the pinned Qwen
+weights. Qwen handled batch screening and model-written payload
+generation. We also used OpenAI Codex to guide selected runs of the
+existing Qwen pipeline. Codex helped turn source findings and failed
+checks into concrete instructions for the next generation attempt.
+For example, in the \texttt{Files.list(Path)} trial, the guidance specified
+how to forward stream closure and prevent splitting. Qwen generated a
+payload that compiled, composed through NonDex, and passed the 19 registry
+controls~\cite{artifact}. Separate manual experiments used reference perturbations and ran without
+Qwen inference.
+
+\subsection*{Finding caller assumptions}
+
+\textbf{Inventory and context.} Python coordinates javac's compiler tree and
+symbol APIs~\cite{compilertree} to inventory calls, constructors, and method
+references in pinned Java test sources. We group locations by declaring type
+and method signature (a \emph{selector}) and classify them as JDK, project, library, test framework,
+or unresolved. We screen only JDK selectors, prioritizing iteration order,
+collection mutability, and environment defaults. The runner groups sites
+into bounded batches with the exact call locations and nearby downstream
+uses or assertions. It records unresolved symbols separately so they can
+be retried with better source or classpath evidence.
+
+\textbf{Documentation and screening.} The campaign extracts Javadoc
+from the pinned JDK's source archive using \texttt{DocTrees}~\cite{compilertree}.
+It matches the overload and collects applicable
+method, class, and inherited passages where available, with source locations
+and hashes. Qwen receives the contract and
+caller excerpts and identifies the specific guarantee the caller needs,
+quoting the source line that shows the dependency. The runner validates the
+JSON and checks the quote against the pinned caller. It saves the input
+and response for replay. Deep review requires a specific, source-anchored
+assumption and applicable contract evidence. Cases without either remain
+outside implementation assessment.
+
+\textbf{Assessment and triage.} For candidates, the runner retrieves JDK
+source with line numbers. Qwen checks whether the contract guarantees the
+property the caller needs. It can give a supported reason to
+rule out variation, request further review, or propose an alternate with
+preconditions and preserved guarantees. The validator checks the citations
+and sends supported proposals to an experiment queue. The runner records
+the model disposition, manual answer, and execution result independently.
+It requests one reconsideration when a negative verdict lists an unresolved
+dependency, then escalates any persistent contradiction. Manual review checks
+escalations and queued experiments against the concrete receiver, arguments,
+related contracts, and path to the assertion. We retain the original proposal
+and record any redirected experiment separately.
+
+\begin{table}[t]
+\captionsetup{position=bottom}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{} l >{\raggedright\arraybackslash}X l r r r @{}}
+\toprule
+ & & & \multicolumn{1}{c}{2016 study} & \multicolumn{2}{c@{}}{Our stock NonDex} \\
+\cmidrule(lr){4-4}\cmidrule(l){5-6}
+ID & Project & Revision & Tests & 3 seeds & 10 seeds \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Original study subjects}} \\
+P01 & ReflectASM & \texttt{455f612e98} & 1 & 3 & 3 \\
+P02 & yamlbeans & \texttt{2ccfbd9d57} & 1 & 1 & 1 \\
+P03 & Joda-Time & \texttt{0700250167} & 1 & 1 & 1 \\
+P04 & Oryx & \texttt{833c3fea25} & 1 & --- & --- \\
+P05 & VisualEE & \texttt{410a80f0f4} & 2 & --- & 1 \\
+P06 & Commons CLI & \texttt{a0dcd6a0aa} & 2 & 1 & 2 \\
+P07 & Commons Lang & \texttt{fad946a1d7} & 18 & 72 & 81 \\
+P08 & easy-batch & \texttt{4761ba5aa1} & 3 & 2 & 2 \\
+P09 & edn-java & \texttt{c1d891d643} & 1 & 1 & 1 \\
+P10 & VRaptor & \texttt{443cf0ed1d} & 14 & --- & --- \\
+P11 & scribe-java & \texttt{0311a435fa} & 1 & 1 & 1 \\
+P12 & GeoServer Manager & \texttt{a4268dda60} & 1 & 0 & 0 \\
+P13 & handlebars.java & \texttt{83dd013af4} & 1 & 1 & 1 \\
+P14 & AssertJ & \texttt{e8a696e8d0} & 1 & 3 & 3 \\
+P15 & jscep & \texttt{a224cc2536} & 2 & 0 & 0 \\
+P16 & JUnit & \texttt{1d63100e6d} & 1 & 0 & 0 \\
+P17 & org-json & \texttt{9be37018a3} & 1 & 0 & 0 \\
+P18 & SLF4J & \texttt{52fcbbe855} & 1 & --- & 1 \\
+P19 & ActionGenerator & \texttt{10f4a3e680} & 3 & 0 & 0 \\
+P20 & objectify & \texttt{819eb72fb3} & 2 & 2 & 2 \\
+P21 & wsdoc & \texttt{89480c5d2a} & 2 & 2 & 2 \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Supplemental subjects}} \\
+S01 & Commons Collections & \texttt{cab58b3a80} & --- & 29 & 29 \\
+S02 & Gson & \texttt{828a97be0f} & --- & 55 & 55 \\
+S03 & Jackson Core & \texttt{a6f49caedc} & --- & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Pinned subjects and counts of test identifiers flagged by stock NonDex.
+The 2016 column reproduces the counts in Shi et al.'s Table IV~\cite{shi2016}.
+A zero means the run completed with no tests flagged. A dash means the build
+failed or the project did not appear in the 2016 study.}
+\label{tab:subjects}
+\end{table}
+
+\subsection*{Generating a perturbation for a selected API}
+
+The fixture-based prototype starts with a selected API and test.
+Python coordinates a Maven-built context extractor that uses JavaParser's
+Symbol Solver 3.28.2~\cite{javaparser} and Gson 2.10.1. The extractor first supplies the
+overload's Javadoc and bounded linked and inherited passages. Qwen extracts
+guarantees and proposes two permissible outcomes for the same input (Call~1).
+If evidence and outcome checks pass, the tool collects focused implementation
+context, such as method bodies, delegates, and return paths. Call~2 proposes
+a hook, guard, and checks, with gaps such as unresolved dispatch or native
+code recorded explicitly. In the assisted path, review approves the exact
+candidate before Call~3 writes the Java payload and guard. Compilation or
+control diagnostics can trigger one repair per generation branch. A separate
+path instantiates a reviewed permutation primitive for eligible static
+\texttt{String[]} returns when the model grounds the membership requirement
+and supplies two concrete, same-membership outcomes.
+
+\subsection*{Extending NonDex and attributing failures}
+
+Figure~\ref{fig:pipeline} shows both routes. We extended NonDex's Maven
+plugin to accept an external JSON registry~\cite{artifact}. Each entry
+pins the target JDK and names a module, class, method, JVM descriptor,
+and hashed, compiled Java payload. The ASM composer checks the target,
+return sites, payload hash, and stock-hook conflicts. It emits a separate
+instrumentation JAR for the test JVM's \texttt{java.base} patch. At a
+successful reference return, the injected hook checks the candidate's
+guard and uses NonDex's seeded exploration to choose between the original
+and alternate result. Each API's behavior lives in its payload. The fork
+provides generic loading, composition, and dispatch. Candidates stay
+disabled in the registry and are selected explicitly for experiments.
+
+The registry protocol compares a plain run, shuffling disabled, stock NonDex,
+the extension in isolation, the extension alongside stock, and a plain
+recheck. An API filter isolates the extension, and matched seeds align the
+comparisons. We record hook invocations, eligible calls, and alternate
+selections. A passing test with zero alternate selections supplies no evidence
+that it tolerates the change.
+
+\section{Evaluation Setup}
+
+\textbf{Subjects.} Table~\ref{tab:subjects} lists the 21 revisions from the
+original NonDex study's Table III~\cite{shi2016} and three supplemental
+projects: Commons Collections, Gson, and Jackson Core. The original cohort
+consists of the 21 projects in which the study found failures among 195
+projects. We recorded 20,706 project/selector inventory rows before
+screening. ReflectASM was reviewed manually, leaving 23 projects for the
+Qwen screen. Oryx's Scala compiler could not load classes from the
+pinned Java 8 build, and a VRaptor dependency repository was unavailable.
+Both contributed source evidence. The ten-seed stock baseline covers the
+22 projects that built.
+
+\textbf{Execution environment.} On TACC Lonestar6, we ran Qwen on
+A100 GPUs at temperature zero and ran Java tests on CPU nodes using
+Maven 3.9.9 and Temurin 11.0.33+10. We built subjects with Temurin
+8u514 where possible and otherwise used JDK~11 targeting Java~8.
+We pinned a compatible Surefire in ReflectASM's disposable checkout.
+For the ten-seed pass we supplied VisualEE's Maven plugin goal prefix
+and pinned Maven Antrun for SLF4J. Both builds had failed in the
+three-seed pass.
+
+\textbf{Measurement.} We used ten seeds for the stock baseline and a
+three-seed pass to assess sensitivity to the seed budget. Both passes
+used NonDex in FULL mode (2.2.5-SNAPSHOT, \texttt{f1f407c}) and started
+at seed 933178.
+A stock finding passed the plain and clean NonDex runs and failed in
+at least one shuffled run. We compare both the full counts and the
+subjects that built at both budgets. A targeted finding requires a
+passing plain baseline and recheck, an exercised variation, and a
+failure attributable to that variation. To count toward the pinned
+cohort total, stock NonDex must also have missed the test in the
+ten-seed baseline. The stock counts use the test identifiers reported by
+NonDex, including separate parameter cases when it reports them separately.
+For targeted findings, we count each test method once across seeds and
+parameter cases. Fixture comparisons report failures per execution.
+
+\section{Evaluation}
+
+\textbf{Selected-API development.} The manual experiments used
+hand-written reference registry payloads for \texttt{Hashtable.keys()}
+and \texttt{Files.list(Path)}. The unchanged subject tests ran with
+zero local model requests.
+The reference entries exposed the same two order dependencies as the
+later guided Qwen payloads: 12/20 failures in Commons Lang and 3/10 in
+Commons IO in both isolated and combined runs, with zero under stock
+NonDex~\cite{artifact}. A separate standalone JDK experiment traced
+a Commons Lang sort to the mutability of a collector result and verified
+the dependency with an unmodifiable-list patch. The selected-API
+registry trials also used guided Qwen generation for collector mutability
+and locale and time-zone arrays. We
+ran a selected ISO-country API through the reviewed primitive without
+intervention during the run. The locale-array comparison used the pinned
+P07 revision and contributes to RQ2. The other development runs used
+separately selected fixtures.
+
+\textbf{Caller campaign and targeted experiments (RQ1--RQ2).} One
+caller-aware Qwen campaign screened and assessed the 23 projects across
+resumed jobs, including two dedicated retry passes for the supplemental
+projects. We measured the share of queued proposals accepted as written.
+Review selected experiments from an approved proposal, redirected
+proposals, and escalations. Five cohort behaviors were exercised via this
+campaign, supplementing the earlier locale-array comparison.
+
+\begin{table*}[t]
+\captionsetup{position=bottom}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{3.38cm} >{\raggedright\arraybackslash}X l r @{}}
+\toprule
+Project & API and variation & Model and review roles & Validation & Failures observed \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Pinned cohort}} & \textbf{Distinct test methods} \\
+Joda-Time (P03) & \texttt{Date.toString()} offset punctuation & Qwen proposed the variation, which was accepted as written. & Registry extension & 3 \\
+Commons Lang (P07) & Locale array order & Qwen proposed a permutation and wrote the payload with guidance. & Registry extension & 1 \\
+SLF4J (P18) & \texttt{getStackTrace()} frame omission & Qwen proposed a logging change. Manual tracing linked the name to stack frames. & HotSpot settings & 2 \\
+AssertJ (P14) & \texttt{Optional.toString()} delimiters & Qwen escalated. The alternate followed from manual caller review. & JDK patch & 1 \\
+jscep (P15) & \texttt{getSubjectDN()} name case & Qwen escalated. The alternate followed from manual caller review. & JDK patch & 2 \\
+Gson (S02) & \texttt{LinkedHashMap} serialized order & Qwen escalated. Manual tracing of serialization led to the disputed alternate. & JDK patch & 1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Pinned cohort total}} & \textbf{10} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Selected development fixtures}} & \textbf{Stock / isolated / combined} \\
+Commons Lang & \texttt{Hashtable.keys()} order & Qwen wrote the payload after contract correction and scope review. & Registry extension & 0/20, 12/20, 12/20 \\
+Commons IO & \texttt{Files.list(Path)} order & Qwen wrote the payload with contract corrections and traversal guidance. & Registry extension & 0/10, 3/10, 3/10 \\
+Commons IO & \texttt{Collectors.toList()} mutability & Qwen proposed and wrote the payload with hook and source guidance. & Registry extension & 0/190, 69/190, 62/190 \\
+Commons Lang & \texttt{getAvailableIDs()} order & Qwen generated a permutation with guidance on the hook and swap. & Registry extension & 0/60,672 in each mode \\
+Commons Lang & \texttt{getISOCountries()} order & Qwen supplied contract and hook analysis. A reviewed primitive supplied the payload. & Registry extension & 0/1,494 in each mode \\
+\bottomrule
+\end{tabularx}
+\caption{Targeted results and model roles. Cohort counts give the number
+of distinct test methods that failed under the targeted variation and
+were missed by the ten-seed stock baseline. Each fixture fraction gives
+failing seeded test executions out of total seeded test executions in that
+run mode.}
+\label{tab:additional-failures}
+\end{table*}
+
+\section{Results}
+
+\subsection*{Stock NonDex baseline}
+
+Stock NonDex flagged 174 test identifiers across 20 subjects with three seeds
+and 186 across 22 subjects with ten (Table~\ref{tab:subjects}).
+On subjects that built in both passes, ten additional identifiers were flagged.
+The other two came from VisualEE and SLF4J after build fixes. Of the 186,
+102 were in the original cohort and 84 in supplemental projects
+(29 in Commons Collections and 55 in Gson). The original study reported 60 failures for
+the historical cohort~\cite{shi2016}. Commons Lang accounts for most of
+the difference (81 versus 18), with many tests depending on reflection
+order. Nine date and time-zone failures remain unverified and may
+reflect shared default-zone state. Java versions, NonDex revisions,
+and subject build failures limit direct comparisons.
+
+\subsection*{RQ1. How often did the model propose a usable experiment?}
+
+\textbf{Only 1 of 35 proposals (2.9\%) was usable as written.
+Five of the six variations that exposed additional cohort failures
+required guidance or manual intervention.}
+Of those five, one came from guided payload generation, one from
+redirecting a proposal, and three from manually investigating model
+escalations.
+
+The December 10 snapshot records 20,563 processed project/selector
+pairs, including out-of-scope entries. Screening produced 1,783
+candidate batches.
+Among 1,538 completed assessments, Qwen ruled out variation in 966,
+escalated 537 (34.9\%) for manual review, and proposed 35 experiments.
+A selector can span
+multiple batches. The run also recorded 458 screening errors and 82
+assessment errors, tracked separately. First-pass screening and
+assessment used 32.5 million tokens in 18,809 local requests,
+excluding retries and reconsiderations~\cite{artifact}.
+
+The accepted proposal changed time-zone offset punctuation in
+\texttt{Date.toString()} for Joda-Time. Figure~\ref{fig:rejections} shows
+why the other 34 proposals (97.1\%) were rejected. The largest
+groups overlooked guarantees in the target method or a related contract.
+Six targeted project implementations of JDK interfaces. Other rejections
+involved arguments outside the cited clause's scope, unsupported timing
+changes, or an alternate that the caller would tolerate.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.27cm, y=0.42cm, font=\small]
+\foreach \y/\rejections/\reason in {
+  3/9/Target method guarantee,
+  2/9/Related contract guarantee,
+  1/6/Project-owned receiver,
+  0/10/Other reasons} {
+  \node[anchor=east] at (-0.25,\y) {\reason};
+  \fill[teal!72!black] (0,{\y-0.23}) rectangle (\rejections,{\y+0.23});
+  \node[anchor=west] at (\rejections,\y) {\rejections};
+}
+\end{tikzpicture}
+\caption{Reasons for rejecting the 34 cohort proposals, grouped by the
+recorded primary reason.}
+\Description{Horizontal bars show nine rejections for violating the target
+method's contract, nine for violating a related contract, six for targeting
+a project-owned receiver, and ten for other reasons.}
+\label{fig:rejections}
+\end{figure}
+
+\textbf{Screening and assessment failures.} Unresolved Java symbols
+blocked some batches before inference. Truncation and incorrect source
+quotes blocked others during response validation. We reduced overlapping
+context, checked citations against the supplied source, and retried failed
+batches on resume. Qwen also dismissed some candidates because the
+contract was silent about the assumed property. We required every
+negative assessment to cite a guarantee or trace the implementation
+without relying on unspecified behavior. The validator requested
+reconsideration 30 times when a negative verdict still listed
+unspecified dependencies. Even grounded citations could support the
+wrong inference. For example, Qwen attributed SLF4J's source-method name
+to logging API inference, but SLF4J supplies the name explicitly.
+Manual tracing followed the value back to a throwable's stack trace.
+The redirected experiment tested frame omission.
+
+\textbf{Generation failures and fixes.} In the selected-fixture trials,
+Qwen missed required guarantees, sometimes exceeded its context
+budget, and produced a stream wrapper that omitted close delegation
+and allowed splitting. We corrected contract classifications, narrowed
+the implementation excerpts, checked same-input outcome invariants,
+and supplied bounded traversal guidance. The Hashtable payload passed
+the scoped controls on its first generation attempt after contract
+review. Files.list took five generation requests across three
+branches. The final version passed the 19 standard
+controls, although added review found that read-ahead can change when
+an I/O error becomes visible. A separate Hashtable probe found that
+a throwing subclass override of \texttt{size()} can escape through the
+guard. Both candidates remain staged. The ISO-country trial used
+deterministic checks for array membership and duplicates and a reviewed
+permutation primitive. It completed without mid-run assistance after
+development attempts encountered context and duplicate-handling failures.
+
+\subsection*{RQ2. Which failures did stock NonDex miss?}
+
+Table~\ref{tab:additional-failures} identifies the test subjects, validation
+routes, and the role of each model or reviewer. Six behaviors exposed ten
+distinct failing test methods beyond the ten-seed stock baseline in the
+pinned cohort. The fixture comparisons cover a different set of
+selected test executions. In Commons IO, a collector that finished
+with an unmodifiable list exposed an in-place sort. The time-zone ID
+and ISO-country extensions both activated, and all selected tests
+passed. The relevant Commons Lang code sorts the time-zone IDs and
+checks individual country codes.
+
+\textbf{Registry extensions.} Three Joda-Time tests expected a particular
+offset spelling. The Java 11 contract names the time-zone field. Our review
+interpreted it as permitting a different offset spelling~\cite{date}. We removed the colon
+from the two-hour offset and preserved the other fields. Across three
+seeds, the variant was selected on three, zero, and one of the three
+eligible calls and produced the same respective failure counts in
+isolated and combined runs. All 62 tests passed in each targeted stock
+run. This payload passed 57 targeted checks. The standard 19 registry
+controls remain outstanding.
+
+In Commons Lang, one test compares a cached locale list with a fresh
+call to \texttt{Locale.getAvailableLocales()}~\cite{locale}. The extension
+preserved membership and multiplicity. The unchanged test failed in
+6/20 isolated and 6/20 combined runs and passed in 20/20 stock runs.
+Each failure coincided with exactly one of the two calls selecting
+the alternate order. Changing both calls preserved their agreement.
+
+\textbf{JVM settings and JDK patches.} Both SLF4J tests failed when
+HotSpot omitted the trace or capped it at one to five frames. They passed
+at the tested depths of six and above. Java permits frames to be
+omitted~\cite{throwable}. Standalone patches exposed one AssertJ test
+by changing Optional delimiters~\cite{optional} and two jscep methods by
+returning an implementation-specific principal with a lowercase canonical
+name~\cite{x509}. All 16 jscep parameter cases failed under the change and
+are counted as two methods. The Gson test expected iteration order to
+survive serialization. Reversing the emitted mappings changed the
+reconstructed order while preserving contents. \texttt{LinkedHashMap}
+guarantees insertion order~\cite{linkedhashmap}, and the inherited
+serialization description leaves emission order open~\cite{hashmap-serialization}.
+Whether the former guarantee extends across serialization is debatable.
+Excluding Gson leaves nine additional failing methods.
+
+The original 21 projects were selected because the 2016 study had
+already found failures in them. Detection rates may differ in a broader
+sample of Java projects. Our proposal acceptance rate measures the
+quality of experiments that reached review. Screening recall remains
+unmeasured because the full set of valid caller assumptions is unknown.
+
+\Needspace{18\baselineskip}
+\subsection*{Future Work}
+
+Codex-guided generation for \texttt{Files.list(Path)} produced a payload
+that passed all 19 registry controls. This suggests that stronger models
+could reduce manual intervention. A matched comparison would keep the
+inputs, prompts, and controls fixed and measure acceptance as written,
+interventions, and cost per validated variation.
+
+The same harness could test a larger quantized model on the 40~GB A100
+and evaluate Qwen3-Coder-480B-A35B-Instruct on a higher-memory
+system~\cite{qwen480b}. At four bits per parameter, the 480B model needs
+roughly 240~GB for weights alone, requiring multiple GPUs or substantial
+CPU-memory offload. A hosted foundation model adds per-request costs.
+One option is to keep local screening and use the hosted model only
+for cases that stall.
+
+\Needspace{14\baselineskip}
+\section{Conclusion}
+
+Within the pinned cohort, we exposed ten failing test methods across
+six projects that stock NonDex missed with ten seeds. Four failed under two
+experimental NonDex registry extensions and six under JVM settings or
+standalone JDK patches. The count is nine if the disputed Gson
+serialization case is excluded. Qwen's one accepted proposal exposed
+three of the ten methods. The other findings came from assisted generation
+for a selected API, a redirected proposal, and manual review of model
+escalations. With one of 35 cohort proposals accepted as written, the
+demonstrated gain comes from combining model screening with source
+review and controlled execution.
+
+\begin{thebibliography}{16}
+
+\bibitem{shi2016}
+A. Shi, A. Gyori, O. Legunsen, and D. Marinov,
+“\href{https://doi.org/10.1109/ICST.2016.40}{Detecting Assumptions on Deterministic
+Implementations of Non-deterministic Specifications},” in Proc. IEEE International
+Conference on Software Testing, Verification and Validation (ICST), 2016, pp. 80–90. DOI
+10.1109/ICST.2016.40.
+
+\bibitem{optional}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Optional.html#toString()}{java.util.Optional.toString()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{gyori2016}
+A. Gyori, B. Lambeth, A. Shi, O. Legunsen, and D. Marinov,
+“\href{https://doi.org/10.1145/2950290.2983932}{NonDex: A Tool for Detecting and Debugging
+Wrong Assumptions on Java API Specifications},” in Proc. 24th ACM SIGSOFT International
+Symposium on Foundations of Software Engineering (FSE), 2016, pp. 993–997. DOI
+10.1145/2950290.2983932.
+
+\bibitem{abstractcollection}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/AbstractCollection.html#toString()}{java.util.AbstractCollection.toString()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{hashset}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/HashSet.html}{java.util.HashSet},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{linkedhashset}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashSet.html}{java.util.LinkedHashSet},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{date}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Date.html#toString()}{java.util.Date.toString()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{locale}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html#getAvailableLocales()}{java.util.Locale.getAvailableLocales()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{throwable}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html#getStackTrace()}{java.lang.Throwable.getStackTrace()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{x509}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/security/cert/X509Certificate.html#getSubjectDN()}{java.security.cert.X509Certificate.getSubjectDN()},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{linkedhashmap}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/LinkedHashMap.html}{java.util.LinkedHashMap},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{hashmap-serialization}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/serialized-form.html#java.util.HashMap}{Serialized
+Form of java.util.HashMap},” Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{artifact}
+A. Agarwal and H. Prasad.
+\href{https://github.com/hprd/software-testing-final-project}{Project repository}.
+See \href{https://github.com/hprd/software-testing-final-project/blob/main/report/REPORT-EVIDENCE.md}{the report evidence summary},
+\href{https://github.com/hprd/software-testing-final-project/blob/main/NonDex.wiki/SUPPORTED-APIS.md}{the NonDex coverage audit},
+the \href{https://github.com/hprd/software-testing-final-project/blob/main/experiments/registry-extensions/RESULTS.md}{reference registry results},
+and the \href{https://github.com/hprd/software-testing-final-project/blob/main/experiments/registry-generation/RESULTS.md\#assisted-fileslist-generation-and-subject-comparison}{guided generation results}.
+
+\bibitem{compilertree}
+Oracle,
+“\href{https://docs.oracle.com/en/java/javase/11/docs/api/jdk.compiler/com/sun/source/util/package-summary.html}{Compiler Tree API utilities (com.sun.source.util)},”
+Java Platform, Standard Edition 11 API Specification.
+
+\bibitem{javaparser}
+The JavaParser Project,
+“\href{https://github.com/javaparser/javaparser/blob/javaparser-parent-3.28.2/readme.md\#setup}{JavaParser and JavaSymbolSolver 3.28.2},”
+versioned project documentation.
+
+\bibitem{qwen480b}
+Qwen Team,
+“\href{https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct}{Qwen3-Coder-480B-A35B-Instruct},”
+model card.
+
+\end{thebibliography}
+
+\end{document}

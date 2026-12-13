@@ -1,3 +1,450 @@
+## Exhaustive review checkpoint — December 9, 2026
+
+The December 10 03:23 UTC P14 wake verified 84 saved file hashes and imported
+five explicit manual answers in isolated replay. The active answers for
+canonical-file comparison, the missing-file URI fixture, and both charset
+batches now cite the exact caller behavior. Original answers are archived.
+The pinned inherited contract for `StringBuilder.append(int)` is available
+for the next regular P14 screen. Six assessments and one truncated screen
+await local-model replies. The model was unreachable from this session.
+This wake started no runner and verified no flaky failure.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0323-utc).
+
+The December 10 03:16 UTC P14 wake verified 99 saved file hashes and
+imported ten existing manual answers in isolated replay. The assessment
+prompt and reason retry now ask the model to check the actual inputs and
+downstream assertion against the screening claim. The next P14 assessment
+pass needs a fresh `File(String)` reply. The cached `Calendar.getTime()`
+citation validates, and its conclusion about the formatted assertion still
+needs targeted model reassessment. The local endpoint was unreachable and
+remote runner status remains unverified. This wake started no campaign
+runner and verified no flaky failure.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0316-utc).
+
+The December 10 03:11 UTC P14 wake verified seven existing
+`String.format` manual answers and imported them in isolated replay. The
+caller-screen retry now locates uniquely matching fragments when a quote
+departs from pinned source. Five rejected batches await fresh local-model
+replies on the next regular P14 pass. Replay verified 95 original file
+hashes. The loopback model was unreachable and external runner status
+remains unverified. This wake started zero runners and produced zero
+controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0311-utc).
+
+The December 10 03:06 UTC P14 wake replayed 12 rejected caller replies
+against pinned AssertJ and Temurin 11.0.33+10. The retry identifies repeated
+full quotes, and P14 now supplies two inherited StringBuilder method
+contracts. Offline replay verified 52 original file hashes. The next regular
+P14 pass needs fresh local-model replies for all 12 batches. The model was
+unreachable from this session, and remote runner status could not be verified.
+This wake recorded zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0306-utc).
+
+The December 10 03:01 UTC P14 wake verified 12 rejected caller replies
+against pinned AssertJ source and Temurin 11.0.33+10. The retry now flags
+where a quote first diverges from source and asks the model to check for test
+doubles and cite visible downstream uses. Offline replay preserved 52 hashes
+and kept all original replies behind the caller-assumption gate. The next
+regular P14 pass needs 12 fresh local-model replies. The shared S01 log
+advanced during triage. This wake started zero runners and produced zero
+controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0301-utc).
+
+The December 10 02:56 UTC P14 wake verified ten existing `String.format`
+manual answers and replayed their import. Staged linked Temurin 11.0.33+10
+Javadoc for `String.format` and `System.getProperty(String)`. The next
+regular P14 pass needs fresh local-model screens for rejected
+`System.getProperty(String)` and `DateFormat.parse(String)` anchors. The
+shared S02 log advanced during triage. This wake started zero runners and
+produced zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0256-utc).
+
+The December 10 02:51 UTC P14 wake verified nine existing manual answers,
+replayed their import, and staged the pinned `Collections.singletonList`
+method Javadoc. Three rejected caller quotes still need fresh local-model
+screens on the next regular P14 pass. The S01 log advanced during triage.
+This wake started zero runners and produced zero controlled subject runs
+or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p14-caller-campaign-blocker-wake-at-0251-utc).
+
+The December 10 02:45 UTC P13–P14 wake staged two anonymous-constructor
+resolutions covering 149 pinned sites and the P14 `Arrays.asList` method
+Javadoc. Offline replay verified 64 original hashes and imported four
+existing P14 manual answers. The next regular P13–P14 passes need fresh
+screens for five flagged batches and a fresh `Pattern.compile(String)`
+assessment. The historical HTTP 400 has no saved response body. The S01
+log advanced during triage. This wake started zero runners and produced
+zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p13p14-caller-campaign-blocker-wake-at-0245-utc).
+
+The December 10 02:40 UTC P13 wake staged pinned method contracts for
+`StringBuilder.append(Object)`, `StringBuilder.toString()`, and `Map.put`.
+The original `File(String,String)` reply contained a focused manual question.
+The current validator recovered it, and isolated replay imported its answer
+and the existing `Collection.add(Object)` answer. Replay verified 22 pinned
+caller excerpts and 64 original file hashes. The next regular P13 pass needs
+seven replacement screens, two screens with the newly supplied method
+documentation, and a fresh `Map.clear()` assessment if its candidate is
+retained. The shared S01 log advanced. This wake started zero runners and
+produced zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p13-caller-campaign-blocker-wake-at-0240-utc).
+
+The December 10 02:35 UTC P12–P13 wake staged a P12 anonymous-constructor
+inventory resolution and the pinned P13 `Arrays.asList` method contract.
+Recovered the P13 `Map.entrySet()` escalation from the original model
+reply and saved the set-equality disposition. Offline replay verified 74
+original hashes, imported six manual answers, and confirmed that five
+batches still need fresh local-model screens on the next regular pass.
+This wake started zero runners and produced zero controlled subject runs
+or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p12p13-caller-campaign-blocker-wake-at-0235-utc).
+
+The December 10 02:30 UTC P10–P12 wake staged three anonymous-constructor
+inventory resolutions and two pinned P11 method contracts. Offline replay
+verified 56 original hashes and imported both existing manual answers.
+The next regular passes can consume those inputs and need seven fresh
+P11–P12 screens with valid caller quotes. This wake started zero runners
+and produced zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10p12-caller-campaign-blocker-wake-at-0230-utc).
+
+The December 10 02:25 UTC P10 wake staged revision- and site-digest-bound
+resolutions for six anonymous constructor groups covering 78 pinned sites.
+Offline replay verified 48 original file hashes and imported three saved
+`ResourceBundle.getBundle(String)` manual answers. The next regular P10
+pass can apply the inventory resolutions and needs two fresh screens and one
+fresh assessment for these events. S03 continued during triage. This wake
+added zero controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10-caller-campaign-blocker-wake-at-0225-utc).
+
+The December 10 02:20 UTC P10 wake staged five pinned method contracts
+and verified all four explicit manual review answers. Offline replay
+preserved 72 receipt and aggregate hashes. The existing retry sends
+the `Locale.toString()` assessment with a smaller evidence payload.
+The next P10 pass still needs seven fresh screens and one fresh
+assessment. The S03 runner continued, and this wake produced zero
+controlled subject runs or verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10-caller-campaign-blocker-wake-at-0220-utc).
+
+The December 10 02:15 UTC P10 wake added pinned line hints for rejected
+caller quotes and verified that the original eight replies still fail the
+source gate. It recovered the `PrintWriter.append(CharSequence)` manual
+escalation, saved its answer, and checked the existing `Class.getResource`
+answer. The next regular P10 pass can import the answers and request eight
+fresh screens and two fresh assessments. The S03 log advanced during
+triage. This wake added zero controlled subject runs or verified flaky
+failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10-caller-campaign-blocker-wake-at-0215-utc).
+
+The December 10 02:09 UTC wake recovered the P10 `String.getBytes()`
+assessment from its saved manual question, recorded the charset answer, and
+verified the existing calendar-format answer against the pinned sources.
+Isolated JDK probes exercised both environment dependencies. Ten rejected
+caller quotes still need fresh local-model screens. The next regular P10
+pass can retry those batches and import the recovered assessment. The S02
+log advanced during the wake, which added zero controlled subject runs or
+verified flaky failures.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10-caller-campaign-blocker-wake-at-0209-utc).
+
+The December 10 02:04 UTC wake verified eight saved VRaptor answers and
+replayed three rejected caller quotes plus one assessment missing a reason.
+Staged the pinned `Collections.singletonList` and `singletonMap` method
+Javadoc for P10. The regular P10 pass still needs three screens and one
+assessment for these receipts. The S02 log advanced and this wake produced
+no controlled subject runs.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p10-caller-campaign-blocker-wake-at-0204-utc).
+
+The December 10 01:59 UTC wake verified seven VRaptor manual answers and
+three rejected caller quotes against pinned source. It staged exact
+`Arrays.asList` and `Set.toArray` Javadoc for P10 and resolved 11
+anonymous constructor sites for P09. Offline replay confirmed that the
+current `URI.toString()` assessment retry sends a smaller request and
+preserves the diagnostic on HTTP 400. The historical HTTP 400 cause is
+unknown. The next P09–P10 pass needs one assessment and three fresh caller
+screens. The existing S02 runner advanced, and this wake produced no
+controlled subject runs.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p09p10-caller-campaign-blocker-wake-at-0159-utc).
+
+The December 10 01:54 UTC P08–P09 wake verified seven saved manual
+answers and a newer Reader model assessment. It staged a pinned resolution
+for six anonymous constructor sites and added P09's inherited
+`StringBuilder.toString()` Javadoc. The monitor now rechecks queued
+blockers before dispatch. Three model replies remain pending on the next
+P08–P09 pass. The existing runner advanced into S02. This wake produced
+no controlled subject runs.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p08p09-caller-campaign-blocker-wake-at-0154-utc).
+
+The December 10 01:49 UTC P08 wake verified two saved manual answers and
+recovered one Scanner manual escalation from its saved model reply.
+Added pinned inherited Javadoc for three StringBuilder methods and verified
+that the campaign index loads it. Eight rejected caller quotes and
+`append(int)` await fresh screens on the regular P08 pass, which will also
+refresh the aggregate from the recovered Scanner assessment. Standalone
+JDK probes exercised the Scanner and date questions. This wake produced
+no controlled subject runs.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p08-caller-campaign-blocker-wake-at-0149-utc).
+
+The December 10 01:44 UTC P08 wake verified six existing manual answers and
+replayed five rejected caller quotes. Added pinned inherited Javadoc for
+`StringBuilder.append(boolean)` and verified that the next P08 pass will
+rescreen the old candidate with that input. The five quote retries also
+await fresh local-model replies. The active campaign logs advanced during
+triage. This wake produced no controlled subject runs.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-10-p08-caller-campaign-blocker-wake-at-0144-utc).
+
+The 22:33 UTC P08 wake verified seven saved manual answers and replayed three
+caller quote errors and two assessment citation errors. The monitor now checks
+for a matching pinned manual answer before queuing an assessment wake. Citation
+retry feedback now covers source punctuation and downstream dependencies.
+Offline checks preserved 86 input and receipt hashes. The existing runner
+continued in P14. The next P08 pass still needs fresh model replies for the
+five validation errors. The standalone locale probe produced no subject test
+outcome. [Wake triage](PROGRESS_ALL_PROJECTS.md#december-9-p08-caller-campaign-blocker-wake-at-2233-utc).
+
+The 22:28 UTC blocker wake staged four digest-bound P07 anonymous constructor
+resolutions covering 64 sites and added exact P08 method contracts for
+`singletonList` and `asList`. It recovered one explicit executor-policy
+question and verified four existing P08 answers. Offline replay verified 53
+original receipt hashes and confirmed that future assessment HTTP errors retain
+the server diagnostic. The running campaign advanced through P14. The next
+regular P07 and P08 passes can consume the new inputs and retry the outstanding
+model requests. This wake recorded no controlled test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2228-utc).
+
+The 22:23 UTC P07 blocker wake added pinned `Map.put` method documentation,
+reduced assessment prompts with duplicate class Javadoc, and recovered the
+explicit `isShutdown` question and answer. Offline replay verified 67
+original evidence hashes, five quote retry paths, one documentation rescreen,
+three assessment paths, and the three manual handoffs. The existing runner
+continued through P14. On the next P07 pass, six screens and three assessments
+need fresh local-model replies. This wake produced no controlled test results.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2223-utc).
+
+The 22:17 UTC P07 blocker wake verified eight quote retries, staged three
+exact JDK method contracts, recovered the Locale constructor question and
+verified two existing review answers. Offline replay verified 61 original
+evidence hashes and loaded all three manual answers. The next regular P07
+pass can use the supplemental contracts and retry the eight rejected screens
+and the incomplete List.remove assessment. The active run advanced through
+P14 during triage. This wake produced no new subject test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2217-utc).
+
+The 22:12 UTC P07 blocker wake staged two exact generic method contracts,
+recovered and answered the saved MessageFormat applyPattern question, and
+verified two existing manual answers. Offline replay checked 65 original
+evidence hashes and verified six screening retry paths and three
+assessment reason retries. The next normal P07 pass needs six fresh
+screen replies and three assessments. The runner advanced in P14 during
+triage. This wake produced no new subject test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2212-utc).
+
+The 22:07 UTC P07 blocker wake verified nine exact-quote retry paths and
+one assessment reason retry with offline stand-ins. The validator now
+preserves an explicit manual question from an otherwise incomplete reply.
+The Array question was recovered and answered, and the Proxy answer was
+corrected to account for both factory calls. The next normal P07 pass
+needs nine fresh screen replies and one BigInteger assessment reply.
+The campaign continued through P14 during triage. This wake produced no
+new subject test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2207-utc).
+
+The 22:02 UTC blocker wake replayed 12 pending P07 screening errors against
+the pinned caller source. The next P07 pass will use a shorter exact-quote
+instruction on retries and inherited JDK method documentation for three
+string buffer and builder overrides. Offline checks verified 49 original
+evidence hashes and exercised all 12 retry routes with stand-in replies.
+The running campaign was in P14. All 12 responses still need a fresh local
+model pass, and this triage produced no controlled test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2202-utc).
+
+The manual-review sweep answered 112 marked requests across P07–P14. Each
+answer is saved as a question-matched `manual-review.json` beside its original
+assessment, with pinned caller and JDK source hashes. An offline replay loaded
+148 matching receipts, including earlier answers, with no unanswered requests
+in that snapshot. The running campaign can add requests afterward.
+[Review results](PROGRESS_ALL_PROJECTS.md#manual-review-queue-sweep).
+
+
+The 20,706-row inventory has **143 recorded source/contract dispositions**.
+P01 ReflectASM reached 120/120 and P02 YamlBeans reached 10/115 before the
+campaign rules changed. The 20,563 other rows lack a recorded review disposition.
+Fresh stock NonDex runs reproduced the ReflectASM field ordering failure in two
+distinct tests and the previously documented YamlBeans HashMap ordering
+failure in one distinct test. A separate HotSpot explicit-GC flag comparison
+reproduced the historical ReflectASM GC dependency.
+[Progress](PROGRESS_ALL_PROJECTS.md) ·
+[ReflectASM](search/manual-review-20261208/P01-REVIEW.md) ·
+[YamlBeans](search/manual-review-20261208/P02-REVIEW.md).
+
+The inventory run resumed from 86 saved P02 decisions and completed screening
+all 105 pending selectors. P02 assessment receipts are saved, including four
+response-validation errors. The compact workflow is now screening P03 and
+will continue through S03. Ownerless groups remain pending inventory resolution. The 143 recorded checklist dispositions
+are unchanged. The compact prompt used 630 input tokens versus 1,260 in a
+fixed YamlBeans comparison and retained a source-anchored candidate.
+With `--execute-experiments`, local-model screening and implementation
+assessment now route evidence-backed proposals to registered NonDex controls.
+The routes cover the YamlBeans HashMap comparison and two pinned Hashtable
+subjects. They preserve questions for proposals that lack a fixture.
+
+An isolated live YamlBeans validation exercised the full handoff. The local
+model cited the test assertion and the HashMap ordering clause. Stock NonDex
+activated in all three forks and reproduced the known test failure in two.
+Plain and shuffling-disabled controls passed. The existing Hashtable registry
+entry activated in the Commons Collections validation and all four tests
+passed per fork. The fresh Hashtable model-generation trial stopped at the
+contract-coverage gate before emitting a payload. Six fixture-backed generator
+tests passed. A resumed campaign can use the audited entry by default.
+[Workflow and controls](Agent/WORKFLOW.md#campaign-screening-and-manual-escalation) ·
+[Stock validation receipt](Agent/results/campaign-assess-validation-9qkz3_gf/P02.assessments.json) ·
+[Registry validation receipt](Agent/results/campaign-registry-validation-rNahrP/subject/result.json) ·
+[Fresh generation trial](Agent/results/campaign-nondex-validation-dFvkDx/pipeline/result.json).
+
+A live receipt monitor updates the marked section of PROGRESS_ALL_PROJECTS.md
+as the compact campaign advances. It reports runner and model health, screened
+and deferred selectors, assessment errors, and experiment receipt counts.
+Verified failure attribution stays in the project receipts.
+
+The 21:56 UTC blocker wake checked 12 P07 receipts while the existing runner
+advanced through P14. One assessment error has a newer saved model decision.
+The explicit Character constructor escalation has a verified manual
+handoff. The pinned reflection path has one eligible instance field.
+Offline replay verified 68 caller excerpts and exercised screen and
+assessment repairs. The next regular P07 pass can retry six rejected
+anchors, one truncated screen, and three assessment errors. This wake
+added no live model decisions or controlled subject outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2156-utc).
+
+The 21:51 UTC blocker wake checked 12 P07 receipts while the existing runner
+continued through P14. Seven rejected anchors and one truncated screen remain
+pending. Screening retries now retain both corrections after successive
+anchor and length errors. The `Reader.mark(int)` assessment still needs a
+valid local-model reply. Two assessment errors have newer model decisions.
+The one validated manual escalation has a pinned-source answer for the
+MutablePair serialization test, which depends on restored component values.
+Offline replay checked the retries and the manual handoff. The next normal
+P07 pass can pick up the pending screens and assessment. No controlled
+subject outcomes were added.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2151-utc).
+
+The 21:46 UTC blocker wake covered 12 P07 receipts while the existing
+campaign continued through P14. Three explicit manual answers are saved
+beside the model assessments. Offline replay verified provenance and tested
+the focused screening retries and a new bounded reply repair for a missing
+assessment reason. On the next normal P07 pass, retry five rejected anchors
+and one truncated screen, and reassess the pending DateFormatSymbols
+candidate. Two wake errors already have current model decisions. Standalone
+Temurin probes clarified locale configuration and prefix parsing. This
+wake recorded no controlled subject outcome.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2146-utc).
+
+The 20:30 UTC blocker wake covered 12 P03/P04 incidents while the existing
+runner continued into P12. Offline preflight verified pinned caller excerpts,
+recovered the exact JDK 11 overloads for `Arrays.asList` and
+`System.setSecurityManager`, and exercised receipt-preserving retries with
+stand-in responses. Seven manual answers are saved alongside their model
+receipts. On the next normal resume that visits P03 and P04, retry the
+`Calendar.getTime()` assessment and the deferred `Arrays.asList` screen.
+`Map.keySet()` still needs a source-anchored, order-sensitive downstream
+dependency from the model. This wake added no controlled test outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2030-utc).
+
+The 20:37 UTC P04 blocker wake found four deferred anchor errors and two
+already superseded screen errors. The normal resume now includes exact-quote
+retry feedback, and the P04 input includes the referenced JDK 11 temporary-file
+overload. Offline checks verified the 12 pinned excerpts and exercised four
+retry requests with stand-ins. Six explicit manual answers are saved beside
+their assessments. A normal resume through P04 can retry the four deferred
+batches. No controlled subject tests ran in this wake.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2037-utc).
+
+The 20:42 UTC wake covered 12 P02/P04 receipts while the active campaign
+continued through P13. Six explicit YamlBeans questions have pinned-source
+answers saved alongside their assessments. The collector recovered the exact
+`List.add(E)` Javadoc, and offline checks exercised the citation retry with
+stand-in responses. The next normal P04 resume can revisit the deferred
+anchors, the class-only List assessment, and the two rejected citations. No
+new controlled subject outcome was recorded in this wake.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2042-utc).
+
+The 20:48 UTC wake covered 12 P02/P04/P06 issues while the existing runner
+continued into P14. The screen can now read the verified anonymous-class
+resolutions for three P04 inventory groups. Four rejected source quotes
+await fresh model replies. The next normal resume through P04 and P06 can
+use the recovered `Set.add` and `Arrays.asList` contracts and the focused
+anchor retry prompt. Two new manual answers and three retained answers are
+available to assessment. Offline replay verified the inputs and preserved the
+original receipts. No new controlled test outcomes were recorded.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2048-utc).
+
+The 20:55 UTC wake covered 12 P06/P07 issues while the shared receipts showed
+the existing campaign advancing in P14. The next normal resume through P06
+and P07 can apply the anonymous-constructor resolution and use the recovered
+P07 `Arrays.asList` contract and focused quote retry. Five batches still need
+fresh model replies. Six explicit P07 manual answers were verified in offline
+assessment replay. The original receipts were preserved, and this wake
+recorded no new controlled subject outcomes.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2055-utc).
+
+The 21:00 UTC wake covered 12 P07 receipts. Four rejected quotes and one
+truncated reply await fresh local-model screening on the next normal pass
+through P07. The length-limited batch now has a bounded retry. Six explicit
+manual answers were verified through offline assessment replay. The existing
+runner log kept advancing in P14 after the wake monitor crashed on a structured
+diagnostic. The monitor's deduplication fix passed replay against an isolated
+copy of its saved state. Resume the monitor in the campaign environment. No
+new controlled subject outcomes were recorded.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-caller-campaign-blocker-wake-at-2100-utc).
+
+The December 9 P03 blocker wake exposed a caller-screen validation error on a
+two-line assertion. The validator now checks contiguous pinned source lines
+starting at the cited line. The saved local-model response passed offline replay
+against the pinned Joda-Time blob. The live runner kept its checkpoint and is
+still using the previously loaded code. On the next normal resume, retry the
+deferred batch with the updated validator and applicable JUnit 3.8.2
+documentation when available. The replay established an anchor match only.
+[Blocker triage](PROGRESS_ALL_PROJECTS.md#december-9-p03-caller-screen-blocker).
+
+The 16:42 UTC wake reported two more P03 batches on the same validator path.
+Both saved anchors passed offline replay against pinned Joda-Time files.
+The exact JUnit 3.8.2 Javadoc passages for these overloads are staged as
+revision-scoped campaign input, and assessment now defers inputs with missing
+contract text before source expansion. On the next normal resume, the local
+model can rescreen the two deferred selectors with those passages. The live
+runner continued advancing and the original receipts were preserved. No
+controlled test result came from this wake.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-9-p03-caller-screen-wake-at-1642-utc).
+
+The 16:47 UTC P03 wake reported an `Assert.fail()` quote whose first line
+preceded the cited location. Offline replay confirmed the rejection. The prompt
+now clarifies quote start lines and guarantees of the selected API. The exact
+JUnit 3.8.2 `fail()` Javadoc and pinned caller excerpt passed offline request
+preflight. The deferred batch awaits fresh local-model screening on the next
+normal resume. The existing runner continued advancing.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-9-p03-caller-screen-wake-at-1647-utc).
+
+The 17:03 UTC P03 wake reported the same multiline validator error for
+`DateTime.minusDays(int)`. Offline replay matched the saved anchor to the
+pinned caller and verified that the request already had the pinned method
+Javadoc. On the next normal resume, the campaign retries the deferred batch
+with the updated prompt and validator and reuses the successful sibling batch
+if its pinned input matches. This wake produced no controlled test result.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-9-p03-caller-screen-wake-at-1703-utc).
+
+The 17:08 UTC P03 wake reported two more multiline quote errors. Both saved
+quotes matched the pinned caller source in offline replay, and both requests
+already contained pinned method Javadoc. The caller screen now asks models to
+quote the downstream use that demonstrates the specific dependency. Offline
+retry preflight preserved both successful sibling batches. The deferred batches
+await fresh local-model screening on the next normal resume.
+[Wake triage](PROGRESS_ALL_PROJECTS.md#december-9-p03-caller-screen-wake-at-1708-utc).
+
+The current review receipts reproduce three distinct stock NonDex test failures:
+two ReflectASM FieldAccessTest methods and YamlBeans GenericTest.testWrite.
+The separate HotSpot flag comparison reproduces the existing GC-sensitive
+ReflectASM test. A focused manual pass resolved four P02 assessment errors and
+the unsupported auto-anchor proposal without adding a failure.
+[Escalation decisions](search/manual-review-20261208/P02-REVIEW.md#campaign-assessment-follow-up).
+
 The census-wide `BigDecimal.toBigInteger()` group is complete for all four Jackson Core S03 sites: one production parser conversion and three test-side calls. The model correctly treated fractional-part loss as deterministic; its answer was fenced as Markdown and was manually checked against the JDK passage. No payload applies. `NumberParsingTest` passes 34/34 plain and stock NonDex FULL clean plus seeds 933178, 974622, and 1016066. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltobiginteger-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-tobiginteger-jackson-core-s03/manifest.json). The census remains incomplete.
 
 The census-wide `BigDecimal.toEngineeringString()` group is complete for its one Gson S02 test site. The local model read the matched JDK contract and determined the scale round-trip note does not permit multiple strings for one fixed value. No payload applies. `DefaultTypeAdaptersTest` passes 60/60 plain and stock NonDex FULL clean plus seeds 933178, 974622, and 1016066. See [workflow](search/API-WORKFLOW-RUN.md#december-2-census-wide-bigdecimaltoengineeringstring-group) and [manifest](Agent/results/exhaustive-api-inventory-20261201/workflows/bigdecimal-toengineeringstring-gson-s02/manifest.json). The 29,230-group goal remains incomplete.
@@ -207,7 +654,500 @@ hash-checked afterward. See [the P14 workflow record](search/API-WORKFLOW-RUN.md
 
 This is the operational status document: completed work, evidence, limitations, directory meanings, immediate next work, and reproduction. [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) contains the purpose, terminology, target workflow, design ideas, and general roadmap. [README.md](README.md) provides a short introduction and checkout/setup entry points.
 
+### December 9 assessment rule: missing guarantees are findings
+
+P02's `YamlWriterTest.checkWriterOutput` assessment returned
+`no_legal_variation` because no contract mandated the asserted output. That
+reasoning is inverted: an unguaranteed behavior the caller depends on is the
+target of the campaign. The verdict was not traced through `YamlWriter`; the
+excerpt held only the test helper. Its inputs are plain strings, so the
+outcome may still be correct, but the reasoning could dismiss real cases.
+
+The assessment prompt now forbids dismissing a candidate because the contract
+is silent or the assertion is test-specific. `no_legal_variation` must carry a
+`basis`: either a contract passage ID with an exact quote that guarantees the
+needed behavior, or implementation lines from the supplied excerpt plus an
+empty list of unspecified behaviors on the asserted path. A path entering
+omitted code goes to `manual_review`. The validator rejects a missing or
+unknown basis, a quote absent from the cited passage, lines outside the
+excerpt, and a nonempty dependency list. Receipts move to `assessment-v3*`,
+so the 7 saved P02 `no_legal_variation` replies, none of which has a basis,
+will be reassessed on the next resume; the v2 receipts stay untouched.
+Offline checks against saved P02 inputs passed 10/10.
+[Validator](search/screen_caller_assumptions.py) ·
+[Checks](Agent/results/exhaustive-api-inventory-20261201/caller-screen-20261209-v3/assessment-basis-check/output.txt).
+
+Limits: the validator cannot confirm that cited lines cover the whole path, so
+the checkWriterOutput gap (trace stops at the test helper) is prompt-enforced
+only. The local model was unreachable from the login node, so no new model
+reply was produced. The running campaign process keeps the old prompt until it
+is restarted.
+
+### December 9 campaign scope and ordering
+
+The caller screen now sends only JDK APIs to the local model. NonDex and its
+registry extensions perturb JDK behavior, so a flag on a project method or a
+JUnit assertion cannot lead to a NonDex experiment. Of P03's first 43 flags,
+21 were Joda-Time methods and 14 were JUnit assertions. An owner counts as JDK
+when its source is in the pinned JDK 11 `src.zip` and not in the project's
+tracked sources. Unscreened project, library and test-framework selectors are
+recorded as `out_of_scope` with no model call; `--include-non-jdk` screens them
+later. Saved decisions are kept. Across the 20,563 unreviewed rows this keeps
+3,474 JDK selectors and sets aside 16,205 project, 313 library and 520
+test-framework selectors; 51 remain unresolved.
+[Per-project counts](Agent/results/exhaustive-api-inventory-20261201/caller-screen-20261209-v3/scope-priority-check/scope-by-project.txt).
+
+Each project now screens JDK selectors by behavior family: iteration order (89
+selectors), returned-collection mutability (70), default environment such as
+locale, time zone, charset and time (370), then the other 2,945. With
+`--follow-with-assessment`, a newly flagged selector is assessed at once
+instead of after the whole project. Saved assessments are reused without
+reading source again. The monitor reports out-of-scope rows separately from
+first-pass screening.
+
+Trade-off: a project API can reach unspecified JDK behavior internally.
+P02's `YamlWriter.write`, the campaign's only real hit, is a project method that
+traverses a `HashMap`. Such cases now depend on stock NonDex runs or a later
+`--include-non-jdk` pass. Offline checks: a P19 dry run with no model recorded
+27 out-of-scope rows and screened its 8 JDK selectors first; a scratch copy of
+P02's 12 candidates exercised fresh and reused assessments without touching the
+live receipts. The running runner and monitor keep the old code until restarted.
+
+Restart, 17:21–17:24 UTC: the runner and monitor run on `c305-003` (job
+3659082), not `c302-001`. Both were restarted there with their original
+arguments; a second runner restart made assessment skip non-JDK candidates
+too. P03 set aside 2,622 non-JDK rows; all 157 of its JDK selectors had
+already been screened. The first v3 assessments of P03 JDK flags gave 6
+`no_legal_variation`, 3 `manual_review`, 1 `ready_for_experiment`
+(`Date.toString()`, blocked for lack of a registered route) and 1 citation
+error. Two accepted `contract_guarantee` bases quote real but irrelevant text
+(a `listFiles` null-return clause; a class summary), so the validator checks
+quotes exist but not that they cover the needed guarantee. The runner starts
+at P03, so P02's candidates have not been reassessed under v3.
+
+P02 reassessment under v3 (all 12 candidates, `--assess --include-non-jdk`;
+log `P02-reassess-v3.log`; v2 summary kept as `P02.assessments.v2-summary.json`):
+4 `no_legal_variation`, 3 `manual_review`, 5 `assessment_error`, 0 ready for
+experiment. Of the 7 earlier `no_legal_variation` verdicts, 4 now justify the
+verdict with a basis, 2 became manual-review questions about code the excerpt
+omits, and `checkWriterOutput` was rejected: the model listed "HashMap entry
+traversal order in YamlWriter" as an unspecified dependency yet still chose
+`no_legal_variation`. The rule check caught the contradiction; the model did
+not choose `manual_review` itself. `setAutoAnchor` moved from
+`ready_for_experiment` to a cited guarantee, matching the earlier manual
+disposition.
+
+17:39 UTC: the assessment prompt now has the model list
+`unspecified_dependencies` before choosing. A nonempty list requires
+`manual_review` (or `ready_for_experiment` with a cited open clause). If a
+reply still pairs `no_legal_variation` with a listed dependency, the runner asks
+once more with the contradiction stated (`assessment-v3-reconsider-*` receipts)
+and, if it persists, records `manual_review` with `converted_by_validator`.
+A stand-in model exercised both paths. On the live model, P02's
+`checkWriterOutput` now chooses `manual_review` on the first reply, asking for
+YamlWriter's implementation; `YamlWriter.write` and `setConstructorParameters`
+also moved from errors to `manual_review`. The runner restarted at P04.
+
+The blocker monitor's Codex sessions have failed on a usage limit since
+17:08 UTC, and the monitor dropped each failed batch. It now requeues the
+batch and waits 30 minutes before retrying. The 41 incidents from five failed
+sessions were restored to the queue, which resumes at 20:30 UTC, after the
+reported reset. Four `ready_for_experiment` proposals (`Date.toString()`,
+`String.split`, `Path.toRealPath`, `Paths.get`) are blocked for lack of a
+registered NonDex route; no new controlled run has executed.
+
+17:50 UTC: `ready_for_experiment` proposals now go to a durable queue,
+`experiment-queue.jsonl` with a readable `EXPERIMENT-QUEUE.md`, in the campaign
+output directory. The monitor syncs it every tick and no longer sends
+`execution_blocked` items to Codex; four such items were removed from the
+review backlog. `search/experiment_queue.py` lists entries, records an
+approve/reject decision with a note, and runs approved entries through the
+registered `campaign_nondex` routes, marking unrouted ones `needs_route`. The
+queue holds 4 entries pending triage (`Date.toString()`, `String.split`,
+`Path.toRealPath`, `Paths.get`); none has a registered route. Sync, decide and
+the `needs_route` path were tested on a scratch copy; the routed execution
+path reuses the runner's `execute` call and has not run from the queue.
+
+18:00 UTC queue triage (assistant, recorded in `experiment-queue.jsonl`):
+`String.split` rejected (result order is specified); both `Path`/`Paths`
+proposals rejected (`Path.toUri` guarantees the directory trailing slash).
+Separate unqueued lead: `ConfigUtilsTest.java:76` hard-codes `file:///tmp/`,
+while `Path.toUri` leaves the authority component implementation dependent.
+`Date.toString()` (P03-bfffd31459) approved: `TestLocalDateTime_Basics`
+asserts `GMT+02:00`, and the contract specifies `zzz` only as "the time zone".
+Its route is `experiments/campaign-queue/P03-date-tostring/`: disabled registry
+entry `date-tostring-offset-format-v1` (writes a custom offset as `GMT+0200`;
+packaged, not yet composed or run), direct payload controls, and
+`run_experiment.py` (plain, disabled, stock, isolated and combined at three
+seeds, plain recheck). GPU job 3659082 reached its 3-hour limit at about
+17:55 UTC with the runner in P07, so the runner, monitor and model stopped.
+The experiment ran as described below (`run.sbatch`, CPU development queue).
+
+### December 9 queue experiment: Date.toString() in Joda-Time (P03)
+
+Queue entry P03-bfffd31459, CPU job 3659503,
+[receipt](experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z/result.json).
+Unchanged `TestLocalDateTime_Basics` at Joda-Time `0700250`, Temurin
+11.0.33+10, registry candidate `date-tostring-offset-format-v1` (custom offset
+written `GMT+0200` instead of `GMT+02:00`). Payload controls passed 57/57,
+including exact invertibility and offset equality across four zones.
+
+| Stage | Runs failing | Distinct tests failing |
+| --- | ---: | --- |
+| Plain baseline and recheck | 0/2 | none (62 tests) |
+| Stock NonDex, disabled control | 0/1 | none (0 shuffles) |
+| Stock NonDex FULL, 3 seeds | 0/3 | none (67 shuffles each) |
+| Candidate isolated, 3 seeds | 2/3 | 3 |
+| Candidate combined, 3 seeds | 2/3 | 3 |
+
+The alternate was chosen 3, 0 and 1 times across the three `Date.toString()`
+calls per seed. Every failure is the exact `GMT+hh:mm` assertion, and failures
+match the chosen alternates one to one: `testToDate_springDST` (line 873)
+failed 1/3 runs per mode, `testToDate_springDST_2Hour40Savings` (line 889) 2/3
+and `testToDate_autumnDST` (line 905) 1/3. These three unchanged tests depend
+on the display form of a custom-offset zone, which stock NonDex does not
+perturb. Limits: legality is an assistant judgment (`zzz` "is the time zone";
+`+hhmm` is the RFC 822 form), not independently reviewed; the standard 19
+registry controls have not been run, so this entry is not listed in
+SUPPORTED-APIS; three seeds on one JDK build; the first job (3659498) stopped
+at an over-strict `Date.parse` control, which showed that `Date.parse` rejects
+the JDK's own `GMT+02:00` form.
+
+### December 9 stock NonDex across the 24 subjects
+
+`search/run_stock_nondex.py` builds each pinned subject from a `git archive`
+copy (JDK 8 `javac` forked from Maven, falling back to JDK 11 at release 8),
+runs the plain suite, then stock NonDex 2.2.5-SNAPSHOT on JDK 11 (FULL mode,
+clean run plus seeds 933178, 974622, 1016066). A test counts only if it passed
+in the plain run and NonDex's clean run and failed in a shuffled run. Old POMs
+without a Surefire declaration get Surefire 2.20 in the disposable copy
+(recorded as `pom_changes`), since Maven 3.9's default Surefire rejects JUnit
+4.8. Temurin 8u514 was added to `testing-tools/temurin-jdk8` (checksum
+verified). Pilot fixes: NonDex was first run with `maven.test.failure.ignore`,
+which hid failures from its summary; the console parser missed Surefire's
+`[ERROR]` prefix; a NonDex run without a final summary is now `nondex_failed`.
+Earlier pilot evidence is kept in `Agent/results/stock-nondex-20261209-pilot1/`
+and `-pilot2/`.
+
+Validated pilot: P02 flags `GenericTest#testWrite` (seeds 974622, 1016066);
+P01 flags `FieldAccessTest#testIndexSetAndGet` and `#testNameSetAndGet`, plus
+`ClassLoaderTest#testAutoUnloadClassloaders`, which fails in all three NonDex
+runs but not the clean run and is the known GC-timing test, so instrumentation
+rather than shuffling may explain it; P06 flags
+`BugCLI162Test#testPrintHelpLongLines` (2 of 3 seeds), which is listed in the original paper's Table IV (`HashMap#values`). The full
+run is job 3659657 (`search/jobs/stock-nondex.sbatch`, normal queue, 24 h);
+results go to `Agent/results/stock-nondex-20261209/SUMMARY.md`.
+
+Full run result (job 3659657, 6 min): 20 of 24 subjects completed and stock
+NonDex flags **174 tests**: P01 3, P02 1, P03 1, P06 1, P07 72, P08 2, P09 1,
+P11 1, P13 1, P14 3, P20 2, P21 2, S01 29, S02 55; zero in P12, P15, P16, P17,
+P19 and S03. Per-test lists are in `SUMMARY.md`. Four subjects did not build,
+so their stock baseline is missing: P04 (Scala 2.10 compiler fails on
+JDK 8u514), P05 (maven-plugin-plugin 3.13.1 needs a `goalPrefix`), P10 (dead
+`gmultipart` googlecode repository) and P18 (antrun 3.x rejects `tasks`).
+Pinning older plugin versions in the disposable copy may fix P05 and P18. The
+P01 GC caveat above still applies. These are stock-detectable tests, so any
+campaign finding in the same test is not new detection unless it fails under a
+different behavior.
+
+On December 9 at 19:58 UTC the caller campaign moved from batch job 3659499,
+which was cancelled, to the user's idev job 3659495 on v330-001 (A100 40 GB,
+ends about 03:45 UTC). It resumed at P10. Run it with
+`FORCE=1 SLURM_JOB_ID=<job> START=<P..> bash search/jobs/caller-campaign-gpu.sbatch`;
+`FORCE` skips the duplicate-runner check. The model server was stopped
+mid-request when the job was cancelled, so the two P10 `assessment_error`
+records written at that moment (`PrintWriter.<init>(File)` and
+`String.getBytes()`) are an artifact of the cancellation. `getBytes` was later
+reassessed.
+
+10-seed rerun (job 3659992, 12 min; `Agent/results/stock-nondex-20261209-10seeds/`):
+`RUNS` and `OUT` are now job parameters. The driver now pins Maven 3.9's
+upgraded default plugins in the disposable copy when the first compile fails:
+antrun 1.8 for POMs using `<tasks>`, and a `goalPrefix` for plugin projects
+whose artifactId Maven cannot derive one from. Each change is recorded in
+`pom_changes`. P05 and P18 now build. 22 of 24 subjects completed, and the
+total is **186** flaky tests, up from 174. The additions:
+- P05 `JavaSourceInspectorTest#testSetGroupNrs`;
+- P06 `OptionGroupTest#testToString` (paper Table IV);
+- P18 `EventLoggerTest#testEventLogger` (paper Table IV);
+- nine P07 date and time-zone tests (`FastDatePrinter`, `FastDateFormat_Printer`,
+  `DateUtilsTest#testLANG799_DE_FAIL`). These are unchecked. They may come from
+  default-zone or locale state that leaks between tests rather than from a
+  NonDex-shuffled API.
+
+No 3-seed result was lost. P04 (Scala 2.10) and P10 (dead repository) still do
+not build.
+
+Several paper tests are still missing:
+- These fail in the plain run at our revision on JDK 11, so they are excluded:
+  P05 `JPAExaminerTest`, P12 `GSLayerEncoder21Test`, P13 `TagTypeTest` and
+  P19 `BulkJSONDataESSinkTest`.
+- These pass in every run: P05 `JavaSourceTest`, P08 `XstreamRecordMarshallerTest`,
+  P15 `CertStoreInspectorTest`, and the P19 JSON and XML utilities.
+- No report matched these, which needs a check: P03 `testGetShortName`,
+  P04 `TextUtilsTest`, P16 `MethodSorterTest` and P17 `testJSONStringerObject`.
+
+The two P08 proposals in the experiment queue were triaged on December 9 and
+both rejected, so no experiment was run.
+- `DateFormat.parse` (`XmlRecordMapperTest:69`): the receiver is a
+  `SimpleDateFormat("yyyy-MM-dd")`, and parsing follows its pattern. The
+  "may not use the entire text" clause covers trailing text, and this input has
+  none.
+- `Scanner.useDelimiter("\\A")` (`XmlRecordReaderTest:180`): `Pattern`
+  defines `\A` as the beginning of input, and `Scanner` skips the delimiter and
+  then reads to the next match or the end of input. So `next()` must return the
+  whole input.
+
+The reasons are in `experiment-queue.jsonl`. Since the restart, all six queue
+proposals have proven illegal except `Date.toString`.
+
+Two more proposals were rejected later on December 9.
+- P13 `Writer.append("hello")`: the argument is a `String`, whose `toString`
+  returns itself.
+- P14 `String.format` with only fixed text and `%n`: `Formatter` defines that
+  output fully.
+
+The monitor crashed at 21:01 UTC on a list-valued blocker key, which
+stopped queue syncing. The key handling was patched at 21:02, and I
+restarted the monitor on v330-001 at 21:46 UTC. The coding assistant now
+watches the queue and triages proposals as they arrive. So far 8 have been
+triaged: 1 confirmed (`Date.toString`) and 7 rejected.
+
+Report evidence: `python3 search/build_report_evidence.py` writes
+`report/REPORT-EVIDENCE.md` and `report/data/*.csv`. It covers subjects and
+setup, the stock baseline against the paper's Table IV, the campaign funnel,
+queue triage with error categories, findings beyond stock NonDex, the
+Date.toString and Locale case studies, threats to validity, operations and
+reproduction. It reads only saved receipts. Re-run it after the campaign
+finishes.
+
+Parallel runners began on December 9 at about 23:00 UTC: v330-001 (idev job 3659495)
+runs P16–P21, and v330-014 (idev job 3660451) runs S01–S03, logging to
+`live-campaign-S.log` without a monitor. The one monitor stays on v330-001.
+`search/jobs/caller-campaign-gpu.sbatch` accepts THROUGH, LOG and MONITOR for
+this.
+
+**Stack-trace frame omission (P18): a new verified dependency, found during
+triage.** Two proposals cited `LogRecord.getSourceMethodName()` "approximate"
+inference. That reading is wrong, because slf4j-jdk14 sets the caller
+explicitly. But the value it sets comes from `new Throwable().getStackTrace()`,
+and that method may legally omit frames or return no frames. On unmodified
+Temurin 11.0.33+10, the unchanged `org.dummy.Bug131#testBug131` and
+`org.dummy.Bug139#test` fail with `-XX:-StackTraceInThrowable` and with
+`-XX:MaxJavaStackTraceDepth` from 1 to 5. They pass in the plain run, at depth
+6 or more, in the recheck and under stock NonDex with 10 seeds. It is not yet
+a NonDex extension. See
+[experiments/campaign-queue/P18-stacktrace-omission](experiments/campaign-queue/P18-stacktrace-omission/README.md).
+Flaky tests beyond stock NonDex are now 6, from 3 behaviors: `Date.toString`
+(3), `Locale.getAvailableLocales` (1) and `Throwable.getStackTrace` (2). The
+last is environment-verified only.
+
+Later triage, December 9–10: all rejected. The decision notes are in
+`experiment-queue.jsonl`.
+- P16 `Throwable.getMessage`: the message is set by project code.
+- S01 `Thread.sleep` and P20 `Thread.sleep`: these fail only if the sleep
+  wakes at least 50% early.
+- P18 `System.setErr`: specified to reassign `System.err`.
+- P20 `getSourceMethodName` null: legal, but `StringBuilder.append(null)`
+  absorbs it.
+- P21 `getSystemJavaCompiler` null: the test needs a JDK, so this is an
+  environment prerequisite.
+
+Totals: 20 proposals triaged; 1 approved and run, 19 rejected, 2 of them
+redirected into the P18 finding.
+
+P16–P21 finished at 23:52 UTC on v330-001. At 00:06 UTC on December 10 the
+remaining work was split: v330-014 runs S01–S02 (`live-campaign-S.log`) and
+v330-001 runs S03 (`live-campaign-S03.log`). The monitor stays on v330-001.
+
+**Resume checklist (written December 10, 00:12 UTC, before moving to tmux).**
+The runners run detached (`setsid nohup`) on the idev nodes and do not depend
+on this session.
+- S03 runs on v330-001 (idev job 3659495, ends about 03:40 UTC), logging to
+  `live-campaign-S03.log`. That node also runs the monitor and model.
+- S01–S02 run on v330-014 (idev job 3660451, ends about 06:50 UTC), logging to
+  `live-campaign-S.log`.
+- Expected finish: S03 at about 01:30–01:45 UTC, S01–S02 at about 02:00–02:30 UTC.
+
+1. Check status:
+   `squeue -u aryanag26`, then `tail -2 <O>/live-campaign-S.log <O>/live-campaign-S03.log`,
+   then `for p in S01 S02 S03; do python3 -c "import json;d=json.load(open('<O>/'+'$p'+'.json'));print('$p',d['pending'],d['processed'])"; done`,
+   where `<O>` is `Agent/results/exhaustive-api-inventory-20261201/caller-screen-20261209-v3`.
+2. The monitor dies when job 3659495 ends. After that, sync the queue by hand:
+   `python3 search/experiment_queue.py sync`.
+3. Triage: `python3 search/experiment_queue.py list --status pending_triage`,
+   then `decide <ID> approve|reject --note "..."`. Add each decision's category
+   to `TRIAGE_CATEGORY` in `search/build_report_evidence.py`. When the queue
+   was last checked at 00:14 UTC, nothing was pending (S03 `getBytes("UTF-8")` ×2 rejected).
+4. Once all three projects finish, regenerate the report evidence with
+   `python3 search/build_report_evidence.py`, which writes `report/REPORT-EVIDENCE.md`.
+5. Open follow-ups, not started:
+   - Run the 19 standard registry controls and an independent legality review
+     for `date-tostring-offset-format-v1`.
+   - Optionally build a NonDex frame-omission extension for
+     `Throwable.getStackTrace()` (P18).
+   - Check whether the nine extra P07 date tests from the 10-seed stock run
+     are real order dependencies.
+   - Stock baselines for P04 and P10 are still missing.
+
+Current totals: stock NonDex flags 186 flaky tests (10 seeds). The campaign
+adds 6 tests beyond stock NonDex, from 3 behaviors: `Date.toString` (P03, 3),
+`Locale.getAvailableLocales` (P07, 1) and `Throwable.getStackTrace` (P18, 2,
+verified with JVM flags only). 22 proposals are triaged.
+
+**Automated screening pass complete (December 10, 03:10 UTC); manual review is not.**
+Every project in the v3 campaign (P02–P21, S01–S03) has processed all of its pending selectors.
+**Correction (03:20 UTC):** 378 of 537 `manual_review` escalations are still unanswered:
+P14 17, P15 4, P16 26, P18 15, P20 11, P21 1, S01 127, S02 61 and S03 116.
+Answers exist only for P02–P14, from the earlier sweep. These escalations
+can still produce proposals, so the 6-test total is provisional until they
+are answered. 458 screen errors and 82 assessment errors also remain. P01 was
+not in this campaign; its 120 rows were covered by the earlier manual review
+(`search/manual-review-20261208/P01-REVIEW.md`). The campaign processed 20,563
+of the 20,706 inventory rows; the other 143 rows have earlier manual
+dispositions.
+- S03 finished its first pass at 00:51 UTC. Retry passes at 02:15 and 02:30
+  UTC converged. Its two remaining assessment errors
+  (`BigDecimal.valueOf(double)` and `BigInteger.divideAndRemainder`) recur on
+  every retry: in both, the model's "no legal variation" verdict cites a
+  guarantee that does not match the supplied contract.
+- S02 finished its first pass at about 02:24 UTC. S01–S02 retry passes ran on
+  v330-014 at 02:26 and 03:02 UTC; the second found nothing new.
+- Errors are retried only when a runner restarts on a project. P-project errors
+  were retried only where a restart covered that project (restarts resumed at
+  P07, P10 and P16), so earlier P errors may be first-attempt failures.
+- The launch script `<O>/retry-s01-s02.sh` replaces `restart-s01-s02.sh`, whose
+  hard-coded `kill` lines must not be rerun. When checking for a running runner
+  over ssh, use `pgrep -f '[s]creen_caller_assumptions'`; the unbracketed
+  pattern matches the ssh command itself.
+
+Triage: **35 proposals, 1 legal (P03 `Date.toString`, run), 34 rejected, 0
+pending.** The proposals added since 00:14 UTC were all rejected:
+- S03-f0fed235db: `BigDecimal.floatValue`; the JLS narrowing conversion is specified.
+- S02-990255bc07: `ParameterizedType.getActualTypeArguments`; the receiver is
+  Gson project code.
+- S03-0a1e64bd27: `getBytes("UTF-8")`. The input is always encodable, since the
+  generator's characters stay below 0xCFFF, under the surrogate range.
+- S02-63943f2760: `Locale.getVariant` case. The constructor leaves the variant
+  as given, and `Locale.Builder.setVariant` says Locale variants are case
+  sensitive. The screen supplied only the `getVariant()` passage.
+- S03-7e03fb5b7a: `doubleToRawLongBits(3)`; the bit layout is specified.
+- S02-0db10844b2: `Map.put`; the receiver is Gson `JsonObject.asMap()`, and no
+  null is involved.
+- S03-c643baa3fd: `new BigDecimal(0.5)`. The exact value is specified; the
+  "unpredictable" note only covers inexact literals.
+- S01-346e51aa62: `List.toArray()` returning an internal array. The quoted
+  contract itself forbids this.
+- S02-381ef8aaec: `CountDownLatch.await()` throwing InterruptedException
+  without an interrupt; the contract does not allow it.
+
+A recurring model error worth reporting: the model treats cautionary or
+general-clause wording ("can be somewhat unpredictable", "can lose precision",
+"unspecified if unencodable") as permission to vary, and sometimes cites the
+very sentence that forbids its alternate.
+
+Final totals are unchanged: stock NonDex flags 186 flaky tests (10 seeds). The
+campaign adds **6 flaky tests beyond stock NonDex from 3 behaviors**:
+- `Date.toString`: P03, 3 tests.
+- `Locale.getAvailableLocales`: P07, 1 test.
+- `Throwable.getStackTrace`: P18, 2 tests, verified with JVM flags only.
+
+`report/REPORT-EVIDENCE.md` was regenerated at the end. Open follow-ups are
+step 5 of the checklist above. Both idev jobs can be released; job 3659495
+ends at about 03:40 UTC regardless.
+
+
+**Manual review of S01–S03 escalations (December 10, 03:20–04:00 UTC).** All 304
+open `manual_review` questions for S01–S03 are answered as `manual-review.json`
+sidecars (exact question match plus source hashes), written by
+`search/answer_manual_reviews.py` from decisions in
+`search/manual-review-20261210/{S01a,S01b,S02,S03}-answers.jsonl`.
+- **How the answers were made:** four parallel coding-assistant reviewers drafted
+  them under `BRIEF.md`. I spot-checked them and re-verified every candidate.
+- **Dispositions:**
+  - specified by contract: 196
+  - receiver is project code: 77
+  - misidentified dependency: 12
+  - caller tolerates the variation: 10
+  - environment precondition: 6
+  - covered by stock NonDex: 1
+  - legal-variation candidate: 2 (both the same S02 test)
+- **New verified finding (S02 gson):** `JavaSerializationTest#testMapIsSerializable`.
+  - gson's `LinkedTreeMap` serializes as a JDK `LinkedHashMap`, which inherits
+    `HashMap.writeObject`'s "emitted in no particular order" `@serialData`.
+  - A JDK patch that only reverses the emitted order fails the unchanged test at
+    line 47. Plain and recheck runs pass, and stock NonDex (10 seeds) never flags it.
+  - Evidence: `experiments/campaign-queue/S02-linkedhashmap-serialized-order/`.
+  - This is a standalone patch, not a NonDex extension.
+- **Reviewed leads that are not findings:**
+  - S01 `Hashtable.keys()/elements()` and `Locale.getAvailableLocales()`: the
+    callers check membership only, or sort the result first.
+  - HashMap fail-fast after `clear()`: the class contract says the iterator
+    "will throw" in single-threaded use.
+  - S03 `String.format("%d")` against concatenated digits: an environment
+    precondition, triggered by a default locale with non-ASCII digits.
+- **Totals now:** 7 flaky tests beyond stock NonDex, from 4 behaviors.
+- **Then open:** 74 escalations in P14–P21 (answered next; see below).
+
+
+**Manual review of P14–P21 escalations (December 10, 03:45–04:00 UTC).** All 71
+open questions are answered (sidecars written; P14 21 incl. P15, P16–P21 50).
+Every manual-review escalation in the campaign is now answered.
+- **Two new verified findings,** each from a standalone JDK patch:
+  - **P14 assertj:** `AutoCloseableBDDSoftAssertionsTest#should_be_able_to_catch_exceptions_thrown_by_all_proxied_methods`
+    asserts the text `Optional[not empty]`, but `Optional.toString()`'s "exact
+    presentation format is unspecified". Patching the format to `Optional{v}`
+    fails the test. See `experiments/campaign-queue/P14-optional-tostring/`.
+  - **P15 jscep:** `DefaultCertStoreInspectorTest#example` and
+    `HarmonyCertStoreInspectorTest#example` assert `getSubjectDN().getName()`
+    equals `CN=ca`, but the method returns "an implementation specific Principal
+    object, which should not be relied upon by portable code". Returning the
+    RFC 2253 canonical name (`cn=ca`) fails all 16 cases. This is a moderate case.
+    See `experiments/campaign-queue/P15-subjectdn-principal/`.
+  - For both: the plain and recheck runs pass, and stock NonDex never flags
+    either test.
+- **Weak lead, not run:** P15 `CapabilitiesTest:91` compares `MessageDigest.toString()`
+  output across two instances. The documentation says only "a string
+  representation" and gives no explicit permission to vary.
+- **Other notes:** P20 `CollectionTests` depends on `HashSet` order, which stock
+  NonDex already covers. No P18 escalation was on the stack-trace path.
+- **Totals now:** 10 flaky tests beyond stock NonDex, from 6 behaviors. The report
+  is regenerated with case studies D–F.
+- **Remaining gaps:**
+  - screen and assessment errors that recur on retry;
+  - P01, which was covered only by the earlier manual review;
+  - the P04 and P10 stock baselines;
+  - NonDex registry extensions for the patch-only findings.
+
 ## Current checkpoint
+
+**December 8, 2026 — documentation recovery on the replacement GPU allocation.** The prior model endpoint and temporary JDK had disappeared. The server was restarted on the available A100, returned `GPU-ACCESS-OK` through its local completion endpoint, and showed 18,964 MiB of GPU memory in use. `search/recover_project_api_docs.py` inspected all 24 pinned project checkouts and extracted 3,239 exact textual method/Javadoc matches from project-owned sources. The source manifests, hashes, per-project coverage rows and model inputs are under `Agent/results/exhaustive-api-inventory-20261201/project-source-docs-20261208/`. Their model screen is running. Exact matching remains conservative and does not resolve inherited documentation or type-spelling differences.
+
+The VRaptor P10 POM declares `org.mortbay.jetty:servlet-api:3.0.20100224`. Its matching source archive was downloaded from Maven Central, hashed and parsed, supplying 22 additional API contract records under `dependency-docs-20261208/`. All 22 completed local-model screening in three valid batches with no-variation suggestions. Those suggestions require call-site review and establish no new failure count. Other dependencies and unmatched project APIs still need documentation recovery.
+
+**December 8, 2026 — lookup-driven A100 campaign in progress.** The local Qwen model on Slurm allocation `3653555` reported 49/49 layers offloaded to an A100 and returned `GPU-ACCESS-OK` from a live completion. The project lookup tables yielded 20,706 project/selector pairs. Of these, 2,133 pairs across all 24 projects matched reusable exact JDK contracts and 18,573 did not. The screen input contains 800 owner/signature records, including 10 that need smaller context. The live screen is writing requests, responses and verdicts under `Agent/results/exhaustive-api-inventory-20261201/test-api-campaign-a100-3653555/`.
+
+The fixture-backed routes found in the test-source tables were `Collectors.toList()` in Jackson Core S03 and `Hashtable.keys()` in VRaptor P10 and Commons Collections S01. Initial extension attempts stopped before model review because the pinned Java launcher could not load `libjli.so`. Those specific projects also need matching runner cases for unchanged subject comparison. **Newly attributed test failures at this checkpoint: 0, with no completed subject comparisons in this campaign.** Screen verdicts are preliminary and historical failure counts are recorded separately below. An all-project failure total remains undetermined.
+
+A writable copy of the same Temurin JDK with ordinary executable permissions runs `java` and `javac`. The original and copied `lib/modules` hashes match, and the copied source archive contains the Hashtable and Collectors sources. The Jackson Core target retry passed fixture compiler inventory with zero compiler errors using the copied JDK. This addresses the launcher failure independently of the exact-contract coverage and subject-runner gaps.
+
+The fresh test-source documentation pass found 118 additional exact owner/signature contracts. At the first `project-progress.csv` snapshot, 2,255 of 20,706 project/selector pairs had matched contracts, 1,074 had a screen verdict, and 9 had preliminary candidate verdicts. The screen and one-API retries run on the same A100 endpoint. The fixture-backed `Collectors.toList()` run reached seven model requests and stopped because its proposed alternatives lacked two distinct concrete outcomes. The `Hashtable.keys()` run reached four requests and stopped because the response omitted structural-modification, non-fail-fast and successive-elements contract evidence. These stops precede generation. A separate Commons Collections S01 subject case now exercises the two test classes from the lookup with the existing reviewed Hashtable candidate. The first two attempts encountered missing offline Maven plugin dependencies. The supplemental cache retry is recorded under `S01-hashtable-subject-supplemental-cache/`.
+
+The new-contract screen completed 19 valid batches and five malformed batches, with 95 no-variation verdicts, one insufficient-evidence verdict and one preliminary candidate. The Commons Collections baseline passed 4/4, but NonDex could not resolve Surefire's `surefire-junit47:2.22.1` provider. The Jackson Core replay of the earlier reviewed collector candidate stopped during Maven project setup on `maven-scm-provider-gitexe:2.0.1` or a dependency. The VRaptor replay stopped on its `org.sonatype.oss:oss-parent:3` POM. These build errors are separate from test outcomes. All three subject cases are defined in the registry comparison runner.
+
+After downloading the missing Surefire provider into the campaign cache, Commons Collections S01 completed the five-stage comparison. The four focused tests in `CollectionUtilsTest#addAllForEnumeration` and `EnumerationUtilsTest` passed in the plain baseline and recheck. Stock, candidate-only and combined runs recorded zero failing tests over three seeds each. The reviewed Hashtable reversal selected the alternate in two candidate-only forks and one combined fork. The receipt is `S01-hashtable-subject-provider/result.json`. The campaign has **zero newly attributed failures in its completed focused comparison** and an undetermined cohort-wide total.
+
+**December 8, 2026 — test API lookups.** The 24 pinned census inventories now have per-project selector CSVs and call-site JSONL files under `Agent/results/exhaustive-api-inventory-20261201/test-api-lookups/`. `INDEX.csv` maps subject IDs to repositories, revisions and counts. The export verified the recorded hashes and revisions and contains 18,199 distinct selectors across projects, 245,660 resolved sites and 21,790 unresolved sites. Scope is tracked Java under top-level `test/` or module `src/test/`, including helpers and fixture sources. The source inventories use best-effort static attribution and their recorded baseline commands exited nonzero. Runtime reachability and indirect calls through production code remain open.
+
+Rebuild from the local census inputs into a fresh directory:
+
+```sh
+python3.11 search/build_test_api_lookups.py \
+  --census Agent/results/exhaustive-api-inventory-20261201/cohort-census/summary.json \
+  --output Agent/results/exhaustive-api-inventory-20261201/test-api-lookups
+```
+
+Use the fully qualified `selector` and its call-site locations to prepare candidate fixtures and choose focused tests. The extension CLI still accepts its existing fixture-backed target list.
 
 **December 6, 2026 — unattended API review and perturbation.** The `Locale.getISOCountries()` run took an exact JDK API and a pinned Commons Lang subject selection through documentation preparation, two model classification requests, one model feasibility request, automatic candidate selection, a reviewed deterministic `String[]` permutation primitive, NonDex composition, 19 controls and unchanged subject comparison without mid-run human correction or approval. The source-quote rule recorded three automatic fact-kind corrections. The candidate activated in all six isolated and six combined seeded forks. All 249 selected subject cases passed per fork, as did baseline, stock and recheck. This adds a validated disabled API extension and no new flaky-test finding in this test scope. [Evidence, limitations and replay](experiments/registry-generation/evidence/iso-countries-unattended-1/RESULTS.md)
 
@@ -678,3 +1618,7 @@ Technical follow-up backlog (the ordered project roadmap is in `PROJECT_OVERVIEW
 4. Trace candidate values to actual call sites and assertions. For each new API, independently review the contract and concrete use, implement a bounded adapter, verify its contract-preserving controls, and compare an unchanged subject's baseline, perturbed test and unpatched recheck. The Hashtable and Files.list witnesses provide manually scoped examples, not general generated support. Keep model proposals, human contract reviews, site candidates and experimentally confirmed findings separate.
 
 See [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) for the design and ordered roadmap, [Agent/WORKFLOW.md](Agent/WORKFLOW.md) for gates and [Agent/evaluation/ITERATION-LOG.md](Agent/evaluation/ITERATION-LOG.md) for the eight reliability iterations. Historical progress documents are chronological; later updates supersede earlier statements about blocked experiments.
+
+## December 8: exhaustive manual-review tracker
+
+The durable tracker is `search/manual-review-20261208/INDEX.csv`, with a CSV for each of 24 projects and all 20,706 entries. Fifteen entries have source/contract review dispositions; 20,691 remain, including one in review. P01 receipts cover ConstructorAccess.newInstance() and System.gc(); the latter requires perturbation/execution follow-up and is related to the previously recorded GC-sensitive ReflectASM test, not a newly confirmed failure. See `search/manual-review-20261208/P01-REVIEW.md` and `PROGRESS_ALL_PROJECTS.md`. Rebuilding the checklist preserves manual decisions.

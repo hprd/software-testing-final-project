@@ -1,0 +1,11 @@
+nondexFilter=(?:java\.base/)?java\.lang\.Class\.getDeclaredFields\(.*
+nondexMode=FULL
+nondexSeed=974622
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/nondex
+nondexJarDir=.nondex
+nondexExecid=fields-974622
+nondexLogging=FINE
+test=

@@ -409,6 +409,46 @@
       "evidence": {
         "generation": "../../../experiments/registry-generation/evidence/iso-countries-unattended-1/generation.json"
       }
+    },
+    {
+      "id": "date-tostring-offset-format-v1",
+      "enabled": false,
+      "validation_state": "candidate_requires_review",
+      "note": "Campaign queue P03-bfffd31459. Writes a custom GMT offset zone in Date.toString() as GMT+hhmm instead of GMT+hh:mm; instant, fields and named abbreviations unchanged. Legality is an assistant judgment: Date.toString() specifies zzz only as 'the time zone'.",
+      "target": {
+        "module": "java.base",
+        "owner": "java/util/Date",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "invocation": "instance"
+      },
+      "hook": {
+        "template": "successful_reference_return_v1",
+        "expected_return_hooks": 1
+      },
+      "guard": {},
+      "behavior": {
+        "owner": "java/util/DateToStringOffsetFormat",
+        "name": "perturb",
+        "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+        "sources": [
+          {
+            "path": "../../../experiments/campaign-queue/P03-date-tostring/payload/src/java/util/DateToStringOffsetFormat.java",
+            "sha256": "fe787f0b0c90fba022f92f5ea63e9e0c4758ff736220e6672b990cf41a9f0858"
+          }
+        ],
+        "artifact": {
+          "path": "payloads/date-tostring-offset-format-v1.jar",
+          "sha256": "cb02cdefc74d9cb6e383db3f109d9a19823ca0e475bd8c781a7f5a606ac4672b"
+        },
+        "provenance": "Assistant-authored from campaign proposal P03-bfffd31459 (local model assessment d850cf4b28c20e847baa)"
+      },
+      "choice": {
+        "adapter": "nondex_two_marker_v1"
+      },
+      "stock_conflict": {
+        "policy": "add_uncovered"
+      }
     }
   ]
 }

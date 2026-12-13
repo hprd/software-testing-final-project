@@ -1,0 +1,11 @@
+nondexFilter=.*java\.util\.HashMap\$HashIterator.*
+nondexMode=FULL
+nondexSeed=4096
+nondexStart=0
+nondexEnd=9223372036854775807
+nondexPrintstack=false
+nondexDir=/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-followup/nondex
+nondexJarDir=.nondex
+nondexExecid=fields-4096
+nondexLogging=FINE
+test=

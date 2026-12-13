@@ -1,0 +1,40 @@
+baseline {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': None}
+disabled {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 0}
+stock-933178 {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 67}
+stock-974622 {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 67}
+stock-1016066 {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 67}
+isolated-933178 {'tests': 62, 'failures': 3, 'errors': 0, 'failed': ['testToDate_springDST', 'testToDate_springDST_2Hour40Savings', 'testToDate_autumnDST'], 'shuffles': 3}
+isolated-974622 {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 3}
+isolated-1016066 {'tests': 62, 'failures': 1, 'errors': 0, 'failed': ['testToDate_springDST_2Hour40Savings'], 'shuffles': 3}
+combined-933178 {'tests': 62, 'failures': 3, 'errors': 0, 'failed': ['testToDate_springDST_2Hour40Savings', 'testToDate_springDST', 'testToDate_autumnDST'], 'shuffles': 70}
+combined-974622 {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': 70}
+combined-1016066 {'tests': 62, 'failures': 1, 'errors': 0, 'failed': ['testToDate_springDST_2Hour40Savings'], 'shuffles': 70}
+recheck {'tests': 62, 'failures': 0, 'errors': 0, 'failed': [], 'shuffles': None}
+{
+  "status": "completed_requires_attribution_review",
+  "output": "/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P03-date-tostring/runs/20261209T180820Z",
+  "summary": {
+    "stock": {
+      "target_failures": 0,
+      "other_failures": [],
+      "runs": 3
+    },
+    "isolated": {
+      "target_failures": 1,
+      "other_failures": [
+        "testToDate_autumnDST",
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "runs": 3
+    },
+    "combined": {
+      "target_failures": 1,
+      "other_failures": [
+        "testToDate_autumnDST",
+        "testToDate_springDST_2Hour40Savings"
+      ],
+      "runs": 3
+    }
+  },
+  "reason": null
+}

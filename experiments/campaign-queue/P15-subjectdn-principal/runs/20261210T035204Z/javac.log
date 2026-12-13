@@ -1,0 +1,301 @@
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:39: warning: JCAUtil is internal proprietary API and may be removed in a future release
+import sun.security.jca.JCAUtil;
+                       ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:41: warning: X509Factory is internal proprietary API and may be removed in a future release
+import sun.security.provider.X509Factory;
+                            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:74: warning: DerEncoder is internal proprietary API and may be removed in a future release
+public class X509CertImpl extends X509Certificate implements DerEncoder {
+                                                             ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:83: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+    public static final String INFO = X509CertInfo.NAME;
+                                      ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:94: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.SUBJECT + DOT + X509CertInfo.DN_NAME;
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:94: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.SUBJECT + DOT + X509CertInfo.DN_NAME;
+                                                            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:97: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.ISSUER + DOT + X509CertInfo.DN_NAME;
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:97: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.ISSUER + DOT + X509CertInfo.DN_NAME;
+                                                           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:100: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.SERIAL_NUMBER + DOT +
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:101: warning: CertificateSerialNumber is internal proprietary API and may be removed in a future release
+                               CertificateSerialNumber.NUMBER;
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:104: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.KEY + DOT +
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:105: warning: CertificateX509Key is internal proprietary API and may be removed in a future release
+                               CertificateX509Key.KEY;
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:109: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                               X509CertInfo.VERSION + DOT +
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:110: warning: CertificateVersion is internal proprietary API and may be removed in a future release
+                               CertificateVersion.VERSION;
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:124: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+    protected X509CertInfo      info = null;
+              ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:125: warning: AlgorithmId is internal proprietary API and may be removed in a future release
+    protected AlgorithmId       algId = null;
+              ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:141: warning: AccessDescription is internal proprietary API and may be removed in a future release
+    private Set<AccessDescription> authInfoAccess;
+                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:181: warning: DerValue is internal proprietary API and may be removed in a future release
+            parse(new DerValue(certData));
+                      ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:201: warning: DerValue is internal proprietary API and may be removed in a future release
+        DerValue der = null;
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:214: warning: DerValue is internal proprietary API and may be removed in a future release
+                der = new DerValue(inBuffered);
+                          ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:240: warning: DerValue is internal proprietary API and may be removed in a future release
+    private DerValue readRFC1421Cert(InputStream in) throws IOException {
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:241: warning: DerValue is internal proprietary API and may be removed in a future release
+        DerValue der = null;
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:251: warning: X509Factory is internal proprietary API and may be removed in a future release
+        if (line.equals(X509Factory.BEGIN_CERT)) {
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:256: warning: X509Factory is internal proprietary API and may be removed in a future release
+                    if (line.equals(X509Factory.END_CERT)) {
+                                    ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:257: warning: DerValue is internal proprietary API and may be removed in a future release
+                        der = new DerValue(decstream.toByteArray());
+                                  ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:260: warning: Pem is internal proprietary API and may be removed in a future release
+                        decstream.write(Pem.decode(line));
+                                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:281: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+    public X509CertImpl(X509CertInfo certInfo) {
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:293: warning: DerValue is internal proprietary API and may be removed in a future release
+    public X509CertImpl(DerValue derVal) throws CertificateException {
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:305: warning: JCAUtil is internal proprietary API and may be removed in a future release
+        JCAUtil.tryCommitCertEvent(cert);
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:433: warning: SignatureUtil is internal proprietary API and may be removed in a future release
+            SignatureUtil.initVerifyWithParam(sigVerf, key,
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:434: warning: SignatureUtil is internal proprietary API and may be removed in a future release
+                SignatureUtil.getParamSpec(sigName, getSigAlgParams()));
+                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:487: warning: SignatureUtil is internal proprietary API and may be removed in a future release
+            SignatureUtil.initVerifyWithParam(sigVerf, key,
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:488: warning: SignatureUtil is internal proprietary API and may be removed in a future release
+                SignatureUtil.getParamSpec(sigName, getSigAlgParams()));
+                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:597: warning: SignatureUtil is internal proprietary API and may be removed in a future release
+            SignatureUtil.initSignWithParam(sigEngine, key, signingParams,
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:601: warning: AlgorithmId is internal proprietary API and may be removed in a future release
+                algId = AlgorithmId.get(sigEngine.getParameters());
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:604: warning: AlgorithmId is internal proprietary API and may be removed in a future release
+                algId = AlgorithmId.get(sigEngine.getAlgorithm());
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:606: warning: DerOutputStream is internal proprietary API and may be removed in a future release
+            DerOutputStream out = new DerOutputStream();
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:606: warning: DerOutputStream is internal proprietary API and may be removed in a future release
+            DerOutputStream out = new DerOutputStream();
+                                      ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:607: warning: DerOutputStream is internal proprietary API and may be removed in a future release
+            DerOutputStream tmp = new DerOutputStream();
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:607: warning: DerOutputStream is internal proprietary API and may be removed in a future release
+            DerOutputStream tmp = new DerOutputStream();
+                                      ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:622: warning: DerValue is internal proprietary API and may be removed in a future release
+            out.write(DerValue.tag_Sequence, tmp);
+                      ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:661: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+        CertificateValidity interval = null;
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:663: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+            interval = (CertificateValidity)info.get(CertificateValidity.NAME);
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:663: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+            interval = (CertificateValidity)info.get(CertificateValidity.NAME);
+                                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:684: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:684: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:691: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        attr = new X509AttributeName(attr.getSuffix());
+                   ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:742: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:742: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:748: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        attr = new X509AttributeName(attr.getSuffix());
+                   ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:753: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                if (!(obj instanceof X509CertInfo)) {
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:757: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                info = (X509CertInfo)obj;
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:783: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:783: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        X509AttributeName attr = new X509AttributeName(name);
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:790: warning: X509AttributeName is internal proprietary API and may be removed in a future release
+        attr = new X509AttributeName(attr.getSuffix());
+                   ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:816: warning: AttributeNameEnumeration is internal proprietary API and may be removed in a future release
+        AttributeNameEnumeration elements = new AttributeNameEnumeration();
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:816: warning: AttributeNameEnumeration is internal proprietary API and may be removed in a future release
+        AttributeNameEnumeration elements = new AttributeNameEnumeration();
+                                                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:842: warning: HexDumpEncoder is internal proprietary API and may be removed in a future release
+        HexDumpEncoder encoder = new HexDumpEncoder();
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:842: warning: HexDumpEncoder is internal proprietary API and may be removed in a future release
+        HexDumpEncoder encoder = new HexDumpEncoder();
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:859: warning: CertificateX509Key is internal proprietary API and may be removed in a future release
+            PublicKey key = (PublicKey)info.get(CertificateX509Key.NAME
+                                                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:860: warning: CertificateX509Key is internal proprietary API and may be removed in a future release
+                                + DOT + CertificateX509Key.KEY);
+                                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:876: warning: CertificateVersion is internal proprietary API and may be removed in a future release
+            int vers = ((Integer)info.get(CertificateVersion.NAME
+                                          ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:877: warning: CertificateVersion is internal proprietary API and may be removed in a future release
+                        + DOT + CertificateVersion.VERSION)).intValue();
+                                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:890: warning: SerialNumber is internal proprietary API and may be removed in a future release
+        SerialNumber ser = getSerialNumberObject();
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:901: warning: SerialNumber is internal proprietary API and may be removed in a future release
+    public SerialNumber getSerialNumberObject() {
+           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:905: warning: SerialNumber is internal proprietary API and may be removed in a future release
+            SerialNumber ser = (SerialNumber)info.get(
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:905: warning: SerialNumber is internal proprietary API and may be removed in a future release
+            SerialNumber ser = (SerialNumber)info.get(
+                                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:906: warning: CertificateSerialNumber is internal proprietary API and may be removed in a future release
+                              CertificateSerialNumber.NAME + DOT +
+                              ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:907: warning: CertificateSerialNumber is internal proprietary API and may be removed in a future release
+                              CertificateSerialNumber.NUMBER);
+                              ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:924: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+            Principal subject = (Principal)info.get(X509CertInfo.SUBJECT + DOT +
+                                                    ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:925: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                                    X509CertInfo.DN_NAME);
+                                                    ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:957: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                            X509CertInfo.SUBJECT + DOT +
+                                            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:974: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+            Principal issuer = (Principal)info.get(X509CertInfo.ISSUER + DOT +
+                                                   ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:975: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                                   X509CertInfo.DN_NAME);
+                                                   ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:993: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                            X509CertInfo.ISSUER + DOT +
+                                            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1010: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+            Date d = (Date) info.get(CertificateValidity.NAME + DOT +
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1011: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+                                        CertificateValidity.NOT_BEFORE);
+                                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1027: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+            Date d = (Date) info.get(CertificateValidity.NAME + DOT +
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1028: warning: CertificateValidity is internal proprietary API and may be removed in a future release
+                                     CertificateValidity.NOT_AFTER);
+                                     ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1083: warning: ObjectIdentifier is internal proprietary API and may be removed in a future release
+        ObjectIdentifier oid = algId.getOID();
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1113: warning: UniqueIdentity is internal proprietary API and may be removed in a future release
+            UniqueIdentity id = (UniqueIdentity)info.get(
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1113: warning: UniqueIdentity is internal proprietary API and may be removed in a future release
+            UniqueIdentity id = (UniqueIdentity)info.get(
+                                 ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1114: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                 X509CertInfo.ISSUER_ID);
+                                 ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1133: warning: UniqueIdentity is internal proprietary API and may be removed in a future release
+            UniqueIdentity id = (UniqueIdentity)info.get(
+            ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1133: warning: UniqueIdentity is internal proprietary API and may be removed in a future release
+            UniqueIdentity id = (UniqueIdentity)info.get(
+                                 ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1134: warning: X509CertInfo is internal proprietary API and may be removed in a future release
+                                 X509CertInfo.SUBJECT_ID);
+                                 ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1144: warning: KeyIdentifier is internal proprietary API and may be removed in a future release
+    public KeyIdentifier getAuthKeyId() {
+           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1145: warning: AuthorityKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+        AuthorityKeyIdentifierExtension aki
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1149: warning: KeyIdentifier is internal proprietary API and may be removed in a future release
+                return (KeyIdentifier)aki.get(
+                        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1150: warning: AuthorityKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+                    AuthorityKeyIdentifierExtension.KEY_ID);
+                    ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1159: warning: KeyIdentifier is internal proprietary API and may be removed in a future release
+    public KeyIdentifier getSubjectKeyId() {
+           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1160: warning: SubjectKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+        SubjectKeyIdentifierExtension ski = getSubjectKeyIdentifierExtension();
+        ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1163: warning: SubjectKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+                return ski.get(SubjectKeyIdentifierExtension.KEY_ID);
+                               ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1174: warning: AuthorityKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+    public AuthorityKeyIdentifierExtension getAuthorityKeyIdentifierExtension()
+           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1176: warning: AuthorityKeyIdentifierExtension is internal proprietary API and may be removed in a future release
+        return (AuthorityKeyIdentifierExtension)
+                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1177: warning: PKIXExtensions is internal proprietary API and may be removed in a future release
+            getExtension(PKIXExtensions.AuthorityKey_Id);
+                         ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1185: warning: BasicConstraintsExtension is internal proprietary API and may be removed in a future release
+    public BasicConstraintsExtension getBasicConstraintsExtension() {
+           ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1186: warning: BasicConstraintsExtension is internal proprietary API and may be removed in a future release
+        return (BasicConstraintsExtension)
+                ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1187: warning: PKIXExtensions is internal proprietary API and may be removed in a future release
+            getExtension(PKIXExtensions.BasicConstraints_Id);
+                         ^
+/work/11161/hprasad/ls6/software-testing-final-project/experiments/campaign-queue/P15-subjectdn-principal/patch/sun/security/x509/X509CertImpl.java:1195: warning: CertificatePoliciesExtension is internal proprietary API and may be removed in a future release
+    public CertificatePoliciesExtension getCertificatePoliciesExtension() {
+           ^
+100 warnings

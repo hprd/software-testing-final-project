@@ -17,6 +17,34 @@ The objective is LLM-assisted automation of new API perturbation support in NonD
 
 Manual fixtures and their stock NonDex comparison runs live under `experiments/manual-perturbations/`. Live classification pilots using the existing `Agent/` infrastructure live under `experiments/classifying-nondeterministic-specification/`. Start with `experiments/README.md`. When reorganizing experiments, update executable fixture paths and documentation links while preserving historical raw evidence and its hashes.
 
+## API review campaign
+
+Use the local LLM pipeline to screen the pinned project/API inventory. Provide
+the applicable versioned documentation and bounded caller context, including
+the exact call sites and relevant assertions or downstream uses. The screening
+step must identify a specific caller assumption, name the behavior the caller
+needs to be guaranteed, and cite the source location that shows that dependency.
+
+Deep implementation tracing for a selector requires a source-anchored assumption
+from the local model. Once this gate passes, the pipeline traces the relevant
+implementation, checks whether the contract permits a behavior that can break
+the assumption, and exercises a justified variation with the appropriate controls.
+A documentation-only candidate, missing contract text, or a vague claim of
+nondeterminism does not clear the gate.
+
+The coding assistant handles individual selectors only when the local pipeline
+explicitly requests manual review. An escalation records the selector, evidence
+already gathered, and the specific question or blocker. Resolve that question
+within the stated scope and return the decision to the pipeline. An unresolved
+case without an identified assumption can be reviewed for its stated evidence
+gap without opening a deep implementation trace. The assistant may maintain
+and operate the pipeline and checklists. If a pipeline stage is missing or
+offline, preserve the pending rows and address the tooling gap.
+
+Keep model screening coverage, manual review dispositions, and verified test
+outcomes distinct in the checklist. Preserve existing receipts and use stock
+NonDex controls to distinguish existing tool coverage from additional detection.
+
 ## Documentation upkeep
 
 Maintain `NonDex.wiki/SUPPORTED-APIS.md` as the single authoritative coverage document. When investigation reveals additional existing API or execution-path support, or a new API is integrated into NonDex and verified, update that document with the exact method/path, tool revision, JDK scope, evidence, and limitations. Also correct newly discovered bypasses or invalid perturbations there. Verify findings against the active instrumentation and relevant runtime paths; a passing subject test alone does not establish coverage. Standalone experiment patches and model proposals do not count as NonDex support. Other project documents should link to this document instead of creating parallel coverage lists.

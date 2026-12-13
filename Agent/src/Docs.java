@@ -27,7 +27,27 @@ public class Docs {
         MethodTree m=(MethodTree)member; var md=docs.getDocCommentTree(new TreePath(path,m));
         String method=m.getName().contentEquals("<init>")?n.getSimpleName().toString():m.getName().toString();
         String declaration=m.getReturnType()+" "+method+"("+m.getParameters()+")";
-        System.out.println("{\"owner\":"+q(owner)+",\"kind\":\"method\",\"name\":"+q(method)+",\"declaration\":"+q(declaration)+",\"doc\":"+q(md)+"}");
+        Set<String> unbounded = new HashSet<>();
+        for (TypeParameterTree parameter : n.getTypeParameters()) {
+         if (parameter.getBounds().isEmpty()) unbounded.add(parameter.getName().toString());
+        }
+        for (TypeParameterTree parameter : m.getTypeParameters()) {
+         String name = parameter.getName().toString();
+         if (parameter.getBounds().isEmpty()) unbounded.add(name);
+         else unbounded.remove(name);
+        }
+        StringJoiner signature = new StringJoiner(",", method + "(", ")");
+        for (VariableTree parameter : m.getParameters()) {
+         Tree type = parameter.getType();
+         String suffix = "";
+         while (type instanceof ArrayTypeTree) {
+          suffix += "[]";
+          type = ((ArrayTypeTree) type).getType();
+         }
+         String name = type.toString();
+         signature.add((unbounded.contains(name) ? "java.lang.Object" : name) + suffix);
+        }
+        System.out.println("{\"owner\":"+q(owner)+",\"kind\":\"method\",\"name\":"+q(method)+",\"declaration\":"+q(declaration)+",\"parameter_signature\":"+q(signature)+",\"doc\":"+q(md)+"}");
        }
       }
       super.visitClass(n,unused);names.removeLast();return null;

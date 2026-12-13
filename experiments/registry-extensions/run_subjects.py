@@ -34,6 +34,20 @@ from project_paths import JAVA_HOME, MAVEN, MAVEN_REPO as REPO  # noqa: E402
 REGISTRY = ROOT / 'Agent/contracts/extensions/REGISTRY.json'
 PLUGIN = 'edu.illinois:nondex-maven-plugin:2.2.5-registry-SNAPSHOT:nondex'
 CASES = {
+    'vraptor-hashtable-keys': dict(
+        subject='search/sources/campaign/P10', revision='443cf0ed1debd4fefe8b3279b814cf8db38df550',
+        module='vraptor-core', test='VRaptorRequestTest', candidate='hashtable-keys-reversal-v1',
+        java8_build_compatibility=True,
+        filter='java.base/java.util.Hashtable.keys.*'),
+    'jackson-collector-list': dict(
+        subject='search/sources/campaign/S03', revision='a6f49caedcb398efe14c06c4e9abf6e672c412f5',
+        test='GeneratorFiltering890Test', candidate='collectors-tolist-mutability-v1',
+        filter='java.base/java.util.stream.Collectors.toList.*'),
+    'collections-hashtable-keys': dict(
+        subject='search/sources/campaign/S01', revision='cab58b3a8093a2f6b84f12783a3fb358747310f7',
+        test='CollectionUtilsTest#addAllForEnumeration,EnumerationUtilsTest',
+        candidate='hashtable-keys-reversal-v1',
+        filter='java.base/java.util.Hashtable.keys.*'),
     'lang-iso-countries': dict(
         subject='search/sources/commons-lang', revision='d58c7ed8d4d3283ee5fbd01a866ce9a10ecf80a8',
         test='LocaleUtilsTest#testToLocaleGetIso3Country', candidate='locale-iso-countries-order-v1',
@@ -147,7 +161,8 @@ def main():
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     source = ROOT / case['subject']
-    if subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip() != case['revision']:
+    git = ['git', '-c', f'safe.directory={source}', '-C', str(source)]
+    if subprocess.check_output([*git, 'rev-parse', 'HEAD'], text=True).strip() != case['revision']:
         raise SystemExit('Subject checkout is not at the pinned revision')
     result = dict(case=a.case, **case, runs=a.runs, status='in_progress', model_requests=0,
                   registry=dict(path=str(registry_file), sha256=sha(registry_file)),
@@ -156,11 +171,26 @@ def main():
     write(out / 'result.json', result)
     archive = out / 'subject.tar'
     with archive.open('wb') as stream:
-        subprocess.run(['git', '-C', str(source), 'archive', '--format=tar', case['revision']], stdout=stream, check=True)
+        subprocess.run([*git, 'archive', '--format=tar', case['revision']], stdout=stream, check=True)
     result['subject_archive_sha256'] = sha(archive)
     subject = out / 'subject'
     with tarfile.open(archive) as tar:
         tar.extractall(subject)
+    if case.get('java8_build_compatibility'):
+        pom = subject / 'pom.xml'
+        original = pom.read_text()
+        before = sha(pom)
+        updated = original.replace('<source>1.5</source>', '<source>1.8</source>').replace(
+            '<target>1.5</target>', '<target>1.8</target><testExcludes>'
+            '<testExclude>**/ArrayAccessorTest.java</testExclude></testExcludes>')
+        if updated == original:
+            raise ValueError('Expected legacy compiler configuration was absent')
+        pom.write_text(updated)
+        result['build_compatibility'] = dict(
+            pom=str(pom), original_sha256=before, updated_sha256=sha(pom),
+            reason='Java 8 source/target on JDK 11; exclude unrelated ambiguous JMock test compilation',
+            excluded_test_source='**/ArrayAccessorTest.java')
+    subject = subject / case.get('module', '.')
     test = '-Dtest=' + case['test']
     nondex_args = ['-DnondexRuns=' + str(a.runs), '-DnondexRunsWithoutShuffling=1', '-DnondexLogging=INFO']
     registry_args = ['-DnondexRegistry=' + str(registry_file), '-DnondexRegistryCandidates=' + case['candidate']]

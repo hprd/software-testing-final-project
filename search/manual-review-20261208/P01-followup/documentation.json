@@ -1,0 +1,12 @@
+{
+  "jdk": {
+    "version": "Temurin 11.0.33+10",
+    "path": "/tmp/manual-review-jdk11/lib/src.zip",
+    "sha256": "ab658c99b66fe05565e69651fd3f176ee4a65c5879e9f6cb4bed215b492072c0"
+  },
+  "junit": {
+    "version": "4.8.2",
+    "url": "https://repo.maven.apache.org/maven2/junit/junit/4.8.2/junit-4.8.2-sources.jar",
+    "sha256": "a44bd24c976d6791e45841863f9e297808b8727e6f4300b994e37f0187126fc7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "model": "local-coder",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with exactly GPU-ACCESS-OK."
+    }
+  ],
+  "max_tokens": 32,
+  "temperature": 0
+}

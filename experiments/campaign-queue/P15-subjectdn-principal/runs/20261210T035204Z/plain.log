@@ -1,0 +1,858 @@
+JUnit version 4.10
+.2026-12-09 21:52:09,127 DEBUG AbstractCertStoreInspector - CertStore contains 1 certificate(s):
+2026-12-09 21:52:09,137 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,137 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,139 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,139 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,141 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,141 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,141 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,141 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,142 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for recipient entity
+2026-12-09 21:52:09,142 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,142 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,142 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,142 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,143 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,143 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for message signing entity
+2026-12-09 21:52:09,146 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,146 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,158 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,158 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,161 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,161 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,161 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra; serial=1308692235]'
+2026-12-09 21:52:09,162 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,162 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra; serial=1308692235] for recipient entity
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,163 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,164 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,164 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra; serial=1308692235] for message signing entity
+2026-12-09 21:52:09,164 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,164 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,165 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,165 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,165 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,165 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,165 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra-de; serial=1308692298]'
+2026-12-09 21:52:09,166 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,166 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,166 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,166 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,166 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra-de; serial=1308692298] for recipient entity
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,167 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,168 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for message signing entity
+2026-12-09 21:52:09,168 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,168 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,168 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,168 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,169 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,169 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,169 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra-ds; serial=1308692319]'
+2026-12-09 21:52:09,169 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,170 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,170 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,170 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,170 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,170 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,171 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,171 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for recipient entity
+2026-12-09 21:52:09,171 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,171 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,171 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,172 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra-ds; serial=1308692319] for message signing entity
+2026-12-09 21:52:09,172 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,172 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,172 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,172 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,173 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,173 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,173 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,173 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,173 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,174 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for recipient entity
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for message signing entity
+2026-12-09 21:52:09,175 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,176 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,176 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,176 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,177 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,177 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,177 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,177 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca_ca_ra; serial=1308692391]'
+2026-12-09 21:52:09,177 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,178 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,178 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,178 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,178 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,178 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra; serial=1308692391] for recipient entity
+2026-12-09 21:52:09,179 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,179 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,179 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,180 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra; serial=1308692391] for message signing entity
+2026-12-09 21:52:09,180 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,180 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,180 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,180 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for issuing entity
+.2026-12-09 21:52:09,182 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,182 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca_ra-de; serial=1308692425]'
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,183 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,184 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,184 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra-de; serial=1308692425] for recipient entity
+2026-12-09 21:52:09,184 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,184 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,185 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,185 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,186 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,187 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for message signing entity
+2026-12-09 21:52:09,187 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,187 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,187 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,187 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for issuing entity
+.2026-12-09 21:52:09,188 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,188 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,188 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,188 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca_ca_ra-ds; serial=1308692455]'
+2026-12-09 21:52:09,188 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,189 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,190 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for recipient entity
+2026-12-09 21:52:09,190 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,191 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,191 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,191 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra-ds; serial=1308692455] for message signing entity
+2026-12-09 21:52:09,191 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,191 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,192 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,192 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,232 DEBUG AbstractCertStoreInspector - CertStore contains 1 certificate(s):
+2026-12-09 21:52:09,232 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,232 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,233 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for recipient entity
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,234 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for message signing entity
+2026-12-09 21:52:09,235 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,235 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,235 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,235 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra; serial=1308692235]'
+2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,236 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra; serial=1308692235] for recipient entity
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,237 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra; serial=1308692235] for message signing entity
+2026-12-09 21:52:09,238 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,238 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,238 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,238 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,238 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra-de; serial=1308692298]'
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,239 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra-de; serial=1308692298] for recipient entity
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,241 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,242 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for message signing entity
+2026-12-09 21:52:09,242 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,242 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,242 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,242 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ra-ds; serial=1308692319]'
+2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,243 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,245 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,245 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,245 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,245 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for recipient entity
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ra-ds; serial=1308692319] for message signing entity
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,246 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - CertStore contains 2 certificate(s):
+2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,247 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,248 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,249 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for recipient entity
+2026-12-09 21:52:09,249 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,250 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for message signing entity
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,251 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,252 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,252 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+.2026-12-09 21:52:09,252 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,252 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,253 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,253 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca_ca_ra; serial=1308692391]'
+2026-12-09 21:52:09,253 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,254 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,258 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,259 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,259 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra; serial=1308692391] for recipient entity
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra; serial=1308692391] for message signing entity
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,260 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for issuing entity
+.2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca_ra-de; serial=1308692425]'
+2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,261 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,262 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,262 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,262 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,262 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra-de; serial=1308692425] for recipient entity
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,263 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for message signing entity
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca_ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,264 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for issuing entity
+.2026-12-09 21:52:09,266 DEBUG AbstractCertStoreInspector - CertStore contains 3 certificate(s):
+2026-12-09 21:52:09,266 DEBUG AbstractCertStoreInspector - 1. '[dn=CN=ca_ca; serial=1308692181]'
+2026-12-09 21:52:09,266 DEBUG AbstractCertStoreInspector - 2. '[dn=CN=ca; serial=1308690848]'
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - 3. '[dn=CN=ca_ca_ra-ds; serial=1308692455]'
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - Looking for recipient entity
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Key_Encipherment
+]
+
+]
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  Data_Encipherment
+]
+
+]
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - No certificates selected
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,267 DEBUG AbstractCertStoreInspector - Selected 2 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca; serial=1308692181] for recipient entity
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Looking for message signing entity
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  matchAllSubjectAltNames flag: true
+  Key Usage: KeyUsage [
+  DigitalSignature
+]
+
+]
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca_ca_ra-ds; serial=1308692455] for message signing entity
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Looking for issuing entity
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Selecting certificate using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,268 DEBUG AbstractCertStoreInspector - Selected 1 certificate(s) using X509CertSelector: [
+  Subject: CN=ca
+  matchAllSubjectAltNames flag: true
+]
+2026-12-09 21:52:09,269 DEBUG AbstractCertStoreInspector - Using [dn=CN=ca; serial=1308690848] for issuing entity
+
+Time: 0.548
+
+OK (16 tests)
+

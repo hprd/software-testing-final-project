@@ -1,0 +1,13 @@
+stage,tests,failures,errors,failed,shuffles,extension_counters
+baseline,62,0,0,,,
+disabled,62,0,0,,0,
+stock-933178,62,0,0,,67,
+stock-974622,62,0,0,,67,
+stock-1016066,62,0,0,,67,
+isolated-933178,62,3,0,testToDate_springDST testToDate_springDST_2Hour40Savings testToDate_autumnDST,3,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=3 fallback=0
+isolated-974622,62,0,0,,3,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=0 fallback=0
+isolated-1016066,62,1,0,testToDate_springDST_2Hour40Savings,3,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=1 fallback=0
+combined-933178,62,3,0,testToDate_springDST_2Hour40Savings testToDate_springDST testToDate_autumnDST,70,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=3 fallback=0
+combined-974622,62,0,0,,70,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=0 fallback=0
+combined-1016066,62,1,0,testToDate_springDST_2Hour40Savings,70,date-tostring-offset-format-v1 invocations=3 eligible=3 choices=3 alternates=1 fallback=0
+recheck,62,0,0,,,

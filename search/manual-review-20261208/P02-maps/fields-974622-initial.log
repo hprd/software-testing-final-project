@@ -1,0 +1,44 @@
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.concurrent.ConcurrentHashMap$Traverser.<init>(ConcurrentHashMap.java:3342)
+FINE: NOT Exploring for current source
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.util.HashMap$HashIterator$HashIteratorShuffler.<init>(Unknown Source)
+FINE: Exploring for current source
+FINE: The invocation element is: java.base/java.util.IdentityHashMap$IdentityHashMapIterator.<init>(IdentityHashMap.java:720)
+FINE: NOT Exploring for current source
+Error: Could not find or load main class p02-fields-974622
+Caused by: java.lang.ClassNotFoundException: p02-fields-974622

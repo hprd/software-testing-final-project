@@ -1,0 +1,21 @@
+.Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+INFO: msg2
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+WARNING: msg3
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+SEVERE: msg4
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+SEVERE: msg5
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+INFO: msg7
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+WARNING: msg8
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+SEVERE: msg9
+Dec 09, 2026 5:37:47 PM org.dummy.Bug131 testBug131
+SEVERE: msg10
+
+Time: 0.269
+
+OK (1 test)
+

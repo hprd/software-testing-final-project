@@ -1,0 +1,13 @@
+..........................F...............
+.....................
+Time: 0.097
+There was 1 failure:
+1) testToDate_springDST_2Hour40Savings(org.joda.time.TestLocalDateTime_Basics)junit.framework.ComparisonFailure: expected:<...r 02 02:40:00 GMT+03[:]40 2007> but was:<...r 02 02:40:00 GMT+03[]40 2007>
+	at org.joda.time.TestLocalDateTime_Basics.testToDate_springDST_2Hour40Savings(TestLocalDateTime_Basics.java:889)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+
+FAILURES!!!
+Tests run: 62,  Failures: 1,  Errors: 0
+

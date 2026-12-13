@@ -1,0 +1,11 @@
+JUnit version 4.8.2
+.WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by com.esotericsoftware.reflectasm.AccessClassLoader (file:/work/11161/hprasad/ls6/software-testing-final-project/Agent/results/manual-review-P01-20261209/classes/) to method java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain)
+WARNING: Please consider reporting this to the maintainers of com.esotericsoftware.reflectasm.AccessClassLoader
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+..
+Time: 0.021
+
+OK (3 tests)
+
