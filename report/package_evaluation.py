@@ -15,6 +15,8 @@ def digest(data):
 compact = OUT / 'evaluation-data-results.zip'
 with zipfile.ZipFile(compact) as archive:
     compact_names = [n for n in archive.namelist() if not n.endswith('/') and n != 'EVIDENCE-MANIFEST.json']
+    compact_sources = [('Agent/' + n if n.startswith('results/') else n)
+                       for n in compact_names]
 
 raw = set()
 for name in ('stock-nondex-20261209', 'stock-nondex-20261209-10seeds'):
@@ -39,8 +41,12 @@ def package(path, files):
         for p in sorted(files):
             data = p.read_bytes()
             name = p.relative_to(ROOT).as_posix()
+            source = name
+            if name.startswith('Agent/'):
+                name = name.removeprefix('Agent/')
             archive.writestr(name, data)
-            manifest.append({'path': name, 'bytes': len(data), 'sha256': digest(data)})
+            manifest.append({'path': name, 'source_path': source,
+                             'bytes': len(data), 'sha256': digest(data)})
         archive.writestr('EVIDENCE-MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
     with zipfile.ZipFile(temporary) as archive:
         assert archive.testzip() is None
@@ -48,7 +54,7 @@ def package(path, files):
     return {'path': path.relative_to(ROOT).as_posix(), 'bytes': path.stat().st_size,
             'sha256': digest(path.read_bytes()), 'evidence_files': len(manifest)}
 
-results = [package(compact, {ROOT / n for n in compact_names} | {OUT / 'SUBMISSION-GUIDE.md'}),
+results = [package(compact, {ROOT / n for n in compact_sources} | {OUT / 'SUBMISSION-GUIDE.md'}),
            package(OUT / 'evaluation-raw-evidence.zip', raw)]
 (OUT / 'EVALUATION-ARCHIVES.json').write_text(json.dumps(results, indent=2) + '\n')
 print(json.dumps(results, indent=2))

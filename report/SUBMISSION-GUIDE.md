@@ -4,7 +4,7 @@ Updated December 12, 2026. Paths below are relative to the repository root. This
 
 ## What to submit
 
-Submit `report/report.pdf`, `report/evaluation-data-results.zip`, and `report/evaluation-raw-evidence.zip`, together with this guide. The first ZIP contains the eight CSV tables, the generated evidence narrative, pinned subject inventory, 48 stock-baseline result JSON files, two baseline summaries, and selected experiment summaries/results. The second ZIP adds raw baseline logs, targeted case-study records and patch sources, locale-generation evidence, and manual-review decisions. Both preserve repository-relative paths: extract them into the same directory.
+Submit `report/report.pdf`, `report/evaluation-data-results.zip`, and `report/evaluation-raw-evidence.zip`, together with this guide. The first ZIP contains the eight CSV tables, the generated evidence narrative, pinned subject inventory, 48 stock-baseline result JSON files, two baseline summaries, and selected experiment summaries/results. The second ZIP adds raw baseline logs, targeted case-study records and patch sources, locale-generation evidence, and manual-review decisions. Extract both ZIPs into the same directory. Archived `Agent/` contents are placed directly at the ZIP root: repository `Agent/results/...` becomes archive `results/...`. All other paths retain their repository-relative layout. Each manifest records both the archive path and original repository source path. References to `Agent/` inside historical evidence describe the repository layout.
 
 The compact ZIP was checked against the live files on December 12: every archived file matched. It is a summary package, not a complete raw-data export. The supplemental ZIP has a SHA-256 manifest for every included file. `report/EVALUATION-ARCHIVES.json` records archive sizes, checksums, and file counts. Rebuild both packages with `python3 report/package_evaluation.py` from the repository root.
 
@@ -13,7 +13,7 @@ The compact ZIP was checked against the live files on December 12: every archive
 | Result or question | Data / summary | Raw evidence in supplemental ZIP |
 | --- | --- | --- |
 | Subject revisions | `search/Evaluation-subjects.csv` | Inventory is also in the compact ZIP |
-| Stock baseline, 3 versus 10 seeds | `report/data/stock_nondex_by_project.csv` | `Agent/results/stock-nondex-20261209/<ID>/*.log` and `Agent/results/stock-nondex-20261209-10seeds/<ID>/*.log`; result JSON and summaries in compact ZIP |
+| Stock baseline, 3 versus 10 seeds | `report/data/stock_nondex_by_project.csv` | `results/stock-nondex-20261209/<ID>/*.log` and `results/stock-nondex-20261209-10seeds/<ID>/*.log`; result JSON and summaries in compact ZIP |
 | Individual stock failures | `report/data/stock_nondex_flaky_tests.csv` | Same baseline logs |
 | Comparison with paper tests | `report/data/paper_table_iv_comparison.csv` | Same baseline results; matching is heuristic |
 | Campaign funnel and assessments | `report/data/campaign_funnel_by_project.csv`, `report/data/campaign_assessments.csv` | Manual answers in `search/manual-review-20261210/`; complete request/response receipts remain in the repository's `Agent/results/` tree |

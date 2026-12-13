@@ -1,14 +1,14 @@
 [
   {
     "path": "report/evaluation-data-results.zip",
-    "bytes": 241879,
-    "sha256": "15bd57355ceac3833850b9503105feecc4d5a787ebc5d1e0fb9cd6d6f980d3f2",
+    "bytes": 241729,
+    "sha256": "2849e179023451c2cd73013770fd102f31ff2b5774b95f7826f4dfd0f0b4c4ad",
     "evidence_files": 64
   },
   {
     "path": "report/evaluation-raw-evidence.zip",
-    "bytes": 2470702,
-    "sha256": "533da79c5d339fd92d18fb2d7301a3cb1b5b9d1473bf4d1c5f89253c6c7bfeb4",
+    "bytes": 2470342,
+    "sha256": "871d6e66473518b7a8863bf56caac1138da71f3f0789c6665b5bfac4e962ac54",
     "evidence_files": 270
   }
 ]
